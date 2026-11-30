@@ -784,5 +784,101 @@
     "source": "assumption; calibrated in phase 4 Task 15",
     "min": -0.5,
     "max": 0.5
+  },
+  "scalingB": {
+    "value": 28,
+    "unit": "ECI points per 10x training compute",
+    "description": "How much a lab's model quality (Epoch Capabilities Index) rises for each tenfold increase in cumulative training spend, including algorithmic progress.",
+    "source": "fitted 2026-11-30 from Epoch AI: frontier ECI 121.6 (2023-12) to 169.1 (2026-09) while frontier training compute rose from about 2.1e25 to 9.4e26 FLOP (1.65 decades)",
+    "min": 0,
+    "max": 100
+  },
+  "betaQuality": {
+    "value": 0.5,
+    "unit": "log-odds per ECI point",
+    "description": "How strongly customers move toward the better model: 2 ECI points multiply a lab's odds of being chosen by about 2.7.",
+    "source": "assumption; calibrated in phase 4 Task 15 (Ramp vendor adoption does not identify it: adoption diffused while ECI gaps were small)",
+    "min": 0,
+    "max": 2
+  },
+  "entryCost": {
+    "value": 2000000000,
+    "unit": "USD",
+    "description": "Cost for a new AI lab to enter (team, first training runs, go-to-market); a lab enters when its expected profit over the decision horizon exceeds this.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100000000000
+  },
+  "labConsumerComputeShare": {
+    "value": 0.35,
+    "unit": "share of consumer revenue",
+    "description": "Share of a lab's consumer revenue spent on inference compute (consumer usage is heavier per dollar).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "labEnterpriseComputeShare": {
+    "value": 0.25,
+    "unit": "share of business revenue",
+    "description": "Share of a lab's business and API revenue spent on inference compute.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0.01,
+    "max": 1
+  },
+  "openComputePerTask": {
+    "value": 0.3,
+    "unit": "open price / frontier price",
+    "description": "Fallback compute per task of open models relative to frontier models, used only when no open and frontier list prices are public for the same quarter.",
+    "source": "data/manual/compute-per-task.csv (2026Q3: 6.0 / 20.0 USD per million tokens)",
+    "min": 0.001,
+    "max": 10
+  },
+  "selfHostUtilisation": {
+    "value": 0.3,
+    "unit": "fraction of chip time busy",
+    "description": "How busy a business's own inference chips are when it self-hosts open models; weakest-data input, shown as a range.",
+    "source": "assumption (no public measure; plausible range 0.1 to 0.6)",
+    "min": 0.05,
+    "max": 1
+  },
+  "labFleetUtilisation": {
+    "value": 0.6,
+    "unit": "fraction of chip time busy",
+    "description": "How busy a frontier lab's pooled inference fleet is; pooling many customers keeps chips busier than self-hosting.",
+    "source": "assumption (no public measure)",
+    "min": 0.05,
+    "max": 1
+  },
+  "nvShareOpenInference": {
+    "value": 0.8,
+    "unit": "share of accelerator spend",
+    "description": "NVIDIA's share of the chips businesses buy or rent to run open models themselves.",
+    "source": "assumption (equal to the overall accelerator share until measured)",
+    "min": 0,
+    "max": 1
+  },
+  "lambdaLabCompetition": {
+    "value": 5,
+    "unit": "choice sharpness",
+    "description": "How reliably labs pick their best training-spend option (quantal choice).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100
+  },
+  "openShareStart": {
+    "value": 0.1,
+    "unit": "share of business AI spend",
+    "description": "Share of business AI work done on self-hosted open models at the start of a run; no public measure, so it sets the open option's starting point.",
+    "source": "assumption (no public measure of self-hosted open-model work)",
+    "min": 0.001,
+    "max": 0.9
+  },
+  "trainingStockStartQuarters": {
+    "value": 8,
+    "unit": "quarters",
+    "description": "Cumulative training spend at the start of a run, as a number of quarters of the lab's current training spend.",
+    "source": "assumption",
+    "min": 1,
+    "max": 40
   }
 }

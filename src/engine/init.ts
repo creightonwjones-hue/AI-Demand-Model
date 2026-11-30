@@ -25,6 +25,7 @@ import { aspAt } from './supply-path';
 import { addQuarters } from '../data/quarters';
 import type { Metric, QuarterKey } from '../data/schema';
 import type { AsOfData, DealView } from './asof';
+import { initCompetition, type Competition } from './players/lab-competition';
 import { loanPositions, scheduleObligations, type Obligation } from './contracts';
 import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './ledger';
 import { param } from './params';
@@ -44,6 +45,8 @@ export interface MarketState {
   effectiveTokenPrice: number;
   gpuRental: number;
   gpuResale: number;
+  /** Phase 4 lab competition state (players/lab-competition.ts); undefined without lab quality data. */
+  competition?: Competition;
 }
 
 /**
@@ -66,12 +69,15 @@ export interface Plan {
   creditCapacity: Record<string, number>;
   exportRegime: number;
   newDeals: DealView[];
+  /** Lab shares come from the competition model this quarter (set by players/lab-competition.ts). */
+  labCompetition: boolean;
+  trainingSpendGrowth: Record<string, number>;
 }
 
 export const initialPlan = (): Plan => ({
   capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, commitment: {}, commitmentShare: {}, equityRaised: {},
   nvidia: { priceIndex: 1, allocation: {}, guarantees: {}, investments: [] },
-  supplierCapacityAdds: {}, creditCapacity: {}, exportRegime: NaN, newDeals: [],
+  supplierCapacityAdds: {}, creditCapacity: {}, exportRegime: NaN, newDeals: [], labCompetition: false, trainingSpendGrowth: {},
 });
 
 export interface EngineState {
@@ -271,6 +277,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     grid, q, ledger, obligations,
     market: {
       labShares, labShareBasis, installedGpus, backlogUnits: 0,
+      competition: initCompetition(data, labShares, Object.fromEntries(Object.entries(openingLabRevenue).map(([k, v]) => [k.slice(4), v])), params),
       effectiveTokenPrice: param(params, 'tokenPriceIndexBase'),
       gpuRental: param(params, 'gpuRentalNoDataUsdPerGpuHour'),
       gpuResale: param(params, 'gpuResaleNoDataFraction'),

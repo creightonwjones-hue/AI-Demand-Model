@@ -1,6 +1,7 @@
 // Demand layer (spec §8.2): end-customer AI spend → segments → labs, with price elasticity, export policy,
 // a labour-substitution ceiling and deterministic lab-share drift. Mutates s.market.labShares.
 import type { EngineState } from '../init';
+import { logitShares, selfHostComputePerDollar } from '../players/lab-competition';
 import { param } from '../params';
 import type { Conditions, EngineParams, Flow } from '../types';
 
@@ -63,6 +64,8 @@ export function stepDemand(s: EngineState, c: Conditions, p: EngineParams): Dema
   const scale = ceilingBound ? ceiling / uncapped : 1;
   const spendBySegment = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, v * scale])) as Record<Segment, number>;
 
+  const comp = s.plan.labCompetition ? s.market.competition : undefined;
+  if (comp) return competitionDemand(s, c, p, spendBySegment, ceilingBound, comp);
   driftShares(s.market.labShares, param(p, 'labShareDrift'));
 
   const labRevenue: Record<string, number> = {};
@@ -83,5 +86,48 @@ export function stepDemand(s: EngineState, c: Conditions, p: EngineParams): Dema
   if (physicalAiSpend > 0)
     flows.push({ quarter, from: SEGMENT_PAYER.physicalAi, to: PHYSICAL_AI_SELLER, amountUsd: physicalAiSpend, kind: 'customer-spend', label: PHYSICAL_LABEL });
 
+  return { spendBySegment, labRevenue, computeNeedUsd, physicalAiSpend, ceilingBound, flows };
+}
+
+const BUSINESS: readonly Segment[] = ['enterprise', 'sovereign', 'china'];
+const OPEN_PAYER = 'large-enterprises';
+
+/**
+ * Games mode with lab competition (players/lab-competition.ts): labs without quality data keep their share of every
+ * segment; the rest is split by the logit — over labs only for consumers, over labs plus open models for businesses.
+ * A lab's compute need is its inference (consumer and business compute shares) plus the training it chose. Business
+ * work on open models is self-hosted: large enterprises rent the compute it needs from the clouds.
+ */
+function competitionDemand(s: EngineState, c: Conditions, p: EngineParams, spendBySegment: Record<Segment, number>,
+  ceilingBound: boolean, comp: NonNullable<EngineState['market']['competition']>): DemandOut {
+  const quarter = s.grid.quarters[s.q];
+  const betaQ = param(p, 'betaQuality');
+  const fixed = Object.keys(s.market.labShares).filter(l => !comp.labs.includes(l));
+  const fixedMass = fixed.reduce((t, l) => t + s.market.labShares[l], 0);
+  const cons = logitShares(comp, betaQ, false), biz = logitShares(comp, betaQ, true);
+  const share = (lab: string, seg: Segment) => (comp.labs.includes(lab) ? (1 - fixedMass) * (seg === 'consumer' ? cons : biz)[lab] : s.market.labShares[lab]);
+  const labRevenue: Record<string, number> = {};
+  const computeNeedUsd: Record<string, number> = {};
+  const flows: Flow[] = [];
+  for (const lab of Object.keys(s.market.labShares)) {
+    let consRev = 0, bizRev = 0;
+    for (const seg of ['consumer', ...BUSINESS] as const) {
+      const amount = spendBySegment[seg] * share(lab, seg);
+      if (amount <= 0) continue;
+      if (seg === 'consumer') consRev += amount; else bizRev += amount;
+      flows.push({ quarter, from: SEGMENT_PAYER[seg], to: lab, amountUsd: amount, kind: 'customer-spend', label: LAB_LABEL });
+    }
+    labRevenue[lab] = consRev + bizRev;
+    computeNeedUsd[lab] = comp.labs.includes(lab)
+      ? consRev * param(p, 'labConsumerComputeShare') + bizRev * param(p, 'labEnterpriseComputeShare') + (comp.training[lab] ?? 0)
+      : labRevenue[lab] * param(p, 'computeCostShare');
+  }
+  const openWork = BUSINESS.reduce((t, seg) => t + spendBySegment[seg], 0) * (1 - fixedMass) * biz.open;
+  const r = comp.openComputePerTask ?? param(p, 'openComputePerTask');
+  const selfHost = openWork * selfHostComputePerDollar(p, c.priceElasticity.values[s.q], r);
+  if (selfHost > 0) computeNeedUsd[OPEN_PAYER] = selfHost;
+  const physicalAiSpend = spendBySegment.physicalAi;
+  if (physicalAiSpend > 0)
+    flows.push({ quarter, from: SEGMENT_PAYER.physicalAi, to: PHYSICAL_AI_SELLER, amountUsd: physicalAiSpend, kind: 'customer-spend', label: PHYSICAL_LABEL });
   return { spendBySegment, labRevenue, computeNeedUsd, physicalAiSpend, ceilingBound, flows };
 }
