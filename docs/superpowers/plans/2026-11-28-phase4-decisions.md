@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Handoff (for a new session):** Plan approved in outline by the owner on 2026-11-30; not started. Phases 1–3 are merged to `main` (canvas live). Branch `claude/confident-carson-piulz8`. Execution method not yet chosen — proposed: inline build (superpowers:executing-plans), a design check on the decision view (Task 14), an Opus mid-point review after Task 8, and a final Opus whole-branch review. Ask the owner to confirm before starting. Owner preferences: plain-language summaries, token-efficient work, no behaviour set by opinion (theories and data instead), public data only.
+
 **Goal:** Replace the phase 2 fixed rules with players who choose from real options each quarter by small solved games — hyperscalers, debt-funded clouds, labs, VCs, NVIDIA, suppliers and the US government — create new deals by bargaining, discount announced deals by their track record, and show every decision's game on the canvas.
 
 **Architecture:** A pure game library (`src/engine/games/`: quantal choice, damped best response, backward induction, Nash bargaining, prospect value, Kalman filter) is used by one module per player type in `src/engine/players/`. A new `decide` step runs each quarter before the layers and writes choices into `EngineState.plan`, which the existing layers read instead of their fixed rules. Every choice is a `DecisionRecord` in `RunResult.decisions`. Each finance/economics theory is a switchable term listed in `config/theories.json`, kept on only if it improves the held-out backtest.
@@ -15,6 +17,9 @@
 - Export policy and power are not user-draggable: export policy is a US–China game driven by five political theories (public interest, regulatory capture, public choice, Baptists and bootleggers, path dependence); power stays on the published forecast, locked, until the power step after this phase.
 - New deals are created by game theory: Nash bargaining with outside options, competing offers, NVIDIA as a Stackelberg leader for customer investments, hold-up in renegotiation, signalling plus reference-class discounts for announcements. Simple version: three deal types.
 - Finance/economics theories replace hand-set assumptions and each is kept only if it improves the held-out backtest.
+- Lab competition replaces the phase 2 "drift toward the leader" rule (which cannot reproduce a challenger overtaking the leader): quality from training compute (scaling laws), share from quality and price (logit demand), leapfrogging, entry, consumer vs enterprise economics, and open-model substitution measured effect by effect (not 1:1).
+- More named companies where they matter and have public data; finer groups for the long tail.
+- Construction-delay data (reference class) is collected now; the lender's delay risk is modelled in phase 5. Insurers/Bermuda reinsurers and LPs are phase 5 (figures from posts verified against filings first).
 
 ## Global Constraints
 
@@ -25,7 +30,7 @@
 - Every new param in `config/engine-params.json` has unit, description, source; literature values cite the paper (e.g. "Tversky & Kahneman 1992: α = β = 0.88, λ = 2.25"); fitted values say "calibrated <date>".
 - Public data only. New data files follow `docs/data/` conventions: every value has a source URL, `asKnownAt` and verification status.
 - Warm single-path run time stays under 200 ms (`tests/engine/run.test.ts` perf test raised from 50 to 200 ms with this justification).
-- The backtest gate: after Task 13 the model must still beat naive, drift and ETS on NVIDIA revenue, NVIDIA Data Center and hyperscaler capex. If it does not, `config/theories.json` `decisionsMode` is set to `"rules"` (phase 2 behaviour), the UI says so, and the plan's final report states it.
+- The backtest gate: after Task 15 the model must still beat naive, drift and ETS on NVIDIA revenue, NVIDIA Data Center and hyperscaler capex. If it does not, `config/theories.json` `decisionsMode` is set to `"rules"` (phase 2 behaviour), the UI says so, and the plan's final report states it.
 - UI wording: "forecast range", never "Wall Street"; font Mona Sans only; locked canvas style.
 - Commits end with the session's Co-Authored-By / Claude-Session trailer lines.
 
@@ -33,9 +38,9 @@
 
 1. **Look-ahead through dragged paths.** A user-dragged condition in 2029 must not change any decision in 2027 (Task 2 test).
 2. **Degenerate utilities.** Equal, infinite or NaN utilities must give finite, uniform probabilities and a recorded reason — never NaN in the ledger (Task 1 test).
-3. **Contracts with missing or hidden terms.** A commitment with no `hardMinimumUsd`, hidden terms or unknown take-or-pay must produce a valid game tree with stated assumptions, not NaN payoffs (Task 6 test).
-4. **Money conservation through renegotiation, walk-away and new deals.** Written-down or rescheduled obligations and model-created deals keep net financial assets unchanged (Tasks 6 and 10 tests).
-5. **Decision-log size.** A 2026–2030 run must stay under 2 MB of decisions and 200 ms (Task 2 and Task 13 tests).
+3. **Contracts with missing or hidden terms.** A commitment with no `hardMinimumUsd`, hidden terms or unknown take-or-pay must produce a valid game tree with stated assumptions, not NaN payoffs (Task 7 test).
+4. **Money conservation through renegotiation, walk-away and new deals.** Written-down or rescheduled obligations and model-created deals keep net financial assets unchanged (Tasks 7 and 12 tests).
+5. **Decision-log size.** A 2026–2030 run must stay under 2 MB of decisions and 200 ms (Task 2 and Task 15 tests).
 
 ---
 
@@ -84,15 +89,15 @@ expect(br.converged).toBe(true); expect(br.profile.a).toBeCloseTo(2, 6)
 
 **Files:**
 - Create: `src/engine/decide.ts`, `src/engine/decisions.ts` (record helpers), `config/theories.json`
-- Modify: `src/engine/types.ts` (`DecisionRecord`, `RunResult.decisions`, `Theories`), `src/engine/init.ts` (`EngineState.plan`), `src/engine/run.ts` (`EngineInput.theories?: Theories`, default `{ decisionsMode: 'rules' }` until Task 13 flips it; call `decide` before `stepDemand`), `src/engine/node-io.ts` (`loadTheories()`), `src/engine/browser-input.ts` + `vite.config.ts` (bundle carries `theories`), `src/app/worker.ts` (passes them), `tests/engine/run.test.ts` (perf 200 ms)
+- Modify: `src/engine/types.ts` (`DecisionRecord`, `RunResult.decisions`, `Theories`), `src/engine/init.ts` (`EngineState.plan`), `src/engine/run.ts` (`EngineInput.theories?: Theories`, default `{ decisionsMode: 'rules' }` until Task 15 flips it; call `decide` before `stepDemand`), `src/engine/node-io.ts` (`loadTheories()`), `src/engine/browser-input.ts` + `vite.config.ts` (bundle carries `theories`), `src/app/worker.ts` (passes them), `tests/engine/run.test.ts` (perf 200 ms)
 - Test: `tests/engine/decide.test.ts`
 
 **Interfaces:**
 - `DecisionRecord { quarter: QuarterKey; playerId: string; game: 'payoff-table' | 'game-tree' | 'bargaining' | 'repeated' | 'cutoff' | 'policy'; question: string; options: { label: string; utility: number; parts: Record<string, number>; prob: number }[]; chosen: number; reason: string; table?: { rowLabel: string; colLabels: string[]; rows: { label: string; cells: number[] }[]; chosen: [number, number] }; tree?: GameNode; theories?: Record<string, number> /* share of the decision each theory term carried */ }`
 - `EngineState.plan: Plan` where `Plan { capexGrowth: Record<string, number>; customShare: Record<string, number>; cloudAction: Record<string, 'expand' | 'hold' | 'shrink'>; shortfall: Record<string, 'refinance' | 'sell-gpus' | 'default'>; commitment: Record<string /* obligation key */, 'pay' | 'delay' | 'renegotiate' | 'walk'>; equityRaised: Record<string, number>; nvidia: { priceIndex: number; allocation: Record<string, number>; guarantees: Record<string, 'honour' | 'contest'>; investments: { customer: string; usd: number }[] }; supplierCapacityAdds: Record<string, number>; exportRegime: number; newDeals: DealView[] }` — `initialPlan()` reproduces phase 2 behaviour exactly.
-- `decide(s: EngineState, c: Conditions, p: EngineParams, th: Theories): DecisionRecord[]` — calls each player module (Tasks 3–11) in a fixed order: government, suppliers, NVIDIA pricing/allocation, hyperscalers, debt clouds, labs & VCs, deals.
+- `decide(s: EngineState, c: Conditions, p: EngineParams, th: Theories): DecisionRecord[]` — calls each player module (Tasks 5–13) in a fixed order: government, suppliers, NVIDIA pricing/allocation, hyperscalers, debt clouds, labs & VCs, deals.
 - `conditionsAt(c: Conditions, qi: number): Conditions` — copy with every quarter after qi replaced by the value at qi (players see no future path).
-- `config/theories.json`: `{ "decisionsMode": "games" | "rules", "theories": { "<name>": { "enabled": boolean, "where": string, "note": string } } }` with entries: peckingOrder, tradeOff, financialAccelerator, tobinsQ, empireBuilding, extrapolativeExpectations, kalmanLearning, transactionCosts, cournotPricing, referenceClass, signalling, herding, timeToBuild, prospectTheory, publicInterest, regulatoryCapture, publicChoice, baptistsBootleggers, pathDependence.
+- `config/theories.json`: `{ "decisionsMode": "games" | "rules", "theories": { "<name>": { "enabled": boolean, "where": string, "note": string } } }` with entries: peckingOrder, tradeOff, financialAccelerator, tobinsQ, empireBuilding, extrapolativeExpectations, kalmanLearning, transactionCosts, cournotPricing, referenceClass, signalling, herding, timeToBuild, prospectTheory, labCompetition, openSubstitution, publicInterest, regulatoryCapture, publicChoice, baptistsBootleggers, pathDependence.
 
 - [ ] **Step 1: Write failing tests**
 
@@ -118,12 +123,12 @@ it('records decisions compactly', () => {
 ### Task 3: Data for decisions
 
 **Files:**
-- Create: `data/manual/deal-realisation.csv` (announced vs realised value for each public case: deal id or name, announced USD, realised USD, date realised, source URL, status), `data/manual/export-policy-events.csv` (every US AI-chip export rule since 2022: date, direction tighten/loosen, regime code after, rule name, source), `data/manual/policy-drivers.csv` (quarterly: lobbying spend of NVIDIA, AMD, Intel, Microsoft, Alphabet, Amazon, Meta from Senate LDA filings; months to next US federal election; count of congressional letters/hearings on China AI chips; best China vs best US model gap on a public leaderboard; China domestic AI-chip output estimate), `data/manual/market-caps.csv` (quarter-end market cap and book equity for the four hyperscalers, Oracle, CoreWeave, NVIDIA), additions to `config/entities.json` and `data/deals/deals.json` for Meta's and Microsoft's custom-chip partners (only if public sources name them)
+- Create: `data/manual/deal-realisation.csv` (announced vs realised value for each public case: deal id or name, announced USD, realised USD, date realised, source URL, status), `data/manual/export-policy-events.csv` (every US AI-chip export rule since 2022: date, direction tighten/loosen, regime code after, rule name, source), `data/manual/policy-drivers.csv` (quarterly: lobbying spend of NVIDIA, AMD, Intel, Microsoft, Alphabet, Amazon, Meta from Senate LDA filings; months to next US federal election; count of congressional letters/hearings on China AI chips; best China vs best US model gap on a public leaderboard; China domestic AI-chip output estimate), `data/manual/market-caps.csv` (quarter-end market cap and book equity for the four hyperscalers, Oracle, CoreWeave, NVIDIA), additions to `config/entities.json` and `data/deals/deals.json` for Meta's and Microsoft's custom-chip partners (only if public sources name them), `data/manual/lab-quality.csv` (quarterly leaderboard rating of each lab's best model, e.g. LMArena, plus best open-weight model), `data/manual/lab-prices.csv` (API price per million tokens of each lab's flagship and of leading open models), `data/manual/ai-vendor-share.csv` (Ramp AI Index vendor shares — OpenAI, Anthropic, Google, others — by quarter, plus Census Business Trends and Outlook Survey AI-use rate), `data/manual/compute-per-task.csv` (frontier vs open model size/throughput/price from Epoch AI and Artificial Analysis), `data/manual/construction-delays.csv` (public cases of data-centre and grid-connection delays and cost overruns: planned vs actual date, planned vs actual cost, source)
 - Modify: `scripts/data/build-all.ts` (validate and include the four files as series/facts), `docs/data/` (one paragraph per file)
 - Test: `tests/data/phase4-data.test.ts`
 
 **Interfaces:**
-- Produces series ids: `realisation-<dealType>` (ratio realised/announced per case, as points), `export-regime-history` (regime code by event date), `policy-lobbying-<entity>`, `policy-election-months`, `policy-congress-china-chips`, `policy-ai-gap`, `policy-china-chip-output`; facts metric `marketCap` and `bookEquity`.
+- Produces series ids: `realisation-<dealType>` (ratio realised/announced per case, as points), `export-regime-history` (regime code by event date), `policy-lobbying-<entity>`, `policy-election-months`, `policy-congress-china-chips`, `policy-ai-gap`, `policy-china-chip-output`, `lab-quality-<lab>`, `lab-price-<lab>`, `vendor-share-<lab>`, `census-ai-use`, `compute-per-task-<class>`, `construction-delay-cases`; facts metric `marketCap` and `bookEquity`.
 
 - [ ] **Step 1: Write failing tests** — each file parses; every row has a source URL and `asKnownAt`; export events are date-ordered and regime codes are in {0, 0.25, 0.5, 0.75, 1}; at least 6 realisation cases including NVIDIA–OpenAI ($100B letter → $30B equity) and the Ohio backstop; no value dated after its `asKnownAt`.
 - [ ] **Step 2: Collect** the data from public sources (Federal Register/BIS for rules, lda.senate.gov for lobbying, company filings and press for realisations, congress.gov for letters/hearings, a public model leaderboard for the gap). Mark anything not from a primary source `secondary` or `unverified`. If a driver has no public source, leave it out and record that in `docs/data/` — never invent values.
@@ -132,7 +137,23 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 4: Hyperscalers — capex race and in-house chip share
+### Task 4: Company coverage
+
+**Files:**
+- Modify: `config/entities.json`, `config/canvas-layout.json` (new members in existing blocks; split `ai-startups` into coding tools, search & assistants, model makers), `scripts/data/fetch-sec.ts` targets, `data/deals/deals.json` (deals naming the new companies), `docs/data/`
+- Test: `tests/entities.test.ts`, `tests/app/scene.test.ts`
+
+**Interfaces:**
+- Adds named entities where the company moves money that matters for NVIDIA or contagion and has public data: neo-clouds IREN and Applied Digital (SEC filers, `layer: cloud`, debt-funded block); Qualcomm (`chips`); named AI app companies Cursor (Anysphere), Cognition, Replit, Lovable, Perplexity, Cohere (`labs`, private, press-reported revenue/funding marked `secondary`); a `large-enterprises` aggregate (buyers moving to open models); LP aggregates `family-offices`, `endowments-foundations`, `pension-funds`, `sovereign-wealth-funds` (money layer, placeholders for phase 5). Insurers (Corebridge, F&G, Athene and their Bermuda reinsurers) are added in phase 5.
+- New entities with no data start as flagged modelled placeholders, never zeros that look real (phase 2 rule).
+
+- [ ] **Step 1: Write failing tests** — the new ids exist with layer and kind; each SEC filer has quarterly facts after `npm run data:build`; the canvas puts IREN and Applied Digital in the debt-funded block and the named app companies inside the AI-startups sub-groups.
+- [ ] **Step 2–4:** run (FAIL), add entities, fetch, build, run (PASS).
+- [ ] **Step 5: Commit** `data: more named companies — neo-clouds, Qualcomm, AI app companies, LP groups`.
+
+---
+
+### Task 5: Hyperscalers — capex race and in-house chip share
 
 **Files:**
 - Create: `src/engine/players/hyperscalers.ts`
@@ -151,7 +172,7 @@ it('records decisions compactly', () => {
   - Pecking order sets the funding: cash, then debt, then equity, with the cost rising at each step.
 - Solved by `dampedBestResponse` over the four firms (damping 0.5, max 20 iterations); the record is a `payoff-table`: rows = own options, columns = rivals' average growth bucket, chosen cell marked.
 - In-house share options: −2, 0, +2 percentage points per quarter (lead time caps the change). Utility: `costSaving` = (NVIDIA price index − custom cost ratio) × volume (transaction-cost theory: saving scales with volume), `supplyRisk` = value of avoiding NVIDIA allocation shortfall, `switching` = −`switchingCost` × change (CUDA lock-in). Firms without a custom-chip partner keep share 0.
-- New params: `lambdaHyperscaler`, `behindPenalty`, `leverageCost`, `qWeight`, `empireWeight`, `customChipCostRatio`, `switchingCost` (all "calibrated in Task 13" until then).
+- New params: `lambdaHyperscaler`, `behindPenalty`, `leverageCost`, `qWeight`, `empireWeight`, `customChipCostRatio`, `switchingCost` (all "calibrated in Task 15" until then).
 
 - [ ] **Step 1: Write failing tests** — with the opening state and baseline conditions: four records of game `payoff-table`, each probabilities summing to 1; a rival jump of +30% raises a firm's chosen growth (race term); setting `leverageCost` high and the firm's debt above target lowers its choice; disabling every theory except `profit` gives the same choice as the profit-only argmax; custom share for microsoft without a partner stays 0; custom share moves at most 2 points per quarter.
 - [ ] **Step 2–4:** run (FAIL), implement, run (PASS).
@@ -159,7 +180,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 5: Debt-funded clouds — expand or shrink, and covering a shortfall
+### Task 6: Debt-funded clouds — expand or shrink, and covering a shortfall
 
 **Files:**
 - Create: `src/engine/players/debt-clouds.ts`
@@ -179,7 +200,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 6: Labs — commitments and fundraising; VCs — fund or pass
+### Task 7: Labs — commitments and fundraising; VCs — fund or pass
 
 **Files:**
 - Create: `src/engine/players/labs.ts`, `src/engine/players/vcs.ts`
@@ -200,7 +221,28 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 7: NVIDIA — pricing, allocation, guarantees and customer investments
+### Task 8: Lab competition
+
+**Files:**
+- Create: `src/engine/players/lab-competition.ts`
+- Modify: `src/engine/layers/demand.ts` (lab shares from the competition model when enabled, replacing `labShareDrift`), `src/engine/players/labs.ts` (training-compute choice), `src/engine/layers/clouds.ts` (compute need splits into lab training, lab inference and enterprise self-hosted inference)
+- Test: `tests/engine/players/lab-competition.test.ts`
+
+**Interfaces:**
+- Quality: `quality[lab]` rises with cumulative training compute by a fitted scaling law (`quality = a + b × log10(cumulative training compute)`), fitted to `lab-quality-*` against labs' compute spend.
+- Share (logit demand): `share[lab] ∝ exp(βq × quality − βp × log price)` across labs plus an "open models" option; `βq`, `βp` fitted to `vendor-share-*` (Ramp) and lab revenue. Separate consumer and enterprise segments, each with its own revenue per user and compute cost per dollar of revenue (`labConsumerComputeShare`, `labEnterpriseComputeShare`).
+- Training-compute decision (each lab, quantal): spend more / same / less on training, utility = value of expected share gain − cost; a challenger behind the leader gains more from each step (Reinganum leapfrogging).
+- Entry: a new lab enters when expected profit over 8 quarters exceeds `entryCost`; in one path only expected entry, random arrivals are phase 6.
+- Open-model substitution, effect by effect (each a measured parameter, not 1:1): `openComputePerTask` (open vs frontier compute per task, from `compute-per-task-*`); usage response through the existing price elasticity; `selfHostUtilisation` vs `labFleetUtilisation` (chips needed per unit of work; shown as a range — weakest data); lab training spend tied to lab revenue; NVIDIA's share of open-model inference `nvShareOpenInference`. Records a `payoff-table` per lab and a summary "each $1 of work moving to open models changes NVIDIA demand by $x" with the parts.
+- New params: `scalingA`, `scalingB`, `betaQuality`, `betaPrice`, `entryCost`, `labConsumerComputeShare`, `labEnterpriseComputeShare`, `openComputePerTask`, `selfHostUtilisation`, `labFleetUtilisation`, `nvShareOpenInference`, `lambdaLabCompetition`.
+
+- [ ] **Step 1: Write failing tests** — a challenger whose quality passes the leader's gains share and can overtake it within the grid; from a 2023 origin with real later compute, the model's OpenAI vs Anthropic revenue-share path moves in the same direction as the reported shares (backtest); the open-substitution ratio is the product of its parts and can be above or below 1; lab shares sum to 1 with the open-model option; with `labCompetition` disabled the phase 2 drift rule is used unchanged.
+- [ ] **Step 2–4:** run (FAIL), implement, run (PASS).
+- [ ] **Step 5: Commit** `feat(engine): lab competition — quality from compute, logit share, leapfrogging, entry, open-model substitution`.
+
+---
+
+### Task 9: NVIDIA — pricing, allocation, guarantees and customer investments
 
 **Files:**
 - Create: `src/engine/players/nvidia.ts`
@@ -220,7 +262,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 8: Suppliers — TSMC and SK Hynix capacity
+### Task 10: Suppliers — TSMC and SK Hynix capacity
 
 **Files:**
 - Create: `src/engine/players/suppliers.ts`
@@ -237,7 +279,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 9: Government — export-control game
+### Task 11: Government — export-control game
 
 **Files:**
 - Create: `src/engine/players/government.ts`
@@ -261,7 +303,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 10: New deals and announced-deal realisation
+### Task 12: New deals and announced-deal realisation
 
 **Files:**
 - Create: `src/engine/players/deals.ts`
@@ -269,7 +311,7 @@ it('records decisions compactly', () => {
 - Test: `tests/engine/players/deals.test.ts`
 
 **Interfaces:**
-- Needs: a lab whose compute need over the next 4 quarters exceeds contracted capacity → compute lease; a cloud whose planned capex exceeds funds → GPU-backed loan; NVIDIA's Task 7 investments → equity.
+- Needs: a lab whose compute need over the next 4 quarters exceeds contracted capacity → compute lease; a cloud whose planned capex exceeds funds → GPU-backed loan; NVIDIA's Task 9 investments → equity.
 - Offers: every eligible counterparty (clouds with spare capacity; lenders in the money layer; NVIDIA) makes an offer at its reservation terms. The borrower's outside option is the second-best offer (competition); terms come from `nashBargain` with `powerA` = the borrower's relative cash position. Rates and lengths are clamped to the range of real deals of the same type (parsed from `deals.json`).
 - A created deal is a `DealView` with `modelCreated: true`, `announced` = the quarter, and obligations scheduled like a real deal. Record `bargaining`: each side's outside option, the surplus, the split and the terms.
 - Realisation: an `announced` deal not yet signed or active is scaled by the reference-class rate for its type (median realised/announced over `realisation-<type>` cases known at asOf). With `signalling` on, an extra `signalDiscount` applies when the announcer raises capital within 2 quarters of the announcement. Types with fewer than 3 cases use the pooled rate.
@@ -281,7 +323,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 11: Expectations — Kalman learning and measured over-extrapolation
+### Task 13: Expectations — Kalman learning and measured over-extrapolation
 
 **Files:**
 - Modify: `src/engine/layers/clouds.ts` (expected rent growth via `kalmanStep` when `kalmanLearning` is enabled), `src/engine/players/hyperscalers.ts`, `src/engine/players/suppliers.ts`
@@ -296,7 +338,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 12: Decision view on the canvas
+### Task 14: Decision view on the canvas
 
 **Files:**
 - Create: `src/app/decision-view.ts`
@@ -319,7 +361,7 @@ it('records decisions compactly', () => {
 
 ---
 
-### Task 13: Calibration, theory ablation and backtest gate
+### Task 15: Calibration, theory ablation and backtest gate
 
 **Files:**
 - Create: `src/engine/ablation.ts`, `scripts/engine/ablate.ts`
@@ -338,6 +380,8 @@ it('records decisions compactly', () => {
 ---
 
 ## Out of scope (later)
+
+- Phase 5 also: insurers and Bermuda reinsurers (Corebridge and its Bermuda arm, F&G, Athene and Athene Annuity Re, Global Atlantic, Fortitude Re, Aspida, Talcott, Brookfield Wealth Solutions — candidates; leverage and Level 3 figures verified from Bermuda Monetary Authority reports and SEC filings first) as balance sheets with annuity inflows (LIMRA), surrender runs, reaching for yield, regulatory arbitrage and stale Level 3 marks; LP allocation decisions; the lender's construction-delay risk (late rent, overruns, tenant termination for delay) using Task 3's delay cases.
 
 - Lenders' decisions, the money behind lenders, lender runs, clearing, fire sales, government rescues — phase 5.
 - Random draws of choices and deal terms, fan charts — phase 6.
