@@ -188,7 +188,8 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
   const obligations = scheduleObligations(data.deals, grid, params).filter(o => o.quarter >= start);
 
   // Lab shares.
-  const labs = data.entities.filter(e => e.layer === 'labs' && active[e.id]).map(e => e.id);
+  // AI app companies (group 'ai-apps') buy model access from the labs; they never take a frontier-lab share.
+  const labs = data.entities.filter(e => e.layer === 'labs' && e.group !== 'ai-apps' && active[e.id]).map(e => e.id);
   const window = new Set(Array.from({ length: maxStale + 1 }, (_, k) => addQuarters(prev, -k)));
   const labRevenue = (id: string): number | undefined => {
     const f = opening(id, 'revenue');

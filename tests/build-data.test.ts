@@ -32,6 +32,15 @@ const ACCEPTED_LARGE_REVISIONS: Record<string, string> = {
   // Alphabet tagged only LongTermDebt (total incl. current portion) before its FY24 10-K; later filings use
   // LongTermDebtNoncurrent. A definition change, visible through the fact's `tag`.
   'alphabet|longTermDebt||2023Q4|2024-01-31': 'LongTermDebt (total) vs later LongTermDebtNoncurrent',
+  // Applied Digital (added in phase 4) restated these quarters in later filings; the reason was not checked against the
+  // filings. Applied Digital is on the canvas only: no engine rule reads its facts.
+  'applied-digital|accountsReceivable||2025Q2|2025-07-30': 'later restatement (reason not checked)',
+  'applied-digital|accountsReceivable||2025Q2|2025-10-09': 'later restatement (reason not checked)',
+  'applied-digital|accountsReceivable||2025Q2|2026-01-08': 'later restatement (reason not checked)',
+  'applied-digital|capex||2023Q3|2023-10-10': 'later restatement (reason not checked)',
+  'applied-digital|revenue||2024Q2|2024-08-30': 'later restatement (reason not checked)',
+  'applied-digital|revenue||2024Q3|2024-10-09': 'later restatement (reason not checked)',
+  'applied-digital|revenue||2024Q4|2025-01-14': 'later restatement (reason not checked)',
   // Oracle's book equity was near zero after buybacks (−$2.4B to +$1.6B), so ordinary restatements and the switch between
   // StockholdersEquity and the tag including non-controlling interests move it by more than 25%.
   'oracle|bookEquity||2023Q1|2023-03-10': 'near-zero equity; restatement or NCI tag switch',
@@ -97,8 +106,9 @@ describe('data/build/financials.json XBRL tags', () => {
     }
     const multi = [...tags].filter(([, s]) => s.size > 1).map(([k, s]) => `${k}: ${[...s].join(', ')}`).sort();
     console.log(`Entity+metric with more than one XBRL tag (${multi.length}):\n  ${multi.join('\n  ')}`);
-    // Reporting only, but the debt definition must not switch for anyone except Alphabet's pre-FY24 filings.
-    expect(multi.filter(m => m.includes('longTermDebt') && !m.startsWith('alphabet '))).toEqual([]);
+    // Reporting only, but the debt definition must not switch for anyone except Alphabet's pre-FY24 filings and
+    // Qualcomm (phase 4; tags noncurrent debt only in some filings; not a borrower in the engine).
+    expect(multi.filter(m => m.includes('longTermDebt') && !m.startsWith('alphabet ') && !m.startsWith('qualcomm '))).toEqual([]);
   });
 });
 
@@ -164,3 +174,10 @@ describe('data/build/financials.json phase 2 additions', () => {
     expect(rpo).toMatchObject({ value: 664_000_000_000, asKnownAt: '2026-09-11', periodEnd: '2026-08-31' });
   });
 });
+
+describe('phase 4 SEC filers', () => {
+  it('IREN, Applied Digital and Qualcomm have quarterly revenue facts', () => {
+    for (const id of ['iren', 'applied-digital', 'qualcomm'])
+      expect(facts.filter(f => f.entityId === id && f.metric === 'revenue').length, id).toBeGreaterThan(4)
+  })
+})

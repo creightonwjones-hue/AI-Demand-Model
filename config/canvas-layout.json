@@ -29,7 +29,8 @@
       "layer": "money",
       "members": [
         "ai-customers-consumer",
-        "ai-customers-enterprise"
+        "ai-customers-enterprise",
+        "large-enterprises"
       ]
     },
     {
@@ -48,6 +49,18 @@
       "members": [
         "venture-capital"
       ]
+    },
+    {
+      "id": "lps",
+      "label": "Pensions, endowments & family offices",
+      "layer": "money",
+      "members": [
+        "pension-funds",
+        "endowments-foundations",
+        "family-offices",
+        "sovereign-wealth-funds"
+      ],
+      "group": true
     },
     {
       "id": "equity-market",
@@ -115,6 +128,36 @@
       ]
     },
     {
+      "id": "ai-coding",
+      "label": "Coding tools",
+      "layer": "labs",
+      "members": [
+        "cursor",
+        "cognition",
+        "replit",
+        "lovable"
+      ],
+      "group": true
+    },
+    {
+      "id": "ai-search",
+      "label": "Search & assistants",
+      "layer": "labs",
+      "members": [
+        "perplexity"
+      ],
+      "group": true
+    },
+    {
+      "id": "model-makers",
+      "label": "Other model makers",
+      "layer": "labs",
+      "members": [
+        "cohere"
+      ],
+      "group": true
+    },
+    {
       "id": "financing",
       "label": "Financing vehicles",
       "layer": "financing",
@@ -162,7 +205,9 @@
         "oracle",
         "coreweave",
         "nebius",
-        "lambda"
+        "lambda",
+        "iren",
+        "applied-digital"
       ]
     },
     {

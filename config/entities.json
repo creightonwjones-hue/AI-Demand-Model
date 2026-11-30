@@ -50,6 +50,16 @@
     "currency": "USD"
   },
   {
+    "id": "qualcomm",
+    "name": "Qualcomm",
+    "layer": "chips",
+    "kind": "public-company",
+    "ticker": "QCOM",
+    "cik": "0000804328",
+    "xbrl": true,
+    "currency": "USD"
+  },
+  {
     "id": "groq",
     "name": "Groq",
     "layer": "chips",
@@ -140,6 +150,28 @@
     "group": "debt-funded",
     "kind": "private-company",
     "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "iren",
+    "name": "IREN",
+    "layer": "cloud",
+    "group": "debt-funded",
+    "kind": "public-company",
+    "ticker": "IREN",
+    "cik": "0001878848",
+    "xbrl": true,
+    "currency": "USD"
+  },
+  {
+    "id": "applied-digital",
+    "name": "Applied Digital",
+    "layer": "cloud",
+    "group": "debt-funded",
+    "kind": "public-company",
+    "ticker": "APLD",
+    "cik": "0001144879",
+    "xbrl": true,
     "currency": "USD"
   },
   {
@@ -301,6 +333,60 @@
     "kind": "private-company",
     "xbrl": false,
     "currency": "EUR"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor (Anysphere)",
+    "layer": "labs",
+    "group": "ai-apps",
+    "kind": "private-company",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "cognition",
+    "name": "Cognition",
+    "layer": "labs",
+    "group": "ai-apps",
+    "kind": "private-company",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "replit",
+    "name": "Replit",
+    "layer": "labs",
+    "group": "ai-apps",
+    "kind": "private-company",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "lovable",
+    "name": "Lovable",
+    "layer": "labs",
+    "group": "ai-apps",
+    "kind": "private-company",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "layer": "labs",
+    "group": "ai-apps",
+    "kind": "private-company",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "cohere",
+    "name": "Cohere",
+    "layer": "labs",
+    "group": "ai-apps",
+    "kind": "private-company",
+    "xbrl": false,
+    "currency": "USD"
   },
   {
     "id": "spv-coreweave-ddtl",
@@ -503,6 +589,14 @@
     "currency": "USD"
   },
   {
+    "id": "large-enterprises",
+    "name": "Large enterprises (self-hosted open models)",
+    "layer": "money",
+    "kind": "aggregate",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
     "id": "physical-ai-buyers",
     "name": "Physical AI Buyers",
     "layer": "money",
@@ -545,6 +639,38 @@
   {
     "id": "insurers-annuities",
     "name": "Insurers and Annuities",
+    "layer": "money",
+    "kind": "aggregate",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "family-offices",
+    "name": "Family offices",
+    "layer": "money",
+    "kind": "aggregate",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "endowments-foundations",
+    "name": "Endowments & foundations",
+    "layer": "money",
+    "kind": "aggregate",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "pension-funds",
+    "name": "Pension funds",
+    "layer": "money",
+    "kind": "aggregate",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
+    "id": "sovereign-wealth-funds",
+    "name": "Sovereign wealth funds",
     "layer": "money",
     "kind": "aggregate",
     "xbrl": false,

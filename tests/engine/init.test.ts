@@ -144,7 +144,7 @@ describe('initState (early start, asOf 2023-03-31)', () => {
     expect(s.ledger.sheets.anthropic.cash).toBe(0)
   })
   it('gives labs equal shares, flagged, when no lab revenue was public', () => {
-    const labs = build.entities.filter(e => e.layer === 'labs').map(e => e.id)
+    const labs = build.entities.filter(e => e.layer === 'labs' && e.group !== 'ai-apps').map(e => e.id)
     for (const id of labs) {
       expect(s.market.labShares[id], id).toBeCloseTo(1 / labs.length, 10)
       expect(s.market.labShareBasis[id], id).toBe('equal')
@@ -227,5 +227,15 @@ describe('nvidiaLinked', () => {
     expect(s.nvidiaLinked).toEqual(expect.arrayContaining(['openai', 'coreweave', 'anthropic']))
     const s24 = initState(asOfView(loadBuild(), '2024-06-30'), loadParams(), makeGrid(), '2024Q3')
     expect(s24.nvidiaLinked).not.toContain('openai')
+  })
+})
+
+describe('AI app companies', () => {
+  it('buy model access and never take a frontier-lab share', () => {
+    const b = loadBuild(), g = makeGrid()
+    for (const [asOf, start] of [['2022-03-01', '2022Q2'], ['2026-11-30', '2026Q3']] as const) {
+      const s = initState(asOfView(b, asOf), loadParams(), g, start)
+      for (const id of ['cursor', 'cognition', 'replit', 'lovable', 'perplexity', 'cohere']) expect(s.market.labShares[id], id).toBeUndefined()
+    }
   })
 })

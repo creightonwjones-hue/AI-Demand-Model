@@ -50,6 +50,19 @@ describe('buildScene', () => {
     expect(sc.blocks.find(b => b.id === 'debt-clouds')!.group).toBe(true)
   })
 
+  it('puts IREN and Applied Digital in the debt-funded block and the app companies in their sub-groups', () => {
+    const q = '2027Q4'
+    const extra = ['iren', 'applied-digital', 'cursor', 'perplexity', 'cohere'].map(from =>
+      ({ quarter: q, from, to: 'nvidia', amountUsd: 50e9, kind: 'chip-purchase' as const, label: 'Buys GPUs' }))
+    const s = buildScene({ ...run, flows: [...run.flows, ...extra] }, entities, q, layout)
+    const block = (id: string) => s.blocks.find(b => b.members.some(m => m.id === id))?.id
+    expect(block('iren')).toBe('debt-clouds')
+    expect(block('applied-digital')).toBe('debt-clouds')
+    expect(block('cursor')).toBe('ai-coding')
+    expect(block('perplexity')).toBe('ai-search')
+    expect(block('cohere')).toBe('model-makers')
+  })
+
   it('marks a defaulted payer and its lines', () => {
     const s = buildScene(withDefault(run, 'coreweave', '2027Q2'), entities, '2027Q4', layout)
     const debt = s.blocks.find(b => b.id === 'debt-clouds')!
