@@ -234,12 +234,17 @@ are shared within a type, to keep the number of free settings low.
 
 | Player type | Decision menu | What it optimises (approved) |
 |---|---|---|
-| Hyperscalers (cash-funded) | Capex: raise / hold / cut; pace of in-house chip adoption | Market share subject to a floor on margins; penalty for falling behind rivals |
+| Hyperscalers (cash-funded) | Capex: raise / hold / cut; in-house chip share (a decision, owner 2026-11-28) | Market share subject to a floor on margins; penalty for falling behind rivals |
 | Debt-funded clouds | Expand / hold / shrink; refinance / sell assets / default | Survival, then growth; take more risk when below target (prospect theory) |
 | AI labs | Pay / delay / renegotiate / walk away from each commitment; raise equity or debt | Survival, then growth; more risk-taking when behind (prospect theory) |
-| Lenders (private credit, banks, bond markets, insurers via private credit) | Lend more / less / reprice / roll over or not | Risk-adjusted return under worst-case thinking (ambiguity aversion) |
+| Venture capital (owner 2026-11-28) | Fund or pass on each lab round | Expected return, with herding on recent rounds and pull-back when markets are fearful |
 | NVIDIA | Honour or contest guarantees; keep investing in customers; cut prices; allocate scarce supply | Long-term revenue and protecting its customer base (repeated-game logic) |
-| Suppliers (TSMC, SK Hynix, others) | Capacity expansion; allocation among chip makers | Long-term profit with lead-time risk |
+| Suppliers (TSMC, SK Hynix, others) | Capacity expansion (CoWoS, HBM; a decision, owner 2026-11-28); allocation among chip makers | Long-term profit with lead-time risk |
+| US government (owner 2026-11-28) | Export controls on AI chips to China: tighten / hold / loosen; China responds | Five political theories, each a switchable term fitted to the rule history: public interest, regulatory capture, public choice, Baptists and bootleggers, path dependence |
+
+Lenders (private credit, banks, bond markets, insurers via private credit) — lend more / less / reprice / roll over or not,
+under worst-case thinking (ambiguity aversion) — moved to phase 5 with the money behind them (insurers, pensions,
+endowments, family offices, sovereign funds) and government rescues (owner 2026-11-28; see §8.5).
 
 Game formats (one giant game tree is infeasible, so each kind of decision is a small local game):
 
@@ -247,7 +252,7 @@ Game formats (one giant game tree is infeasible, so each kind of decision is a s
 |---|---|---|
 | Capex race (hyperscalers, clouds) | Simultaneous-move game: payoff functions over continuous capex choices (a payoff matrix generalised to many players and dollar amounts). Payoff = expected profit − penalty for falling behind rivals − financing risk | Damped quantal best response to the industry average plus the dominant rivals |
 | Pay / delay / renegotiate / walk away | Small sequential game tree (2–3 levels): debtor's move, creditor's response, final outcome; leaf payoffs set by the contract's actual terms | Backward induction (exact), with quantal choice at each node |
-| Lending and rollover | Global game: each lender gets a noisy signal of risk and uses a cutoff rule, accounting for what other lenders will do | Closed-form or precomputed cutoffs per lender type |
+| Lending and rollover (phase 5) | Global game: each lender gets a noisy signal of risk and uses a cutoff rule, accounting for what other lenders will do | Closed-form or precomputed cutoffs per lender type |
 | NVIDIA guarantees and customer investments | Repeated game: one-time cost of honouring vs discounted long-run value of customer trust and future orders | Compare discounted payoffs of each option |
 | New deals | Bargaining: split the gains from a deal according to each side's walk-away value | Nash bargaining solution |
 
@@ -299,6 +304,8 @@ Solution method:
   anchored to public rental and resale data and GPU futures (CME/ICE from 2026).
 - **Recoveries:** based on the customer contract first and GPU resale value second (Fitch gives GPU residuals zero
   credit). Haircut sizes are visible settings because agencies don't publish them.
+- **Lender decisions (moved here from §8.4, owner 2026-11-28):** lend more / less / reprice / roll over, with the money
+  behind lenders (insurers, pensions, endowments, family offices, sovereign funds) and government rescues.
 - **Lender runs:** a global-games cutoff per lender type, so lenders can pull back together suddenly after long calm.
 - **Equity feedback (reflexivity):** equity funding available depends on recent growth and market sentiment, so a
   slowdown can shut off funding when it's most needed.
@@ -345,8 +352,8 @@ Each condition shows history, a forecast range (with its source), and a draggabl
 | Private-credit lending rate / spreads | FRED, deal pricing (DDTL history), CDS indices |
 | Interest rates | FRED |
 | Used-GPU resale value | Appraisal data, rental indexes, GPU futures |
-| Power available to data centres | Model's own 5-year power forecast (§8.3) |
-| Export policy | Regime setting with current status as default |
+| Power available to data centres | Published forecast, **locked** (not draggable) until the power model step after phase 4 (owner 2026-11-28) |
+| Export policy | **Model output, not draggable** (owner 2026-11-28): a US–China export-control game (§8.4); history from the rule record |
 | Equity market sentiment | Market data (index levels/volatility from FRED or public sources) |
 | Physical AI growth | NVIDIA disclosures (Edge Computing, physical AI remarks); carmaker and robotics announcements |
 
@@ -440,6 +447,8 @@ backtest passes.
    One path. Backtest harness.
 3. **Canvas UI:** the locked design, One path playback, zoom into deals, conditions panel with drag-the-line.
 4. **Strategic decisions:** decision menus, utilities, bargaining, expectations, reasons.
+   - 4b. **Power model:** power supply from interconnection queues and EIA plant data (permitting decisions included).
+   - 4c. **Demand refit:** adoption S-curve and Wright's-law cost declines.
 5. **Credit and contagion:** default tests, clearing, guarantees, fire sales, lender runs, reflexivity, Minsky labels.
 6. **Range of outcomes:** Monte Carlo in workers, ensemble, sensitivity, fan charts.
 7. **Calibration, backtest gate, early-warning dashboard, deployment, scheduled data refresh.**
@@ -467,6 +476,18 @@ forecast condition; physical AI (cars, robotics) included; gaming excluded; quar
 now; backtest required; probabilities with uncertainty shown; few seconds after Run is fine; nobody on the team reads
 code; layered engine with all recommended additions; lab leapfrogging, labour-substitution condition, insurers as a
 funding source; font: Mona Sans only, tabular figures for numbers (2026-11-27; no Inter, Space Grotesk, Poppins, Montserrat, Archivo, Figtree).
+
+**Decided by the user on 2026-11-28 (phase 4):** One path takes each player's most likely choice and records the
+probabilities (randomness belongs to Range of outcomes); in-house chip share is a hyperscaler decision; TSMC and SK Hynix
+capacity is a supplier decision; VCs decide on lab rounds; lenders, the money behind them and government rescues are
+phase 5; export policy and power are not user-draggable (export policy is a US–China game from five political theories;
+power stays on the published forecast until step 4b); new deals are created by game theory (Nash bargaining with outside
+options, competing offers, NVIDIA as a Stackelberg leader for customer investments, hold-up in renegotiation, signalling
+plus reference-class discounts for announcements; three deal types to start); finance and economics theories replace
+hand-set assumptions and each is kept only if it improves the held-out backtest; lab competition (quality from training
+compute, logit share, leapfrogging, entry, consumer vs enterprise, open-model substitution measured effect by effect)
+replaces the drift-toward-the-leader rule; more named companies where they matter and have public data; construction-delay
+data collected now, the lender's delay risk modelled in phase 5.
 
 **Claude's calls (correct any):** two-question framing (demand real vs can everyone pay); layer order and the new
 developers & financing vehicles layer; named lenders instead of one private-credit box; cash-funded vs debt-funded
