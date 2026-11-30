@@ -3,6 +3,7 @@
 // firms that cannot pay (unpaid amounts are written down, never created as cash), depreciates chips and labels each
 // firm hedge / speculative / Ponzi. Mutates s.ledger, s.defaulted and s.memory.
 import type { EngineState } from '../init';
+import { rescheduleCommitment } from '../contracts';
 import { checkInvariant, drawLoan, netFinancialAssets, post, repayLoan } from '../ledger';
 import { param } from '../params';
 import type { EngineEvent, EngineParams, EntityQuarter, Flow, FlowKind, Minsky } from '../types';
@@ -24,6 +25,31 @@ export interface FinanceContext {
   riskFree?: number;
   /** This quarter's used-to-new GPU price ratio; prices distressed GPU sales. */
   gpuResale?: number;
+}
+
+/** Applies (and consumes) the labs' commitment outcomes in the plan to the schedule from this quarter on. */
+export function applyCommitments(s: EngineState, p: EngineParams): void {
+  const quarter = s.grid.quarters[s.q];
+  for (const [key, outcome] of Object.entries(s.plan.commitment)) {
+    const share = s.plan.commitmentShare[key] ?? 1;
+    s.obligations = rescheduleCommitment(s.obligations, key, quarter, outcome, share, param(p, 'delayPenaltyRate'), s.grid);
+    if (outcome !== 'pay') s.commitmentLog.push({ key, quarter, outcome, share });
+    delete s.plan.commitment[key];
+    delete s.plan.commitmentShare[key];
+  }
+}
+
+/** Equity rounds the VCs decided to fund this quarter (plan.equityRaised), paid venture-capital → lab; consumed. */
+function fundRounds(s: EngineState, quarter: string): Flow[] {
+  const out: Flow[] = [];
+  for (const [lab, usd] of Object.entries(s.plan.equityRaised)) {
+    if (usd > 0 && !s.defaulted[lab] && s.ledger.sheets[lab] && s.ledger.sheets[VC]) {
+      const f: Flow = { quarter, from: VC, to: lab, amountUsd: usd, kind: 'equity', label: 'Funding round' };
+      post(s.ledger, f); out.push(f);
+    }
+    delete s.plan.equityRaised[lab];
+  }
+  return out;
 }
 
 /** Book value of an owner's GPUs: each vintage's cost less straight-line depreciation over the accounting life. */
@@ -65,6 +91,7 @@ const SUPPLIERS = new Set(['tsmc', 'sk-hynix', 'samsung', 'micron', 'asml']);
 const LABS = new Set(['openai', 'anthropic', 'spacex', 'ai-startups', 'cerebras', 'mistral']);
 const COST_SINK = 'rest-of-economy';
 const EMERGENCY_LENDER = 'private-credit-other';
+const VC = 'venture-capital';
 const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
 const fmt = (usd: number) => `$${(usd / 1e9).toFixed(1)}B`;
@@ -72,6 +99,7 @@ const fmt = (usd: number) => `$${(usd / 1e9).toFixed(1)}B`;
 export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx: FinanceContext = {}): FinanceOut {
   const quarter = s.grid.quarters[s.q];
   const l = s.ledger;
+  applyCommitments(s, p);
   const before = netFinancialAssets(l);
   const events: EngineEvent[] = [];
   const out: Flow[] = [];
@@ -92,7 +120,8 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     if (f.kind === 'core-business-cash') acc(f.to).core += f.amountUsd;
   };
 
-  // 1. The layers' flows (already funded by their rules) and new loans.
+  // 1. The layers' flows (already funded by their rules), VC rounds and new loans.
+  for (const f of fundRounds(s, quarter)) record(f);
   for (const f of flows) { if (!s.defaulted[f.from]) { post(l, f); record(f); } }
   for (const nl of ctx.newLoans ?? []) {
     if (s.defaulted[nl.borrower]) continue;
@@ -198,6 +227,8 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     const netIncome = ocf - a.interest - depreciation;
     sheet.retainedEarnings += netIncome;
     s.memory[`ocf:${id}`] = ocf; // read by players next quarter
+    if (s.memory[`rev:${id}`] !== undefined) s.memory[`rev-1:${id}`] = s.memory[`rev:${id}`];
+    s.memory[`rev:${id}`] = a.revenue;
     sheet.equityRaised += a.equity;
     const o = owed[id] ?? { interest: 0, principal: 0 };
     const minsky: Minsky = ocf >= o.interest + o.principal ? 'hedge' : ocf >= o.interest ? 'speculative' : 'ponzi';

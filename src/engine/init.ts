@@ -55,8 +55,10 @@ export interface Plan {
   customShare: Record<string, number>;
   cloudAction: Record<string, 'expand' | 'hold' | 'shrink'>;
   shortfall: Record<string, 'refinance' | 'sell-gpus' | 'default'>;
-  /** Keyed by obligationKey (contracts.ts). */
+  /** Keyed by obligationKey (contracts.ts); consumed when applied (applyCommitments). */
   commitment: Record<string, 'pay' | 'delay' | 'renegotiate' | 'walk'>;
+  /** Agreed share of the remaining schedule for a renegotiated commitment. */
+  commitmentShare: Record<string, number>;
   equityRaised: Record<string, number>;
   nvidia: { priceIndex: number; allocation: Record<string, number>; guarantees: Record<string, 'honour' | 'contest'>; investments: { customer: string; usd: number }[] };
   supplierCapacityAdds: Record<string, number>;
@@ -67,7 +69,7 @@ export interface Plan {
 }
 
 export const initialPlan = (): Plan => ({
-  capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, commitment: {}, equityRaised: {},
+  capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, commitment: {}, commitmentShare: {}, equityRaised: {},
   nvidia: { priceIndex: 1, allocation: {}, guarantees: {}, investments: [] },
   supplierCapacityAdds: {}, creditCapacity: {}, exportRegime: NaN, newDeals: [],
 });
@@ -94,6 +96,10 @@ export interface EngineState {
   memory: Record<string, number>;
   /** This quarter's decisions (games mode); empty plan = phase 2 rules. */
   plan: Plan;
+  /** Deals known so far, by id (players read their terms). */
+  deals: Record<string, DealView>;
+  /** Commitment outcomes applied so far, replayed whenever the schedule is rebuilt from deals. */
+  commitmentLog: { key: string; quarter: QuarterKey; outcome: 'pay' | 'delay' | 'renegotiate' | 'walk'; share: number }[];
 }
 
 /** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
@@ -206,6 +212,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     return spec.unit === 'USD per month' ? mean * MONTHS_PER_QUARTER : mean / QUARTERS_PER_YEAR;
   };
   const revenues = new Map(labs.map(id => [id, labRevenue(id)]));
+  const openingLabRevenue = Object.fromEntries([...revenues].flatMap(([id, r]) => (r !== undefined && r > 0 ? [[`rev:${id}`, r]] : [])));
   const total = [...revenues.values()].reduce<number>((s, v) => s + (v ?? 0), 0);
   const labShares: Record<string, number> = {};
   const labShareBasis: Record<string, LabShareBasis> = {};
@@ -271,8 +278,10 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     expectations, pipeline: [], active, defaulted, modelled, notes,
     nvidiaLinked: nvidiaLinkedEntities(data),
     kinds: Object.fromEntries(data.entities.map(e => [e.id, e.kind])),
-    memory,
+    memory: { ...memory, ...openingLabRevenue },
     plan: initialPlan(),
+    deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
+    commitmentLog: [],
   };
 }
 

@@ -14,6 +14,10 @@ describe('quantal choice', () => {
   it('is uniform when lambda is zero', () => expect(quantal([5, 5], 0)).toEqual([0.5, 0.5]));
   it('is uniform when every utility is non-finite', () => expect(quantal([NaN, -Infinity], 4)).toEqual([0.5, 0.5]));
   it('argmax breaks ties by option order', () => expect(argmaxIndex([0.2, 0.4, 0.4])).toBe(1));
+  it('with a fixed scale a bigger advantage gives a higher probability, even between two options', () => {
+    expect(quantal([0.1, 0], 50, 1)[0]).toBeGreaterThan(quantal([0.02, 0], 50, 1)[0]);
+    expect(quantal([0.1, 0], 50, 1)[0]).toBeCloseTo(Math.exp(5) / (Math.exp(5) + 1), 12);
+  });
 });
 
 describe('game tree', () => {

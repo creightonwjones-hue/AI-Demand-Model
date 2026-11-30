@@ -5,13 +5,14 @@ import { asOfView, type AsOfData, type BuildData } from './asof';
 import { buildConditions } from './conditions';
 import { decide } from './decide';
 import { RULES_MODE } from './decisions';
-import { scheduleObligations } from './contracts';
+import { rescheduleCommitment, scheduleObligations } from './contracts';
+import { param } from './params';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, type EngineState } from './init';
 import { stepChips } from './layers/chips';
 import { stepClouds } from './layers/clouds';
 import { stepDemand } from './layers/demand';
-import { stepFinance } from './layers/finance';
+import { applyCommitments, stepFinance } from './layers/finance';
 import type { Conditions, DecisionRecord, EngineEvent, EngineParams, EntityQuarter, Flow, NvidiaQuarter, RunResult, Theories } from './types';
 
 export interface EngineInput {
@@ -72,10 +73,15 @@ function latestShares(data: AsOfData, grid: { quarters: QuarterKey[] }, before: 
  */
 function refreshObligations(s: EngineState, build: BuildData, params: EngineParams, knownDate: string, qi: number): void {
   const now = s.grid.quarters[qi];
-  const all = scheduleObligations(asOfView(build, knownDate).deals, s.grid, params);
+  const deals = asOfView(build, knownDate).deals;
+  let all = scheduleObligations(deals, s.grid, params);
+  // Commitments already delayed, renegotiated or walked away from stay that way when the schedule is rebuilt (replayed
+  // before past quarters are dropped, so a payment delayed into this quarter survives).
+  for (const c of s.commitmentLog) all = rescheduleCommitment(all, c.key, c.quarter, c.outcome, c.share, param(params, 'delayPenaltyRate'), s.grid);
   const pastDraw = new Set(all.filter(o => o.kind === 'loan-draw' && o.quarter < now).map(o => o.dealId));
   const opening = new Set(s.obligations.map(o => o.dealId));
   s.obligations = all.filter(o => o.quarter >= now && !(pastDraw.has(o.dealId) && !opening.has(o.dealId)));
+  s.deals = Object.fromEntries(deals.map(d => [d.id, d]));
   activateDealParties(s);
 }
 
@@ -119,6 +125,7 @@ export function runOnePath(input: EngineInput): RunResult {
     if (next > knownDate) { knownDate = next; refreshObligations(s, build, params, knownDate, i); }
 
     for (const d of decide(s, conditions, params, theories)) decisions.push(d);
+    applyCommitments(s, params); // before the clouds layer counts this quarter's contracted rent
     const demand = stepDemand(s, conditions, params);
     const clouds = stepClouds(s, demand, conditions, params);
     const chips = stepChips(s, clouds, conditions, params);

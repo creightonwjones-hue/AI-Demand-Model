@@ -206,3 +206,31 @@ export function scheduleObligations(deals: readonly DealView[], grid: Grid, para
   }
   return out;
 }
+
+/** Identity of one commitment between two parties under one deal (all its quarters share the key). */
+export const obligationKey = (o: Pick<Obligation, 'dealId' | 'payer' | 'payee' | 'kind'>): string => `${o.dealId}|${o.payer}|${o.payee}|${o.kind}`;
+
+/**
+ * Applies a lab's commitment outcome from quarter `quarter` on (phase 4, players/labs.ts):
+ * - delay: this quarter's payment moves one quarter later, raised by `penaltyRate` (dropped if past the grid end);
+ * - renegotiate: this and every later payment is scaled to `share`;
+ * - walk: this and every later payment is removed (written down; nothing is paid);
+ * - pay: unchanged.
+ * Rescheduling moves no money, so it never changes net financial assets. Other commitments are untouched.
+ */
+export function rescheduleCommitment(obligations: Obligation[], key: string, quarter: QuarterKey,
+  outcome: 'pay' | 'delay' | 'renegotiate' | 'walk', share: number, penaltyRate: number, grid: Grid): Obligation[] {
+  if (outcome === 'pay') return obligations;
+  const mine = (o: Obligation) => obligationKey(o) === key && o.quarter >= quarter;
+  if (outcome === 'walk') return obligations.filter(o => !mine(o));
+  if (outcome === 'renegotiate') return obligations.map(o => (mine(o) ? { ...o, amountUsd: o.amountUsd * Math.max(0, Math.min(1, share)) } : o));
+  const next = addQuarters(quarter, 1);
+  const onGrid = grid.quarters.includes(next);
+  const out: Obligation[] = [];
+  for (const o of obligations) {
+    if (obligationKey(o) === key && o.quarter === quarter) {
+      if (onGrid) out.push({ ...o, quarter: next, amountUsd: o.amountUsd * (1 + penaltyRate) });
+    } else out.push(o);
+  }
+  return out;
+}

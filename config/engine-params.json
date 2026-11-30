@@ -704,5 +704,85 @@
     "source": "assumption; calibrated in phase 4 Task 15",
     "min": 0,
     "max": 1
+  },
+  "lambdaLab": {
+    "value": 5,
+    "unit": "choice sharpness",
+    "description": "How reliably AI labs and their counterparties pick their best move in a commitment game (quantal choice).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100
+  },
+  "lambdaVC": {
+    "value": 50,
+    "unit": "per unit of quarterly growth",
+    "description": "How sharply venture investors respond to a lab's case for a round: with 50, a 2-point edge in quarterly growth makes funding about 73% likely (quantal choice on growth-rate units).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1000
+  },
+  "reputationCost": {
+    "value": 0.1,
+    "unit": "per dollar not paid as agreed",
+    "description": "Cost to a lab of not paying a commitment as agreed (future funding and contracts get dearer), per dollar delayed, cut or walked away from.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 2
+  },
+  "delayPenaltyRate": {
+    "value": 0.05,
+    "unit": "fraction of the delayed payment",
+    "description": "Extra a lab pays when it delays a commitment payment by one quarter.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "recoveryRate": {
+    "value": 0.8,
+    "unit": "fraction",
+    "description": "Share of an enforceable remaining hard minimum a counterparty recovers when it enforces a contract against a lab, up to what the lab can pay.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "distressFundingCost": {
+    "value": 0.5,
+    "unit": "extra per dollar",
+    "description": "Extra cost per dollar a lab pays now while it is short of cash (raising emergency money in a squeeze).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 5
+  },
+  "runwayTargetQuarters": {
+    "value": 6,
+    "unit": "quarters",
+    "description": "Cash runway below which an AI lab raises a funding round, sized to restore this runway.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 1,
+    "max": 20
+  },
+  "herdingWeight": {
+    "value": 0.1,
+    "unit": "per share of rounds funded",
+    "description": "How much venture investors follow the share of recent rounds that were funded (information cascades).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 2
+  },
+  "sentimentWeight": {
+    "value": 0.002,
+    "unit": "per VIX point",
+    "description": "How much market fear (the VIX) holds venture investors back from funding a round.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 0.1
+  },
+  "vcRequiredGrowth": {
+    "value": 0,
+    "unit": "growth rate per quarter",
+    "description": "Quarterly revenue growth a lab must show before venture investors lean toward funding, before herding and market fear.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": -0.5,
+    "max": 0.5
   }
 }

@@ -14,6 +14,8 @@ export interface RecordInput {
   game: GameKind;
   question: string;
   lambda: number;
+  /** Fixed utility unit for quantal(); default: the options' spread. */
+  scale?: number;
   options: Omit<DecisionOption, 'prob'>[];
   reason: (chosen: DecisionOption, all: DecisionOption[]) => string;
   table?: DecisionRecord['table'];
@@ -24,7 +26,7 @@ export interface RecordInput {
 /** Quantal probabilities over the options, the argmax as the choice (ties by option order), and the reason line.
  *  Non-finite utilities are recorded as 0 after the probabilities are set, so nothing non-finite reaches the log. */
 export function makeRecord(r: RecordInput): DecisionRecord {
-  const probs = quantal(r.options.map(o => o.utility), r.lambda);
+  const probs = quantal(r.options.map(o => o.utility), r.lambda, r.scale);
   const finite = (x: number) => (Number.isFinite(x) ? x : 0);
   const options = r.options.map((o, i) => ({ label: o.label, utility: finite(o.utility),
     parts: Object.fromEntries(Object.entries(o.parts).map(([k, v]) => [k, finite(v)])), prob: probs[i] }));

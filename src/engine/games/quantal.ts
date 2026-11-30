@@ -2,17 +2,19 @@
 // the spread between the best and worst finite option, so one lambda works across games measured in dollars or in index
 // points, and adding the same amount to every option (a reference point, a fixed cost) never changes the choice.
 
-/** Choice probabilities: softmax of lambda × u / (max u − min u). Non-finite utilities lose to every finite one; all
- *  equal or all non-finite → uniform. Always finite and summing to one. */
-export function quantal(utilities: number[], lambda: number): number[] {
+/** Choice probabilities: softmax of lambda × u / scale, where scale is the given fixed unit or, by default, the spread
+ *  (max u − min u). Use a fixed scale when the size of an advantage should matter (with the default, a two-option
+ *  choice sees only which option is better). Non-finite utilities lose to every finite one; all equal or all non-finite
+ *  → uniform. Always finite and summing to one. */
+export function quantal(utilities: number[], lambda: number, scale?: number): number[] {
   const n = utilities.length;
   if (n === 0) return [];
   const uniform = () => utilities.map(() => 1 / n);
   const finite = utilities.map(u => Number.isFinite(u));
   if (!finite.some(Boolean)) return uniform();
   const fin = utilities.filter((_, i) => finite[i]);
-  const scale = Math.max(...fin) - Math.min(...fin) || 1;
-  const z = utilities.map((u, i) => (finite[i] ? (lambda * u) / scale : -Infinity));
+  const unit = scale !== undefined && scale > 0 ? scale : Math.max(...fin) - Math.min(...fin) || 1;
+  const z = utilities.map((u, i) => (finite[i] ? (lambda * u) / unit : -Infinity));
   const top = Math.max(...z);
   if (!Number.isFinite(top)) return uniform();
   const e = z.map(v => (Number.isFinite(v) ? Math.exp(v - top) : 0));
