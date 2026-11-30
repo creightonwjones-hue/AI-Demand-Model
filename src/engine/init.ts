@@ -255,6 +255,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     // reported capex (memory key `corecash:<id>`), held flat. Only the cash-funded clouds get it (clouds layer).
     const ocf = opening(e.id, 'operatingCashFlow');
     if (ocf) memory[`corecash:${e.id}`] = Math.max(0, ocf.value - (f?.value ?? 0) * (1 - param(params, 'hyperscalerAiCapexShare')));
+    Object.assign(memory, financialProfile(data, e.id, prev));
   }
 
   return {
@@ -282,4 +283,41 @@ export function nvidiaLinkedEntities(data: AsOfData): string[] {
     if (d.guarantors.includes('nvidia')) [...d.payers, ...d.payees].filter(x => x !== 'nvidia').forEach(x => linked.add(x));
   }
   return [...linked].sort();
+}
+
+const LEVERAGE_QUARTERS = 8;
+const FCF_QUARTERS = 4;
+
+/**
+ * Players' reference figures from facts known at asOf for quarters up to `last` (memory keys, phase 4):
+ * `levtarget:<id>` average debt / yearly operating cash flow over the last 8 reported quarters; `q:<id>` latest public
+ * float / book equity; `fcfm:<id>` (operating cash flow − capex) / revenue over the last 4 reported quarters.
+ * A key is left out when its facts are missing.
+ */
+export function financialProfile(data: AsOfData, id: string, last: QuarterKey): Record<string, number> {
+  const out: Record<string, number> = {};
+  const v = (m: Metric, q: QuarterKey) => data.fact(id, m, q)?.value;
+  const lev: number[] = [];
+  let fcf = 0, rev = 0, n = 0;
+  for (let k = 0; k < LEVERAGE_QUARTERS; k++) {
+    const q = addQuarters(last, -k);
+    const debt = v('longTermDebt', q), ocf = v('operatingCashFlow', q);
+    if (debt !== undefined && ocf !== undefined && ocf > 0) lev.push(debt / (QUARTERS_PER_YEAR * ocf));
+    if (k < FCF_QUARTERS) {
+      const r = v('revenue', q), cx = v('capex', q);
+      if (r !== undefined && ocf !== undefined && cx !== undefined && r > 0) { fcf += ocf - cx; rev += r; n++; }
+    }
+  }
+  if (lev.length) out[`levtarget:${id}`] = lev.reduce((a, b) => a + b, 0) / lev.length;
+  if (n > 0) out[`fcfm:${id}`] = fcf / rev;
+  for (let k = 0; k < LEVERAGE_QUARTERS; k++) {
+    const q = addQuarters(last, -k), pf = v('publicFloat', q);
+    if (pf === undefined) continue;
+    for (let j = k; j < k + LEVERAGE_QUARTERS; j++) {
+      const be = v('bookEquity', addQuarters(last, -j));
+      if (be !== undefined && be > 0) { out[`q:${id}`] = pf / be; break; }
+    }
+    break;
+  }
+  return out;
 }

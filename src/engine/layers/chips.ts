@@ -63,7 +63,8 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
   const nvShare = param(p, 'nvidiaShareOfAccelerators');
   for (const [cloud, budget] of Object.entries(cl.chipBudgetByCloud)) {
     if (budget <= 0 || s.defaulted[cloud]) continue;
-    const custom = CUSTOM[cloud] ? budget * param(p, 'customChipShareOfBudget') : 0;
+    // Games mode: the hyperscaler's own-chip share decision (plan.customShare); rules mode: the fixed share.
+    const custom = CUSTOM[cloud] ? budget * (s.plan.customShare[cloud] ?? param(p, 'customChipShareOfBudget')) : 0;
     if (custom > 0) addWant(CUSTOM[cloud], cloud, custom);
     addWant('nvidia', cloud, (budget - custom) * nvShare);
     addWant('amd', cloud, (budget - custom) * (1 - nvShare));
@@ -85,6 +86,7 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
   const bound = available > cap.units;
   s.market.backlogUnits = available - shippedUnits;
   const fill = demandUnits > 0 ? Math.min(1, shippedUnits / demandUnits) : 0;
+  s.memory['chips:fill'] = demandUnits > 0 ? fill : 1; // read by players next quarter
   if (bound) events.push({ quarter, entityId: 'nvidia', kind: 'supply-bound',
     reason: `${cap.binding === 'hbm' ? 'HBM memory' : cap.binding === 'cowos' ? 'CoWoS packaging' : 'Data-centre power'} limits shipments to ${Math.round(cap.units).toLocaleString('en-US')} units` });
 

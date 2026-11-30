@@ -568,5 +568,109 @@
     "source": "assumption \u2014 calibrated in Task 12",
     "min": 0,
     "max": 1
+  },
+  "decisionHorizonQuarters": {
+    "value": 8,
+    "unit": "quarters",
+    "description": "How many quarters ahead players weigh the payoffs of a decision (limited look-ahead, spec \u00a78.4).",
+    "source": "assumption",
+    "min": 1,
+    "max": 20
+  },
+  "bestResponseDamping": {
+    "value": 0.5,
+    "unit": "fraction",
+    "description": "Share of the way each player moves toward its best response per round when rivals' choices are being settled (damped best response).",
+    "source": "assumption",
+    "min": 0.05,
+    "max": 1
+  },
+  "bestResponseMaxIter": {
+    "value": 20,
+    "unit": "rounds",
+    "description": "Most rounds of best responses before the game is stopped and recorded as not settled.",
+    "source": "assumption",
+    "min": 1,
+    "max": 200
+  },
+  "lambdaHyperscaler": {
+    "value": 5,
+    "unit": "choice sharpness",
+    "description": "How reliably hyperscalers pick their best capex option (0 = at random, large = always the best); quantal choice.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100
+  },
+  "behindPenalty": {
+    "value": 0.5,
+    "unit": "capex-quarters per unit of growth gap",
+    "description": "Cost a hyperscaler attaches to growing capex more slowly than its rivals (the race term), per unit of growth shortfall, in units of its last quarter's AI capex.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 5
+  },
+  "leverageCost": {
+    "value": 0.05,
+    "unit": "per turn of debt/EBITDA",
+    "description": "Cost per turn of debt-to-EBITDA above the level a firm usually holds (trade-off theory of capital structure).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 10
+  },
+  "qWeight": {
+    "value": 0.01,
+    "unit": "per unit of q",
+    "description": "How much a market value above book value (Tobin's q above 1) pushes a firm to invest more.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "empireWeight": {
+    "value": 0.1,
+    "unit": "per unit of free-cash margin",
+    "description": "How much free cash flow relative to revenue pushes managers to invest more (Jensen 1986 free-cash-flow theory).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 2
+  },
+  "equityCostOverRiskFree": {
+    "value": 6,
+    "unit": "percentage points",
+    "description": "Yearly cost of raising new equity above the risk-free rate, the dearest step of the pecking order.",
+    "source": "assumption (typical equity risk premium)",
+    "min": 0,
+    "max": 20
+  },
+  "customChipCostRatio": {
+    "value": 0.7,
+    "unit": "fraction of NVIDIA price",
+    "description": "Cost of an own-design accelerator per unit of work as a share of NVIDIA's price for the same work.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0.1,
+    "max": 1.5
+  },
+  "switchingCost": {
+    "value": 0.1,
+    "unit": "per unit of share moved",
+    "description": "One-time cost of moving chip spend between NVIDIA and own designs (software lock-in, retooling), per unit of share moved.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 2
+  },
+  "maxDebtToEbitda": {
+    "value": 4,
+    "unit": "debt / yearly EBITDA",
+    "description": "Most debt a hyperscaler takes on before turning to equity in the pecking order (a typical investment-grade ceiling).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 20
+  },
+  "bestResponseTolerance": {
+    "value": 0.0001,
+    "unit": "growth rate",
+    "description": "Players' choices count as settled when no player's expected choice moves by more than this between rounds (0.0001 = 0.01 percentage points of growth).",
+    "source": "assumption",
+    "min": 0,
+    "max": 0.01
   }
 }

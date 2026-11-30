@@ -87,7 +87,9 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const lastCapex = s.memory[`aicapex:${cloud}`] ?? (s.memory[capexKey] ?? 0) * param(p, 'hyperscalerAiCapexShare');
     const momentum = lastCapex * (1 + (s.expectations[cloud] ?? 0)) * param(p, 'overExtrapolation');
     const rentDriven = Math.max(0, (expectedRent - rent) * param(p, 'capexPerQuarterlyRentUsd'));
-    const wanted = Math.max(momentum, rentDriven);
+    // Games mode: a hyperscaler's capex is last quarter's times its chosen growth (players/hyperscalers.ts).
+    const chosen = s.plan.capexGrowth[cloud];
+    const wanted = chosen !== undefined ? lastCapex * (1 + chosen) : Math.max(momentum, rentDriven);
 
     // Cash-funded clouds spend from cash plus this quarter's rent (operating cash); debt-funded clouds from cash
     // plus new credit only (spec §8.3).
