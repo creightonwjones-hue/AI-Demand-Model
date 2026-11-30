@@ -1,0 +1,1448 @@
+{
+"retrieved": "2026-11-30",
+"source": "https://ramp.com/data/ai-index",
+"vendors": [
+{
+"date_month": "2023-07-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-07-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-07-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-07-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 0.1456050272051498,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-07-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 24.45398114798069,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-08-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-08-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-08-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-08-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 0.1875766539210735,
+"mom_change_pp": 0.041971626715923686
+},
+{
+"date_month": "2023-08-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 25.30120481927711,
+"mom_change_pp": 0.847223671296421
+},
+{
+"date_month": "2023-09-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-09-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-09-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-09-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 0.5689308263373344,
+"mom_change_pp": 0.38135417241626085
+},
+{
+"date_month": "2023-09-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 26.30264344688822,
+"mom_change_pp": 1.0014386276111065
+},
+{
+"date_month": "2023-10-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-10-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-10-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-10-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 0.7503949447077409,
+"mom_change_pp": 0.18146411837040655
+},
+{
+"date_month": "2023-10-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 27.047130068457083,
+"mom_change_pp": 0.7444866215688628
+},
+{
+"date_month": "2023-11-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-11-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-11-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-11-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 0.8492433433369516,
+"mom_change_pp": 0.09884839862921072
+},
+{
+"date_month": "2023-11-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 27.910095140795598,
+"mom_change_pp": 0.8629650723385174
+},
+{
+"date_month": "2023-12-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-12-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2023-12-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.01232741617357002,
+"mom_change_pp": 0.01232741617357002
+},
+{
+"date_month": "2023-12-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 1.023175542406312,
+"mom_change_pp": 0.1739321990693604
+},
+{
+"date_month": "2023-12-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 29.18515779092702,
+"mom_change_pp": 1.27506265013142
+},
+{
+"date_month": "2024-01-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-01-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-01-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.041193432589889944,
+"mom_change_pp": 0.028866016416319924
+},
+{
+"date_month": "2024-01-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 1.0474901430000592,
+"mom_change_pp": 0.024314600593747064
+},
+{
+"date_month": "2024-01-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.15359265579945,
+"mom_change_pp": 0.9684348648724306
+},
+{
+"date_month": "2024-02-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-02-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-02-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.09586105785496786,
+"mom_change_pp": 0.0546676252650779
+},
+{
+"date_month": "2024-02-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 1.065749407916996,
+"mom_change_pp": 0.018259264916936982
+},
+{
+"date_month": "2024-02-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.39359422578098,
+"mom_change_pp": 0.24000156998152944
+},
+{
+"date_month": "2024-03-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-03-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-03-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1235098270862421,
+"mom_change_pp": 0.027648769231274246
+},
+{
+"date_month": "2024-03-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.64654709483406,
+"mom_change_pp": 0.25295286905308023
+},
+{
+"date_month": "2024-03-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 4.29062399312641,
+"mom_change_pp": 3.224874585209414
+},
+{
+"date_month": "2024-04-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-04-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-04-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1329107453225642,
+"mom_change_pp": 0.009400918236322102
+},
+{
+"date_month": "2024-04-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.124731622533478,
+"mom_change_pp": -0.5218154723005797
+},
+{
+"date_month": "2024-04-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 4.856354156016767,
+"mom_change_pp": 0.5657301628903572
+},
+{
+"date_month": "2024-05-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-05-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-05-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1213179987382928,
+"mom_change_pp": -0.011592746584271407
+},
+{
+"date_month": "2024-05-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.50419760275634,
+"mom_change_pp": 0.3794659802228595
+},
+{
+"date_month": "2024-05-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 4.716843790944825,
+"mom_change_pp": -0.13951036507194176
+},
+{
+"date_month": "2024-06-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-06-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-06-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.10262151320085829,
+"mom_change_pp": -0.018696485537434512
+},
+{
+"date_month": "2024-06-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.55788786267375,
+"mom_change_pp": 0.0536902599174105
+},
+{
+"date_month": "2024-06-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 5.406287899990671,
+"mom_change_pp": 0.6894441090458454
+},
+{
+"date_month": "2024-07-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-07-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-07-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.134024303073624,
+"mom_change_pp": 0.03140278987276571
+},
+{
+"date_month": "2024-07-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.72730521801287,
+"mom_change_pp": 0.16941735533911872
+},
+{
+"date_month": "2024-07-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 6.795032165832737,
+"mom_change_pp": 1.3887442658420666
+},
+{
+"date_month": "2024-08-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-08-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-08-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1278499893458342,
+"mom_change_pp": -0.006174313727789799
+},
+{
+"date_month": "2024-08-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 30.688259109311737,
+"mom_change_pp": -0.03904610870112957
+},
+{
+"date_month": "2024-08-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 7.679522693373109,
+"mom_change_pp": 0.8844905275403714
+},
+{
+"date_month": "2024-09-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-09-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.004099200655872105,
+"mom_change_pp": 0.004099200655872105
+},
+{
+"date_month": "2024-09-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.118876819020291,
+"mom_change_pp": -0.008973170325543199
+},
+{
+"date_month": "2024-09-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 31.56384505021521,
+"mom_change_pp": 0.8755859409034727
+},
+{
+"date_month": "2024-09-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 8.382865341258455,
+"mom_change_pp": 0.7033426478853466
+},
+{
+"date_month": "2024-10-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-10-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.05466401155753387,
+"mom_change_pp": 0.05056481090166177
+},
+{
+"date_month": "2024-10-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.08590058959041037,
+"mom_change_pp": -0.03297622942988063
+},
+{
+"date_month": "2024-10-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 31.912069032837447,
+"mom_change_pp": 0.34822398262223664
+},
+{
+"date_month": "2024-10-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 9.058607629534185,
+"mom_change_pp": 0.6757422882757297
+},
+{
+"date_month": "2024-11-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-11-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.01140424237816468,
+"mom_change_pp": -0.0432597691793692
+},
+{
+"date_month": "2024-11-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.09123393902531741,
+"mom_change_pp": 0.005333349434907039
+},
+{
+"date_month": "2024-11-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 32.37664411160952,
+"mom_change_pp": 0.4645750787720726
+},
+{
+"date_month": "2024-11-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 9.788641374591348,
+"mom_change_pp": 0.7300337450571626
+},
+{
+"date_month": "2024-12-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2024-12-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.02199091042369154,
+"mom_change_pp": 0.010586668045526859
+},
+{
+"date_month": "2024-12-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.06597273127107463,
+"mom_change_pp": -0.025261207754242794
+},
+{
+"date_month": "2024-12-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 10.10482333968626,
+"mom_change_pp": 0.3161819650949124
+},
+{
+"date_month": "2024-12-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 32.718809558715726,
+"mom_change_pp": 0.34216544710620744
+},
+{
+"date_month": "2025-01-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2025-01-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.06295026928726306,
+"mom_change_pp": -0.003022461983811565
+},
+{
+"date_month": "2025-01-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.1259005385745261,
+"mom_change_pp": 0.10390962815083454
+},
+{
+"date_month": "2025-01-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 10.572148003077569,
+"mom_change_pp": 0.46732466339130946
+},
+{
+"date_month": "2025-01-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 33.73085262642512,
+"mom_change_pp": 1.0120430677093895
+},
+{
+"date_month": "2025-02-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2025-02-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.0842715566641947,
+"mom_change_pp": 0.02132128737693164
+},
+{
+"date_month": "2025-02-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.6573181419807186,
+"mom_change_pp": 0.5314176034061926
+},
+{
+"date_month": "2025-02-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 10.97215667767815,
+"mom_change_pp": 0.40000867460058126
+},
+{
+"date_month": "2025-02-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 34.75021910604733,
+"mom_change_pp": 1.0193664796222135
+},
+{
+"date_month": "2025-03-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2025-03-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.2821959979476654,
+"mom_change_pp": 0.19792444128347073
+},
+{
+"date_month": "2025-03-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.9459979476654695,
+"mom_change_pp": 0.2886798056847509
+},
+{
+"date_month": "2025-03-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 11.89071318624936,
+"mom_change_pp": 0.9185565085712097
+},
+{
+"date_month": "2025-03-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 35.39315033350436,
+"mom_change_pp": 0.6429312274570276
+},
+{
+"date_month": "2025-04-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2025-04-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.175481805307555,
+"mom_change_pp": -0.1067141926401104
+},
+{
+"date_month": "2025-04-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.9605319869466165,
+"mom_change_pp": 0.014534039281146986
+},
+{
+"date_month": "2025-04-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 11.81269626254541,
+"mom_change_pp": -0.07801692370395102
+},
+{
+"date_month": "2025-04-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 37.13441290560926,
+"mom_change_pp": 1.7412625721049013
+},
+{
+"date_month": "2025-05-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2025-05-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1747889201599763,
+"mom_change_pp": -0.0006928851475787026
+},
+{
+"date_month": "2025-05-01",
+"vendor": "xAI",
+"adoption_rate_pct": 1.001333135831729,
+"mom_change_pp": 0.04080114888511243
+},
+{
+"date_month": "2025-05-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 12.32113760924308,
+"mom_change_pp": 0.5084413466976703
+},
+{
+"date_month": "2025-05-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 38.41504962227818,
+"mom_change_pp": 1.2806367166689203
+},
+{
+"date_month": "2025-06-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2025-06-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1773201773201773,
+"mom_change_pp": 0.0025312571602010073
+},
+{
+"date_month": "2025-06-01",
+"vendor": "xAI",
+"adoption_rate_pct": 0.9380809380809381,
+"mom_change_pp": -0.06325219775079084
+},
+{
+"date_month": "2025-06-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 13.553553553553549,
+"mom_change_pp": 1.2324159443104694
+},
+{
+"date_month": "2025-06-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 39.10767910767911,
+"mom_change_pp": 0.6926294854009307
+},
+{
+"date_month": "2025-07-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": 0
+},
+{
+"date_month": "2025-07-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.18118428638098108,
+"mom_change_pp": 0.003864109060803785
+},
+{
+"date_month": "2025-07-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 14.85985669970077,
+"mom_change_pp": 1.3063031461472225
+},
+{
+"date_month": "2025-07-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.4350070003019737,
+"mom_change_pp": 1.4969260622210359
+},
+{
+"date_month": "2025-07-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 39.98407774453016,
+"mom_change_pp": 0.8763986368510501
+},
+{
+"date_month": "2025-08-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.0026280518251819932,
+"mom_change_pp": 0.0026280518251819932
+},
+{
+"date_month": "2025-08-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1865916795879215,
+"mom_change_pp": 0.005407393206940405
+},
+{
+"date_month": "2025-08-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 15.589603426979581,
+"mom_change_pp": 0.72974672727881
+},
+{
+"date_month": "2025-08-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.2233318441039662,
+"mom_change_pp": -0.2116751561980077
+},
+{
+"date_month": "2025-08-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.71903497936979,
+"mom_change_pp": 0.7349572348396283
+},
+{
+"date_month": "2025-09-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0,
+"mom_change_pp": -0.0026280518251819932
+},
+{
+"date_month": "2025-09-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1679324259969421,
+"mom_change_pp": -0.018659253590979395
+},
+{
+"date_month": "2025-09-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 15.941048199112709,
+"mom_change_pp": 0.35144477213312764
+},
+{
+"date_month": "2025-09-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.025214928440735,
+"mom_change_pp": -0.19811691566323125
+},
+{
+"date_month": "2025-09-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.95796676441838,
+"mom_change_pp": 0.23893178504859058
+},
+{
+"date_month": "2025-10-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.00481197218680076,
+"mom_change_pp": 0.00481197218680076
+},
+{
+"date_month": "2025-10-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.14195317951062242,
+"mom_change_pp": -0.025979246486319697
+},
+{
+"date_month": "2025-10-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 16.57002622524842,
+"mom_change_pp": 0.6289780261357097
+},
+{
+"date_month": "2025-10-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.011404374082718,
+"mom_change_pp": -0.013810554358016994
+},
+{
+"date_month": "2025-10-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.60823328441162,
+"mom_change_pp": -0.34973348000675863
+},
+{
+"date_month": "2025-11-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.002358156864594633,
+"mom_change_pp": -0.002453815322206127
+},
+{
+"date_month": "2025-11-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1367730981464887,
+"mom_change_pp": -0.00518008136413371
+},
+{
+"date_month": "2025-11-01",
+"vendor": "xAI",
+"adoption_rate_pct": 1.976135452530302,
+"mom_change_pp": -0.03526892155241573
+},
+{
+"date_month": "2025-11-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 17.16974013111352,
+"mom_change_pp": 0.5997139058651013
+},
+{
+"date_month": "2025-11-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 41.079092581238505,
+"mom_change_pp": 0.470859296826881
+},
+{
+"date_month": "2025-12-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.01586186580861526,
+"mom_change_pp": 0.013503708944020625
+},
+{
+"date_month": "2025-12-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.14955473476694392,
+"mom_change_pp": 0.012781636620455214
+},
+{
+"date_month": "2025-12-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 17.756225782329878,
+"mom_change_pp": 0.5864856512163591
+},
+{
+"date_month": "2025-12-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.114160114205434,
+"mom_change_pp": 0.13802466167513183
+},
+{
+"date_month": "2025-12-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.94174163286579,
+"mom_change_pp": -0.1373509483727109
+},
+{
+"date_month": "2026-01-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.03255278977408364,
+"mom_change_pp": 0.016690923965468382
+},
+{
+"date_month": "2026-01-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.167104320840296,
+"mom_change_pp": 0.01754958607335208
+},
+{
+"date_month": "2026-01-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.1897176588033593,
+"mom_change_pp": 0.07555754459792514
+},
+{
+"date_month": "2026-01-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 21.065995355801988,
+"mom_change_pp": 3.30976957347211
+},
+{
+"date_month": "2026-01-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.79298595889668,
+"mom_change_pp": -0.14875567396910871
+},
+{
+"date_month": "2026-02-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.008357709987463435,
+"mom_change_pp": -0.024195079786620208
+},
+{
+"date_month": "2026-02-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1880484747179273,
+"mom_change_pp": 0.020944153877631315
+},
+{
+"date_month": "2026-02-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.175094024237359,
+"mom_change_pp": -0.01462363456600016
+},
+{
+"date_month": "2026-02-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 26.88675302966987,
+"mom_change_pp": 5.820757673867879
+},
+{
+"date_month": "2026-02-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.84203928123694,
+"mom_change_pp": 0.04905332234025894
+},
+{
+"date_month": "2026-03-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.02955199180424761,
+"mom_change_pp": 0.021194281816784174
+},
+{
+"date_month": "2026-03-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.2108042082036329,
+"mom_change_pp": 0.02275573348570561
+},
+{
+"date_month": "2026-03-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.159265534497025,
+"mom_change_pp": -0.015828489740334073
+},
+{
+"date_month": "2026-03-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 33.63607707159463,
+"mom_change_pp": 6.749324041924759
+},
+{
+"date_month": "2026-03-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.00157610622956,
+"mom_change_pp": -0.8404631750073832
+},
+{
+"date_month": "2026-04-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.10694986490543379,
+"mom_change_pp": 0.07739787310118619
+},
+{
+"date_month": "2026-04-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.24204443110177118,
+"mom_change_pp": 0.03124022289813827
+},
+{
+"date_month": "2026-04-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.277844491143801,
+"mom_change_pp": 0.11857895664677612
+},
+{
+"date_month": "2026-04-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 38.121059741819266,
+"mom_change_pp": 4.484982670224641
+},
+{
+"date_month": "2026-04-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 39.357550285199636,
+"mom_change_pp": -0.6440258210299199
+},
+{
+"date_month": "2026-05-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.1694548601096049,
+"mom_change_pp": 0.0625049952041711
+},
+{
+"date_month": "2026-05-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1928901067205076,
+"mom_change_pp": -0.049154324381263596
+},
+{
+"date_month": "2026-05-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.430054802422844,
+"mom_change_pp": 0.152210311279043
+},
+{
+"date_month": "2026-05-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 39.28288145370638,
+"mom_change_pp": -0.07466883149325754
+},
+{
+"date_month": "2026-05-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 40.61328237669455,
+"mom_change_pp": 2.4922226348752794
+},
+{
+"date_month": "2026-06-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.144084714868501,
+"mom_change_pp": -0.025370145241103904
+},
+{
+"date_month": "2026-06-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.1788039232705494,
+"mom_change_pp": -0.014086183449958201
+},
+{
+"date_month": "2026-06-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.343546567138269,
+"mom_change_pp": -0.08650823528457488
+},
+{
+"date_month": "2026-06-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 39.11639614616787,
+"mom_change_pp": -0.16648530753851087
+},
+{
+"date_month": "2026-06-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 41.99461852269768,
+"mom_change_pp": 1.3813361460031315
+},
+{
+"date_month": "2026-07-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.1251710671250709,
+"mom_change_pp": -0.018913647743430097
+},
+{
+"date_month": "2026-07-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.163556861043426,
+"mom_change_pp": -0.015247062227123392
+},
+{
+"date_month": "2026-07-01",
+"vendor": "xAI",
+"adoption_rate_pct": 2.825528221903268,
+"mom_change_pp": 0.4819816547649989
+},
+{
+"date_month": "2026-07-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 39.42387930171234,
+"mom_change_pp": 0.30748315554446903
+},
+{
+"date_month": "2026-07-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 43.10724657031276,
+"mom_change_pp": 1.112628047615083
+},
+{
+"date_month": "2026-08-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.19870839542970692,
+"mom_change_pp": 0.03515153438628091
+},
+{
+"date_month": "2026-08-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.20351585660945787,
+"mom_change_pp": 0.07834478948438699
+},
+{
+"date_month": "2026-08-01",
+"vendor": "xAI",
+"adoption_rate_pct": 3.4854093553194563,
+"mom_change_pp": 0.6598811334161881
+},
+{
+"date_month": "2026-08-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 39.48367866929475,
+"mom_change_pp": 0.059799367582408225
+},
+{
+"date_month": "2026-08-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 43.4306042978703,
+"mom_change_pp": 0.32335772755753833
+},
+{
+"date_month": "2026-09-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.19237872445210538,
+"mom_change_pp": -0.00632967097760151
+},
+{
+"date_month": "2026-09-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.2616350652548634,
+"mom_change_pp": 0.05811920864540552
+},
+{
+"date_month": "2026-09-01",
+"vendor": "xAI",
+"adoption_rate_pct": 4.1122876138882045,
+"mom_change_pp": 0.6268782585687485
+},
+{
+"date_month": "2026-09-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.614996306328486,
+"mom_change_pp": 1.1313176370337408
+},
+{
+"date_month": "2026-09-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 43.69151686776656,
+"mom_change_pp": 0.26091256989626
+},
+{
+"date_month": "2026-10-01",
+"vendor": "Mistral AI",
+"adoption_rate_pct": 0.18184506209343582,
+"mom_change_pp": -0.010533662358669588
+},
+{
+"date_month": "2026-10-01",
+"vendor": "DeepSeek",
+"adoption_rate_pct": 0.19662921348314608,
+"mom_change_pp": -0.06500585177171732
+},
+{
+"date_month": "2026-10-01",
+"vendor": "OpenAI",
+"adoption_rate_pct": 40.56475458308693,
+"mom_change_pp": -0.0502417232415564
+},
+{
+"date_month": "2026-10-01",
+"vendor": "Anthropic",
+"adoption_rate_pct": 44.778237729154355,
+"mom_change_pp": 1.086720861387791
+},
+{
+"date_month": "2026-10-01",
+"vendor": "xAI",
+"adoption_rate_pct": 6.272915434654052,
+"mom_change_pp": 2.1606278207658467
+}
+],
+"all": [
+{
+"date_month": "2023-07-01",
+"adoption_rate_pct": 24.49229826040309,
+"mom_change_pp": 0,
+"yoy_change_pp": null
+},
+{
+"date_month": "2023-08-01",
+"adoption_rate_pct": 25.33006276603419,
+"mom_change_pp": 0.8377645056311,
+"yoy_change_pp": null
+},
+{
+"date_month": "2023-09-01",
+"adoption_rate_pct": 26.42059252064109,
+"mom_change_pp": 1.0905297546069004,
+"yoy_change_pp": null
+},
+{
+"date_month": "2023-10-01",
+"adoption_rate_pct": 27.19194312796209,
+"mom_change_pp": 0.771350607321003,
+"yoy_change_pp": null
+},
+{
+"date_month": "2023-11-01",
+"adoption_rate_pct": 28.09526850137284,
+"mom_change_pp": 0.903325373410746,
+"yoy_change_pp": null
+},
+{
+"date_month": "2023-12-01",
+"adoption_rate_pct": 29.351577909270222,
+"mom_change_pp": 1.2563094078973824,
+"yoy_change_pp": null
+},
+{
+"date_month": "2024-01-01",
+"adoption_rate_pct": 30.312481610074737,
+"mom_change_pp": 0.9609037008045163,
+"yoy_change_pp": null
+},
+{
+"date_month": "2024-02-01",
+"adoption_rate_pct": 30.562760798466222,
+"mom_change_pp": 0.25027918839148344,
+"yoy_change_pp": null
+},
+{
+"date_month": "2024-03-01",
+"adoption_rate_pct": 31.10299645580496,
+"mom_change_pp": 0.540235657338739,
+"yoy_change_pp": null
+},
+{
+"date_month": "2024-04-01",
+"adoption_rate_pct": 30.71260607299867,
+"mom_change_pp": -0.39039038280628824,
+"yoy_change_pp": null
+},
+{
+"date_month": "2024-05-01",
+"adoption_rate_pct": 31.06226039695249,
+"mom_change_pp": 0.34965432395381857,
+"yoy_change_pp": null
+},
+{
+"date_month": "2024-06-01",
+"adoption_rate_pct": 31.299561526261783,
+"mom_change_pp": 0.23730112930929192,
+"yoy_change_pp": null
+},
+{
+"date_month": "2024-07-01",
+"adoption_rate_pct": 31.768227305218012,
+"mom_change_pp": 0.46866577895622874,
+"yoy_change_pp": 7.275929044814921
+},
+{
+"date_month": "2024-08-01",
+"adoption_rate_pct": 31.98806733432772,
+"mom_change_pp": 0.219840029109708,
+"yoy_change_pp": 6.65800456829353
+},
+{
+"date_month": "2024-09-01",
+"adoption_rate_pct": 32.842795654847315,
+"mom_change_pp": 0.8547283205195932,
+"yoy_change_pp": 6.422203134206223
+},
+{
+"date_month": "2024-10-01",
+"adoption_rate_pct": 33.44656592870251,
+"mom_change_pp": 0.6037702738551975,
+"yoy_change_pp": 6.254622800740417
+},
+{
+"date_month": "2024-11-01",
+"adoption_rate_pct": 34.102486124838435,
+"mom_change_pp": 0.6559201961359284,
+"yoy_change_pp": 6.0072176234656
+},
+{
+"date_month": "2024-12-01",
+"adoption_rate_pct": 34.43776572350095,
+"mom_change_pp": 0.33527959866251345,
+"yoy_change_pp": 5.086187814230731
+},
+{
+"date_month": "2025-01-01",
+"adoption_rate_pct": 35.48996292928586,
+"mom_change_pp": 1.0521972057849105,
+"yoy_change_pp": 5.177481319211124
+},
+{
+"date_month": "2025-02-01",
+"adoption_rate_pct": 36.583968179060214,
+"mom_change_pp": 1.094005249774349,
+"yoy_change_pp": 6.0212073805939905
+},
+{
+"date_month": "2025-03-01",
+"adoption_rate_pct": 37.410210364289384,
+"mom_change_pp": 0.8262421852291701,
+"yoy_change_pp": 6.307213908484421
+},
+{
+"date_month": "2025-04-01",
+"adoption_rate_pct": 38.916938612154425,
+"mom_change_pp": 1.5067282478650412,
+"yoy_change_pp": 8.20433253915575
+},
+{
+"date_month": "2025-05-01",
+"adoption_rate_pct": 40.210339209006065,
+"mom_change_pp": 1.293400596851646,
+"yoy_change_pp": 9.148078812053578
+},
+{
+"date_month": "2025-06-01",
+"adoption_rate_pct": 41.12112112112112,
+"mom_change_pp": 0.9107819121150496,
+"yoy_change_pp": 9.821559594859336
+},
+{
+"date_month": "2025-07-01",
+"adoption_rate_pct": 42.465753424657535,
+"mom_change_pp": 1.3446323035364138,
+"yoy_change_pp": 10.697526119439521
+},
+{
+"date_month": "2025-08-01",
+"adoption_rate_pct": 43.428556411132426,
+"mom_change_pp": 0.9628029864748977,
+"yoy_change_pp": 11.440489076804711
+},
+{
+"date_month": "2025-09-01",
+"adoption_rate_pct": 43.71757274983081,
+"mom_change_pp": 0.28901633869837795,
+"yoy_change_pp": 10.874777094983495
+},
+{
+"date_month": "2025-10-01",
+"adoption_rate_pct": 43.53631836007988,
+"mom_change_pp": -0.1812543897509289,
+"yoy_change_pp": 10.089752431377368
+},
+{
+"date_month": "2025-11-01",
+"adoption_rate_pct": 44.35221430929586,
+"mom_change_pp": 0.8158959492159834,
+"yoy_change_pp": 10.249728184457425
+},
+{
+"date_month": "2025-12-01",
+"adoption_rate_pct": 44.42228818744193,
+"mom_change_pp": 0.07007387814606525,
+"yoy_change_pp": 9.984522463940976
+},
+{
+"date_month": "2026-01-01",
+"adoption_rate_pct": 45.43718396666594,
+"mom_change_pp": 1.014895779224012,
+"yoy_change_pp": 9.947221037380077
+},
+{
+"date_month": "2026-02-01",
+"adoption_rate_pct": 47.6681989134977,
+"mom_change_pp": 2.2310149468317606,
+"yoy_change_pp": 11.084230734437488
+},
+{
+"date_month": "2026-03-01",
+"adoption_rate_pct": 50.080775444264944,
+"mom_change_pp": 2.4125765307672467,
+"yoy_change_pp": 12.670565079975566
+},
+{
+"date_month": "2026-04-01",
+"adoption_rate_pct": 51.93072650855599,
+"mom_change_pp": 1.8499510642910444,
+"yoy_change_pp": 13.013787896401569
+},
+{
+"date_month": "2026-05-01",
+"adoption_rate_pct": 53.18178540524949,
+"mom_change_pp": 1.2510588966935021,
+"yoy_change_pp": 12.971446196243425
+},
+{
+"date_month": "2026-06-01",
+"adoption_rate_pct": 53.91545872754101,
+"mom_change_pp": 0.733673322291517,
+"yoy_change_pp": 12.794337606419893
+},
+{
+"date_month": "2026-07-01",
+"adoption_rate_pct": 54.77152107880771,
+"mom_change_pp": 0.8560623512666954,
+"yoy_change_pp": 12.305767654150173
+},
+{
+"date_month": "2026-08-01",
+"adoption_rate_pct": 55.16721952470234,
+"mom_change_pp": 0.3956984458946322,
+"yoy_change_pp": 11.738663113569908
+},
+{
+"date_month": "2026-09-01",
+"adoption_rate_pct": 55.82522777640975,
+"mom_change_pp": 0.6580082517074093,
+"yoy_change_pp": 12.10765502657894
+},
+{
+"date_month": "2026-10-01",
+"adoption_rate_pct": 56.796274393849785,
+"mom_change_pp": 0.9710466174400412,
+"yoy_change_pp": 13.25995603376991
+}
+]
+}

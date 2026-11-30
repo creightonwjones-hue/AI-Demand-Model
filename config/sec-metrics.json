@@ -10,5 +10,7 @@
   "grossProfit": { "us-gaap": ["GrossProfit"] },
   "segmentRevenue": {},
   "dilutedShares": { "us-gaap": ["WeightedAverageNumberOfDilutedSharesOutstanding"] },
-  "remainingPerformanceObligations": { "us-gaap": ["RevenueRemainingPerformanceObligation"] }
+  "remainingPerformanceObligations": { "us-gaap": ["RevenueRemainingPerformanceObligation"] },
+  "bookEquity": { "us-gaap": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"] },
+  "publicFloat": { "dei": ["EntityPublicFloat"] }
 }

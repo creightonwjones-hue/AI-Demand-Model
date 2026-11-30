@@ -45,6 +45,11 @@ export const MetricSchema = z.enum([
   'dilutedShares',
   // Contracted revenue not yet recognised, at the balance-sheet date (an instant, USD).
   'remainingPerformanceObligations',
+  // Total stockholders' equity at the balance-sheet date (an instant, USD).
+  'bookEquity',
+  // Market value of shares held by non-affiliates, reported once a year on the 10-K cover (dei:EntityPublicFloat;
+  // an instant at the end of the second fiscal quarter, USD). A lower bound on market capitalisation.
+  'publicFloat',
 ]);
 export type Metric = z.infer<typeof MetricSchema>;
 

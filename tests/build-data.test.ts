@@ -32,6 +32,16 @@ const ACCEPTED_LARGE_REVISIONS: Record<string, string> = {
   // Alphabet tagged only LongTermDebt (total incl. current portion) before its FY24 10-K; later filings use
   // LongTermDebtNoncurrent. A definition change, visible through the fact's `tag`.
   'alphabet|longTermDebt||2023Q4|2024-01-31': 'LongTermDebt (total) vs later LongTermDebtNoncurrent',
+  // Oracle's book equity was near zero after buybacks (−$2.4B to +$1.6B), so ordinary restatements and the switch between
+  // StockholdersEquity and the tag including non-controlling interests move it by more than 25%.
+  'oracle|bookEquity||2023Q1|2023-03-10': 'near-zero equity; restatement or NCI tag switch',
+  'oracle|bookEquity||2023Q2|2023-06-20': 'near-zero equity; restatement or NCI tag switch',
+  'oracle|bookEquity||2023Q2|2023-09-12': 'near-zero equity; restatement or NCI tag switch',
+  'oracle|bookEquity||2023Q2|2023-12-12': 'near-zero equity; restatement or NCI tag switch',
+  'oracle|bookEquity||2023Q2|2024-03-12': 'near-zero equity; restatement or NCI tag switch',
+  'oracle|bookEquity||2023Q2|2024-06-20': 'near-zero equity; restatement or NCI tag switch',
+  'oracle|bookEquity||2023Q4|2023-12-12': 'near-zero equity; restatement or NCI tag switch',
+  'oracle|bookEquity||2023Q4|2024-12-10': 'near-zero equity; restatement or NCI tag switch',
 };
 
 function largeRevisions(fs: FinancialFact[], threshold = 0.25): string[] {

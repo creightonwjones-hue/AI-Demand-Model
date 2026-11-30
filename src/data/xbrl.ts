@@ -16,7 +16,7 @@ const ALLOWED_FORMS = new Set(['10-Q', '10-K', '10-Q/A', '10-K/A']);
 const MONEY_UNITS = ['USD', 'USD/shares'];
 /** XBRL units read per metric (all other metrics: MONEY_UNITS). */
 const METRIC_UNITS: Partial<Record<Metric, string[]>> = { dilutedShares: ['shares'] };
-const STOCK_METRICS = new Set<Metric>(['cash', 'longTermDebt', 'accountsReceivable', 'remainingPerformanceObligations']);
+const STOCK_METRICS = new Set<Metric>(['cash', 'longTermDebt', 'accountsReceivable', 'remainingPerformanceObligations', 'bookEquity', 'publicFloat']);
 // Per-share values and weighted-average share counts are not additive over time: quarter facts only.
 const NO_DECUMULATION = new Set<Metric>(['epsDiluted', 'dilutedShares']);
 // Averages: a quarter equal to the year-to-date figure is normal (stable share count), not a mis-tagged total.

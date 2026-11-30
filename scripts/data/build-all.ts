@@ -10,6 +10,9 @@ import { coverageReport } from '../../src/data/coverage';
 import { quarterRange } from '../../src/data/quarters';
 
 const FROM = '2022Q1';
+/** Phase 4 series files in data/manual/ (docs/data/phase4-data.md), built like series.csv. */
+const PHASE4_FILES = ['deal-realisation', 'export-policy-events', 'policy-drivers', 'lab-quality', 'lab-prices',
+  'ai-vendor-share', 'compute-per-task', 'construction-delays'];
 const OUT = 'data/build';
 
 const FredConfigSchema = z.array(z.object({
@@ -65,7 +68,8 @@ function main() {
     || a.quarter.localeCompare(b.quarter) || a.asKnownAt.localeCompare(b.asKnownAt));
 
   // Series: FRED + manual
-  const manual = step('data/manual/series.csv', () => loadManualSeries(readText('data/manual/series.csv')));
+  const manual = ['series', ...PHASE4_FILES].flatMap(f =>
+    step(`data/manual/${f}.csv`, () => loadManualSeries(readText(`data/manual/${f}.csv`))));
   const series = [...fred, ...manual];
   const ids = new Set<string>();
   for (const s of series) {

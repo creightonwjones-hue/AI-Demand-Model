@@ -1,0 +1,139 @@
+Model,Publication date,Organization,Model accessibility,API prices,Training compute (FLOP)
+GPT-6 Astra,2026-09-03,OpenAI,API access,,9.4e+26
+Grok 4,2025-07-09,xAI,API access,,5.0000000000001e+26
+Llama 4 Behemoth (preview),2025-04-05,Meta AI,Unreleased,,5.18400000000001e+25
+GPT-4o (Mar 2025),2025-03-27,OpenAI,API access,"$2.50 / 1M input tokens,$10.00 / 1M output tokens,$0.638 / 1k 512^2 px input images,$0.213 / 1k low resolution input images,$5.00 / 1M input tokens ,$15.00 / 1M output tokens,$1.913 / 1k 1024^2 px input images,$3.825 / 1k 1024^2 px input images,$0.425 / 1k low resolution input images,$1.275 / 1k 512^2 px input images,$25 / 1M training tokens",
+Llama Nemotron Ultra 253B,2025-03-18,Nvidia,Open weights (restricted use),,3.911001e+25
+GPT-4.5,2025-02-27,OpenAI,API access,,3.8e+26
+Grok 3,2025-02-17,xAI,API access,,3.5e+26
+GPT-4o (Jan 2025),2025-01-29,OpenAI,API access,"$2.50 / 1M input tokens,$10.00 / 1M output tokens,$0.638 / 1k 512^2 px input images,$0.213 / 1k low resolution input images,$5.00 / 1M input tokens ,$15.00 / 1M output tokens,$1.913 / 1k 1024^2 px input images,$3.825 / 1k 1024^2 px input images,$0.425 / 1k low resolution input images,$1.275 / 1k 512^2 px input images,$25 / 1M training tokens",
+GPT-4o (Nov 2024),2024-11-20,OpenAI,API access,"$2.50 / 1M input tokens,$10.00 / 1M output tokens,$0.638 / 1k 512^2 px input images,$0.213 / 1k low resolution input images,$5.00 / 1M input tokens ,$15.00 / 1M output tokens,$1.913 / 1k 1024^2 px input images,$3.825 / 1k 1024^2 px input images,$0.425 / 1k low resolution input images,$1.275 / 1k 512^2 px input images,$25 / 1M training tokens",
+GLM-4-Plus,2024-08-29,Z.ai (Zhipu AI),API access,,
+Grok-2,2024-08-13,xAI,API access,,2.96e+25
+GPT-4o (Aug 2024),2024-08-06,OpenAI,API access,"$2.50 / 1M input tokens,$10.00 / 1M output tokens,$0.638 / 1k 512^2 px input images,$0.213 / 1k low resolution input images,$5.00 / 1M input tokens ,$15.00 / 1M output tokens,$1.913 / 1k 1024^2 px input images,$3.825 / 1k 1024^2 px input images,$0.425 / 1k low resolution input images,$1.275 / 1k 512^2 px input images,$25 / 1M training tokens",
+Llama 3.1-405B,2024-07-23,Meta AI,Open weights (restricted use),"$2.7 / 1M input tokens,$2.7 / 1M output tokens,$3 / 1M input tokens,$3 / 1M output tokens,$5 / 1M input tokens,$3 / 1M input tokens,$2.8 / 1M input tokens,$5 / 1M input tokens,$3 / 1M input tokens",3.8e+25
+Claude 3.5 Sonnet,2024-06-20,Anthropic,API access,"$3 / 1M input tokens,$15 / 1M output tokens,$3 / 1M input tokens",2.700000000000001e+25
+Nemotron-4 340B,2024-06-14,Nvidia,Open weights (unrestricted),,1.8e+25
+GPT-4o,2024-05-13,OpenAI,API access,"$2.50 / 1M input tokens,$10.00 / 1M output tokens,$0.638 / 1k 512^2 px input images,$0.213 / 1k low resolution input images,$5.00 / 1M input tokens ,$15.00 / 1M output tokens,$1.913 / 1k 1024^2 px input images,$3.825 / 1k 1024^2 px input images,$0.425 / 1k low resolution input images,$1.275 / 1k 512^2 px input images,$25 / 1M training tokens",
+GPT-4 Turbo (Apr 2024),2024-04-09,OpenAI,API access,"$10 /1M input tokens,$30 /1M output tokens",
+Claude 3 Opus,2024-03-04,Anthropic,API access,"$15 / 1M input tokens,$75 / 1M output tokens",
+Gemini 1.5 Pro,2024-02-15,Google DeepMind,API access,"$3.5 / 1M input tokens (for <= 128k tokens),$7 / 1M input tokens (for > 128k tokens),$10.5 / 1M output tokens (for <= 128k tokens),$21 / 1M output tokens (for > 128k tokens),$0.875 / 1M cached tokens (for <= 128k tokens),$1.75 / 1M cached tokens (for > 128k tokens),$4.5 / 1M tokens per hour (cached storage),$1.25 / 1M input tokens (for <= 128k tokens),$5 / 1M output tokens (for <= 128k tokens),$0.3125 / 1M cached tokens (for <= 128k tokens),$2.5 / 1M input tokens (for > 128k tokens),$10 / 1M output tokens (for > 128k tokens),$0.625 / 1M cached tokens (for > 128k tokens)",
+GLM-4 (0116),2024-01-17,Z.ai (Zhipu AI),API access,,
+Gemini 1.0 Ultra,2023-12-06,Google DeepMind,API access,,5.0000000001e+25
+Inflection-2,2023-11-22,Inflection AI,Hosted access (no API),,1.001e+25
+GPT-4 Turbo (Nov 2023),2023-11-06,OpenAI,API access,"$10 /1M input tokens,$30 /1M output tokens",
+Amazon Titan,2023-09-28,Amazon,API access,,4.8e+24
+Falcon-180B,2023-09-06,Technology Innovation Institute,Open weights (restricted use),,3.76e+24
+Claude 2,2023-07-11,Anthropic,API access,"$8 / 1M input tokens,$24 / 1M output tokens",3.866e+24
+GPT-4 (Jun 2023),2023-06-13,OpenAI,API access,"$30 / M input tokens (<= 8k context),$60 / M input tokens (<= 32k context),$60 / M output tokens (<= 8k context),$120 / M output tokens (<= 32k context)",2.1e+25
+PaLM 2,2023-05-10,Google,API access,,7.34e+24
+SenseChat,2023-04-10,SenseTime,API access,,3.89e+24
+GPT-4 (Mar 2023),2023-03-15,OpenAI,API access,"$30 / M input tokens (<= 8k context),$60 / M input tokens (<= 32k context),$60 / M output tokens (<= 8k context),$120 / M output tokens (<= 32k context)",2.1e+25
+U-PaLM (540B),2022-10-20,Google,Unreleased,,2.53e+24
+Flan-PaLM 540B,2022-10-20,Google,Unreleased,,2.540000000001e+24
+Minerva (540B),2022-06-29,Google,Unreleased,,2.7415e+24
+PaLM (540B),2022-04-04,Google Research,Unreleased,,2.5272e+24
+GPT-3.5 (davinci-002),2022-03-15,OpenAI,API access,$20 / M tokens,2.578e+24
+ERNIE 3.0 Titan,2021-12-23,"Baidu,Peng Cheng Laboratory",Hosted access (no API),,1.0421e+24
+EXAONE 1.0,2021-12-14,LG,Unreleased,,1.6956e+24
+Gopher (280B),2021-12-08,DeepMind,Unreleased,,6.31e+23
+Yuan 1.0,2021-10-12,Inspur,API access,,3.5380000000001e+23
+Megatron-Turing NLG 530B,2021-10-11,"Microsoft,Nvidia",Unreleased,,8.586e+23
+HyperCLOVA 204B,2021-09-10,NAVER,Hosted access (no API),,2.0000000001e+23
+FLAN 137B,2021-09-03,Google Research,Unreleased,,2.047e+24
+Jurassic-1-Jumbo,2021-08-11,AI21 Labs,API access,,3.7e+23
+Wu Dao 2.0,2021-05-31,Beijing Academy of Artificial Intelligence / BAAI,API access,,1.54350000000001e+24
+Switch,2021-01-11,Google,Open weights (unrestricted),,8.22e+22
+mT5-XXL,2020-10-20,"Google,Google Research",Open weights (unrestricted),,8.2e+22
+GShard (dense),2020-06-30,Google,Unreleased,,4.765e+22
+iGPT-XL,2020-06-17,OpenAI,Open weights (unrestricted),,3.3e+22
+GPT-3 175B (davinci),2020-05-28,OpenAI,API access,"$12 / 1M input tokens, fine tuned model,$12 / 1M output tokens, fine tuned model,$6 / 1M training tokens,$60 / M tokens,$60 / M tokens,$20 / M tokens,$20 / M tokens",3.14e+23
+Meena,2020-01-28,Google Brain,Unreleased,,1.12e+23
+OpenAI Five,2019-12-13,OpenAI,Unreleased,,6.7e+22
+Noisy Student (L2),2019-11-11,"Carnegie Mellon University (CMU),Google",Unreleased,,2.612e+22
+XLM-RoBERTa,2019-11-05,Facebook AI,Open weights (non-commercial),,2.076e+22
+AlphaStar,2019-10-30,DeepMind,Unreleased,,1.0773400001e+23
+T5-3B,2019-10-23,Google,Open weights (unrestricted),,9.0000000001e+21
+T5-11B,2019-10-23,Google,Open weights (unrestricted),,3.3e+22
+Megatron-BERT,2019-09-17,Nvidia,Unreleased,,2.2e+22
+Megatron-LM (8.3B),2019-09-17,Nvidia,Unreleased,,9.1e+21
+RoBERTa Large,2019-07-01,"Facebook,University of Washington",Open weights (unrestricted),,8.5067e+21
+XLNet,2019-06-01,"Carnegie Mellon University (CMU),Google Brain",Open weights (unrestricted),,6.19e+21
+Grover-Mega,2019-05-29,University of Washington,Open weights (unrestricted),,4.6386183e+21
+GPT-2 (774M),2019-02-14,OpenAI,Open weights (unrestricted),,4.9536e+21
+GPT-2 (355M),2019-02-14,OpenAI,Open weights (unrestricted),,2.272000000071e+21
+BigGAN-deep 512x512,2018-09-28,"Heriot-Watt University,DeepMind",Open weights (unrestricted),,1.8e+21
+ResNeXt-101 32x48d,2018-05-02,Facebook,Open weights (non-commercial),,8.74395e+21
+AlphaGo Zero,2017-10-18,DeepMind,Unreleased,,6.49439910290227e+20
+OpenAI TI7 DOTA 1v1,2017-08-11,OpenAI,,,6.046095222592002e+20
+JFT,2017-07-10,"Google Research,Carnegie Mellon University (CMU)",,,8.43e+20
+NASv3 (CIFAR-10),2016-11-05,Google Brain,,,2.2e+21
+Xception,2016-10-07,Google,,,4.36e+20
+GNMT,2016-09-26,Google,Hosted access (no API),,6.620000000001e+21
+BIG LSTM+CNN INPUTS,2016-02-11,Google Brain,,,1.0220883e+20
+AlphaGo Lee,2016-01-27,DeepMind,Unreleased,,1.9e+21
+DeepSpeech2 (English),2015-12-08,Baidu Research - Silicon Valley AI Lab,,,2.6e+19
+Inception v3,2015-12-02,"Google,University College London (UCL)",,,1e+20
+SAF R-CNN,2015-10-28,"Beijing Institute of Technology,Sun Yat-sen University,Panasonic R&D,National University of Singapore",Unreleased,,1.2311081250000001e+19
+AlphaGo Fan,2015-10-01,DeepMind,Unreleased,,3.8e+20
+"MSRA (C, PReLU)",2015-02-06,Microsoft Research,,,2.397403008e+19
+SNM-skip,2014-12-03,Google,,,2.97600000001e+20
+Seq2Seq LSTM,2014-09-10,Google,,,5.6e+19
+VGG16,2014-09-04,University of Oxford,,,1.2291e+19
+VGG19,2014-09-04,University of Oxford,,,1.1e+19
+RNNsearch-50*,2014-09-01,"Jacobs University Bremen,University of Montreal / Université de Montréal",,,1.5552e+18
+SPPNet,2014-06-18,"Microsoft,Xi’an Jiaotong University,University of Science and Technology of China (USTC)",,,3.411072e+18
+TransE,2013-12-05,"Universite de Technologie de Compiègne – CNRS,Google",,,1.340928e+18
+Visualizing CNNs,2013-11-12,New York University (NYU),,,5.32e+17
+DistBelief NNLM,2013-01-16,Google,,,2.612736e+18
+DNN EM segmentation,2012-12-03,"IDSIA,SUPSI",Unreleased,,4.78e+17
+AlexNet,2012-09-30,University of Toronto,,,4.7e+17
+Unsupervised High-level Feature Learner,2012-07-12,Google,,,6e+17
+Dropout (ImageNet),2012-06-03,University of Toronto,Unreleased,,2.731968e+17
+CNN Committee (MNIST),2011-09-18,IDSIA,Unreleased,,5.2e+16
+Deep Autoencoders,2011-04-29,University of Toronto,,,3.672864e+16
+KN5 LM + RNN 400/10 (WSJ),2010-09-26,"Brno University of Technology,Johns Hopkins University",,,1.7e+16
+RNN LM,2010-09-26,Johns Hopkins University,,,5.396e+16
+RNN 1000/5 + RT09 LM (NIST RT05),2010-09-26,"Brno University of Technology,Johns Hopkins University",Unreleased,,5e+16
+LCNP LabelMe,2009-11-22,University of Bonn,,,3295150080000000.0
+LCNP MNIST,2009-11-22,,,,4181852160000000.0
+SB-LM,2007-06-22,Google,,,1.4494464e+18
+KN-LM,2007-06-22,Google,,,7.7303808e+17
+SVM-CNN,2006-06-17,New York University (NYU),Unreleased,,745200000000000.0
+Hierarchical LM,2005-01-06,,,,115848000000000.0
+LMICA,2004-12-01,,,,2782080000000000.0
+NPLM (Brown),2003-03-15,University of Montreal / Université de Montréal,,,132076260000000.0
+NPLM (AP News),2003-03-15,University of Montreal / Université de Montréal,,,1666869200000000.0
+Decision tree (classification),2001-12-08,"Mitsubishi Electric Research Labs,Compaq CRL",,,63000000000000.0
+PoE MNIST,2000-11-28,University College London (UCL),,,51810000000000.0
+Neural LM,2000-11-28,University of Montreal / Université de Montréal,,,6339000000000000.0
+RECONTRA-categorized,1999-06-02,,,,8013600000000.0
+LeNet-5,1998-11-01,AT&T,,,2810937600000.0
+LSTM,1997-11-15,Technical University of Munich,,,31512000000000.0
+MUSIC perceptron,1996-06-03,,,,881733600000.0
+Predictive Coding NN,1994-12-02,Technical University of Munich,,,18621900000000.0
+NeuroChess,1994-12-02,,,,858730812676.0
+Siamese-TDNN,1993-08-01,Bell Laboratories,,,12869570138112.0
+TD-Gammon,1992-05-01,IBM,,,18232157622832.703
+Weight Decay,1991-12-02,,,,75474000000.0
+SexNet compression,1990-10-01,,,,78775200000.0
+NETtalk reimplementation,1990-06-01,Oregon State University,,,35811936000.0
+Zip CNN,1989-12-01,"AT&T,Bell Laboratories",,,1496338054440.0
+Handwritten digit recognition network,1989-11-27,AT&T,,,181440000000.0
+Invariant image recognition,1989-06-18,Complutense University of Madrid,,,27000000000.0
+Translation-invariant MLP,1987-06-15,Carnegie Mellon University (CMU),,,18032947200.0
+NetTalk (transcription),1987-06-06,Princeton University,,,28328002560.0
+NetTalk (dictionary),1987-06-06,Princeton University,,,27664065000.0
+MLP with back-propagation,1986-10-01,"University of California San Diego,Carnegie Mellon University (CMU)",,,673920000.0
+Distributed representation NN,1986-08-15,Carnegie Mellon University (CMU),,,388800000.0
+ASE+ACE,1983-09-01,University of Massachusetts Amherst,,,324000000.0
+Neocognitron,1980-04-01,NHK Broadcasting Science Research Laboratories,,,273738240.0
+LTE speaker verification system,1966-11-01,IBM,,,105917060.0
+Print Recognition Logic,1963-01-01,IBM,,,22500000.0
+Linear Decision Functions,1962-06-01,Bell Laboratories,,,1559250.0
+ADALINE,1960-06-30,Stanford University,,,6600.0
+Perceptron (1960),1960-03-30,Cornell Aeronautical Laboratory,,,720000000.0
+Samuel Neural Checkers,1959-07-01,IBM,,,428400000.0
+Pandemonium (morse),1959-02-01,Massachusetts Institute of Technology (MIT),,,600000000.0
+Perceptron Mark I,1957-01-01,"Cornell Aeronautical Laboratory,Cornell University",,,694894.9377361819
+Theseus,1950-07-02,Bell Laboratories,,,40.0
