@@ -10,6 +10,8 @@ export const DEBT_FUNDED = ['oracle', 'coreweave', 'nebius', 'lambda'] as const;
 const CORE_CASH_PAYER = 'rest-of-economy';
 export const CLOUDS: readonly string[] = [...CASH_FUNDED, ...DEBT_FUNDED];
 const DEFAULT_LENDER = 'private-credit-other';
+/** Capex growth of a debt-funded cloud's expand / hold / shrink choice. */
+export const ACTION_GROWTH = { expand: 0.2, hold: 0, shrink: -0.2 } as const;
 const BUILDINGS_PAYEE = 'construction-and-power';
 const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
@@ -89,7 +91,10 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const rentDriven = Math.max(0, (expectedRent - rent) * param(p, 'capexPerQuarterlyRentUsd'));
     // Games mode: a hyperscaler's capex is last quarter's times its chosen growth (players/hyperscalers.ts).
     const chosen = s.plan.capexGrowth[cloud];
-    const wanted = chosen !== undefined ? lastCapex * (1 + chosen) : Math.max(momentum, rentDriven);
+    const action = s.plan.cloudAction[cloud];
+    const wanted = chosen !== undefined ? lastCapex * (1 + chosen)
+      : action !== undefined ? lastCapex * (1 + ACTION_GROWTH[action]) // debt-funded clouds (players/debt-clouds.ts)
+        : Math.max(momentum, rentDriven);
 
     // Cash-funded clouds spend from cash plus this quarter's rent (operating cash); debt-funded clouds from cash
     // plus new credit only (spec §8.3).
@@ -100,7 +105,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     let funds = cash + core + (isDebtFunded ? 0 : rent);
     let loan = 0;
     if (isDebtFunded && creditOpen && wanted > funds) {
-      loan = Math.min(wanted - funds, rent * param(p, 'creditCapacityMultipleOfRent'));
+      loan = Math.min(wanted - funds, s.plan.creditCapacity[cloud] ?? rent * param(p, 'creditCapacityMultipleOfRent'));
       if (loan > 0) newLoans.push({ borrower: cloud, lender: DEFAULT_LENDER, amountUsd: loan, ratePerQuarter: loanRate });
       funds += loan;
     }

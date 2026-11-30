@@ -672,5 +672,37 @@
     "source": "assumption",
     "min": 0,
     "max": 0.01
+  },
+  "lambdaDebtCloud": {
+    "value": 5,
+    "unit": "choice sharpness",
+    "description": "How reliably debt-funded clouds pick their best option (0 = at random, large = always the best); quantal choice.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100
+  },
+  "collateralHaircut": {
+    "value": 0.5,
+    "unit": "fraction of resale value",
+    "description": "Share of the resale value of a cloud's GPUs that lenders will lend against (the financial accelerator's collateral term).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "ocfMultiple": {
+    "value": 2,
+    "unit": "quarters of operating cash flow",
+    "description": "New credit lenders extend per dollar of a cloud's quarterly operating cash flow (the financial accelerator's cash-flow term).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 20
+  },
+  "demandGrowthSpread": {
+    "value": 0.1,
+    "unit": "growth rate per quarter",
+    "description": "How far a cloud thinks next quarter's demand growth could land above or below its expectation when weighing expansion.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
   }
 }

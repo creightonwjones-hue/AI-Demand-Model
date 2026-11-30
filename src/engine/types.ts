@@ -48,6 +48,7 @@ export type EngineParams = Record<string, ParamValue>;
 export type FlowKind =
   | 'customer-spend' | 'compute-rent' | 'chip-purchase' | 'memory-purchase' | 'foundry' | 'lithography'
   | 'buildings-capex' | 'equity' | 'loan-draw' | 'interest' | 'principal' | 'guarantee-payment' | 'operating-cost'
+  | 'gpu-sale' // a buyer pays a distressed owner for used GPUs (the GPUs change hands)
   | 'core-business-cash'; // a hyperscaler's non-AI operating cash flow (net of non-AI capex), from the rest of the economy
 
 /** Money moving between two entities in one quarter. */
@@ -98,7 +99,7 @@ export interface NvidiaQuarter {
 export interface EngineEvent {
   quarter: QuarterKey;
   entityId: string;
-  kind: 'default' | 'minsky-change' | 'supply-bound' | 'contract-missed' | 'equity-raise' | 'loan-draw';
+  kind: 'default' | 'minsky-change' | 'supply-bound' | 'contract-missed' | 'equity-raise' | 'loan-draw' | 'asset-sale';
   reason: string; // one plain-language line
 }
 

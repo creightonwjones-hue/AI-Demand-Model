@@ -22,6 +22,38 @@ export interface FinanceContext {
   creditSpread?: number;
   /** This quarter's risk-free rate (percent); prices emergency loans. */
   riskFree?: number;
+  /** This quarter's used-to-new GPU price ratio; prices distressed GPU sales. */
+  gpuResale?: number;
+}
+
+/** Book value of an owner's GPUs: each vintage's cost less straight-line depreciation over the accounting life. */
+export function chipBookValue(s: EngineState, id: string, p: EngineParams): number {
+  const life = param(p, 'gpuAccountingLifeQuarters');
+  return (s.ledger.sheets[id]?.chipVintages ?? []).reduce((t, v) => {
+    const age = s.q - s.grid.quarters.indexOf(v.quarter);
+    return t + v.costUsd * Math.max(0, Math.min(1, 1 - age / life));
+  }, 0);
+}
+
+/**
+ * A distressed owner sells enough GPUs, at `resale` × book value, to raise `needed` (or all it has). The buyer
+ * (private credit) pays cash and takes the same share of every vintage, so net financial assets are unchanged.
+ */
+export function sellGpus(s: EngineState, seller: string, needed: number, resale: number, p: EngineParams): { proceeds: number; flow: Flow } {
+  const quarter = s.grid.quarters[s.q];
+  const worth = Math.max(0, resale) * chipBookValue(s, seller, p);
+  const share = worth > 0 ? Math.min(1, needed / worth) : 0;
+  const proceeds = share * worth;
+  const flow: Flow = { quarter, from: EMERGENCY_LENDER, to: seller, amountUsd: proceeds, kind: 'gpu-sale', label: 'Buys used GPUs' };
+  if (proceeds <= 0) return { proceeds: 0, flow };
+  post(s.ledger, flow);
+  const from = s.ledger.sheets[seller], to = s.ledger.sheets[EMERGENCY_LENDER];
+  for (const v of from.chipVintages) {
+    to.chipVintages.push({ quarter: v.quarter, units: v.units * share, costUsd: v.costUsd * share });
+    v.units *= 1 - share; v.costUsd *= 1 - share;
+  }
+  from.chipVintages = from.chipVintages.filter(v => v.costUsd > 0);
+  return { proceeds, flow };
 }
 
 const NEVER_DEFAULT = new Set(['aggregate', 'lender', 'government']);
@@ -120,9 +152,20 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
   for (const x of due) if (x.flow.kind !== 'loan-draw' && x.flow.amountUsd > 0) totalDue[x.payer] = (totalDue[x.payer] ?? 0) + x.flow.amountUsd;
   for (const [payerId, amount] of Object.entries(totalDue)) {
     if (s.defaulted[payerId] || !canDefault(payerId)) continue;
-    const short = amount - l.sheets[payerId].cash;
+    let short = amount - l.sheets[payerId].cash;
     if (short <= 0) continue;
-    if (creditOpen) {
+    // Games mode: the firm's chosen way to cover a shortfall (players/debt-clouds.ts); absent = the phase 2 rule.
+    const action = s.plan.shortfall[payerId];
+    if (action === 'sell-gpus') {
+      const sale = sellGpus(s, payerId, short, ctx.gpuResale ?? 0, p);
+      if (sale.proceeds > 0) {
+        record(sale.flow);
+        events.push({ quarter, entityId: payerId, kind: 'asset-sale', reason: `Sold GPUs for ${fmt(sale.proceeds)} to meet payments due` });
+      }
+      short -= sale.proceeds;
+      if (short <= 1) continue;
+    }
+    if (creditOpen && action !== 'default' && action !== 'sell-gpus') {
       const f: Flow = { quarter, from: EMERGENCY_LENDER, to: payerId, amountUsd: short, kind: 'loan-draw', label: 'Borrows' };
       drawLoan(l, f, { id: `rescue:${payerId}:${quarter}`, ratePerQuarter: emergencyRate, maturity: s.grid.quarters[s.grid.quarters.length - 1], recourse: 'recourse' });
       record(f);
@@ -154,6 +197,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     const ocf = a.revenue + a.core - opex - a.purchased;
     const netIncome = ocf - a.interest - depreciation;
     sheet.retainedEarnings += netIncome;
+    s.memory[`ocf:${id}`] = ocf; // read by players next quarter
     sheet.equityRaised += a.equity;
     const o = owed[id] ?? { interest: 0, principal: 0 };
     const minsky: Minsky = ocf >= o.interest + o.principal ? 'hedge' : ocf >= o.interest ? 'speculative' : 'ponzi';

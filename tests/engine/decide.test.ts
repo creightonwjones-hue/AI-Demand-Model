@@ -54,7 +54,7 @@ describe('players see no future path', () => {
 });
 
 describe('decision records', () => {
-  const rec = makeRecord({ quarter: '2027Q1', playerId: 'x', game: 'payoff-table', question: 'How much?', lambda: 5,
+  const rec = makeRecord({ quarter: '2027Q1', playerId: 'x', game: 'payoff-table', question: 'How much?', lambda: 2,
     options: [{ label: 'A', utility: 1, parts: { profit: 1 } }, { label: 'B', utility: 2, parts: { profit: 2 } }],
     reason: o => `Chose ${o.label}` });
   it('sets probabilities that sum to one and picks the most likely option', () => {

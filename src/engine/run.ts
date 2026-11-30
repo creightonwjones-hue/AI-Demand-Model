@@ -123,7 +123,8 @@ export function runOnePath(input: EngineInput): RunResult {
     const clouds = stepClouds(s, demand, conditions, params);
     const chips = stepChips(s, clouds, conditions, params);
     const fin = stepFinance(s, [...demand.flows, ...clouds.flows, ...chips.flows], params,
-      { newLoans: clouds.newLoans, creditSpread: conditions.creditSpread.values[i], riskFree: conditions.riskFree.values[i] });
+      { newLoans: clouds.newLoans, creditSpread: conditions.creditSpread.values[i], riskFree: conditions.riskFree.values[i],
+        gpuResale: conditions.gpuResale.values[i] });
 
     for (const id of ids) entities[id].push(fin.entityQuarters[id] ?? emptyEntityQuarter(q));
     const netIncome = fin.entityQuarters[NVIDIA]?.netIncome ?? 0;

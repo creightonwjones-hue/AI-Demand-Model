@@ -1,15 +1,17 @@
 // Quantal choice (McKelvey & Palfrey 1995): better options are chosen more often, not always. Utilities are scaled by
-// their largest magnitude so one lambda works across games measured in dollars or in index points.
+// the spread between the best and worst finite option, so one lambda works across games measured in dollars or in index
+// points, and adding the same amount to every option (a reference point, a fixed cost) never changes the choice.
 
-/** Choice probabilities: softmax of lambda × u / max|u|. Non-finite utilities lose to every finite one; all equal or all
- *  non-finite → uniform. Always finite and summing to one. */
+/** Choice probabilities: softmax of lambda × u / (max u − min u). Non-finite utilities lose to every finite one; all
+ *  equal or all non-finite → uniform. Always finite and summing to one. */
 export function quantal(utilities: number[], lambda: number): number[] {
   const n = utilities.length;
   if (n === 0) return [];
   const uniform = () => utilities.map(() => 1 / n);
   const finite = utilities.map(u => Number.isFinite(u));
   if (!finite.some(Boolean)) return uniform();
-  const scale = Math.max(...utilities.filter((_, i) => finite[i]).map(Math.abs)) || 1;
+  const fin = utilities.filter((_, i) => finite[i]);
+  const scale = Math.max(...fin) - Math.min(...fin) || 1;
   const z = utilities.map((u, i) => (finite[i] ? (lambda * u) / scale : -Infinity));
   const top = Math.max(...z);
   if (!Number.isFinite(top)) return uniform();

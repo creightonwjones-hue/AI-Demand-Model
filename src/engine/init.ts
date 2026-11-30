@@ -60,6 +60,8 @@ export interface Plan {
   equityRaised: Record<string, number>;
   nvidia: { priceIndex: number; allocation: Record<string, number>; guarantees: Record<string, 'honour' | 'contest'>; investments: { customer: string; usd: number }[] };
   supplierCapacityAdds: Record<string, number>;
+  /** New credit a debt-funded cloud can raise this quarter (financial accelerator); absent = phase 2 multiple of rent. */
+  creditCapacity: Record<string, number>;
   exportRegime: number;
   newDeals: DealView[];
 }
@@ -67,7 +69,7 @@ export interface Plan {
 export const initialPlan = (): Plan => ({
   capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, commitment: {}, equityRaised: {},
   nvidia: { priceIndex: 1, allocation: {}, guarantees: {}, investments: [] },
-  supplierCapacityAdds: {}, exportRegime: NaN, newDeals: [],
+  supplierCapacityAdds: {}, creditCapacity: {}, exportRegime: NaN, newDeals: [],
 });
 
 export interface EngineState {
@@ -291,7 +293,8 @@ const FCF_QUARTERS = 4;
 /**
  * Players' reference figures from facts known at asOf for quarters up to `last` (memory keys, phase 4):
  * `levtarget:<id>` average debt / yearly operating cash flow over the last 8 reported quarters; `q:<id>` latest public
- * float / book equity; `fcfm:<id>` (operating cash flow − capex) / revenue over the last 4 reported quarters.
+ * float / book equity; `fcfm:<id>` (operating cash flow − capex) / revenue over the last 4 reported quarters; `ocf:<id>` the last quarter's
+ * operating cash flow; `float:<id>` the latest public float (market value of non-affiliate shares); `revyoy:<id>` revenue growth over the last 4 quarters.
  * A key is left out when its facts are missing.
  */
 export function financialProfile(data: AsOfData, id: string, last: QuarterKey): Record<string, number> {
@@ -308,6 +311,10 @@ export function financialProfile(data: AsOfData, id: string, last: QuarterKey): 
       if (r !== undefined && ocf !== undefined && cx !== undefined && r > 0) { fcf += ocf - cx; rev += r; n++; }
     }
   }
+  const ocf0 = v('operatingCashFlow', last);
+  if (ocf0 !== undefined) out[`ocf:${id}`] = ocf0;
+  const rev0 = v('revenue', last), rev4 = v('revenue', addQuarters(last, -4));
+  if (rev0 !== undefined && rev4 !== undefined && rev4 > 0) out[`revyoy:${id}`] = rev0 / rev4 - 1;
   if (lev.length) out[`levtarget:${id}`] = lev.reduce((a, b) => a + b, 0) / lev.length;
   if (n > 0) out[`fcfm:${id}`] = fcf / rev;
   for (let k = 0; k < LEVERAGE_QUARTERS; k++) {
@@ -317,6 +324,7 @@ export function financialProfile(data: AsOfData, id: string, last: QuarterKey): 
       const be = v('bookEquity', addQuarters(last, -j));
       if (be !== undefined && be > 0) { out[`q:${id}`] = pf / be; break; }
     }
+    out[`float:${id}`] = pf;
     break;
   }
   return out;
