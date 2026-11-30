@@ -8,9 +8,9 @@ import { RULES_MODE } from './decisions';
 import { rescheduleCommitment, scheduleObligations } from './contracts';
 import { param } from './params';
 import { makeGrid } from './grid';
-import { activateDealParties, initState, type EngineState } from './init';
+import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
 import { stepChips } from './layers/chips';
-import { stepClouds } from './layers/clouds';
+import { CLOUDS, stepClouds } from './layers/clouds';
 import { stepDemand } from './layers/demand';
 import { applyCommitments, stepFinance } from './layers/finance';
 import type { Conditions, DecisionRecord, EngineEvent, EngineParams, EntityQuarter, Flow, NvidiaQuarter, RunResult, Theories } from './types';
@@ -71,7 +71,7 @@ function latestShares(data: AsOfData, grid: { quarters: QuarterKey[] }, before: 
  * already in the past is left out entirely (its debt, if any, is in reported balances), so repayments never target a
  * loan the ledger does not hold.
  */
-function refreshObligations(s: EngineState, build: BuildData, params: EngineParams, knownDate: string, qi: number): void {
+export function refreshObligations(s: EngineState, build: BuildData, params: EngineParams, knownDate: string, qi: number): void {
   const now = s.grid.quarters[qi];
   const deals = asOfView(build, knownDate).deals;
   let all = scheduleObligations(deals, s.grid, params);
@@ -104,6 +104,7 @@ export function runOnePath(input: EngineInput): RunResult {
   const decisions: DecisionRecord[] = [];
   const theories = input.theories ?? RULES_MODE;
   const invariantErrors: string[] = [];
+  if (theories.decisionsMode === 'games') seedCloudVintages(s, CLOUDS);
 
   for (let i = 0; i < startIdx; i++) {
     const q = grid.quarters[i];

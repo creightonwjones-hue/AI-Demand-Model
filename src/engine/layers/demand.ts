@@ -90,13 +90,12 @@ export function stepDemand(s: EngineState, c: Conditions, p: EngineParams): Dema
 }
 
 const BUSINESS: readonly Segment[] = ['enterprise', 'sovereign', 'china'];
-const OPEN_PAYER = 'large-enterprises';
 
 /**
  * Games mode with lab competition (players/lab-competition.ts): labs without quality data keep their share of every
  * segment; the rest is split by the logit — over labs only for consumers, over labs plus open models for businesses.
  * A lab's compute need is its inference (consumer and business compute shares) plus the training it chose. Business
- * work on open models is self-hosted: large enterprises rent the compute it needs from the clouds.
+ * work on open models is self-hosted: the business segment's payer rents the compute from the clouds.
  */
 function competitionDemand(s: EngineState, c: Conditions, p: EngineParams, spendBySegment: Record<Segment, number>,
   ceilingBound: boolean, comp: NonNullable<EngineState['market']['competition']>): DemandOut {
@@ -122,10 +121,14 @@ function competitionDemand(s: EngineState, c: Conditions, p: EngineParams, spend
       ? consRev * param(p, 'labConsumerComputeShare') + bizRev * param(p, 'labEnterpriseComputeShare') + (comp.training[lab] ?? 0)
       : labRevenue[lab] * param(p, 'computeCostShare');
   }
-  const openWork = BUSINESS.reduce((t, seg) => t + spendBySegment[seg], 0) * (1 - fixedMass) * biz.open;
+  // Business work moved to open models is self-hosted: each business segment's payer rents the compute itself, out of
+  // the budget it no longer pays the labs (so it never spends more than its segment's spend).
   const r = comp.openComputePerTask ?? param(p, 'openComputePerTask');
-  const selfHost = openWork * selfHostComputePerDollar(p, c.priceElasticity.values[s.q], r);
-  if (selfHost > 0) computeNeedUsd[OPEN_PAYER] = selfHost;
+  const perDollar = selfHostComputePerDollar(p, c.priceElasticity.values[s.q], r);
+  for (const seg of BUSINESS) {
+    const selfHost = spendBySegment[seg] * (1 - fixedMass) * biz.open * perDollar;
+    if (selfHost > 0) computeNeedUsd[SEGMENT_PAYER[seg]] = (computeNeedUsd[SEGMENT_PAYER[seg]] ?? 0) + selfHost;
+  }
   const physicalAiSpend = spendBySegment.physicalAi;
   if (physicalAiSpend > 0)
     flows.push({ quarter, from: SEGMENT_PAYER.physicalAi, to: PHYSICAL_AI_SELLER, amountUsd: physicalAiSpend, kind: 'customer-spend', label: PHYSICAL_LABEL });

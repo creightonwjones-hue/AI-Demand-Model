@@ -31,8 +31,15 @@ export function makeRecord(r: RecordInput): DecisionRecord {
   const options = r.options.map((o, i) => ({ label: o.label, utility: finite(o.utility),
     parts: Object.fromEntries(Object.entries(o.parts).map(([k, v]) => [k, finite(v)])), prob: probs[i] }));
   const chosen = argmaxIndex(probs);
+  // Degenerate choices say so (Review Focus 2): non-finite values, or every option worth the same.
+  const nonFinite = r.options.some(o => !Number.isFinite(o.utility));
+  const finiteU = r.options.filter(o => Number.isFinite(o.utility)).map(o => o.utility);
+  const tied = !nonFinite && finiteU.length > 1 && Math.max(...finiteU) === Math.min(...finiteU);
+  const note = nonFinite ? ' (some options had values that are not finite; they count as worst)'
+    : tied ? ' (options tied: chosen by option order)' : '';
   const rec: DecisionRecord = { quarter: r.quarter, playerId: r.playerId, game: r.game, question: r.question, options,
-    chosen, reason: r.reason(options[chosen], options) };
+    chosen, reason: r.reason(options[chosen], options) + note };
+  if (note) rec.degenerate = true;
   if (r.table) rec.table = r.table;
   if (r.tree) rec.tree = r.tree;
   if (r.theories) rec.theories = r.theories;

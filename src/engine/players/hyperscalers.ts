@@ -92,7 +92,9 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
   return CAPEX_OPTIONS.map(g => {
     const capex = ctx.lastCapex * (1 + g);
     // Capacity beyond the firm's own forecast of need earns nothing over the horizon.
-    const earned = rentPerCapex * Math.min(capex, ctx.need);
+    // Capacity up to need earns full rent; beyond it the same demand is spread over more capacity, so rent per unit
+    // falls (total rent need²/capex) — overbuilding costs depreciation and financing and lowers prices.
+    const earned = rentPerCapex * (capex <= ctx.need || capex <= 0 ? capex : (ctx.need * ctx.need) / capex);
     // Pecking order: cash first (no cost), then debt, then equity; switched off, every dollar costs the debt rate.
     const gap = Math.max(0, capex - funds);
     const debtRoom = Math.max(0, ctx.ebitda * param(p, 'maxDebtToEbitda') - ctx.debt);
@@ -115,7 +117,10 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
 export function customShareOptions(ctx: HyperscalerContext, p: EngineParams, th: Theories): Option[] {
   const tc = theoryOn(th, 'transactionCosts');
   return SHARE_STEPS.map(d => {
-    const costSaving = tc * (ctx.nvPriceIndex - param(p, 'customChipCostRatio')) * d;
+    // Own chips take the easiest workloads first, so their cost per unit of work rises with the share they carry:
+    // cost ratio × (1 + share). The saving vanishes at share = price index / cost ratio − 1 (an interior settling point).
+    const after = Math.min(1, Math.max(0, ctx.customShare + d));
+    const costSaving = tc * (ctx.nvPriceIndex - param(p, 'customChipCostRatio') * (1 + after)) * d;
     const supplyRisk = (1 - ctx.fill) * d;
     const switching = -param(p, 'switchingCost') * Math.abs(d);
     return { label: d === 0 ? 'Hold' : `${d > 0 ? '+' : '−'}2 points`, utility: costSaving + supplyRisk + switching, parts: { costSaving, supplyRisk, switching } };
@@ -151,7 +156,7 @@ export function decideHyperscalers(s: EngineState, c: Conditions, p: EngineParam
       question: 'How fast to grow AI capex this quarter?',
       reason: (o, all) => {
         const next = [...all].sort((a, b) => b.prob - a.prob)[1];
-        return `${o.label} AI capex (to ${fmtB(ctx[id].lastCapex * (1 + CAPEX_OPTIONS[all.indexOf(o)]))}): beats ${next?.label ?? 'the alternatives'} with rivals averaging ${growthLabel(Math.round(avg * 20) / 20)}${br.converged ? '' : ' (best responses did not settle)'}`;
+        return `${o.label} AI capex (aiming for ${fmtB(ctx[id].lastCapex * (1 + CAPEX_OPTIONS[all.indexOf(o)]))}; cash available can cap it): beats ${next?.label ?? 'the alternatives'} with rivals averaging ${growthLabel(Math.round(avg * 20) / 20)}${br.converged ? '' : ' (best responses did not settle)'}`;
       } });
     rec.table!.chosen = [rec.chosen, col];
     s.plan.capexGrowth[id] = CAPEX_OPTIONS[rec.chosen];

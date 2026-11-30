@@ -77,7 +77,8 @@ export function commitmentGame(x: CommitmentInput, p: EngineParams, _th: Theorie
       { id: 'walk-accept', label: 'Accept', payoffs: { [L]: -replace(0) - rep * T, [C]: relet } }, enforce('walk-enforce'), counter('walk-counter'),
     ] },
   ] };
-  const solved = solveTree(tree, param(p, 'lambdaLab'));
+  // Scaled by the contract's size, so the stakes of each move are judged against what is at stake.
+  const solved = solveTree(tree, param(p, 'lambdaLab'), Math.max(T, 1));
   return { tree: solved, outcome: outcomeOf(solved, E, T), ...(assumption ? { assumption } : {}) };
 }
 
@@ -122,9 +123,13 @@ export function decideLabs(s: EngineState, _c: Conditions, p: EngineParams, th: 
     const committed = commitments.reduce((t, o) => t + o.amountUsd, 0);
     const quarters = new Set(commitments.map(o => o.quarter)).size;
     const needCovered = committed > 0 ? Math.min(1, (revenue * param(p, 'computeCostShare') * quarters) / committed) : 1;
-    const shortShare = (dues - available) / dues;
-    for (const o of due) {
+    // One shared cash gap: commitments are played largest first, and once what has been delayed, cut or walked away
+    // from covers the gap, the rest are paid.
+    let gap = dues - available;
+    for (const o of [...due].sort((x, y) => y.amountUsd - x.amountUsd)) {
       const key = obligationKey(o);
+      if (gap <= 0) { s.plan.commitment[key] = 'pay'; continue; }
+      const shortShare = Math.min(1, gap / o.amountUsd);
       const remaining = s.obligations.filter(x => obligationKey(x) === key && x.quarter > quarter).reduce((t, x) => t + x.amountUsd, 0);
       const deal = s.deals[o.dealId];
       const tp = deal?.terms.takeOrPay, hh = deal?.terms.hellOrHighWater;
@@ -136,6 +141,8 @@ export function decideLabs(s: EngineState, _c: Conditions, p: EngineParams, th: 
         ...(deal?.values.hardMinimumUsd !== undefined ? { hardMinimumRemaining: o.amountUsd + remaining } : {}) }, p, th);
       s.plan.commitment[key] = g.outcome.action;
       s.plan.commitmentShare[key] = g.outcome.share;
+      // Cash this outcome frees this quarter: all of the payment for a delay or walk, the cut part for a renegotiation.
+      gap -= g.outcome.action === 'pay' ? 0 : o.amountUsd * (g.outcome.action === 'renegotiate' ? 1 - g.outcome.share : 1);
       const kids = g.tree.children!;
       const chosenKid = kids.findIndex(k => k.chosen);
       const rec = makeRecord({ quarter, playerId: lab, game: 'game-tree', lambda: param(p, 'lambdaLab'), tree: g.tree,

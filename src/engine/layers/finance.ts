@@ -203,7 +203,9 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
       s.defaulted[payerId] = true;
       const o = owed[payerId] ?? { interest: 0, principal: 0 };
       events.push({ quarter, entityId: payerId, kind: 'default',
-        reason: `Cash ran out with ${fmt(o.interest + o.principal)} of debt service due; credit at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread was unavailable` });
+        reason: creditOpen
+          ? `Chose to default with ${fmt(o.interest + o.principal)} of debt service due rather than ${action === 'sell-gpus' ? 'sell more GPUs' : 'borrow'}; credit was open at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread`
+          : `Cash ran out with ${fmt(o.interest + o.principal)} of debt service due; credit at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread was unavailable` });
     }
   }
   for (const x of due) {

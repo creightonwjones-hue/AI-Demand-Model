@@ -136,6 +136,8 @@ export interface DecisionRecord {
   tree?: GameNode;
   /** Share of the decision each theory term carried. */
   theories?: Record<string, number>;
+  /** The options were tied or some had no finite value; the reason says which. */
+  degenerate?: true;
 }
 
 /** config/theories.json: whether players decide by games or by the phase 2 rules, and each theory's switch. */

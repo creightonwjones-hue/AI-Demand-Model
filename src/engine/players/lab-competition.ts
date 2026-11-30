@@ -28,6 +28,8 @@ export interface Competition {
   openQuality: number;
   /** Quarterly rise of the best open-weight model's quality over the last year of data. */
   openQualityGrowth: number;
+  /** How far the best open model trailed the best frontier lab at asOf (ECI points); open quality never closes it. */
+  openLag?: number;
   openAsc: number;
   /** Open vs frontier price per token (latest public), the proxy for compute per task. */
   openComputePerTask?: number;
@@ -60,19 +62,24 @@ export function inferenceShare(p: EngineParams): number {
 
 /** Change in NVIDIA chip demand per dollar of business work moving from a lab's API to self-hosted open models. */
 export function openSubstitution(p: EngineParams, elasticity: number, computePerTask: number): { ratio: number; parts: Record<string, number> } {
+  const utilisation = param(p, 'labFleetUtilisation') / param(p, 'selfHostUtilisation');
+  const cost = computePerTask * utilisation; // effective cost per task of self-hosting vs the lab's price
+  const spend = cost ** (1 - elasticity);
   const parts = {
     computePerTask,
-    usageResponse: computePerTask ** -elasticity,
-    utilisation: param(p, 'labFleetUtilisation') / param(p, 'selfHostUtilisation'),
+    utilisation,
+    usageResponse: cost ** -elasticity,
+    budgetCap: spend > 1 ? 1 / spend : 1, // usage can grow only until the business's diverted budget is spent
     perDollarOfLabCompute: 1 / param(p, 'labEnterpriseComputeShare'),
     nvidiaShare: param(p, 'nvShareOpenInference') / param(p, 'nvidiaShareOfAccelerators'),
   };
   return { ratio: Object.values(parts).reduce((a, b) => a * b, 1), parts };
 }
 
-/** Compute a business buys to self-host $1 of work it used to buy from a lab (the flows' version of the ratio). */
+/** Compute a business buys to self-host $1 of work it used to buy from a lab: usage responds to the effective cost
+ *  per task (price ratio × utilisation penalty), and spending never exceeds the $1 it diverted. */
 export const selfHostComputePerDollar = (p: EngineParams, elasticity: number, computePerTask: number): number =>
-  computePerTask ** (1 - elasticity) * (param(p, 'labFleetUtilisation') / param(p, 'selfHostUtilisation'));
+  Math.min(1, (computePerTask * (param(p, 'labFleetUtilisation') / param(p, 'selfHostUtilisation'))) ** (1 - elasticity));
 
 const maxKnown = (data: AsOfData, id: string): number | undefined => {
   const v = data.series(id).map(x => x.value);
@@ -94,13 +101,19 @@ export function initCompetition(data: AsOfData, labShares: Record<string, number
   const openQualityGrowth = before.length ? (openQuality - Math.max(...before)) / QUARTERS_PER_YEAR : 0;
   const s0 = param(p, 'openShareStart');
   const train = Math.max(0, param(p, 'computeCostShare') - inferenceShare(p));
-  const training = Object.fromEntries(labs.map(l => [l, (revenue[l] ?? 0) * train]));
+  // Labs with no public revenue at asOf train like the average lab with revenue; with none at all, no competition
+  // model (the phase 2 drift rule stays).
+  const known = labs.filter(l => (revenue[l] ?? 0) > 0);
+  if (known.length === 0) return undefined;
+  const avg = known.reduce((t, l) => t + revenue[l], 0) / known.length;
+  const training = Object.fromEntries(labs.map(l => [l, ((revenue[l] ?? 0) > 0 ? revenue[l] : avg) * train]));
   const stock = Object.fromEntries(labs.map(l => [l, training[l] * param(p, 'trainingStockStartQuarters')]));
   // Latest quarter-end with both open and frontier prices.
   const open = data.series('compute-per-task-open'), frontier = data.series('compute-per-task-frontier');
   const pair = [...open].reverse().find(o => frontier.some(f => f.date === o.date));
   const fr = pair && frontier.find(f => f.date === pair.date);
   return { labs, quality, asc, training, stock, openQuality, openQualityGrowth,
+    openLag: Math.max(0, Math.max(...labs.map(l => quality[l])) - openQuality),
     openAsc: Math.log(s0 / (1 - s0)) - betaQ * openQuality,
     ...(pair && fr && fr.value > 0 ? { openComputePerTask: pair.value / fr.value } : {}) };
 }
@@ -136,7 +149,9 @@ export function decideLabCompetition(s: EngineState, c: Conditions, p: EnginePar
     comp.quality[lab] += qualityGain(C, comp.training[lab], b);
     comp.stock[lab] = C + comp.training[lab];
   }
-  comp.openQuality += comp.openQualityGrowth;
+  // Open models improve at their observed pace but stay at least their observed lag behind the best frontier lab.
+  const frontier = Math.max(...comp.labs.filter(l => l !== ENTRANT).map(l => comp.quality[l]));
+  comp.openQuality = Math.min(comp.openQuality + comp.openQualityGrowth, frontier - (comp.openLag ?? 0));
 
   // Expected entry: a new lab on open models with the weakest brand constant.
   if (!comp.labs.includes(ENTRANT) && s.market.labShares[ENTRANT] !== undefined) {

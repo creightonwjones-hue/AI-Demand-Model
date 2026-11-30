@@ -58,9 +58,13 @@ export function debtCloudContext(s: EngineState, c: Conditions, p: EngineParams,
     .reduce((t, d) => t + d.principal * (Number.isFinite(d.ratePerQuarter) ? d.ratePerQuarter! : loanRate), 0);
   return {
     id, expectedGrowth: s.expectations[id] ?? 0, reference, rent,
-    ocf: m[`ocf:${id}`] ?? rent * (1 - param(p, 'cloudOperatingCostRatio')),
+    // Whole-company cash flow: the reported opening figure carries the non-AI business, the modelled one the AI rent.
+    ocf: Math.max(m[`ocf0:${id}`] ?? -Infinity, m[`ocf:${id}`] ?? rent * (1 - param(p, 'cloudOperatingCostRatio'))),
     cash: Math.max(0, sheet?.cash ?? 0), debt, dues: scheduled + unscheduledInterest,
-    chipBook: chipBookValue(s, id, p), equityValue: m[`float:${id}`] ?? 0, gpuResale: c.gpuResale.values[s.q],
+    chipBook: chipBookValue(s, id, p), gpuResale: c.gpuResale.values[s.q],
+    // What owners lose in a default: market value where reported, else book equity, else contracted backlog after costs.
+    equityValue: m[`float:${id}`] ?? m[`equity:${id}`]
+      ?? s.obligations.filter(o => o.payee === id && o.quarter >= quarter).reduce((t, o) => t + o.amountUsd, 0) * (1 - param(p, 'cloudOperatingCostRatio')),
     creditOpen: spread <= param(p, 'maxLendingCreditSpread'), loanRatePerQuarter: loanRate,
   };
 }
@@ -121,7 +125,8 @@ export function shortfallGame(ctx: DebtCloudContext, short: number, p: EnginePar
       { id: 'default', label: 'Default', payoffs: { [ctx.id]: defaultPayoff, lender: -(ctx.debt * (1 - recovery)) } },
     ],
   };
-  const solved = solveTree(tree, param(p, 'lambdaDebtCloud'));
+  // Scaled by the shortfall itself, so a few million dollars between options stays a close call.
+  const solved = solveTree(tree, param(p, 'lambdaDebtCloud'), Math.max(short, 1));
   const i = argmaxIndex(solved.children!.map(k => k.prob ?? 0));
   return { tree: solved, choice: SHORTFALL[i] };
 }
@@ -144,11 +149,13 @@ export function decideDebtClouds(s: EngineState, c: Conditions, p: EngineParams,
     out.push(compactRecord(rec, false));
     if (theoryOn(th, 'financialAccelerator')) s.plan.creditCapacity[id] = creditCapacity(ctx, p, th);
 
-    // Plan for a shortfall in advance; recorded in full only when one is expected this quarter.
+    // Plan only for a shortfall the firm expects this quarter; an unexpected one follows the phase 2 rule (borrow while
+    // credit is open, else default).
     const expectedShort = ctx.dues - ctx.cash - Math.max(0, ctx.ocf);
-    const g = shortfallGame(ctx, expectedShort > 0 ? expectedShort : Math.max(ctx.dues, 1), p, th);
-    s.plan.shortfall[id] = g.choice;
+    delete s.plan.shortfall[id];
     if (expectedShort > 0) {
+      const g = shortfallGame(ctx, expectedShort, p, th);
+      s.plan.shortfall[id] = g.choice;
       out.push({ quarter, playerId: id, game: 'game-tree', question: 'How to cover a cash shortfall?',
         options: g.tree.children!.map(k => ({ label: k.label, utility: k.payoffs?.[id] ?? 0, parts: { lender: k.payoffs?.lender ?? 0 }, prob: k.prob ?? 0 })),
         chosen: SHORTFALL.indexOf(g.choice), tree: g.tree,

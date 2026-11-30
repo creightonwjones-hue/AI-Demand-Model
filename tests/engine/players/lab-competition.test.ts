@@ -84,6 +84,6 @@ describe('lab competition', () => {
     const r = runOnePath({ build, params, asOf, start: '2026Q3', conditions: cond, theories: games });
     expect(r.invariantErrors).toEqual([]);
     expect(r.entities.openai.every(e => Number.isFinite(e.revenue))).toBe(true);
-    expect(r.flows.some(f => f.from === 'large-enterprises' && f.kind === 'compute-rent')).toBe(true);
+    expect(r.flows.some(f => f.from === 'ai-customers-enterprise' && f.kind === 'compute-rent')).toBe(true); // self-hosted open models (review C2)
   });
 });

@@ -21,18 +21,20 @@ export interface GameNode {
 
 /** Returns a solved copy: expected payoffs propagate up, each child gets its choice probability, and the argmax path
  *  from the root is marked `chosen`. The input is not modified. */
-export function solveTree(root: GameNode, lambda: number): GameNode {
-  const solved = solve(root, lambda);
+export function solveTree(root: GameNode, lambda: number, scale?: number): GameNode {
+  const solved = solve(root, lambda, scale);
   markPath(solved);
   return solved;
 }
 
-function solve(node: GameNode, lambda: number): GameNode {
+/** `scale`: the game's natural unit (e.g. the shortfall or contract size), so a small difference in payoffs stays a
+ *  close call; without it each node scales by its options' spread. */
+function solve(node: GameNode, lambda: number, scale?: number): GameNode {
   if (!node.children?.length) return { ...node, payoffs: { ...(node.payoffs ?? {}) } };
-  const kids = node.children.map(c => solve(c, lambda));
+  const kids = node.children.map(c => solve(c, lambda, scale));
   const mover = node.mover ?? '';
   // Infeasible branches lose to every feasible one (quantal treats non-finite utilities that way).
-  const p = quantal(kids.map(k => (k.infeasible ? -Infinity : k.payoffs?.[mover] ?? 0)), lambda);
+  const p = quantal(kids.map(k => (k.infeasible ? -Infinity : k.payoffs?.[mover] ?? 0)), lambda, scale);
   const players = new Set(kids.flatMap(k => Object.keys(k.payoffs ?? {})));
   const payoffs: Record<string, number> = {};
   for (const pl of players) payoffs[pl] = kids.reduce((t, k, i) => t + p[i] * (k.payoffs?.[pl] ?? 0), 0);

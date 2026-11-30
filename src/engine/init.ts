@@ -328,7 +328,11 @@ export function financialProfile(data: AsOfData, id: string, last: QuarterKey): 
     }
   }
   const ocf0 = v('operatingCashFlow', last);
-  if (ocf0 !== undefined) out[`ocf:${id}`] = ocf0;
+  // Reported, whole-company operating cash flow (kept apart from the modelled, AI-only `ocf:<id>` the finance layer
+  // writes each quarter, so a cloud's non-AI business is not forgotten after the first quarter).
+  if (ocf0 !== undefined) out[`ocf0:${id}`] = ocf0;
+  const eq = v('bookEquity', last);
+  if (eq !== undefined && eq > 0) out[`equity:${id}`] = eq;
   const rev0 = v('revenue', last), rev4 = v('revenue', addQuarters(last, -4));
   if (rev0 !== undefined && rev4 !== undefined && rev4 > 0) out[`revyoy:${id}`] = rev0 / rev4 - 1;
   if (lev.length) out[`levtarget:${id}`] = lev.reduce((a, b) => a + b, 0) / lev.length;
@@ -344,4 +348,21 @@ export function financialProfile(data: AsOfData, id: string, last: QuarterKey): 
     break;
   }
   return out;
+}
+
+/**
+ * Games mode (review I4): each operating cloud opens with its share of the installed GPU fleet on its books, so lenders
+ * see collateral from the first quarter. The fleet is split in proportion to each cloud's opening AI capex. Not used in
+ * rules mode, whose phase 2 baseline depreciates only GPUs bought during the run.
+ */
+export function seedCloudVintages(s: EngineState, clouds: readonly string[]): void {
+  const weight = Object.fromEntries(clouds.filter(c => s.active[c] !== false && s.ledger.sheets[c])
+    .map(c => [c, Math.max(0, s.memory[`capex:${c}`] ?? 0)]));
+  const total = Object.values(weight).reduce((a, b) => a + b, 0);
+  if (total <= 0) return;
+  for (const [c, w] of Object.entries(weight)) {
+    if (w <= 0) continue;
+    for (const v of s.market.installedGpus)
+      s.ledger.sheets[c].chipVintages.push({ quarter: v.quarter, units: (v.units * w) / total, costUsd: (v.costUsd * w) / total, modelled: true });
+  }
 }
