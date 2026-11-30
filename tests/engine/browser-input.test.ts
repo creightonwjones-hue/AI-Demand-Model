@@ -6,7 +6,7 @@ import { latestBuildDate } from '../../src/engine/backtest'
 import { trimBuild } from '../../src/engine/browser-input'
 import { buildConditions } from '../../src/engine/conditions'
 import { makeGrid } from '../../src/engine/grid'
-import { loadBuild, loadConditionSpecs, loadParams } from '../../src/engine/node-io'
+import { loadBuild, loadConditionSpecs, loadParams, loadTheories } from '../../src/engine/node-io'
 import { runOnePath } from '../../src/engine/run'
 
 describe('browser engine input', () => {
@@ -33,7 +33,7 @@ describe('browser engine input', () => {
 describe('makeBundle', () => {
   it('carries asOf, the first simulated quarter and the comparisons', async () => {
     const { makeBundle } = await import('../../src/engine/browser-input')
-    const b = makeBundle(loadBuild(), loadParams(), loadConditionSpecs(), JSON.parse(readFileSync('data/build/engine-baseline.json', 'utf8')).comparisons)
+    const b = makeBundle(loadBuild(), loadParams(), loadConditionSpecs(), JSON.parse(readFileSync('data/build/engine-baseline.json', 'utf8')).comparisons, loadTheories())
     expect(b.asOf).toBe(latestBuildDate(loadBuild()))
     expect(b.start).toBe('2026Q3')
     expect(b.comparisons.nvidiaRevenueConsensus.length).toBeGreaterThan(0)

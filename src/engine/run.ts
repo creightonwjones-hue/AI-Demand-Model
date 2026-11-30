@@ -3,6 +3,8 @@
 import type { QuarterKey } from '../data/schema';
 import { asOfView, type AsOfData, type BuildData } from './asof';
 import { buildConditions } from './conditions';
+import { decide } from './decide';
+import { RULES_MODE } from './decisions';
 import { scheduleObligations } from './contracts';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, type EngineState } from './init';
@@ -10,7 +12,7 @@ import { stepChips } from './layers/chips';
 import { stepClouds } from './layers/clouds';
 import { stepDemand } from './layers/demand';
 import { stepFinance } from './layers/finance';
-import type { Conditions, EngineEvent, EngineParams, EntityQuarter, Flow, NvidiaQuarter, RunResult } from './types';
+import type { Conditions, DecisionRecord, EngineEvent, EngineParams, EntityQuarter, Flow, NvidiaQuarter, RunResult, Theories } from './types';
 
 export interface EngineInput {
   build: BuildData;
@@ -20,6 +22,7 @@ export interface EngineInput {
   start: QuarterKey;
   end?: QuarterKey;
   dealsKnownUntil?: string; // default asOf
+  theories?: Theories; // default rules mode (phase 2 behaviour)
 }
 
 const NVIDIA = 'nvidia';
@@ -92,6 +95,8 @@ export function runOnePath(input: EngineInput): RunResult {
   const nvidia: NvidiaQuarter[] = [];
   const flows: Flow[] = [];
   const events: EngineEvent[] = [];
+  const decisions: DecisionRecord[] = [];
+  const theories = input.theories ?? RULES_MODE;
   const invariantErrors: string[] = [];
 
   for (let i = 0; i < startIdx; i++) {
@@ -113,6 +118,7 @@ export function runOnePath(input: EngineInput): RunResult {
     const next = [quarterEnd(q), knownUntil].sort()[0];
     if (next > knownDate) { knownDate = next; refreshObligations(s, build, params, knownDate, i); }
 
+    for (const d of decide(s, conditions, params, theories)) decisions.push(d);
     const demand = stepDemand(s, conditions, params);
     const clouds = stepClouds(s, demand, conditions, params);
     const chips = stepChips(s, clouds, conditions, params);
@@ -128,5 +134,5 @@ export function runOnePath(input: EngineInput): RunResult {
     for (const e of fin.invariantErrors) invariantErrors.push(e);
   }
 
-  return { grid, flows, entities, nvidia, events, invariantErrors, asOf, start };
+  return { grid, flows, entities, nvidia, events, decisions, invariantErrors, asOf, start };
 }

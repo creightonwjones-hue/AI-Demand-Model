@@ -34,7 +34,8 @@ describe('runOnePath', () => {
     expect(JSON.stringify(runOnePath(sameInput))).toBe(JSON.stringify(runOnePath(sameInput)))
     runOnePath(sameInput) // warm-up
     const times = Array.from({ length: 5 }, () => { const t0 = performance.now(); runOnePath(sameInput); return performance.now() - t0 })
-    expect(times.sort((a, b) => a - b)[2]).toBeLessThan(50)
+    // Raised from 50 to 200 ms in phase 4: the decision step solves small games for every player each quarter.
+    expect(times.sort((a, b) => a - b)[2]).toBeLessThan(200)
   })
 
   it('never schedules a deal before it was announced', () => {

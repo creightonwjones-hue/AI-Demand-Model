@@ -1,5 +1,6 @@
 // Single source of truth for engine types (phases 2-7). All money is nominal USD per quarter unless a name says otherwise.
 import type { QuarterKey } from '../data/schema';
+import type { GameNode } from './games/tree';
 
 /** The quarterly time axis every path and result is indexed by. */
 export interface Grid {
@@ -114,12 +115,42 @@ export interface BaselineComparisons {
 /** data/build/engine-baseline.json */
 export type EngineBaseline = RunResult & { overfitWarning: boolean; comparisons: BaselineComparisons };
 
+/** Which mini game a decision was solved with (spec §8.4); sets how the decision view draws it. */
+export type GameKind = 'payoff-table' | 'game-tree' | 'bargaining' | 'repeated' | 'cutoff' | 'policy';
+
+/** One option a player weighed: its total utility, the parts that make it up, and its quantal probability. */
+export interface DecisionOption { label: string; utility: number; parts: Record<string, number>; prob: number }
+
+/** One decision a player took in one quarter, with everything the decision view needs (spec §8.4 decision view). */
+export interface DecisionRecord {
+  quarter: QuarterKey;
+  playerId: string;
+  game: GameKind;
+  question: string;
+  options: DecisionOption[];
+  /** Index into options of the most likely choice (the one One path takes). */
+  chosen: number;
+  reason: string;
+  table?: { rowLabel: string; colLabels: string[]; rows: { label: string; cells: number[] }[]; chosen: [number, number] };
+  tree?: GameNode;
+  /** Share of the decision each theory term carried. */
+  theories?: Record<string, number>;
+}
+
+/** config/theories.json: whether players decide by games or by the phase 2 rules, and each theory's switch. */
+export interface Theories {
+  decisionsMode: 'games' | 'rules';
+  theories: Record<string, { enabled: boolean; where: string; note: string }>;
+}
+
 export interface RunResult {
   grid: Grid;
   flows: Flow[];
   entities: Record<string, EntityQuarter[]>;
   nvidia: NvidiaQuarter[];
   events: EngineEvent[];
+  /** Every strategic decision (empty in rules mode). */
+  decisions: DecisionRecord[];
   invariantErrors: string[];
   asOf: string;
   start: QuarterKey;

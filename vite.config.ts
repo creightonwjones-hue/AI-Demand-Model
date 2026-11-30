@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { prepare } from './src/explorer/prepare';
 import { makeBundle, metaOf } from './src/engine/browser-input';
-import { loadBuild, loadConditionSpecs, loadParams } from './src/engine/node-io';
+import { loadBuild, loadConditionSpecs, loadParams, loadTheories } from './src/engine/node-io';
 
 const VIRTUAL_ID = 'virtual:explorer-data';
 const RESOLVED_ID = '\0' + VIRTUAL_ID;
@@ -46,7 +46,7 @@ const META_ID = 'virtual:engine-meta';
  */
 function engineInput(): Plugin {
   const bundle = () => makeBundle(loadBuild(), loadParams(), loadConditionSpecs(),
-    JSON.parse(readFileSync('data/build/engine-baseline.json', 'utf8')).comparisons);
+    JSON.parse(readFileSync('data/build/engine-baseline.json', 'utf8')).comparisons, loadTheories());
   return {
     name: 'engine-input',
     resolveId: id => (id === ENGINE_ID || id === META_ID ? '\0' + id : undefined),

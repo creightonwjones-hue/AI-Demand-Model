@@ -6,7 +6,7 @@ import { asOfView } from './asof';
 import { latestBuildDate } from './backtest';
 import type { ConditionSpecs } from './conditions';
 import { makeGrid } from './grid';
-import type { BaselineComparisons, EngineParams } from './types';
+import type { BaselineComparisons, EngineParams, Theories } from './types';
 
 export function trimBuild(b: BuildData, from = '2021-01-01'): BuildData {
   return { ...b, series: b.series.map(s => ({ ...s, points: s.points.filter(p => p.date >= from) })) };
@@ -23,14 +23,15 @@ export interface EngineInputBundle {
   /** First quarter without reported NVIDIA revenue (the first simulated quarter). */
   start: QuarterKey;
   comparisons: BaselineComparisons;
+  theories: Theories;
 }
 
-export function makeBundle(full: BuildData, params: EngineParams, specs: ConditionSpecs, comparisons: BaselineComparisons): EngineInputBundle {
+export function makeBundle(full: BuildData, params: EngineParams, specs: ConditionSpecs, comparisons: BaselineComparisons, theories: Theories): EngineInputBundle {
   const asOf = latestBuildDate(full);
   const view = asOfView(full, asOf);
   const grid = makeGrid();
   const start = grid.quarters.find((q, i) => !view.fact('nvidia', 'revenue', q) && grid.quarters.slice(0, i).some(p => view.fact('nvidia', 'revenue', p)))!;
-  return { build: trimBuild(full), params, specs, asOf, start, comparisons };
+  return { build: trimBuild(full), params, specs, asOf, start, comparisons, theories };
 }
 
 /** The small part of the bundle the page itself needs (the worker gets the rest): served by `virtual:engine-meta`. */

@@ -1,0 +1,18 @@
+// The decision step (spec §8.4): each quarter, before the layers run, every strategic player chooses from its menu by
+// a small solved game and writes its choice into EngineState.plan. Players see conditions only up to the current
+// quarter (conditionsAt). Order is fixed: government, suppliers, NVIDIA pricing/allocation, hyperscalers, debt-funded
+// clouds, labs & VCs, deals.
+import { conditionsAt } from './decisions';
+import type { EngineState } from './init';
+import type { Conditions, DecisionRecord, EngineParams, Theories } from './types';
+
+export type Player = (s: EngineState, c: Conditions, p: EngineParams, th: Theories) => DecisionRecord[];
+
+/** Player modules in decision order (filled in as each player type is built). */
+export const PLAYERS: Player[] = [];
+
+export function decide(s: EngineState, c: Conditions, p: EngineParams, th: Theories): DecisionRecord[] {
+  if (th.decisionsMode !== 'games') return [];
+  const seen = conditionsAt(c, s.q);
+  return PLAYERS.flatMap(player => player(s, seen, p, th));
+}

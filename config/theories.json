@@ -1,0 +1,26 @@
+{
+  "decisionsMode": "rules",
+  "theories": {
+    "peckingOrder": { "enabled": true, "where": "hyperscalers, debt-funded clouds", "note": "Firms fund with cash first, then debt, then equity, each step dearer (Myers & Majluf 1984)." },
+    "tradeOff": { "enabled": true, "where": "hyperscalers", "note": "Debt above a firm's usual leverage carries a rising cost (trade-off theory of capital structure)." },
+    "financialAccelerator": { "enabled": true, "where": "debt-funded clouds", "note": "How much a firm can borrow depends on its collateral and cash flow, so falling GPU values cut credit (Bernanke, Gertler & Gilchrist 1999)." },
+    "tobinsQ": { "enabled": true, "where": "hyperscalers", "note": "Firms whose market value exceeds book value invest more (Tobin 1969)." },
+    "empireBuilding": { "enabled": true, "where": "hyperscalers", "note": "Managers with free cash flow overinvest (Jensen 1986)." },
+    "extrapolativeExpectations": { "enabled": true, "where": "clouds, suppliers", "note": "Firms extend recent growth too far (Greenwood & Shleifer 2014)." },
+    "kalmanLearning": { "enabled": true, "where": "clouds, suppliers", "note": "Firms learn about demand growth gradually with a learning filter." },
+    "transactionCosts": { "enabled": true, "where": "hyperscalers (in-house chips)", "note": "Making your own chips pays when volume is large enough to cover the fixed cost (Williamson 1985)." },
+    "cournotPricing": { "enabled": true, "where": "NVIDIA", "note": "Margin = market share / demand elasticity (Cournot competition, Lerner index)." },
+    "referenceClass": { "enabled": true, "where": "deals", "note": "Announced deals are discounted by how much of similar announcements was realised (Kahneman & Lovallo 1993)." },
+    "signalling": { "enabled": true, "where": "deals", "note": "Announcements made just before raising capital are discounted further (Spence 1973)." },
+    "herding": { "enabled": true, "where": "venture capital", "note": "Investors follow recent rounds (information cascades, Bikhchandani, Hirshleifer & Welch 1992)." },
+    "timeToBuild": { "enabled": true, "where": "suppliers, clouds", "note": "Capacity arrives after a lead time, so firms decide on forecasts (Kydland & Prescott 1982)." },
+    "prospectTheory": { "enabled": true, "where": "debt-funded clouds, labs", "note": "Firms below their reference point take more risk (Kahneman & Tversky 1979)." },
+    "labCompetition": { "enabled": true, "where": "labs", "note": "Lab quality from training compute and share from quality and price (logit demand), with leapfrogging and entry." },
+    "openSubstitution": { "enabled": true, "where": "labs, NVIDIA demand", "note": "Work moving to open models changes chip demand effect by effect, not one for one." },
+    "publicInterest": { "enabled": true, "where": "US government", "note": "Export rules weigh national security against lost US chip revenue." },
+    "regulatoryCapture": { "enabled": true, "where": "US government", "note": "Industry lobbying moves rules toward the industry (Stigler 1971)." },
+    "publicChoice": { "enabled": true, "where": "US government", "note": "Rule changes follow the election calendar (Buchanan & Tullock 1962)." },
+    "baptistsBootleggers": { "enabled": true, "where": "US government", "note": "Rules tighten when security hawks and protected beneficiaries push together (Yandle 1983)." },
+    "pathDependence": { "enabled": true, "where": "US government", "note": "Rules favour the status quo and change only after a process lag." }
+  }
+}

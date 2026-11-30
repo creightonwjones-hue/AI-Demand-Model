@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseBuild, type BuildData } from './asof';
 import { parseConditionSpecs, registerConditionDefaults, type ConditionSpecs } from './conditions';
+import { parseTheories } from './decisions';
 import { parseParams } from './params';
-import type { EngineParams } from './types';
+import type { EngineParams, Theories } from './types';
 
 function readJson(path: string, label = path.split('/').pop()!): unknown {
   try { return JSON.parse(readFileSync(path, 'utf8')); }
@@ -21,6 +22,10 @@ export function loadParams(path = 'config/engine-params.json'): EngineParams {
 
 export function loadConditionSpecs(path = 'config/conditions.json'): ConditionSpecs {
   return parseConditionSpecs(readJson(path), path);
+}
+
+export function loadTheories(path = 'config/theories.json'): Theories {
+  return parseTheories(readJson(path), path);
 }
 
 let specs: ConditionSpecs | undefined;

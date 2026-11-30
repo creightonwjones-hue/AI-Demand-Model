@@ -24,7 +24,7 @@
 import { aspAt } from './supply-path';
 import { addQuarters } from '../data/quarters';
 import type { Metric, QuarterKey } from '../data/schema';
-import type { AsOfData } from './asof';
+import type { AsOfData, DealView } from './asof';
 import { loanPositions, scheduleObligations, type Obligation } from './contracts';
 import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './ledger';
 import { param } from './params';
@@ -46,6 +46,30 @@ export interface MarketState {
   gpuResale: number;
 }
 
+/**
+ * What the players decided this quarter (spec §8.4), read by the layers in games mode. initialPlan() is empty, which the
+ * layers read as "use the phase 2 rule".
+ */
+export interface Plan {
+  capexGrowth: Record<string, number>;
+  customShare: Record<string, number>;
+  cloudAction: Record<string, 'expand' | 'hold' | 'shrink'>;
+  shortfall: Record<string, 'refinance' | 'sell-gpus' | 'default'>;
+  /** Keyed by obligationKey (contracts.ts). */
+  commitment: Record<string, 'pay' | 'delay' | 'renegotiate' | 'walk'>;
+  equityRaised: Record<string, number>;
+  nvidia: { priceIndex: number; allocation: Record<string, number>; guarantees: Record<string, 'honour' | 'contest'>; investments: { customer: string; usd: number }[] };
+  supplierCapacityAdds: Record<string, number>;
+  exportRegime: number;
+  newDeals: DealView[];
+}
+
+export const initialPlan = (): Plan => ({
+  capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, commitment: {}, equityRaised: {},
+  nvidia: { priceIndex: 1, allocation: {}, guarantees: {}, investments: [] },
+  supplierCapacityAdds: {}, exportRegime: NaN, newDeals: [],
+});
+
 export interface EngineState {
   grid: Grid;
   q: number; // current grid index
@@ -66,6 +90,8 @@ export interface EngineState {
   kinds: Record<string, string>;
   /** Extension: values carried between quarters by the layers (e.g. last rent per cloud, expected shipments). */
   memory: Record<string, number>;
+  /** This quarter's decisions (games mode); empty plan = phase 2 rules. */
+  plan: Plan;
 }
 
 /** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
@@ -242,6 +268,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     nvidiaLinked: nvidiaLinkedEntities(data),
     kinds: Object.fromEntries(data.entities.map(e => [e.id, e.kind])),
     memory,
+    plan: initialPlan(),
   };
 }
 
