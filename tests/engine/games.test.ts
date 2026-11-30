@@ -35,6 +35,15 @@ describe('game tree', () => {
     expect(t.payoffs!.debtor).toBeCloseTo(-6, 3);
     expect(t.children!.reduce((a, c) => a + c.prob!, 0)).toBeCloseTo(1, 12);
   });
+  it('gives an infeasible branch zero probability', () => {
+    const t = solveTree({ id: 'r', mover: 'a', label: 'A', children: [
+      { id: 'x', label: 'Impossible', payoffs: { a: 100 }, infeasible: true },
+      { id: 'y', label: 'Possible', payoffs: { a: -5 } },
+    ] }, 5);
+    expect(t.children![0].prob).toBe(0);
+    expect(t.children![1].chosen).toBe(true);
+    expect(t.payoffs!.a).toBe(-5);
+  });
   it('does not mutate the input tree', () => {
     solveTree(tree, 50);
     expect(tree.children![0].prob).toBeUndefined();

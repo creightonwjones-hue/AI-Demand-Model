@@ -104,7 +104,7 @@ export function shortfallGame(ctx: DebtCloudContext, short: number, p: EnginePar
   const collateral = param(p, 'collateralHaircut') * Math.max(0, ctx.gpuResale) * ctx.chipBook;
   const recovery = Math.min(1, collateral / Math.max(1, ctx.debt + short));
   const pd = capacity > 0 ? Math.min(1, short / capacity) : 1;
-  const lenderRoll = ctx.creditOpen ? short * (ctx.loanRatePerQuarter * H - pd * (1 - recovery)) : -short;
+  const lenderRoll = short * (ctx.loanRatePerQuarter * H - pd * (1 - recovery));
   const worth = Math.max(0, ctx.gpuResale) * ctx.chipBook;
   const canSell = worth >= short && worth > 0;
   const soldShare = canSell ? short / worth : 1;
@@ -113,7 +113,8 @@ export function shortfallGame(ctx: DebtCloudContext, short: number, p: EnginePar
   const tree: GameNode = {
     id: 'firm', mover: ctx.id, label: 'Cash short', children: [
       { id: 'refinance', mover: 'lender', label: 'Refinance', children: [
-        { id: 'roll', label: 'Roll over', payoffs: { [ctx.id]: -short * ctx.loanRatePerQuarter * H, lender: lenderRoll } },
+        { id: 'roll', label: 'Roll over', payoffs: { [ctx.id]: -short * ctx.loanRatePerQuarter * H, lender: lenderRoll },
+          ...(ctx.creditOpen ? {} : { infeasible: true as const, note: 'Lenders are not lending at this credit spread' }) },
         { id: 'refuse', label: 'Refuse', payoffs: { [ctx.id]: failed, lender: 0 } },
       ] },
       { id: 'sell', label: 'Sell GPUs', payoffs: { [ctx.id]: sellPayoff, lender: 0 }, ...(note ? { note } : {}) },

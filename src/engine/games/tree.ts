@@ -15,6 +15,8 @@ export interface GameNode {
   chosen?: boolean;
   /** Plain-language assumption behind this node's payoffs (e.g. hidden contract terms). */
   note?: string;
+  /** The mover cannot take this branch (e.g. lenders are not lending); it gets probability 0. */
+  infeasible?: true;
 }
 
 /** Returns a solved copy: expected payoffs propagate up, each child gets its choice probability, and the argmax path
@@ -29,7 +31,8 @@ function solve(node: GameNode, lambda: number): GameNode {
   if (!node.children?.length) return { ...node, payoffs: { ...(node.payoffs ?? {}) } };
   const kids = node.children.map(c => solve(c, lambda));
   const mover = node.mover ?? '';
-  const p = quantal(kids.map(k => k.payoffs?.[mover] ?? 0), lambda);
+  // Infeasible branches lose to every feasible one (quantal treats non-finite utilities that way).
+  const p = quantal(kids.map(k => (k.infeasible ? -Infinity : k.payoffs?.[mover] ?? 0)), lambda);
   const players = new Set(kids.flatMap(k => Object.keys(k.payoffs ?? {})));
   const payoffs: Record<string, number> = {};
   for (const pl of players) payoffs[pl] = kids.reduce((t, k, i) => t + p[i] * (k.payoffs?.[pl] ?? 0), 0);
