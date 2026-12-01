@@ -52,6 +52,25 @@ function fundRounds(s: EngineState, quarter: string): Flow[] {
   return out;
 }
 
+/** NVIDIA's honoured guarantee calls and customer investments this quarter (plan.nvidia), consumed when paid. */
+function nvidiaPayments(s: EngineState, quarter: string): Flow[] {
+  const out: Flow[] = [];
+  const nv = s.plan.nvidia;
+  if (s.defaulted[NVIDIA_ID] || !s.ledger.sheets[NVIDIA_ID]) { nv.guaranteePayments = []; nv.investments = []; return out; }
+  for (const g of nv.guaranteePayments) {
+    if (nv.guarantees[g.dealId] !== 'honour' || g.usd <= 0 || !s.ledger.sheets[g.payee]) continue;
+    const f: Flow = { quarter, from: NVIDIA_ID, to: g.payee, amountUsd: g.usd, kind: 'guarantee-payment', dealId: g.dealId, label: 'Honours guarantee' };
+    post(s.ledger, f); out.push(f);
+  }
+  for (const inv of nv.investments) {
+    if (inv.usd <= 0 || s.defaulted[inv.customer] || !s.ledger.sheets[inv.customer]) continue;
+    const f: Flow = { quarter, from: NVIDIA_ID, to: inv.customer, amountUsd: inv.usd, kind: 'equity', label: 'NVIDIA invests' };
+    post(s.ledger, f); out.push(f);
+  }
+  nv.guaranteePayments = []; nv.investments = [];
+  return out;
+}
+
 /** Book value of an owner's GPUs: each vintage's cost less straight-line depreciation over the accounting life. */
 export function chipBookValue(s: EngineState, id: string, p: EngineParams): number {
   const life = param(p, 'gpuAccountingLifeQuarters');
@@ -92,6 +111,7 @@ const LABS = new Set(['openai', 'anthropic', 'spacex', 'ai-startups', 'cerebras'
 const COST_SINK = 'rest-of-economy';
 const EMERGENCY_LENDER = 'private-credit-other';
 const VC = 'venture-capital';
+const NVIDIA_ID = 'nvidia';
 const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
 const fmt = (usd: number) => `$${(usd / 1e9).toFixed(1)}B`;
@@ -122,6 +142,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
 
   // 1. The layers' flows (already funded by their rules), VC rounds and new loans.
   for (const f of fundRounds(s, quarter)) record(f);
+  for (const f of nvidiaPayments(s, quarter)) record(f);
   for (const f of flows) { if (!s.defaulted[f.from]) { post(l, f); record(f); } }
   for (const nl of ctx.newLoans ?? []) {
     if (s.defaulted[nl.borrower]) continue;
@@ -134,7 +155,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
   for (const [id, a] of Object.entries(per)) {
     if (a.revenue <= 0 || s.defaulted[id]) continue;
     let cost = 0;
-    if (CHIP_MAKERS.has(id)) cost = Math.max(0, a.revenue * (1 - param(p, 'nvidiaGrossMargin')) - a.purchased);
+    if (CHIP_MAKERS.has(id)) cost = Math.max(0, a.revenue * (1 - (id === 'nvidia' ? s.plan.nvidia.margin ?? param(p, 'nvidiaGrossMargin') : param(p, 'nvidiaGrossMargin'))) - a.purchased);
     else if (SUPPLIERS.has(id)) cost = a.revenue * param(p, 'supplierOperatingCostRatio');
     else if (LABS.has(id)) cost = a.revenue * param(p, 'labOperatingCostRatio');
     else if (CLOUDS.includes(id)) cost = a.revenue * param(p, 'cloudOperatingCostRatio');

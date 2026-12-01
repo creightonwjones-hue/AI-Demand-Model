@@ -880,5 +880,53 @@
     "source": "assumption",
     "min": 1,
     "max": 40
+  },
+  "demandElasticity": {
+    "value": 0.94,
+    "unit": "elasticity",
+    "description": "Price elasticity of demand NVIDIA faces, used only when no NVIDIA gross-margin history is known; otherwise fitted at run time so the opening share reproduces the average 2023-2026 margin (Lerner: margin = share / elasticity).",
+    "source": "fallback = opening share 0.68 / average 2023Q1-2026Q2 gross margin 0.726 (NVIDIA 10-Q/10-K)",
+    "min": 0.1,
+    "max": 10
+  },
+  "scarcityPremium": {
+    "value": 0.1,
+    "unit": "fraction of price",
+    "description": "Extra NVIDIA charges after a quarter in which supply could not meet orders.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "relationshipWeight": {
+    "value": 0.5,
+    "unit": "extra weight",
+    "description": "Extra weight NVIDIA gives customers it has invested in or guarantees when allocating scarce chips.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 5
+  },
+  "trustLoss": {
+    "value": 0.05,
+    "unit": "share of orders",
+    "description": "Share of its accelerator orders NVIDIA loses for a year if it contests a guarantee it gave (customers trust its backing less).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "lambdaNvidia": {
+    "value": 5,
+    "unit": "choice sharpness",
+    "description": "How reliably NVIDIA picks its better option on guarantees and customer stakes (quantal choice).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100
+  },
+  "investmentLeverage": {
+    "value": 3,
+    "unit": "USD of capex per USD of equity",
+    "description": "Capex a dollar of NVIDIA equity in a funding-short customer unlocks (the equity lets it borrow the rest).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 20
   }
 }

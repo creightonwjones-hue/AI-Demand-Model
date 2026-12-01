@@ -111,6 +111,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     }
     const capex = Math.min(wanted, funds);
     s.memory[`aicapex:${cloud}`] = capex;
+    s.memory[`unfunded:${cloud}`] = Math.max(0, wanted - capex); // capex the cloud wanted but could not fund (players read it)
     aiCapexByCloud[cloud] = capex;
     chipBudgetByCloud[cloud] = capex * param(p, 'chipShareOfAiCapex');
     buildingsCapexByCloud[cloud] = capex - chipBudgetByCloud[cloud];

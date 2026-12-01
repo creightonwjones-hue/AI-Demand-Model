@@ -63,7 +63,16 @@ export interface Plan {
   /** Agreed share of the remaining schedule for a renegotiated commitment. */
   commitmentShare: Record<string, number>;
   equityRaised: Record<string, number>;
-  nvidia: { priceIndex: number; allocation: Record<string, number>; guarantees: Record<string, 'honour' | 'contest'>; investments: { customer: string; usd: number }[] };
+  nvidia: {
+    priceIndex: number; allocation: Record<string, number>; guarantees: Record<string, 'honour' | 'contest'>;
+    investments: { customer: string; usd: number }[];
+    /** Gross margin from the pricing rule (absent = the fixed nvidiaGrossMargin). */
+    margin?: number;
+    /** Multiplier on NVIDIA's share of accelerator spend (below 1 after a contested guarantee). */
+    trust?: number;
+    /** Guarantee calls NVIDIA honours this quarter, paid NVIDIA → the guaranteed party's counterparty. */
+    guaranteePayments: { dealId: string; payee: string; usd: number }[];
+  };
   supplierCapacityAdds: Record<string, number>;
   /** New credit a debt-funded cloud can raise this quarter (financial accelerator); absent = phase 2 multiple of rent. */
   creditCapacity: Record<string, number>;
@@ -76,7 +85,7 @@ export interface Plan {
 
 export const initialPlan = (): Plan => ({
   capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, commitment: {}, commitmentShare: {}, equityRaised: {},
-  nvidia: { priceIndex: 1, allocation: {}, guarantees: {}, investments: [] },
+  nvidia: { priceIndex: 1, allocation: {}, guarantees: {}, investments: [], guaranteePayments: [] },
   supplierCapacityAdds: {}, creditCapacity: {}, exportRegime: NaN, newDeals: [], labCompetition: false, trainingSpendGrowth: {},
 });
 
@@ -285,7 +294,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     expectations, pipeline: [], active, defaulted, modelled, notes,
     nvidiaLinked: nvidiaLinkedEntities(data),
     kinds: Object.fromEntries(data.entities.map(e => [e.id, e.kind])),
-    memory: { ...memory, ...openingLabRevenue },
+    memory: { ...memory, ...openingLabRevenue, ...nvidiaMarginHistory(data, grid, start) },
     plan: initialPlan(),
     deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
     commitmentLog: [],
@@ -365,4 +374,22 @@ export function seedCloudVintages(s: EngineState, clouds: readonly string[]): vo
     for (const v of s.market.installedGpus)
       s.ledger.sheets[c].chipVintages.push({ quarter: v.quarter, units: (v.units * w) / total, costUsd: (v.costUsd * w) / total, modelled: true });
   }
+}
+
+const MARGIN_FROM = '2023Q1';
+
+/** `nv:meanMargin`: NVIDIA's average reported gross margin from 2023Q1 to the quarter before S, as known at asOf (the
+ *  pricing rule's anchor, phase 4). Left out when no quarter has both revenue and gross profit. */
+export function nvidiaMarginHistory(data: AsOfData, grid: Grid, start: QuarterKey): Record<string, number> {
+  const m: number[] = [];
+  for (const q of grid.quarters) {
+    if (q < MARGIN_FROM || q >= start) continue;
+    const r = data.fact(NVIDIA, 'revenue', q)?.value, g = data.fact(NVIDIA, 'grossProfit', q)?.value;
+    if (r && g !== undefined && r > 0) m.push(g / r);
+  }
+  const out: Record<string, number> = m.length ? { 'nv:meanMargin': m.reduce((a, b) => a + b, 0) / m.length } : {};
+  // NVIDIA Data Center revenue in the quarter before S: a quarter of the orders a guarantee's trust protects.
+  const dc = data.fact(NVIDIA, 'segmentRevenue', addQuarters(start, -1), DATA_CENTER);
+  if (dc) out['nv:dc'] = dc.value;
+  return out;
 }

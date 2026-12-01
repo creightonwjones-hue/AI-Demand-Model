@@ -44,7 +44,7 @@ export function supplyCapacity(s: EngineState, c: Conditions, p: EngineParams): 
 export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: EngineParams): ChipsOut {
   const qi = s.q;
   const quarter = s.grid.quarters[qi];
-  const asp = aspAt(p, quarter);
+  const asp = aspAt(p, quarter) * s.plan.nvidia.priceIndex; // games mode: NVIDIA's pricing decision (1 in rules mode)
   const flows: Flow[] = [];
   const events: EngineEvent[] = [];
 
@@ -60,7 +60,7 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
   // 2. What each cloud wants to buy, by maker.
   const wantUsd: Record<string, Record<string, number>> = {}; // maker -> cloud -> USD
   const addWant = (maker: string, cloud: string, usd: number) => { (wantUsd[maker] ??= {})[cloud] = (wantUsd[maker][cloud] ?? 0) + usd; };
-  const nvShare = param(p, 'nvidiaShareOfAccelerators');
+  const nvShare = param(p, 'nvidiaShareOfAccelerators') * (s.plan.nvidia.trust ?? 1);
   for (const [cloud, budget] of Object.entries(cl.chipBudgetByCloud)) {
     if (budget <= 0 || s.defaulted[cloud]) continue;
     // Games mode: the hyperscaler's own-chip share decision (plan.customShare); rules mode: the fixed share.
@@ -87,6 +87,12 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
   s.market.backlogUnits = available - shippedUnits;
   const fill = demandUnits > 0 ? Math.min(1, shippedUnits / demandUnits) : 0;
   s.memory['chips:fill'] = demandUnits > 0 ? fill : 1; // read by players next quarter
+  s.memory['chips:bound'] = bound ? 1 : 0;
+  for (const [cloud, usd] of Object.entries(wantUsd.nvidia ?? {})) s.memory[`chips:want:${cloud}`] = usd;
+  // Games mode, supply-bound: NVIDIA's allocation decides who gets the scarce chips (players/nvidia.ts).
+  const allocating = bound && Object.keys(s.plan.nvidia.allocation).length > 0;
+  const nvFill = allocating ? allocationFill(fill, wantUsd.nvidia ?? {}, s.plan.nvidia.allocation) : {};
+  const paidByCloud: Record<string, number> = {};
   if (bound) events.push({ quarter, entityId: 'nvidia', kind: 'supply-bound',
     reason: `${cap.binding === 'hbm' ? 'HBM memory' : cap.binding === 'cowos' ? 'CoWoS packaging' : 'Data-centre power'} limits shipments to ${Math.round(cap.units).toLocaleString('en-US')} units` });
 
@@ -98,7 +104,8 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
   for (const [maker, byCloud] of Object.entries(wantUsd)) {
     const label = maker in CUSTOM_PARTNER_LABEL ? CUSTOM_PARTNER_LABEL[maker] : 'Buys GPUs';
     for (const [cloud, usd] of Object.entries(byCloud)) {
-      const paid = usd * fill;
+      const paid = usd * (maker === 'nvidia' && allocating ? nvFill[cloud] ?? fill : fill);
+      paidByCloud[cloud] = (paidByCloud[cloud] ?? 0) + paid;
       if (paid <= 0) continue;
       revenueByMaker[maker] = (revenueByMaker[maker] ?? 0) + paid;
       flows.push({ quarter, from: cloud, to: maker, amountUsd: paid, kind: 'chip-purchase', label });
@@ -128,13 +135,15 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     s.pipeline.push({ owner: 'clouds', kind: 'gpus', units: shippedUnits, costUsd: shippedUnits * asp, arrives });
     for (const [cloud, budget] of Object.entries(cl.chipBudgetByCloud)) {
       if (budget <= 0 || !s.ledger.sheets[cloud]) continue;
-      s.ledger.sheets[cloud].chipVintages.push({ quarter, units: (budget * fill) / asp, costUsd: budget * fill });
+      const spent = allocating ? paidByCloud[cloud] ?? 0 : budget * fill;
+      s.ledger.sheets[cloud].chipVintages.push({ quarter, units: spent / asp, costUsd: spent });
     }
   }
 
   const edge = param(p, 'edgeNonAiQuarterlyUsd');
   if (edge > 0) flows.push({ quarter, from: 'non-ai-customers', to: 'nvidia', amountUsd: edge, kind: 'customer-spend', label: 'PCs & gaming' });
   const dataCenter = hyperscale + aiCloudsEnterprise;
+  s.memory['nv:dc'] = dataCenter; // read by NVIDIA's guarantee decision next quarter
   const nvRevenue = dataCenter + edge;
   return {
     ordersUnits, shippedUnits, replacementUnits: Math.min(retired, shippedUnits + retired),
@@ -142,7 +151,7 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     revenueByMaker, supplierRevenue,
     nvidia: {
       revenue: nvRevenue, dataCenter, hyperscale, aiCloudsEnterprise, edge, physicalAi: 0,
-      grossMargin: param(p, 'nvidiaGrossMargin'), unitsShipped: (revenueByMaker.nvidia ?? 0) / asp,
+      grossMargin: s.plan.nvidia.margin ?? param(p, 'nvidiaGrossMargin'), unitsShipped: (revenueByMaker.nvidia ?? 0) / asp,
       supplyShortfallUnits: s.market.backlogUnits, customerFinancedShare: nvRevenue > 0 ? linked / nvRevenue : 0,
     },
     events, flows,
@@ -150,3 +159,13 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
 }
 
 const CUSTOM_PARTNER_LABEL: Record<string, string> = { broadcom: 'Own chips', marvell: 'Own chips' };
+
+/**
+ * Per-buyer share of NVIDIA demand filled when supply binds: the average fill is kept, but each buyer's fill is scaled
+ * by its allocation weight relative to the demand-weighted average (capped at 1, so total shipped never exceeds it).
+ */
+export function allocationFill(fill: number, demand: Record<string, number>, weights: Record<string, number>): Record<string, number> {
+  const total = Object.values(demand).reduce((a, b) => a + b, 0);
+  const avg = total > 0 ? Object.entries(demand).reduce((t, [c, d]) => t + d * (weights[c] ?? 1), 0) / total : 1;
+  return Object.fromEntries(Object.keys(demand).map(c => [c, avg > 0 ? Math.min(1, (fill * (weights[c] ?? 1)) / avg) : fill]));
+}
