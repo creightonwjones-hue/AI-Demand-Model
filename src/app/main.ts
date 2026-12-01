@@ -1,6 +1,7 @@
 import './style.css';
 import meta from 'virtual:engine-meta';
 import layoutJson from '../../config/canvas-layout.json';
+import { decisionHtml, latestDecision } from './decision-view';
 import { mountCanvas } from './canvas/canvas';
 import { buildScene, type CanvasLayout } from './scene';
 import { nvidiaCard, nvidiaCardHtml } from './nvidia-card';
@@ -153,15 +154,39 @@ function closeZoom(): void {
   render();
 }
 
-// Company decisions (game trees, payoff tables) arrive in phase 4: say so when a company is clicked or activated.
+// Clicking a company opens the game it solved in the latest quarter up to the one shown (spec §8.4 decision view).
 let toastTimer: number | undefined;
-function companyNote(card: Element): void {
+function toast(text: string): void {
   const t = app.querySelector<HTMLElement>('.toast')!;
-  t.textContent = `${card.getAttribute('aria-label')}: the decisions behind its moves, with their game tree or payoff table, arrive in phase 4.`;
+  t.textContent = text;
   t.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => { t.hidden = true; }, 4000);
 }
+const entityNames: Record<string, string> = Object.fromEntries(meta.entities.map((e: { id: string; name: string }) => [e.id, e.name]));
+entityNames['us-government'] = 'US government';
+entityNames.china = 'China';
+entityNames.lender = 'Lender';
+function closeDecision(): void { app.querySelector('.dv')?.remove(); }
+function companyNote(card: Element): void {
+  const id = card.getAttribute('data-id') ?? '';
+  const decisions = latest?.run.decisions ?? [];
+  // The US government's export decision is shown from the China market's card.
+  const d = latestDecision(decisions, id, state.quarter) ?? (id === 'china-market' ? latestDecision(decisions, 'us-government', state.quarter) : undefined);
+  if (!d) {
+    toast(decisions.length === 0
+      ? `${card.getAttribute('aria-label')}: company decisions are switched off — the model follows simple rules until its strategic version passes the backtest.`
+      : `${card.getAttribute('aria-label')}: no strategic decision up to ${state.quarter.replace(/(\d{4})Q(\d)/, 'Q$2 $1')}.`);
+    return;
+  }
+  let panel = app.querySelector<HTMLElement>('.dv');
+  if (!panel) { panel = document.createElement('aside'); panel.className = 'fl dp dv'; panel.setAttribute('aria-label', 'Decision'); app.append(panel); }
+  panel.style.left = `${Math.max(18, app.clientWidth - 300 - 620)}px`;
+  panel.style.top = '120px';
+  panel.innerHTML = decisionHtml(d, entityNames);
+  panel.querySelector<HTMLButtonElement>('.dp-close')!.onclick = closeDecision;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDecision(); });
 canvas.svg.addEventListener('keydown', e => {
   const card = (e.target as Element).closest('.card');
   if (card && (e.key === 'Enter' || e.key === ' ')) { companyNote(card); e.preventDefault(); }
