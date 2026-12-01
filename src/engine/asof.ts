@@ -44,16 +44,28 @@ const key = (entityId: string, metric: string, quarter: string, segment?: string
   `${entityId}|${metric}|${quarter}|${segment ?? ''}`;
 
 export function asOfView(build: BuildData, asOf: string): AsOfData {
-  // Latest-filed known version per entity|metric|quarter|segment (same rule as valueAsOf, plus segment).
-  const facts = new Map<string, FinancialFact>();
-  for (const f of build.facts) {
-    if (f.asKnownAt > asOf) continue;
-    const k = key(f.entityId, f.metric, f.quarter, f.segment);
-    const prev = facts.get(k);
-    if (!prev || f.asKnownAt >= prev.asKnownAt) facts.set(k, f);
-  }
+  // Latest-filed known version per entity|metric|quarter|segment (same rule as valueAsOf, plus segment). Built on the
+  // first fact() call, and series filtered on first use, so views that only need deals (the schedule rebuilt each
+  // quarter of a rolling backtest) stay cheap.
+  let facts: Map<string, FinancialFact> | undefined;
+  const factIndex = () => {
+    if (facts) return facts;
+    facts = new Map();
+    for (const f of build.facts) {
+      if (f.asKnownAt > asOf) continue;
+      const k = key(f.entityId, f.metric, f.quarter, f.segment);
+      const prev = facts.get(k);
+      if (!prev || f.asKnownAt >= prev.asKnownAt) facts.set(k, f);
+    }
+    return facts;
+  };
+  const rawSeries = new Map(build.series.map(s => [s.id, s]));
   const seriesById = new Map<string, SeriesPoint[]>();
-  for (const s of build.series) seriesById.set(s.id, s.points.filter(p => p.asKnownAt <= asOf));
+  const seriesOf = (id: string): SeriesPoint[] => {
+    let pts = seriesById.get(id);
+    if (!pts) { pts = rawSeries.get(id)?.points.filter(p => p.asKnownAt <= asOf) ?? []; seriesById.set(id, pts); }
+    return pts;
+  };
 
   // Terms known only after asOf (terms.asKnownAt > asOf) are hidden: reduced to unknowns.
   const deals: DealView[] = build.deals
@@ -76,8 +88,8 @@ export function asOfView(build: BuildData, asOf: string): AsOfData {
   return {
     asOf,
     entities: build.entities,
-    fact: (entityId, metric, quarter, segment) => facts.get(key(entityId, metric, quarter, segment)),
-    series: id => seriesById.get(id) ?? [],
+    fact: (entityId, metric, quarter, segment) => factIndex().get(key(entityId, metric, quarter, segment)),
+    series: id => seriesOf(id),
     deals,
   };
 }
