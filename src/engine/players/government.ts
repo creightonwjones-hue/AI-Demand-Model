@@ -89,14 +89,30 @@ export function fitGovernment(g: GovernmentState, th: Theories, p: EngineParams)
   const sd = param(p, 'govPriorSd');
   const fs = g.rows.map(r => DIRS.map(d => features(r, d, th)));
   const actual = g.rows.map(r => DIRS.indexOf(r.dir));
+  // Flat feature array [row][option][key] so the gradient loop does plain arithmetic (it runs on every model run).
+  const K = keys.length, O = DIRS.length, n = g.rows.length;
+  const X = new Float64Array(n * O * K);
+  fs.forEach((f, i) => f.forEach((x, o) => keys.forEach((k, j) => { X[(i * O + o) * K + j] = x[k]; })));
+  const wv = Float64Array.from(keys.map(k => w[k]));
+  const active = keys.map(k => on[k] === 1);
+  const grad = new Float64Array(K), u = new Float64Array(O);
   for (let it = 0; it < FIT_STEPS; it++) {
-    const grad: Record<string, number> = Object.fromEntries(keys.map(k => [k, on[k] ? -(w[k] - 1) / (sd * sd) : 0]));
-    fs.forEach((f, i) => {
-      const pr = quantal(f.map(x => utility(w, x)), 1, 1);
-      for (const k of keys) if (on[k]) grad[k] += f[actual[i]][k] - f.reduce((t, x, j) => t + pr[j] * x[k], 0);
-    });
-    for (const k of keys) if (on[k]) w[k] += FIT_RATE * grad[k] / Math.max(1, g.rows.length);
+    for (let j = 0; j < K; j++) grad[j] = active[j] ? -(wv[j] - 1) / (sd * sd) : 0;
+    for (let i = 0; i < n; i++) {
+      let top = -Infinity;
+      for (let o = 0; o < O; o++) { let t = 0; for (let j = 0; j < K; j++) t += wv[j] * X[(i * O + o) * K + j]; u[o] = t; if (t > top) top = t; }
+      let sum = 0;
+      for (let o = 0; o < O; o++) { u[o] = Math.exp(u[o] - top); sum += u[o]; }
+      for (let j = 0; j < K; j++) {
+        if (!active[j]) continue;
+        let e = 0;
+        for (let o = 0; o < O; o++) e += (u[o] / sum) * X[(i * O + o) * K + j];
+        grad[j] += X[(i * O + actual[i]) * K + j] - e;
+      }
+    }
+    for (let j = 0; j < K; j++) if (active[j]) wv[j] += (FIT_RATE * grad[j]) / Math.max(1, n);
   }
+  keys.forEach((k, j) => { w[k] = wv[j]; });
   let logLik = 0, hits = 0, moves = 0;
   fs.forEach((f, i) => {
     const u = f.map(x => utility(w, x));
