@@ -289,6 +289,17 @@ theory.
 - No re-roll button; the 2,000-run view is the main use.
 - Theories to include: bottleneck theory, effectuation and bricolage, resource dependence.
 
+### Later the same day (owner, 2026-12-01, during Step A)
+
+- **Hosting:** the tool runs on the owner's own computer (`npm run dev`); not Vercel (Pro not available). GitHub Pages
+  or a login-protected free host stays possible later.
+- **Accuracy before speed:** the main design's "Range of outcomes within a few seconds" budget is dropped; more runs
+  and richer mechanics are preferred, and slow loading is acceptable.
+- **Languages — option A:** Python for data preparation and all statistics (estimates, fits, forecast benchmarks,
+  backtest scores, calibration, sensitivity, default-odds maths), writing JSON the engine reads; TypeScript stays for
+  the quarter-by-quarter simulation and the canvas. This replaces the main design's "TypeScript only, no Python"
+  (§14). The move gets its own design and plan after Step A, before Step B.
+
 ## 9. Builder's calls (owner may override)
 
 - Regional ceiling: US by NERC area first; rest of world as one total.

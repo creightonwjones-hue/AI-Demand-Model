@@ -92990,6 +92990,150 @@
     },
     {
       "quarter": "2030Q1",
+      "playerId": "microsoft",
+      "game": "payoff-table",
+      "question": "1286 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006310164283753701
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 1341122173.588947,
+          "parts": {
+            "rent": 1521226341.7243478,
+            "gasCost": -180104168.13540083
+          },
+          "prob": 0.05717841990811186
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 3042452683.4486957,
+          "parts": {
+            "rent": 3042452683.4486957,
+            "curtailment": 0
+          },
+          "prob": 0.9365114158081344
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 1286 MW arrives in 20 quarters; idle GPUs earn about $0.76B a quarter; gas takes 6 quarters and costs $0.09B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q1",
+      "playerId": "alphabet",
+      "game": "payoff-table",
+      "question": "685 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006289386731642243
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 903795235.4214864,
+          "parts": {
+            "rent": 999691991.5664572,
+            "gasCost": -95896756.14497079
+          },
+          "prob": 0.06028285960750312
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 1999383983.1329143,
+          "parts": {
+            "rent": 1999383983.1329143,
+            "curtailment": 0
+          },
+          "prob": 0.9334277536608546
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 685 MW arrives in 20 quarters; idle GPUs earn about $0.50B a quarter; gas takes 6 quarters and costs $0.05B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q1",
+      "playerId": "amazon",
+      "game": "payoff-table",
+      "question": "539 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006335969842986301
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 434885452.3971586,
+          "parts": {
+            "rent": 510400228.84299105,
+            "gasCost": -75514776.44583246
+          },
+          "prob": 0.05332272978076052
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 1020800457.6859821,
+          "parts": {
+            "rent": 1020800457.6859821,
+            "curtailment": 0
+          },
+          "prob": 0.9403413003762532
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 539 MW arrives in 20 quarters; idle GPUs earn about $0.26B a quarter; gas takes 6 quarters and costs $0.04B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q1",
+      "playerId": "meta",
+      "game": "payoff-table",
+      "question": "739 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.0062649758176813
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 1355820770.4288855,
+          "parts": {
+            "rent": 1459242111.0712667,
+            "gasCost": -103421340.64238118
+          },
+          "prob": 0.06393017137898903
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 2918484222.1425333,
+          "parts": {
+            "rent": 2918484222.1425333,
+            "curtailment": 0
+          },
+          "prob": 0.9298048528033297
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 739 MW arrives in 20 quarters; idle GPUs earn about $0.73B a quarter; gas takes 6 quarters and costs $0.05B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q1",
       "playerId": "venture-capital",
       "game": "payoff-table",
       "question": "Fund openai's $8.1B round?",
@@ -94220,6 +94364,150 @@
       ],
       "chosen": 0,
       "reason": "Expand: demand expected to grow 4.0% a quarter against its own recent 4.0%"
+    },
+    {
+      "quarter": "2030Q2",
+      "playerId": "microsoft",
+      "game": "payoff-table",
+      "question": "1173 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006302843907876169
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 1323648097.789717,
+          "parts": {
+            "rent": 1487830922.2140899,
+            "gasCost": -164182824.42437282
+          },
+          "prob": 0.058272180393792374
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 2975661844.4281797,
+          "parts": {
+            "rent": 2975661844.4281797,
+            "curtailment": 0
+          },
+          "prob": 0.9354249756983315
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 1173 MW arrives in 20 quarters; idle GPUs earn about $0.74B a quarter; gas takes 6 quarters and costs $0.08B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q2",
+      "playerId": "alphabet",
+      "game": "payoff-table",
+      "question": "594 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.00628410428861459
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 837233125.9864838,
+          "parts": {
+            "rent": 920427940.1898564,
+            "gasCost": -83194814.20337258
+          },
+          "prob": 0.06107212610804423
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 1840855880.3797128,
+          "parts": {
+            "rent": 1840855880.3797128,
+            "curtailment": 0
+          },
+          "prob": 0.9326437696033412
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 594 MW arrives in 20 quarters; idle GPUs earn about $0.46B a quarter; gas takes 6 quarters and costs $0.04B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q2",
+      "playerId": "amazon",
+      "game": "payoff-table",
+      "question": "458 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006323313129875315
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 416785059.8777085,
+          "parts": {
+            "rent": 480838567.5849268,
+            "gasCost": -64053507.707218304
+          },
+          "prob": 0.055213809270527936
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 961677135.1698536,
+          "parts": {
+            "rent": 961677135.1698536,
+            "curtailment": 0
+          },
+          "prob": 0.9384628775995968
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 458 MW arrives in 20 quarters; idle GPUs earn about $0.24B a quarter; gas takes 6 quarters and costs $0.03B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q2",
+      "playerId": "meta",
+      "game": "payoff-table",
+      "question": "769 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006262763388749879
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 1460302610.258953,
+          "parts": {
+            "rent": 1567973934.7637172,
+            "gasCost": -107671324.50476398
+          },
+          "prob": 0.0642607373749225
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 3135947869.5274343,
+          "parts": {
+            "rent": 3135947869.5274343,
+            "curtailment": 0
+          },
+          "prob": 0.9294764992363276
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 769 MW arrives in 20 quarters; idle GPUs earn about $0.78B a quarter; gas takes 6 quarters and costs $0.05B a quarter; a non-firm connection takes 4 quarters"
     },
     {
       "quarter": "2030Q2",
@@ -95522,6 +95810,150 @@
       ],
       "chosen": 0,
       "reason": "Expand: demand expected to grow 4.0% a quarter against its own recent 4.0%"
+    },
+    {
+      "quarter": "2030Q3",
+      "playerId": "microsoft",
+      "game": "payoff-table",
+      "question": "1360 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.00625627410803427
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 2868220331.7315946,
+          "parts": {
+            "rent": 3058665582.2161183,
+            "gasCost": -190445250.4845237
+          },
+          "prob": 0.06523032130694509
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 6117331164.432237,
+          "parts": {
+            "rent": 6117331164.432237,
+            "curtailment": 0
+          },
+          "prob": 0.9285134045850207
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 1360 MW arrives in 20 quarters; idle GPUs earn about $1.53B a quarter; gas takes 6 quarters and costs $0.10B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q3",
+      "playerId": "alphabet",
+      "game": "payoff-table",
+      "question": "443 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006300767820775807
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 511327716.832099,
+          "parts": {
+            "rent": 573298438.2816348,
+            "gasCost": -61970721.44953578
+          },
+          "prob": 0.0585823751260295
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 1146596876.5632696,
+          "parts": {
+            "rent": 1146596876.5632696,
+            "curtailment": 0
+          },
+          "prob": 0.9351168570531948
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 443 MW arrives in 20 quarters; idle GPUs earn about $0.29B a quarter; gas takes 6 quarters and costs $0.03B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q3",
+      "playerId": "amazon",
+      "game": "payoff-table",
+      "question": "312 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.00635555357237187
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 210632007.69341436,
+          "parts": {
+            "rent": 254313266.09221813,
+            "gasCost": -43681258.39880376
+          },
+          "prob": 0.05039666290625257
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 508626532.18443626,
+          "parts": {
+            "rent": 508626532.18443626,
+            "curtailment": 0
+          },
+          "prob": 0.9432477835213755
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 312 MW arrives in 20 quarters; idle GPUs earn about $0.13B a quarter; gas takes 6 quarters and costs $0.02B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q3",
+      "playerId": "meta",
+      "game": "payoff-table",
+      "question": "622 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006274202289986497
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 998319784.578308,
+          "parts": {
+            "rent": 1085344577.8136263,
+            "gasCost": -87024793.23531829
+          },
+          "prob": 0.06255161500449703
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 2170689155.6272526,
+          "parts": {
+            "rent": 2170689155.6272526,
+            "curtailment": 0
+          },
+          "prob": 0.9311741827055164
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 622 MW arrives in 20 quarters; idle GPUs earn about $0.54B a quarter; gas takes 6 quarters and costs $0.04B a quarter; a non-firm connection takes 4 quarters"
     },
     {
       "quarter": "2030Q3",
@@ -96886,6 +97318,150 @@
       ],
       "chosen": 0,
       "reason": "Expand: demand expected to grow 4.0% a quarter against its own recent 4.0%"
+    },
+    {
+      "quarter": "2030Q4",
+      "playerId": "microsoft",
+      "game": "payoff-table",
+      "question": "1368 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006255545630454809
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 2920096494.4471602,
+          "parts": {
+            "rent": 3111618793.9554367,
+            "gasCost": -191522299.50827664
+          },
+          "prob": 0.06533916544342784
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 6223237587.910873,
+          "parts": {
+            "rent": 6223237587.910873,
+            "curtailment": 0
+          },
+          "prob": 0.9284052889261175
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 1368 MW arrives in 20 quarters; idle GPUs earn about $1.56B a quarter; gas takes 6 quarters and costs $0.10B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q4",
+      "playerId": "alphabet",
+      "game": "payoff-table",
+      "question": "143 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006302234413949911
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 162921328.1034258,
+          "parts": {
+            "rent": 182993347.45323834,
+            "gasCost": -20072019.349812545
+          },
+          "prob": 0.0583632468067684
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 365986694.9064767,
+          "parts": {
+            "rent": 365986694.9064767,
+            "curtailment": 0
+          },
+          "prob": 0.9353345187792818
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 143 MW arrives in 20 quarters; idle GPUs earn about $0.09B a quarter; gas takes 6 quarters and costs $0.01B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q4",
+      "playerId": "amazon",
+      "game": "payoff-table",
+      "question": "107 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006309254947081026
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 112648192.95482351,
+          "parts": {
+            "rent": 127630344.88410665,
+            "gasCost": -14982151.929283137
+          },
+          "prob": 0.05731428677306401
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 255260689.7682133,
+          "parts": {
+            "rent": 255260689.7682133,
+            "curtailment": 0
+          },
+          "prob": 0.9363764582798548
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 107 MW arrives in 20 quarters; idle GPUs earn about $0.06B a quarter; gas takes 6 quarters and costs $0.01B a quarter; a non-firm connection takes 4 quarters"
+    },
+    {
+      "quarter": "2030Q4",
+      "playerId": "meta",
+      "game": "payoff-table",
+      "question": "363 MW of requested power is 20 quarters away. How to get it?",
+      "options": [
+        {
+          "label": "Wait",
+          "utility": 0,
+          "parts": {
+            "rent": 0
+          },
+          "prob": 0.006276278744707242
+        },
+        {
+          "label": "Build on-site gas",
+          "utility": 566613381.4699409,
+          "parts": {
+            "rent": 617429679.5601645,
+            "gasCost": -50816298.0902235
+          },
+          "prob": 0.06224136534493699
+        },
+        {
+          "label": "Take a non-firm connection",
+          "utility": 1234859359.120329,
+          "parts": {
+            "rent": 1234859359.120329,
+            "curtailment": 0
+          },
+          "prob": 0.9314823559103557
+        }
+      ],
+      "chosen": 2,
+      "reason": "Take a non-firm connection: grid power for 363 MW arrives in 20 quarters; idle GPUs earn about $0.31B a quarter; gas takes 6 quarters and costs $0.03B a quarter; a non-firm connection takes 4 quarters"
     },
     {
       "quarter": "2030Q4",

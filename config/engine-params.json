@@ -512,7 +512,7 @@
     "unit": "index",
     "description": "Token price index level at which the AI-spend condition applies unchanged; elasticity scales spend relative to it.",
     "source": "assumption \u2014 conditions express token price as an index of 1 at the as-of quarter",
-    "min": 1e-06
+    "min": 0.000001
   },
   "capexPerQuarterlyRentUsd": {
     "value": 10,
@@ -682,10 +682,10 @@
     "max": 100
   },
   "collateralHaircut": {
-    "value": 0.375,
+    "value": 0.28125,
     "unit": "fraction of resale value",
     "description": "Share of the resale value of a cloud's GPUs that lenders will lend against (the financial accelerator's collateral term).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption; calibrated in phase 4 Task 15))",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.375; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption; calibrated in phase 4 Task 15)))",
     "min": 0,
     "max": 1
   },
