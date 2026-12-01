@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { allTheoriesOn } from './games-config';
 import { describe, expect, it } from 'vitest';
 import { asOfView } from '../../src/engine/asof';
 import { latestBuildDate } from '../../src/engine/backtest';
@@ -12,10 +13,11 @@ import type { Theories } from '../../src/engine/types';
 const build = loadBuild();
 const params = loadParams();
 const grid = makeGrid();
-const committed = JSON.parse(readFileSync('data/build/engine-baseline.json', 'utf8'));
+// The phase 2 rules reference (data/build/engine-baseline.json follows config/theories.json, which may be games mode).
+const committed = JSON.parse(readFileSync('data/build/engine-baseline-rules.json', 'utf8'));
 const asOf = latestBuildDate(build);
 const base = buildConditions(asOfView(build, asOf), grid, asOf);
-const games: Theories = { ...loadTheories(), decisionsMode: 'games' };
+const games: Theories = allTheoriesOn();
 const rules: Theories = { ...loadTheories(), decisionsMode: 'rules' };
 const input: EngineInput = { build, params, asOf, start: committed.start, conditions: base, theories: games };
 

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { BacktestReport } from '../src/engine/backtest'
 import type { EngineBaseline } from '../src/engine/types'
-import { engineSummary } from '../src/explorer/engine-section'
+import { engineSection, engineSummary } from '../src/explorer/engine-section'
 
 const baselineFixture = JSON.parse(readFileSync('data/build/engine-baseline.json', 'utf8')) as EngineBaseline
 const backtestFixture = JSON.parse(readFileSync('data/build/backtest.json', 'utf8')) as BacktestReport
@@ -40,5 +40,21 @@ describe('engineSummary', () => {
     expect(s.events.every(e => e.quarter >= baselineFixture.start && ['supply-bound', 'minsky-change', 'default'].includes(e.kind))).toBe(true)
     expect(s.supplyBoundQuarters).toEqual([...new Set(s.events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))])
     expect(s.overfitWarning).toBe(false)
+  })
+})
+
+describe('engine check: decisions mode and theory ablation', () => {
+  const ablationFixture = JSON.parse(readFileSync('data/build/ablation.json', 'utf8'))
+  const s = engineSummary(baselineFixture, backtestFixture, ablationFixture)
+  it('reports the decisions mode and one ablation row per theory', () => {
+    expect(['games', 'rules']).toContain(s.mode)
+    expect(s.ablation!.length).toBe(ablationFixture.ablation.length)
+    expect(s.gate!.pass).toBe(ablationFixture.gate.pass)
+  })
+  it('says which behaviour the page shows and lists kept theories', () => {
+    const html = engineSection(s)
+    expect(html).toMatch(s.mode === 'games' ? /strategic decisions/ : /simple rules/)
+    expect(html).toMatch(/Theory ablation/)
+    for (const r of ablationFixture.ablation.filter((x: { kept: boolean }) => x.kept)) expect(html).toContain(r.theory)
   })
 })

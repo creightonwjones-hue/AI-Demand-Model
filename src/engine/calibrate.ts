@@ -4,7 +4,7 @@ import type { QuarterKey } from '../data/schema';
 import type { BuildData } from './asof';
 import { rollingBacktest, type BacktestRow, type BacktestTarget } from './backtest';
 import { param } from './params';
-import type { EngineParams } from './types';
+import type { EngineParams, Theories } from './types';
 
 export const FIT_ORIGINS: QuarterKey[] = ['2023Q1', '2023Q2', '2023Q3', '2023Q4', '2024Q1', '2024Q2', '2024Q3', '2024Q4', '2025Q1', '2025Q2'];
 export const ALL_ORIGINS: QuarterKey[] = [...FIT_ORIGINS, '2025Q3', '2025Q4', '2026Q1', '2026Q2'];
@@ -48,4 +48,35 @@ export function calibrate(build: BuildData, params: EngineParams, keys: string[]
     if (fit < best.fit) best = { p, fit, holdout: objective(holdoutRows(rows)) };
   }
   return { best: best.p, fitMape: best.fit, holdoutMape: best.holdout, tried: combos.length };
+}
+
+/** Multipliers of a parameter's current value tried by the decision calibration (clipped to its min/max). */
+const FACTORS: Record<number, number[]> = { 3: [0.5, 1, 2], 5: [0.5, 0.75, 1, 1.5, 2] };
+
+/**
+ * Phase 4 decision calibration: coordinate search — one parameter at a time over a `points`-point grid around its
+ * current value inside its min/max (an even grid over the bounds when the value is 0), keeping the best fit error,
+ * for `sweeps` passes. Games-mode rolling backtest; fit on the 2023–2025 rows, held-out error on 2026.
+ */
+export function calibrateDecisions(build: BuildData, params: EngineParams, keys: string[], theories: Theories,
+  opts: { points: number; sweeps: number; origins?: QuarterKey[] }): CalibrationResult {
+  for (const k of keys) param(params, k);
+  const origins = opts.origins ?? ALL_ORIGINS;
+  const score = (p: EngineParams) => rollingBacktest(build, p, origins, theories).rows;
+  let best = params, bestFit = objective(fitRows(score(params))), tried = 0;
+  for (let sweep = 0; sweep < opts.sweeps; sweep++) {
+    for (const k of keys) {
+      const { value, min, max } = best[k];
+      const lo = min ?? -Infinity, hi = max ?? Infinity;
+      const raw = value !== 0 ? (FACTORS[opts.points] ?? FACTORS[5]).map(f => value * f)
+        : Array.from({ length: opts.points }, (_, i) => (Number.isFinite(lo) && Number.isFinite(hi) ? lo + ((hi - lo) * i) / Math.max(1, opts.points - 1) : i));
+      for (const v of raw.map(x => Math.min(hi, Math.max(lo, x)))) {
+        tried++;
+        const p = withValues(best, { [k]: v });
+        const fit = objective(fitRows(score(p)));
+        if (fit < bestFit) { best = p; bestFit = fit; }
+      }
+    }
+  }
+  return { best, fitMape: bestFit, holdoutMape: objective(holdoutRows(score(best))), tried };
 }

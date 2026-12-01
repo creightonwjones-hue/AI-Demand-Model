@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allTheoriesOn } from '../games-config';
 import { asOfView } from '../../../src/engine/asof';
 import { latestBuildDate } from '../../../src/engine/backtest';
 import { buildConditions } from '../../../src/engine/conditions';
@@ -18,7 +19,7 @@ const build = loadBuild();
 const params = loadParams();
 const grid = makeGrid();
 const asOf = latestBuildDate(build);
-const games: Theories = { ...loadTheories(), decisionsMode: 'games' };
+const games: Theories = allTheoriesOn();
 
 const base: CommitmentInput = { lab: 'openai', counterparty: 'oracle', amountNow: 1e9, remaining: 10e9, enforceable: 'no',
   termsHidden: false, labAssets: 20e9, specificity: 0.5, needCovered: 0.5, shortShare: 0.5 }; // an over-committed lab

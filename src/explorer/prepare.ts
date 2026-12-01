@@ -3,7 +3,7 @@
 import type { Deal, Entity, FinancialFact, Layer, Series, VerificationStatus } from '../data/schema';
 import type { BacktestReport } from '../engine/backtest';
 import type { EngineBaseline } from '../engine/types';
-import { engineSummary, type EngineSummary } from './engine-section';
+import { engineSummary, type AblationReport, type EngineSummary } from './engine-section';
 
 export const TABLE_METRICS = ['revenue', 'capex', 'operatingCashFlow', 'cash', 'longTermDebt'] as const;
 export type TableMetric = (typeof TABLE_METRICS)[number];
@@ -96,6 +96,7 @@ export function prepare(input: {
   manifest: Manifest;
   'engine-baseline'?: EngineBaseline;
   backtest?: BacktestReport;
+  ablation?: AblationReport;
 }): ExplorerData {
   const sources: SourceInfo[] = [];
   const srcIndex = new Map<string, number>();
@@ -136,6 +137,6 @@ export function prepare(input: {
     series,
     deals: input.deals,
     coverage: input.coverage,
-    ...(input['engine-baseline'] && input.backtest ? { engine: engineSummary(input['engine-baseline'], input.backtest) } : {}),
+    ...(input['engine-baseline'] && input.backtest ? { engine: engineSummary(input['engine-baseline'], input.backtest, input.ablation) } : {}),
   };
 }

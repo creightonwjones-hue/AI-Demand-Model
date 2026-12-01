@@ -19,6 +19,16 @@ export interface EngineSummary {
   overfitWarning: boolean;
   fitMape?: number;
   holdoutMape?: number;
+  /** Which behaviour the baseline used: phase 4 strategic decisions ('games') or the phase 2 rules. */
+  mode: 'games' | 'rules';
+  ablation?: AblationReport['ablation'];
+  gate?: { pass: boolean; failing: string[]; gamesHoldoutMape: number; rulesHoldoutMape: number };
+}
+
+/** data/build/ablation.json (scripts/engine/ablate.ts). */
+export interface AblationReport {
+  ablation: { theory: string; heldOutWith: number; heldOutWithout: number; kept: boolean }[];
+  gate: { pass: boolean; failing: string[]; gamesHoldoutMape: number; rulesHoldoutMape: number };
 }
 
 const FISCAL_YEARS = [2027, 2028, 2029];
@@ -26,7 +36,8 @@ const CAPEX_YEARS = [2026, 2027, 2028, 2029];
 const HYPERSCALERS = ['microsoft', 'alphabet', 'amazon', 'meta'];
 const EVENT_KINDS = new Set<EngineEvent['kind']>(['supply-bound', 'minsky-change', 'default']);
 
-export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport & { calibration?: { fitMape: number; holdoutMape: number } }): EngineSummary {
+export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport & { calibration?: { fitMape: number; holdoutMape: number }; decisionsMode?: 'games' | 'rules' },
+  ablation?: AblationReport): EngineSummary {
   const cmp = baseline.comparisons;
   // NVIDIA fiscal year fy runs Feb fy−1 to Jan fy: the calendar quarters of fy−1 (their midpoints fall inside it).
   const nvidiaFy = FISCAL_YEARS.map(fy => ({
@@ -56,6 +67,8 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
     .sort((a, b) => a.quarter.localeCompare(b.quarter));
   const events = baseline.events.filter(e => e.quarter >= baseline.start && EVENT_KINDS.has(e.kind));
   return {
+    mode: backtest.decisionsMode ?? 'rules',
+    ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
     asOf: baseline.asOf, start: baseline.start, nvidiaFy, capex, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
@@ -129,7 +142,7 @@ export function engineSection(s: EngineSummary): string {
 
   return `
   <section id="engine">
-    <div class="sh"><h2>Engine check</h2><span class="early">Early version: simple rules, not yet validated</span>
+    <div class="sh"><h2>Engine check</h2><span class="early">Early version: ${s.mode === 'games' ? 'strategic decisions' : 'simple rules'}, not yet validated</span>
       <p>One baseline run of the engine from ${esc(s.start)}, using what was public on ${esc(s.asOf)}, set against analyst
       consensus, company guidance and a backtest. ${fit}${s.overfitWarning ? ' <b class="warn">Held-out error is more than twice the fit error: the calibration may be overfitted.</b>' : ''}</p></div>
 
@@ -153,8 +166,21 @@ export function engineSection(s: EngineSummary): string {
 
     <h3>What happened in the baseline run</h3>
     <div class="covnotes ev">${eventGroups}</div>
-    <div class="note"><p>Company behaviour here is simple rules: clouds extend their recent spending, labs buy the compute their
-      revenue needs, and firms borrow or default mechanically. Strategic choices (game theory) arrive in phase 4, and credit
-      contagion between firms in phase 5.</p></div>
+    ${ablationBlock(s)}
+    <div class="note"><p>${s.mode === 'games'
+      ? 'Company behaviour here is strategic decisions: each quarter hyperscalers, clouds, labs, venture investors, NVIDIA, suppliers and the US government choose from real options by small solved games, using only the finance and economics theories that improved the held-out backtest. Ranges of outcomes arrive in phase 6, and credit contagion between firms in phase 5.'
+      : 'Company behaviour here is simple rules: clouds extend their recent spending, labs buy the compute their revenue needs, and firms borrow or default mechanically. The strategic version did not pass the backtest gate. Credit contagion between firms arrives in phase 5.'}</p></div>
   </section>`;
+}
+
+/** Which theories survived ablation: held-out (2026) error with every theory on, and with each one switched off. */
+function ablationBlock(s: EngineSummary): string {
+  if (!s.ablation?.length) return '';
+  const rows = [...s.ablation].sort((a, b) => Number(b.kept) - Number(a.kept) || (b.heldOutWithout - b.heldOutWith) - (a.heldOutWithout - a.heldOutWith))
+    .map(r => `<tr><td>${esc(r.theory)}</td><td class="num">${pct(r.heldOutWithout)}</td><td class="num">${r.heldOutWithout - r.heldOutWith >= 0 ? '+' : '−'}${Math.abs(r.heldOutWithout - r.heldOutWith).toFixed(1)} pts</td><td>${r.kept ? '<b>Kept</b>' : 'Off'}</td></tr>`).join('');
+  const gate = s.gate ? `Backtest gate ${s.gate.pass ? 'passed' : `failed (${esc(s.gate.failing.join(', '))})`}: held-out error ${pct(s.gate.gamesHoldoutMape)} with strategic decisions against ${pct(s.gate.rulesHoldoutMape)} with simple rules.` : '';
+  return `<h3>Theory ablation</h3>
+    <p class="foot lead">Each finance and economics theory is a switch. A theory is kept only if switching it off makes the held-out 2026 error
+      worse by at least half a point (with every theory on, the error is ${pct(s.ablation[0].heldOutWith)}). ${gate}</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Theory</th><th class="num">Error without it</th><th class="num">Change</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }

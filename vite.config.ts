@@ -9,7 +9,7 @@ const VIRTUAL_ID = 'virtual:explorer-data';
 const RESOLVED_ID = '\0' + VIRTUAL_ID;
 const FILES = ['entities', 'financials', 'series', 'deals', 'coverage', 'manifest'] as const;
 /** Engine outputs: optional, so the page still builds before the first engine run. */
-const OPTIONAL = ['engine-baseline', 'backtest'] as const;
+const OPTIONAL = ['engine-baseline', 'backtest', 'ablation'] as const;
 
 /**
  * Serves `virtual:explorer-data`: the committed data/build/*.json reduced at build time to what the page shows

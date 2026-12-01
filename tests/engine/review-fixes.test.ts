@@ -1,4 +1,5 @@
 // Mid-point review (phase 4 Tasks 1–8): one test per Critical/Important finding, written to fail first.
+import { allTheoriesOn } from './games-config';
 import { describe, expect, it } from 'vitest';
 import { asOfView } from '../../src/engine/asof';
 import { latestBuildDate } from '../../src/engine/backtest';
@@ -24,7 +25,7 @@ const grid = makeGrid();
 const asOf = latestBuildDate(build);
 const data = asOfView(build, asOf);
 const cond = buildConditions(data, grid, asOf);
-const games: Theories = { ...loadTheories(), decisionsMode: 'games' };
+const games: Theories = allTheoriesOn();
 const LABS = ['openai', 'anthropic', 'spacex', 'ai-startups', 'cerebras', 'mistral'];
 const baseline = runOnePath({ build, params, asOf, start: '2026Q3', conditions: cond, theories: games });
 

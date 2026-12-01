@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allTheoriesOn } from '../engine/games-config';
 import { decisionHtml, latestDecision } from '../../src/app/decision-view';
 import { solveTree } from '../../src/engine/games';
 import { latestBuildDate } from '../../src/engine/backtest';
@@ -49,7 +50,7 @@ describe('decision view', () => {
 
 describe('latest decision for a company', () => {
   const build = loadBuild();
-  const run = runOnePath({ build, params: loadParams(), asOf: latestBuildDate(build), start: '2026Q3', theories: { ...loadTheories(), decisionsMode: 'games' } });
+  const run = runOnePath({ build, params: loadParams(), asOf: latestBuildDate(build), start: '2026Q3', theories: allTheoriesOn() });
   it('finds the most recent non-trivial decision at or before the quarter', () => {
     const d = latestDecision(run.decisions, 'meta', '2027Q4')!;
     expect(d.playerId).toBe('meta');

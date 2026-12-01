@@ -512,7 +512,7 @@
     "unit": "index",
     "description": "Token price index level at which the AI-spend condition applies unchanged; elasticity scales spend relative to it.",
     "source": "assumption \u2014 conditions express token price as an index of 1 at the as-of quarter",
-    "min": 1e-06
+    "min": 0.000001
   },
   "capexPerQuarterlyRentUsd": {
     "value": 10,
@@ -594,10 +594,10 @@
     "max": 200
   },
   "lambdaHyperscaler": {
-    "value": 5,
+    "value": 20,
     "unit": "choice sharpness",
     "description": "How reliably hyperscalers pick their best capex option (0 = at random, large = always the best); quantal choice.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 100
   },
@@ -618,18 +618,18 @@
     "max": 10
   },
   "qWeight": {
-    "value": 0.01,
+    "value": 0.02,
     "unit": "per unit of q",
     "description": "How much a market value above book value (Tobin's q above 1) pushes a firm to invest more.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.01; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 1
   },
   "empireWeight": {
-    "value": 0.1,
+    "value": 0.07500000000000001,
     "unit": "per unit of free-cash margin",
     "description": "How much free cash flow relative to revenue pushes managers to invest more (Jensen 1986 free-cash-flow theory).",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 2
   },
@@ -650,10 +650,10 @@
     "max": 1.5
   },
   "switchingCost": {
-    "value": 0.1,
+    "value": 0.11250000000000002,
     "unit": "per unit of share moved",
     "description": "One-time cost of moving chip spend between NVIDIA and own designs (software lock-in, retooling), per unit of share moved.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 2
   },
@@ -674,34 +674,34 @@
     "max": 0.01
   },
   "lambdaDebtCloud": {
-    "value": 5,
+    "value": 1.25,
     "unit": "choice sharpness",
     "description": "How reliably debt-funded clouds pick their best option (0 = at random, large = always the best); quantal choice.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 100
   },
   "collateralHaircut": {
-    "value": 0.5,
+    "value": 0.25,
     "unit": "fraction of resale value",
     "description": "Share of the resale value of a cloud's GPUs that lenders will lend against (the financial accelerator's collateral term).",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 1
   },
   "ocfMultiple": {
-    "value": 2,
+    "value": 1,
     "unit": "quarters of operating cash flow",
     "description": "New credit lenders extend per dollar of a cloud's quarterly operating cash flow (the financial accelerator's cash-flow term).",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 2; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 20
   },
   "demandGrowthSpread": {
-    "value": 0.1,
+    "value": 0.4,
     "unit": "growth rate per quarter",
     "description": "How far a cloud thinks next quarter's demand growth could land above or below its expectation when weighing expansion.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 1
   },
@@ -890,10 +890,10 @@
     "max": 10
   },
   "scarcityPremium": {
-    "value": 0.1,
+    "value": 0.05,
     "unit": "fraction of price",
     "description": "Extra NVIDIA charges after a quarter in which supply could not meet orders.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 1
   },
@@ -970,10 +970,10 @@
     "max": 100
   },
   "kalmanQ": {
-    "value": 0.0004,
+    "value": 0.0006000000000000001,
     "unit": "growth rate squared per quarter",
     "description": "How much firms think the underlying growth of demand can shift from one quarter to the next (learning filter).",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.0004; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 1
   },

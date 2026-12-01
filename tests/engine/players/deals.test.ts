@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allTheoriesOn } from '../games-config';
 import { asOfView } from '../../../src/engine/asof';
 import { latestBuildDate } from '../../../src/engine/backtest';
 import { buildConditions } from '../../../src/engine/conditions';
@@ -20,7 +21,7 @@ const grid = makeGrid();
 const asOf = latestBuildDate(build);
 const data = asOfView(build, asOf);
 const cond = buildConditions(data, grid, asOf);
-const games: Theories = { ...loadTheories(), decisionsMode: 'games' };
+const games: Theories = allTheoriesOn();
 const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b), m = s.length / 2; return s.length % 2 ? s[Math.floor(m)] : (s[m - 1] + s[m]) / 2; };
 
 describe('bargaining', () => {

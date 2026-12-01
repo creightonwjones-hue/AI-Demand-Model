@@ -1,0 +1,277 @@
+{
+  "computed": "2026-12-01",
+  "calibration": {
+    "keys": [
+      "lambdaHyperscaler",
+      "behindPenalty",
+      "leverageCost",
+      "qWeight",
+      "empireWeight",
+      "customChipCostRatio",
+      "switchingCost",
+      "lambdaDebtCloud",
+      "collateralHaircut",
+      "ocfMultiple",
+      "demandGrowthSpread",
+      "reputationCost",
+      "distressFundingCost",
+      "betaQuality",
+      "scarcityPremium",
+      "relationshipWeight",
+      "investmentLeverage",
+      "capacityCostPerUnit",
+      "overcapacityCost",
+      "kalmanQ",
+      "kalmanR",
+      "entryCost"
+    ],
+    "changed": {
+      "lambdaHyperscaler": [
+        5,
+        20
+      ],
+      "qWeight": [
+        0.01,
+        0.02
+      ],
+      "empireWeight": [
+        0.1,
+        0.07500000000000001
+      ],
+      "switchingCost": [
+        0.1,
+        0.11250000000000002
+      ],
+      "lambdaDebtCloud": [
+        5,
+        1.25
+      ],
+      "collateralHaircut": [
+        0.5,
+        0.25
+      ],
+      "ocfMultiple": [
+        2,
+        1
+      ],
+      "demandGrowthSpread": [
+        0.1,
+        0.4
+      ],
+      "scarcityPremium": [
+        0.1,
+        0.05
+      ],
+      "kalmanQ": [
+        0.0004,
+        0.0006000000000000001
+      ]
+    },
+    "tried": 220,
+    "fitMape": 12.68734225680092,
+    "holdoutMape": 12.543998081596435
+  },
+  "ablation": [
+    {
+      "theory": "peckingOrder",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 20.187057805624036,
+      "kept": true
+    },
+    {
+      "theory": "tradeOff",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "financialAccelerator",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 14.82369278031688,
+      "kept": true
+    },
+    {
+      "theory": "tobinsQ",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 19.751494247386905,
+      "kept": true
+    },
+    {
+      "theory": "empireBuilding",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 15.710507595518132,
+      "kept": true
+    },
+    {
+      "theory": "extrapolativeExpectations",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 25.63299534309562,
+      "kept": true
+    },
+    {
+      "theory": "kalmanLearning",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.401006084654227,
+      "kept": false
+    },
+    {
+      "theory": "transactionCosts",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.384786225510707,
+      "kept": false
+    },
+    {
+      "theory": "cournotPricing",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.303886235789284,
+      "kept": false
+    },
+    {
+      "theory": "referenceClass",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.869536429353937,
+      "kept": false
+    },
+    {
+      "theory": "signalling",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.739310484316897,
+      "kept": false
+    },
+    {
+      "theory": "herding",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.532469398671402,
+      "kept": false
+    },
+    {
+      "theory": "timeToBuild",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "prospectTheory",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.542889441212756,
+      "kept": false
+    },
+    {
+      "theory": "labCompetition",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "openSubstitution",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "publicInterest",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "regulatoryCapture",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "publicChoice",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "baptistsBootleggers",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 12.543998081596435,
+      "kept": false
+    },
+    {
+      "theory": "pathDependence",
+      "heldOutWith": 12.543998081596435,
+      "heldOutWithout": 13.621861009700881,
+      "kept": true
+    }
+  ],
+  "gate": {
+    "pass": true,
+    "failing": [],
+    "decisionsMode": "games",
+    "games": {
+      "nvidiaRevenue": {
+        "modelMape": 10.840961870395793,
+        "naiveMape": 54.03895972704259,
+        "driftMape": 36.7442668864742,
+        "etsMape": 28.590628519349,
+        "beatsAllBenchmarks": true,
+        "n": 76
+      },
+      "nvidiaDataCenter": {
+        "modelMape": 13.569855459865684,
+        "naiveMape": 57.54408476939206,
+        "driftMape": 37.91151845870272,
+        "etsMape": 32.909980660656466,
+        "beatsAllBenchmarks": true,
+        "n": 84
+      },
+      "hyperscalerCapex": {
+        "modelMape": 11.824111375126927,
+        "naiveMape": 37.45735036627786,
+        "driftMape": 27.772941800392303,
+        "etsMape": 31.563764532023725,
+        "beatsAllBenchmarks": true,
+        "n": 84
+      },
+      "anthropicRevenue": {
+        "modelMape": null,
+        "naiveMape": null,
+        "driftMape": null,
+        "etsMape": null,
+        "beatsAllBenchmarks": false,
+        "n": 0
+      }
+    },
+    "rules": {
+      "nvidiaRevenue": {
+        "modelMape": 15.037242609919064,
+        "naiveMape": 54.03895972704259,
+        "driftMape": 36.7442668864742,
+        "etsMape": 28.590628519349,
+        "beatsAllBenchmarks": true,
+        "n": 76
+      },
+      "nvidiaDataCenter": {
+        "modelMape": 12.309677109578079,
+        "naiveMape": 57.54408476939206,
+        "driftMape": 37.91151845870272,
+        "etsMape": 32.909980660656466,
+        "beatsAllBenchmarks": true,
+        "n": 84
+      },
+      "hyperscalerCapex": {
+        "modelMape": 25.335948212711095,
+        "naiveMape": 37.45735036627786,
+        "driftMape": 27.772941800392303,
+        "etsMape": 31.563764532023725,
+        "beatsAllBenchmarks": true,
+        "n": 84
+      },
+      "anthropicRevenue": {
+        "modelMape": null,
+        "naiveMape": null,
+        "driftMape": null,
+        "etsMape": null,
+        "beatsAllBenchmarks": false,
+        "n": 0
+      }
+    },
+    "gamesHoldoutMape": 11.327121086283627,
+    "rulesHoldoutMape": 17.01184815757036
+  }
+}

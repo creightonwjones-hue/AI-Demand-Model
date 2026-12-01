@@ -9,7 +9,7 @@ import { makeGrid } from './grid';
 import { CASH_FUNDED } from './layers/clouds';
 import { param } from './params';
 import { runOnePath } from './run';
-import type { EngineParams, RunResult } from './types';
+import type { EngineParams, RunResult , Theories } from './types';
 
 export type BacktestTarget = 'nvidiaRevenue' | 'nvidiaDataCenter' | 'hyperscalerCapex' /* sum of the four cash-funded clouds */
   | 'anthropicRevenue';
@@ -104,7 +104,8 @@ export function latestBuildDate(b: BuildData): string {
 const mape = (rows: BacktestRow[], k: 'model' | 'naive' | 'drift' | 'ets') =>
   rows.length ? rows.reduce((t, r) => t + Math.abs(r[k] - r.actual) / Math.abs(r.actual), 0) / rows.length * 100 : NaN;
 
-export function rollingBacktest(build: BuildData, params: EngineParams, origins: QuarterKey[] = DEFAULT_ORIGINS): BacktestReport {
+/** `theories`: rules (default) or games mode with its theory switches (phase 4). */
+export function rollingBacktest(build: BuildData, params: EngineParams, origins: QuarterKey[] = DEFAULT_ORIGINS, theories?: Theories): BacktestReport {
   const grid = makeGrid();
   const latest = latestBuildDate(build);
   const truth = asOfView(build, latest);
@@ -121,7 +122,7 @@ export function rollingBacktest(build: BuildData, params: EngineParams, origins:
     const start = addQuarters(origin, 1);
     const lastQ = grid.quarters[grid.quarters.length - 1];
     const end = [addQuarters(origin, HORIZONS), lastQ].sort()[0];
-    const run = runOnePath({ build, params, conditions, asOf, start, end, dealsKnownUntil: latest });
+    const run = runOnePath({ build, params, conditions, asOf, start, end, dealsKnownUntil: latest, ...(theories ? { theories } : {}) });
 
     for (const target of BACKTEST_TARGETS) {
       // Origin-known history: the unbroken run of reported quarters ending at the last quarter known by asOf (a firm

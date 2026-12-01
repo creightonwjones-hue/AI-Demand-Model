@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allTheoriesOn } from '../games-config';
 import { asOfView } from '../../../src/engine/asof';
 import { latestBuildDate } from '../../../src/engine/backtest';
 import { buildConditions } from '../../../src/engine/conditions';
@@ -17,7 +18,7 @@ const build = loadBuild();
 const params = loadParams();
 const grid = makeGrid();
 const asOf = latestBuildDate(build);
-const games: Theories = { ...loadTheories(), decisionsMode: 'games' };
+const games: Theories = allTheoriesOn();
 const off = (th: Theories, name: string): Theories => ({ ...th, theories: { ...th.theories, [name]: { ...th.theories[name], enabled: false } } });
 const sum = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
 

@@ -10,7 +10,7 @@ import { latestBuildDate, rollingBacktest } from '../../src/engine/backtest';
 import { ALL_ORIGINS, fitRows, holdoutRows, objective } from '../../src/engine/calibrate';
 import { makeGrid } from '../../src/engine/grid';
 import { param } from '../../src/engine/params';
-import { loadParams } from '../../src/engine/node-io';
+import { loadParams, loadTheories } from '../../src/engine/node-io';
 import type { BaselineComparisons, EngineBaseline } from '../../src/engine/types';
 import { runOnePath } from '../../src/engine/run';
 import { writeJson } from './json';
@@ -22,8 +22,13 @@ const asOf = latestBuildDate(build);
 const view = asOfView(build, asOf);
 const start = grid.quarters.find(q => !view.fact('nvidia', 'revenue', q) && grid.quarters.slice(0, grid.idx(q)).some(p => view.fact('nvidia', 'revenue', p)))!;
 
-const run = runOnePath({ build, params, asOf, start });
-const report = rollingBacktest(build, params, ALL_ORIGINS);
+// The baseline follows config/theories.json (games or rules); the rules version is kept too as the phase 2 reference.
+const theories = loadTheories();
+const rules = { ...theories, decisionsMode: 'rules' as const };
+const run = runOnePath({ build, params, asOf, start, theories });
+const report = rollingBacktest(build, params, ALL_ORIGINS, theories);
+const rulesRun = runOnePath({ build, params, asOf, start, theories: rules });
+const rulesReport = rollingBacktest(build, params, ALL_ORIGINS, rules);
 const fitMape = objective(fitRows(report.rows));
 const holdoutMape = objective(holdoutRows(report.rows));
 const overfitWarning = holdoutMape > 2 * fitMape;
@@ -43,5 +48,7 @@ const comparisons: BaselineComparisons = {
 };
 const baseline: EngineBaseline = { ...run, overfitWarning, comparisons };
 writeJson('data/build/engine-baseline.json', baseline);
-writeJson('data/build/backtest.json', { ...report, calibration: { fitMape, holdoutMape, overfitWarning } });
+writeJson('data/build/backtest.json', { ...report, decisionsMode: theories.decisionsMode, calibration: { fitMape, holdoutMape, overfitWarning } });
+writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons });
+writeJson('data/build/backtest-rules.json', { rows: rulesReport.rows, summary: rulesReport.summary });
 console.log(`baseline asOf ${asOf} start ${start}; fit ${fitMape.toFixed(1)}% holdout ${holdoutMape.toFixed(1)}%${overfitWarning ? ' (overfit warning)' : ''}`);

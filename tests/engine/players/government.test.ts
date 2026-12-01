@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { allTheoriesOn } from '../games-config';
 import { describe, expect, it } from 'vitest';
 import { conditionCardHtml } from '../../../src/app/conditions/panel';
 import { asOfView } from '../../../src/engine/asof';
@@ -19,7 +20,7 @@ const grid = makeGrid();
 const asOf = latestBuildDate(build);
 const data = asOfView(build, asOf);
 const cond = buildConditions(data, grid, asOf);
-const games: Theories = { ...loadTheories(), decisionsMode: 'games' };
+const games: Theories = allTheoriesOn();
 const only = (keep: string): Theories => ({ ...games, theories: Object.fromEntries(Object.entries(games.theories)
   .map(([k, v]) => [k, { ...v, enabled: k === keep || !['publicInterest', 'regulatoryCapture', 'publicChoice', 'baptistsBootleggers', 'pathDependence'].includes(k) }])) });
 const fresh = () => initState(data, params, grid, '2026Q3');

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allTheoriesOn } from '../games-config';
 import { asOfView } from '../../../src/engine/asof';
 import { latestBuildDate } from '../../../src/engine/backtest';
 import { buildConditions } from '../../../src/engine/conditions';
@@ -18,7 +19,7 @@ const grid = makeGrid();
 const asOf = latestBuildDate(build);
 const data = asOfView(build, asOf);
 const cond = buildConditions(data, grid, asOf);
-const games: Theories = { ...loadTheories(), decisionsMode: 'games' };
+const games: Theories = allTheoriesOn();
 const fresh = () => initState(data, params, grid, '2026Q3');
 const pick = (opts: { utility: number }[]) => ADD_OPTIONS[argmaxIndex(opts.map(o => o.utility))];
 
