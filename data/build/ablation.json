@@ -27,157 +27,161 @@
     ],
     "changed": {
       "lambdaHyperscaler": [
-        20,
-        40
+        40,
+        20
       ],
-      "customChipCostRatio": [
-        0.7,
-        1.4
+      "empireWeight": [
+        0.07500000000000001,
+        0.15000000000000002
       ],
-      "collateralHaircut": [
-        0.25,
-        0.375
-      ],
-      "ocfMultiple": [
-        1,
-        1.5
+      "lambdaDebtCloud": [
+        1.25,
+        2.5
       ],
       "demandGrowthSpread": [
-        0.4,
-        0.6000000000000001
+        0.6000000000000001,
+        0.675
+      ],
+      "kalmanQ": [
+        0.0006000000000000001,
+        0.00030000000000000003
+      ],
+      "kalmanR": [
+        0.0025,
+        0.00375
       ]
     },
     "tried": 220,
-    "fitMape": 11.93269907681133,
-    "holdoutMape": 13.84225954163437,
+    "fitMape": 9.828075523613016,
+    "holdoutMape": 12.029395899694379,
     "split": "fit \u22642025Q2, validation 2025Q3\u2013Q4, test 2026"
   },
   "ablation": [
     {
       "theory": "peckingOrder",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 19.196902743815226,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 13.085234617659502,
       "kept": true
     },
     {
       "theory": "tradeOff",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "financialAccelerator",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 11.16430979803381,
-      "kept": true
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.051567962462181,
+      "kept": false
     },
     {
       "theory": "tobinsQ",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 17.974263333925904,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 14.591246043185931,
       "kept": true
     },
     {
       "theory": "empireBuilding",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.707653314010168,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 8.677687024235889,
       "kept": false
     },
     {
       "theory": "extrapolativeExpectations",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 16.380546774646216,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 31.014574711860607,
       "kept": true
     },
     {
       "theory": "kalmanLearning",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 14.513821675763914,
-      "kept": true
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.394974873450174,
+      "kept": false
     },
     {
       "theory": "transactionCosts",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.498538675671403,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.034232197116145,
       "kept": false
     },
     {
       "theory": "cournotPricing",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.022215339691478,
       "kept": false
     },
     {
       "theory": "referenceClass",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "signalling",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "herding",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.313518496008257,
-      "kept": false
+      "validationWith": 10.669663640763725,
+      "validationWithout": 11.95162459269382,
+      "kept": true
     },
     {
       "theory": "timeToBuild",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "prospectTheory",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "labCompetition",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "openSubstitution",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "publicInterest",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "regulatoryCapture",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "publicChoice",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "baptistsBootleggers",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.514850441574012,
+      "validationWith": 10.669663640763725,
+      "validationWithout": 10.669663640763725,
       "kept": false
     },
     {
       "theory": "pathDependence",
-      "validationWith": 10.514850441574012,
-      "validationWithout": 10.915446787554176,
-      "kept": false
+      "validationWith": 10.669663640763725,
+      "validationWithout": 12.554196684511595,
+      "kept": true
     }
   ],
   "gate": {
@@ -186,7 +190,7 @@
     "decisionsMode": "games",
     "games": {
       "nvidiaRevenue": {
-        "modelMape": 12.013219700126157,
+        "modelMape": 14.859925035842755,
         "naiveMape": 54.03895972704259,
         "driftMape": 36.7442668864742,
         "etsMape": 28.590628519349,
@@ -194,7 +198,7 @@
         "n": 76
       },
       "nvidiaDataCenter": {
-        "modelMape": 15.023113605245037,
+        "modelMape": 20.207476439326058,
         "naiveMape": 57.54408476939206,
         "driftMape": 37.91151845870272,
         "etsMape": 32.909980660656466,
@@ -202,7 +206,7 @@
         "n": 84
       },
       "hyperscalerCapex": {
-        "modelMape": 12.03797718287528,
+        "modelMape": 9.958552452791345,
         "naiveMape": 37.45735036627786,
         "driftMape": 27.772941800392303,
         "etsMape": 31.563764532023725,
@@ -252,7 +256,7 @@
         "n": 0
       }
     },
-    "gamesHoldoutMape": 15.182052146786374,
+    "gamesHoldoutMape": 15.535999390398503,
     "rulesHoldoutMape": 17.01184815757036
   }
 }

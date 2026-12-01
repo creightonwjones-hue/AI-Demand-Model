@@ -59,7 +59,9 @@ export function supplierContext(s: EngineState, _c: Conditions, p: EngineParams,
 
 export function capacityOptions(x: SupplierContext, p: EngineParams): Option[] {
   const H = param(p, 'decisionHorizonQuarters');
-  const selling = Math.max(1, H - x.lead); // quarters within the horizon the new capacity sells
+  // The added capacity is valued over a full decision horizon after it arrives (it keeps selling once built), not only the
+  // part of the horizon left after the build lead time — a lead longer than H would otherwise leave a single quarter of sales.
+  const selling = H;
   const margin = 1 - param(p, 'supplierOperatingCostRatio');
   // Expected orders when the capacity arrives, plus clearing today's backlog over the horizon.
   const demand = x.demandUnits * (1 + x.expectedGrowth) ** x.lead + x.backlogUnits / H;
@@ -68,8 +70,8 @@ export function capacityOptions(x: SupplierContext, p: EngineParams): Option[] {
     const add = f * x.capacity;
     const extraSold = Math.min(demand, without + add) - Math.min(demand, without);
     const value = extraSold * x.revenuePerUnit * margin * selling;
-    // The build cost is spread over the capacity's life; only the part used up while it sells within the horizon counts.
-    const build = add * param(p, 'capacityCostPerUnit') * Math.min(1, selling / param(p, 'capacityLifeQuarters'));
+    // The build cost is spread over the capacity's life; only the share used up over those H selling quarters counts.
+    const build = add * param(p, 'capacityCostPerUnit') * Math.min(1, H / param(p, 'capacityLifeQuarters'));
     const idle = param(p, 'overcapacityCost') * Math.max(0, without + add - demand) * x.revenuePerUnit * selling
       - param(p, 'overcapacityCost') * Math.max(0, without - demand) * x.revenuePerUnit * selling;
     return { label: f === 0 ? 'Add nothing' : `Add ${f * 100}%`, utility: value - build - idle, parts: { extraSales: value, buildCost: -build, idleCost: -idle } };

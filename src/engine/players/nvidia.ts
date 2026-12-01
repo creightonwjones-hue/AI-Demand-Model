@@ -11,7 +11,7 @@
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, quantal } from '../games';
 import type { EngineState } from '../init';
-import { CASH_FUNDED, CLOUDS } from '../layers/clouds';
+import { CASH_FUNDED, CLOUDS, DEBT_FUNDED } from '../layers/clouds';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 import { CUSTOM_PARTNER, type Option } from './hyperscalers';
@@ -121,8 +121,9 @@ export function decideNvidia(s: EngineState, c: Conditions, p: EngineParams, th:
       reason: o => `${o.label}: a ${fmtB(call)} call against ${fmtB(-g.options[1].utility)} of future trust (a year of orders ${fmtB(annualOrders)} at ${(margin * 100).toFixed(0)}% margin)` }));
   }
 
-  // 4. A stake in the customer most short of funds.
-  const short = CLOUDS.filter(x => s.active[x] !== false && !s.defaulted[x] && x !== NVIDIA)
+  // 4. A stake in the debt-funded customer most short of funds (cash-funded hyperscalers fund capex from operations and
+  // are not stake candidates, whatever their unfunded-capex memory says).
+  const short = DEBT_FUNDED.filter(x => s.active[x] !== false && !s.defaulted[x])
     .map(x => [x, s.memory[`unfunded:${x}`] ?? 0] as const).sort((a, b) => b[1] - a[1])[0];
   if (short && short[1] > 0) {
     const rec = makeRecord({ quarter, playerId: NVIDIA, game: 'payoff-table', lambda: param(p, 'lambdaNvidia'),

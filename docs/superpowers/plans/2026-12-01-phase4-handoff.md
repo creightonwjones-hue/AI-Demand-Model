@@ -4,7 +4,9 @@ Branch `claude/gifted-knuth-kutpla`. Tasks 1–15 are built; the final whole-bra
 Important ones. Fixes #1–#4 are committed (tests in `tests/engine/final-review-fixes.test.ts`); the calibration,
 ablation and baseline were rerun on the honest split. Full ledger: `docs/superpowers/plans/2026-11-30-phase4-midpoint-ledger.md`.
 
-## Still to do (review Important #5–#10)
+## Status: #5–#10 DONE (2026-12-01) — see the ledger's last `Final:` lines. Kept below for the record.
+
+## Was to do (review Important #5–#10)
 
 Paste the tests below at the end of `tests/engine/final-review-fixes.test.ts` (they fail today), fix each, then run
 `npm run engine:ablate && npm run engine:baseline`, `npx vitest run`, `npm run data:check-fresh`, commit and push.

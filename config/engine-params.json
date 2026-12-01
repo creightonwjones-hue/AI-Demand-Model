@@ -594,10 +594,10 @@
     "max": 200
   },
   "lambdaHyperscaler": {
-    "value": 40,
+    "value": 20,
     "unit": "choice sharpness",
     "description": "How reliably hyperscalers pick their best capex option (0 = at random, large = always the best); quantal choice.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 20; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15))",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 40; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 20; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)))",
     "min": 0,
     "max": 100
   },
@@ -626,10 +626,10 @@
     "max": 1
   },
   "empireWeight": {
-    "value": 0.07500000000000001,
+    "value": 0.15000000000000002,
     "unit": "per unit of free-cash margin",
     "description": "How much free cash flow relative to revenue pushes managers to invest more (Jensen 1986 free-cash-flow theory).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.07500000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 2
   },
@@ -674,10 +674,10 @@
     "max": 0.01
   },
   "lambdaDebtCloud": {
-    "value": 1.25,
+    "value": 2.5,
     "unit": "choice sharpness",
     "description": "How reliably debt-funded clouds pick their best option (0 = at random, large = always the best); quantal choice.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 100
   },
@@ -698,10 +698,10 @@
     "max": 20
   },
   "demandGrowthSpread": {
-    "value": 0.6000000000000001,
+    "value": 0.675,
     "unit": "growth rate per quarter",
     "description": "How far a cloud thinks next quarter's demand growth could land above or below its expectation when weighing expansion.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.4; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15))",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.6000000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.4; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)))",
     "min": 0,
     "max": 1
   },
@@ -970,18 +970,18 @@
     "max": 100
   },
   "kalmanQ": {
-    "value": 0.0006000000000000001,
+    "value": 0.00030000000000000003,
     "unit": "growth rate squared per quarter",
     "description": "How much firms think the underlying growth of demand can shift from one quarter to the next (learning filter).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.0004; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.0006000000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.0004; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 1
   },
   "kalmanR": {
-    "value": 0.0025,
+    "value": 0.00375,
     "unit": "growth rate squared",
     "description": "How noisy firms think one quarter's observed demand growth is (learning filter); larger means they react more slowly.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.0025; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0,
     "max": 1
   },

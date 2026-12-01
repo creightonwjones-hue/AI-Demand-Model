@@ -44,7 +44,10 @@ export function supplierCapacity(s: EngineState, p: EngineParams, supplier: 'tsm
 }
 
 export function supplyCapacity(s: EngineState, c: Conditions, p: EngineParams): { units: number; binding: Exclude<Binding, 'none'> } {
-  const installed = s.market.installedGpus.reduce((a, v) => a + v.units, 0);
+  // GPUs shipped but not yet installed will draw power too. Games mode counts them against the headroom so shipments do
+  // not overshoot the power that exists and then stall for quarters; rules mode keeps the phase 2 reference unchanged.
+  const inTransit = s.theories ? s.pipeline.filter(x => x.kind === 'gpus').reduce((a, x) => a + x.units, 0) : 0;
+  const installed = s.market.installedGpus.reduce((a, v) => a + v.units, 0) + inTransit;
   const powerUnits = (c.powerGw.values[s.q] * KW_PER_GW * param(p, 'powerLoadFactor')) / param(p, 'kwPerAccelerator');
   const caps: [Exclude<Binding, 'none'>, number][] = [
     ['cowos', supplierCapacity(s, p, 'tsmc')],
