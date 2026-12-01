@@ -126,15 +126,22 @@ export function decideLabs(s: EngineState, _c: Conditions, p: EngineParams, th: 
     // One shared cash gap: commitments are played largest first, and once what has been delayed, cut or walked away
     // from covers the gap, the rest are paid.
     let gap = dues - available;
+    // One pass over the schedule: remaining payments per commitment and contracted inflows per counterparty.
+    const remainingByKey = new Map<string, number>(), inflowsByPayee = new Map<string, number>();
+    for (const x of s.obligations) {
+      if (x.quarter < quarter) continue;
+      inflowsByPayee.set(x.payee, (inflowsByPayee.get(x.payee) ?? 0) + x.amountUsd);
+      if (x.quarter > quarter) { const k = obligationKey(x); remainingByKey.set(k, (remainingByKey.get(k) ?? 0) + x.amountUsd); }
+    }
     for (const o of [...due].sort((x, y) => y.amountUsd - x.amountUsd)) {
       const key = obligationKey(o);
       if (gap <= 0) { s.plan.commitment[key] = 'pay'; continue; }
       const shortShare = Math.min(1, gap / o.amountUsd);
-      const remaining = s.obligations.filter(x => obligationKey(x) === key && x.quarter > quarter).reduce((t, x) => t + x.amountUsd, 0);
+      const remaining = remainingByKey.get(key) ?? 0;
       const deal = s.deals[o.dealId];
       const tp = deal?.terms.takeOrPay, hh = deal?.terms.hellOrHighWater;
       const enforceable = tp === 'yes' || hh === 'yes' ? 'yes' : tp === 'no' && hh === 'no' ? 'no' : 'unknown';
-      const inflows = s.obligations.filter(x => x.payee === o.payee && x.quarter >= quarter).reduce((t, x) => t + x.amountUsd, 0);
+      const inflows = inflowsByPayee.get(o.payee) ?? 0;
       const g = commitmentGame({ lab, counterparty: o.payee, amountNow: o.amountUsd, remaining, enforceable,
         termsHidden: !!deal?.termsHidden, labAssets: cash + revenue * H,
         specificity: inflows > 0 ? (o.amountUsd + remaining) / inflows : 1, needCovered, shortShare,

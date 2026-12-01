@@ -149,8 +149,9 @@ export function decideHyperscalers(s: EngineState, c: Conditions, p: EngineParam
     const avg = rivalsAvg(id, br.profile);
     const opts = capexOptions(ctx[id], avg, p, th);
     const col = argmaxIndex(CAPEX_OPTIONS.map(g => -Math.abs(g - avg)));
+    const byRival = CAPEX_OPTIONS.map(r => capexOptions(ctx[id], r, p, th)); // one solve per rival column
     const table = { rowLabel: 'Own capex growth', colLabels: CAPEX_OPTIONS.map(g => `Rivals ${growthLabel(g)}`),
-      rows: CAPEX_OPTIONS.map((g, i) => ({ label: growthLabel(g), cells: CAPEX_OPTIONS.map(r => capexOptions(ctx[id], r, p, th)[i].utility) })),
+      rows: CAPEX_OPTIONS.map((g, i) => ({ label: growthLabel(g), cells: byRival.map(col => col[i].utility) })),
       chosen: [0, col] as [number, number] };
     const rec = makeRecord({ quarter, playerId: id, game: 'payoff-table', lambda, options: opts, table,
       question: 'How fast to grow AI capex this quarter?',
