@@ -1,5 +1,5 @@
 {
-  "description": "Hard limits for dragging each condition (the engine is not asked to run outside them). 'allowed' snaps to fixed values. 'setting' conditions are one number for all quarters, not a time path.",
+  "description": "Hard limits for dragging each condition (the engine is not asked to run outside them). 'allowed' snaps to fixed values. 'setting' conditions are one number for all quarters, not a time path. 'locked' conditions are model outputs and cannot be dragged (owner decision 2026-11-28).",
   "conditions": {
     "aiSpend": {
       "min": 0,
@@ -32,14 +32,18 @@
     },
     "powerGw": {
       "min": 0,
-      "max": 2000
+      "max": 2000,
+      "locked": true,
+      "lockedReason": "follows the published power forecast until the power model is built"
     },
     "exportRegime": {
       "allowed": [
         0,
         0.5,
         1
-      ]
+      ],
+      "locked": true,
+      "lockedReason": "set each quarter by the US–China export-control game"
     },
     "equitySentiment": {
       "min": 5,

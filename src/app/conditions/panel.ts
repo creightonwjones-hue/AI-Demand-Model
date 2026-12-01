@@ -36,6 +36,9 @@ const fmt = (v: number, unit: string) => {
   return v.toFixed(2);
 };
 
+/** One condition's card (exported for tests). */
+export const conditionCardHtml = (id: ConditionId, p: PanelInput): string => chartCard(id, p);
+
 function chartCard(id: ConditionId, p: PanelInput): string {
   const path = p.conditions[id];
   const name = p.names[id] ?? id;
@@ -52,6 +55,15 @@ function chartCard(id: ConditionId, p: PanelInput): string {
       ${out ? '<div class="cc-out">Outside forecasts</div>' : ''}</div>`;
   }
   const m = chartModel(path, p.grid, p.asOf, W, H);
+  if (b?.locked) {
+    // A model output (owner decision 2026-11-28): drawn without handles, nothing to drag.
+    const ln = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+    return `<div class="cc locked" data-id="${id}"><div class="cc-h"><b>${esc(name)}</b><span class="cc-v">Model output</span></div>
+      <svg class="cc-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(name)}: model output, not draggable">
+        <path class="cc-band" d="${m.band}"><title>Forecast range: ${esc(path.rangeSource)}</title></path>
+        <path class="cc-hist" d="${ln(m.history)}"/><path class="cc-path" d="${ln(m.path)}"/></svg>
+      <div class="cc-note">Model output: ${esc(b.lockedReason ?? 'not set by hand')}</div></div>`;
+  }
   const anyOut = m.handles.some(h => h.outside);
   const line = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
   const last = path.values[path.values.length - 1];

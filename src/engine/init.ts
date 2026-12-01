@@ -26,6 +26,7 @@ import { addQuarters } from '../data/quarters';
 import type { Metric, QuarterKey } from '../data/schema';
 import type { AsOfData, DealView } from './asof';
 import { initCompetition, type Competition } from './players/lab-competition';
+import { initGovernment, type fitGovernment, type GovernmentState } from './players/government';
 import { loanPositions, scheduleObligations, type Obligation } from './contracts';
 import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './ledger';
 import { param } from './params';
@@ -117,6 +118,10 @@ export interface EngineState {
   deals: Record<string, DealView>;
   /** Commitment outcomes applied so far, replayed whenever the schedule is rebuilt from deals. */
   commitmentLog: { key: string; quarter: QuarterKey; outcome: 'pay' | 'delay' | 'renegotiate' | 'walk'; share: number }[];
+  /** US export-control history and drivers known at asOf (players/government.ts). */
+  government?: GovernmentState;
+  /** Fitted export-control weights, cached per theory combination. */
+  govFit?: Record<string, ReturnType<typeof fitGovernment>>;
 }
 
 /** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
@@ -300,6 +305,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     plan: initialPlan(),
     deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
     commitmentLog: [],
+    government: initGovernment(data, grid, start),
   };
 }
 

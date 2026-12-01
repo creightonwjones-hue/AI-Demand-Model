@@ -992,5 +992,37 @@
     "source": "assumption (about five years for packaging and memory tools)",
     "min": 4,
     "max": 60
+  },
+  "lambdaGovernment": {
+    "value": 3,
+    "unit": "choice sharpness",
+    "description": "How reliably the US government and China pick their best move in the export-control game (quantal choice).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100
+  },
+  "minQuartersBetweenRules": {
+    "value": 1,
+    "unit": "quarters",
+    "description": "Fewest quarters between two US export-rule changes (the process lag); the shortest gap in the 2022-2026 rule history is one quarter (2025Q1, Q2, Q3).",
+    "source": "data/manual/export-policy-events.csv",
+    "min": 0,
+    "max": 8
+  },
+  "chinaResponseWeight": {
+    "value": 0.5,
+    "unit": "utility units",
+    "description": "Size of China's responses (retaliation, building its own chips, negotiating) in the export-control game; no public data sets these payoffs.",
+    "source": "assumption (no public measure)",
+    "min": 0,
+    "max": 5
+  },
+  "govPriorSd": {
+    "value": 1,
+    "unit": "weight units",
+    "description": "How far the fitted weights of the five political theories may move from equal weights (prior width; smaller keeps them closer to equal).",
+    "source": "assumption (shrinkage prior)",
+    "min": 0.01,
+    "max": 100
   }
 }

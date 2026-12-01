@@ -3,7 +3,7 @@ import { addQuarters } from '../../data/quarters';
 import type { QuarterKey } from '../../data/schema';
 import type { ConditionId, ConditionPath, Grid } from '../../engine/types';
 
-export type ConditionBounds = Partial<Record<ConditionId, { min?: number; max?: number; allowed?: number[]; setting?: boolean }>>;
+export type ConditionBounds = Partial<Record<ConditionId, { min?: number; max?: number; allowed?: number[]; setting?: boolean; locked?: boolean; lockedReason?: string }>>;
 
 /** Keep a dragged value inside the condition's hard limits; snap to allowed values; NaN becomes the minimum. */
 export function clampValue(id: ConditionId, v: number, bounds: ConditionBounds): number {

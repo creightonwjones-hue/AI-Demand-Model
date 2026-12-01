@@ -50,7 +50,8 @@ export function stepDemand(s: EngineState, c: Conditions, p: EngineParams): Dema
     consumer: quarterly * param(p, 'segmentShareConsumer'),
     enterprise: quarterly * param(p, 'segmentShareEnterprise'),
     sovereign: quarterly * param(p, 'segmentShareSovereign'),
-    china: quarterly * param(p, 'segmentShareChina') * at('exportRegime'),
+    // Games mode: the US government's export rule (players/government.ts); rules mode: the condition.
+    china: quarterly * param(p, 'segmentShareChina') * (Number.isFinite(s.plan.exportRegime) ? s.plan.exportRegime : at('exportRegime')),
     physicalAi: quarterly * param(p, 'segmentSharePhysicalAi') * at('physicalAiGrowth'),
   };
   // Shares are normalised so they always sum to one (they are separate calibrated params).
