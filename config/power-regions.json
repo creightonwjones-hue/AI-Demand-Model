@@ -1,18 +1,90 @@
 {
-  "note": "Regions for data-centre sites and the regional power ceiling (design 2026-12-01 §5.1). US regions are NERC Long-Term Reliability Assessment assessment areas; us-other holds US sites with no stated area; rest-of-world is one total.",
+  "note": "Regions for data-centre sites and the regional power ceiling (design 2026-12-01 \u00a75.1). US regions are NERC Long-Term Reliability Assessment assessment areas; us-other holds US sites with no stated area; rest-of-world is one total.",
   "regions": [
-    { "id": "PJM", "name": "PJM (Mid-Atlantic, incl. Northern Virginia, Ohio)", "kind": "nerc-area" },
-    { "id": "ERCOT", "name": "ERCOT (Texas)", "kind": "nerc-area" },
-    { "id": "MISO", "name": "MISO (Midwest)", "kind": "nerc-area" },
-    { "id": "SERC-E", "name": "SERC East (Carolinas)", "kind": "nerc-area" },
-    { "id": "SERC-C", "name": "SERC Central (Tennessee Valley)", "kind": "nerc-area" },
-    { "id": "SERC-SE", "name": "SERC Southeast (Georgia, Alabama)", "kind": "nerc-area" },
-    { "id": "SPP", "name": "SPP (Central plains)", "kind": "nerc-area" },
-    { "id": "NPCC-NY", "name": "NPCC New York", "kind": "nerc-area" },
-    { "id": "WECC-SW", "name": "WECC Southwest (Arizona, New Mexico)", "kind": "nerc-area" },
-    { "id": "WECC-NW", "name": "WECC Northwest", "kind": "nerc-area" },
-    { "id": "WECC-CA", "name": "WECC California", "kind": "nerc-area" },
-    { "id": "us-other", "name": "United States, area not stated", "kind": "us-other" },
-    { "id": "rest-of-world", "name": "Rest of world", "kind": "rest-of-world" }
+    {
+      "id": "PJM",
+      "name": "PJM (Mid-Atlantic, incl. Northern Virginia, Ohio)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "ERCOT",
+      "name": "ERCOT (Texas)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "MISO",
+      "name": "MISO (Midwest)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "SERC-E",
+      "name": "SERC East (Carolinas)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "SERC-C",
+      "name": "SERC Central (Tennessee Valley)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "SERC-SE",
+      "name": "SERC Southeast (Georgia, Alabama)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "SPP",
+      "name": "SPP (Central plains)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "NPCC-NY",
+      "name": "NPCC New York",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "WECC-SW",
+      "name": "WECC Southwest (Arizona, New Mexico)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "WECC-NW",
+      "name": "WECC Northwest",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "WECC-CA",
+      "name": "WECC California",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "NPCC-NE",
+      "name": "NPCC New England",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "SERC-FP",
+      "name": "SERC Florida Peninsula",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "WECC-BASIN",
+      "name": "WECC Basin (Utah, Nevada, Idaho)",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "WECC-RM",
+      "name": "WECC Rocky Mountain",
+      "kind": "nerc-area"
+    },
+    {
+      "id": "us-other",
+      "name": "United States, area not stated",
+      "kind": "us-other"
+    },
+    {
+      "id": "rest-of-world",
+      "name": "Rest of world",
+      "kind": "rest-of-world"
+    }
   ]
 }

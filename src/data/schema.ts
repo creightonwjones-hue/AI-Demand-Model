@@ -172,7 +172,8 @@ export const SiteRowSchema = z.object({
   /** Contracted/planned IT power (MW). */
   mw: z.number().positive(),
   connection: z.enum(['firm', 'non-firm', 'onsite']),
-  expectedEnergised: IsoDateSchema,
+  /** Announced date for full energisation; absent when not stated (the engine then applies the regional connection delay). */
+  expectedEnergised: IsoDateSchema.optional(),
   /** MW energised as of `asKnownAt` (0..mw). */
   energisedMw: z.number().nonnegative(),
   asKnownAt: IsoDateSchema,

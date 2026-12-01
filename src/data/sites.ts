@@ -13,7 +13,7 @@ export function loadSites(csv: string, entityIds: ReadonlySet<string>, regionIds
     const where = `sites row ${i + 2} (${r.site_id ?? '?'})`;
     for (const c of COLUMNS) if (!(c in r)) throw new Error(`${where}: missing column ${c}`);
     for (const c of ['expected_energised', 'as_known_at', 'retrieved'] as const)
-      if (!DATE.test(r[c].trim())) throw new Error(`${where}: ${c} is not a YYYY-MM-DD date: "${r[c]}"`);
+      if (!(c === 'expected_energised' && r[c].trim() === '') && !DATE.test(r[c].trim())) throw new Error(`${where}: ${c} is not a YYYY-MM-DD date: "${r[c]}"`);
     const num = (c: 'mw' | 'energised_mw') => {
       const v = Number(r[c].trim());
       if (r[c].trim() === '' || !Number.isFinite(v)) throw new Error(`${where}: ${c} is not a number: "${r[c]}"`);
@@ -25,7 +25,7 @@ export function loadSites(csv: string, entityIds: ReadonlySet<string>, regionIds
     const mw = num('mw'), energisedMw = num('energised_mw');
     if (energisedMw > mw) throw new Error(`${where}: energised_mw ${energisedMw} exceeds mw ${mw}`);
     const parsed = SiteRowSchema.safeParse({ siteId: r.site_id.trim(), owner, region, mw, connection: r.connection.trim(),
-      expectedEnergised: r.expected_energised.trim(), energisedMw, asKnownAt: r.as_known_at.trim(), sourceUrl: r.source_url.trim(),
+      expectedEnergised: r.expected_energised.trim() || undefined, energisedMw, asKnownAt: r.as_known_at.trim(), sourceUrl: r.source_url.trim(),
       sourceTitle: r.source_title.trim(), retrieved: r.retrieved.trim(), status: r.status.trim() });
     if (!parsed.success) throw new Error(`${where}: ${parsed.error.issues.map(x => `${x.path.join('.')}: ${x.message}`).join('; ')}`);
     return parsed.data;

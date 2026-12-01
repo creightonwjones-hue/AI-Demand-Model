@@ -17,5 +17,6 @@ describe('loadSites', () => {
     expect(() => loadSites(csv, new Set(['oracle']), new Set(['PJM']))).toThrow(/region/);
     expect(() => loadSites(csv, new Set(['nobody']), new Set(['ERCOT']))).toThrow(/owner/);
     expect(() => loadSites(csv.replace('2026-06-30', '2026-6-30'), new Set(['oracle']), new Set(['ERCOT']))).toThrow(/date/);
+    expect(loadSites(csv.replace(',2026-06-30,200,', ',,200,'), new Set(['oracle']), new Set(['ERCOT']))[0].expectedEnergised).toBeUndefined();
   });
 });
