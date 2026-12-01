@@ -34,7 +34,7 @@ const off = (th: Theories, name: string): Theories => ({ ...th, theories: { ...t
 
 describe('1: locked conditions cannot be overridden by a link', () => {
   it('drops a locked condition from a shared link, with a note', () => {
-    const hash = '#s=' + Buffer.from(JSON.stringify({ v: 1, overrides: { powerGw: { '2028Q1': 1 }, creditSpread: { '2028Q1': 3 } }, quarter: '2026Q3' })).toString('base64url');
+    const hash = '#s=' + Buffer.from(JSON.stringify({ v: 1, overrides: { exportRegime: { '2028Q1': 1 }, creditSpread: { '2028Q1': 3 } }, quarter: '2026Q3' })).toString('base64url');
     const r = decodeState(hash, { start: '2026Q3' });
     expect(r.state.overrides).toEqual({ creditSpread: { '2028Q1': 3 } });
     expect(r.note).toBeDefined();

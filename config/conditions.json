@@ -131,7 +131,7 @@
       "noDataValue": "powerGwNoData"
     },
     "rangeSourceLabel": "Assumption: range is the spread between IEA editions widened by a band ±(a + b × quarters away) in log terms, a assumed and b calibrated to the LBNL 2024 US report's 2028 low–high spread (325–580 TWh). Path: IEA data-centre electricity, global (Energy and AI, Apr 2025; World Energy Outlook 2026), TWh/yr converted to GW of capacity (TWh × 1000 / 8760 / powerLoadFactor), linear between published years",
-    "notes": "Annual figures are placed at mid-year (Q2) and held flat before the first and after the last point. GW is capacity: average load divided by powerLoadFactor. LBNL is US-only, so it sets the range width, not the level."
+    "notes": "Annual figures are placed at mid-year (Q2) and held flat before the first and after the last point. GW is capacity: average load divided by powerLoadFactor. LBNL is US-only, so it sets the range width, not the level. Since Step A (2026-12-01) the line is draggable and caps total shipments; beneath it each region's NERC adequacy headroom and grid-upgrade waits decide when each firm's power is energised (src/engine/power/sites.ts)."
   },
   "exportRegime": {
     "name": "US export regime for AI chips to China",

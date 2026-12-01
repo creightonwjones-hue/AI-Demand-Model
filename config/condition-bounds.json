@@ -32,9 +32,7 @@
     },
     "powerGw": {
       "min": 0,
-      "max": 2000,
-      "locked": true,
-      "lockedReason": "follows the published power forecast until the power model is built"
+      "max": 2000
     },
     "exportRegime": {
       "allowed": [
@@ -43,7 +41,7 @@
         1
       ],
       "locked": true,
-      "lockedReason": "set each quarter by the US–China export-control game"
+      "lockedReason": "set each quarter by the US\u2013China export-control game"
     },
     "equitySentiment": {
       "min": 5,

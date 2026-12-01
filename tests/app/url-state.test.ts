@@ -28,3 +28,10 @@ describe('link state', () => {
     expect(r.state.overrides).toEqual({})
   })
 })
+
+describe('Step A: the power line is draggable', () => {
+  it('keeps a power override from a shared link', () => {
+    const hash = '#s=' + Buffer.from(JSON.stringify({ v: 1, overrides: { powerGw: { '2028Q1': 1 } }, quarter: '2026Q3' })).toString('base64url')
+    expect(decodeState(hash, { start: '2026Q3' }).state.overrides).toEqual({ powerGw: { '2028Q1': 1 } })
+  })
+})

@@ -82,12 +82,12 @@ describe('the US–China game each quarter', () => {
 
 describe('locked conditions', () => {
   const bounds = JSON.parse(readFileSync('config/condition-bounds.json', 'utf8')).conditions;
-  it('export policy and power are locked in the bounds file', () => {
+  it('export policy is locked in the bounds file; power is draggable since the power model (Step A)', () => {
     expect(bounds.exportRegime.locked).toBe(true);
-    expect(bounds.powerGw.locked).toBe(true);
+    expect(bounds.powerGw.locked).toBeFalsy();
   });
-  it('the panel draws them without handles and says they are model outputs', () => {
-    for (const id of ['exportRegime', 'powerGw'] as const) {
+  it('the panel draws export policy without handles and says it is a model output', () => {
+    for (const id of ['exportRegime'] as const) {
       const html = conditionCardHtml(id, { conditions: cond, grid, asOf, names: {}, bounds, overrides: {} } as never);
       expect(html).not.toMatch(/cc-hd/);
       expect(html).toMatch(/Model output/);

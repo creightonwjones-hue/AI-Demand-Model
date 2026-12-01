@@ -13,6 +13,8 @@ import type { EngineParams } from '../types';
 import regionsJson from '../../../config/power-regions.json';
 
 const KW_PER_MW = 1000;
+const REQUEST_TAG = ':req:';
+const FLEET_TAG = ':fleet';
 const FIRST_FORECAST_YEAR = 2026, LAST_FORECAST_YEAR = 2035; // NERC 2025 LTRA horizon
 const PORTFOLIO_SUFFIX = '-portfolio'; // a site row covering a firm's whole fleet (e.g. coreweave-portfolio)
 
@@ -74,6 +76,22 @@ export function connectionDelayQuarters(view: AsOfData, region: string, q: Quart
   return m !== undefined && m < 0 && upgrade !== undefined ? Math.max(base, upgrade) : base;
 }
 
+/** MW of new load a region can take beyond its own forecast in the quarter's year: the positive part of (anticipated −
+ *  reference reserve margin) × net internal demand (NERC LTRA); all US areas for 'us-other'; no limit outside the US. */
+export function regionalHeadroomMw(view: AsOfData, region: string, q: QuarterKey): number {
+  const y = Math.min(LAST_FORECAST_YEAR, Math.max(FIRST_FORECAST_YEAR, Number(q.slice(0, 4))));
+  const one = (a: string) => {
+    const m = latest(view, `adequacy-margin-${a}-${y}`), d = latest(view, `peak-demand-${a}-${y}`);
+    return m === undefined || d === undefined ? undefined : (Math.max(0, m) / 100) * d;
+  };
+  if (region === 'us-other') return US_AREAS.reduce((t, a) => t + (one(a) ?? 0), 0);
+  return one(region) ?? Infinity;
+}
+
+/** Extra wait for a request that needs grid upgrades: upgrade time − base delay (0 without upgrade data). */
+const upgradeWait = (view: AsOfData, p: EngineParams): number =>
+  Math.max(0, (latest(view, 'interconnection-duration-us') ?? 0) - param(p, 'defaultConnectionDelayQuarters'));
+
 /** Extra wait beyond the base delay: firms plan power a base delay ahead, so only upgrade waits strand GPUs. */
 export const extraDelayQuarters = (view: AsOfData, region: string, q: QuarterKey, p: EngineParams): number =>
   connectionDelayQuarters(view, region, q, p) - param(p, 'defaultConnectionDelayQuarters');
@@ -125,7 +143,7 @@ export function initPower(view: AsOfData, s: EngineState, p: EngineParams, cloud
     if (!s.ledger.sheets[c]) continue;
     const reported = view.sites.filter(r => r.owner === c && r.siteId.endsWith(PORTFOLIO_SUFFIX)).reduce((t, r) => t + r.energisedMw, 0);
     const mw = Math.max(mwFor(cloudUnits(s, c, p), p), reported);
-    if (mw > 0) sites.push({ id: `${c}:fleet`, owner: c, region: regionOf(view, c), connection: 'firm', mw,
+    if (mw > 0) sites.push({ id: `${c}${FLEET_TAG}`, owner: c, region: regionOf(view, c), connection: 'firm', mw,
       energisedQuarter: s.grid.quarters[0], derate: 1, aggregate: true });
   }
   return { sites, stuckMw: {} };
@@ -155,9 +173,14 @@ export function powerStep(s: EngineState, view: AsOfData, p: EngineParams, cloud
     const need = mwFor(cloudUnits(s, c, p), p);
     const short = need - pipelineMw(s, c);
     if (short > 1e-9) {
-      const region = regionOf(view, c);
-      s.power.sites.push({ id: `${c}:req:${q}`, owner: c, region, connection: 'firm', mw: short,
-        energisedQuarter: addQuarters(q, extraDelayQuarters(view, region, q, p)), derate: 1, aggregate: true });
+      const region = s.power.sites.find(x => x.id === `${c}${FLEET_TAG}`)?.region ?? regionOf(view, c);
+      let wait = extraDelayQuarters(view, region, q, p);
+      // Requests beyond the region's adequacy headroom wait for grid upgrades too. Owners that defaulted or left hold none.
+      const taken = s.power.sites.reduce((t, x) => (x.region === region && x.id.includes(REQUEST_TAG) && s.active[x.owner] !== false
+        && !s.defaulted[x.owner] ? t + x.mw : t), 0);
+      if (taken + short > regionalHeadroomMw(view, region, addQuarters(q, wait))) wait = Math.max(wait, upgradeWait(view, p));
+      s.power.sites.push({ id: `${c}${REQUEST_TAG}${q}`, owner: c, region, connection: 'firm', mw: short,
+        energisedQuarter: addQuarters(q, wait), derate: 1, aggregate: true });
     }
     s.power.stuckMw[c] = Math.max(0, need - energisedMw(s, c, s.q));
   }
