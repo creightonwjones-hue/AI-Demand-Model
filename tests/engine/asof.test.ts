@@ -74,3 +74,16 @@ describe('asOfView', () => {
     expect(asOfView({ ...build, deals: [d2] }, '2020-03-06').deals[0].statusAsOf).toBe('signed')
   })
 })
+
+describe('Step A Task 1: sites as of a date', () => {
+  const site = (energisedMw: number, asKnownAt: string) => ({ siteId: 'abilene-1', owner: 'oracle', region: 'ERCOT', mw: 1200,
+    connection: 'firm' as const, expectedEnergised: '2026-06-30', energisedMw, asKnownAt, sourceUrl: 'https://x.example',
+    sourceTitle: 't', retrieved: '2026-12-01', status: 'secondary' as const });
+  const b = { entities: [], facts: [], series: [], deals: [], sites: [site(200, '2025-03-01'), site(900, '2026-09-01')] };
+  it('AsOfData.sites holds one row per site, the latest known by asOf', () => {
+    expect(asOfView(b, '2026-01-01').sites.map(s => s.energisedMw)).toEqual([200]);
+    expect(asOfView(b, '2026-10-01').sites.map(s => s.energisedMw)).toEqual([900]);
+    expect(asOfView(b, '2024-01-01').sites).toEqual([]); // Review Focus 5
+    expect(asOfView({ ...b, sites: undefined }, '2026-10-01').sites).toEqual([]);
+  });
+});

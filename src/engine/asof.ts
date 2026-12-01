@@ -2,11 +2,11 @@
 // facts and series points with asKnownAt <= D, deals with announced <= D, and status entries with asKnownAt <= D.
 import { z } from 'zod';
 import {
-  DealSchema, EntitySchema, FinancialFactSchema, SeriesSchema,
-  type Deal, type DealStatus, type Entity, type FinancialFact, type Metric, type QuarterKey, type Series, type SeriesPoint,
+  DealSchema, EntitySchema, FinancialFactSchema, SeriesSchema, SiteRowSchema,
+  type Deal, type DealStatus, type Entity, type FinancialFact, type Metric, type QuarterKey, type Series, type SeriesPoint, type SiteRow,
 } from '../data/schema';
 
-export interface BuildData { entities: Entity[]; facts: FinancialFact[]; series: Series[]; deals: Deal[] }
+export interface BuildData { entities: Entity[]; facts: FinancialFact[]; series: Series[]; deals: Deal[]; /** Data-centre site versions (Step A); absent in older fixtures. */ sites?: SiteRow[] }
 
 /** `termsHidden`: terms were not yet public at asOf, so `terms` is reduced to unknowns (no look-ahead). */
 export type DealView = Deal & { statusAsOf: DealStatus; termsHidden?: true; /** Created by the model in a forecast quarter (players/deals.ts). */ modelCreated?: true };
@@ -18,6 +18,8 @@ export interface AsOfData {
   /** Points of the series known by asOf; [] for an unknown series id. */
   series(id: string): readonly SeriesPoint[];
   deals: readonly DealView[];
+  /** One row per data-centre site: its latest version known by asOf. */
+  sites: readonly SiteRow[];
 }
 
 function validated<T>(file: string, raw: unknown, schema: z.ZodType<T>): T {
@@ -26,17 +28,18 @@ function validated<T>(file: string, raw: unknown, schema: z.ZodType<T>): T {
   return r.data;
 }
 
-/** Validate the four build files (already parsed JSON) into BuildData. Reading them is node-io's job. */
-export type BuildFile = 'entities' | 'financials' | 'series' | 'deals';
-export const BUILD_FILES: readonly BuildFile[] = ['entities', 'financials', 'series', 'deals'];
+/** Validate the build files (already parsed JSON) into BuildData. Reading them is node-io's job. */
+export type BuildFile = 'entities' | 'financials' | 'series' | 'deals' | 'sites';
+export const BUILD_FILES: readonly BuildFile[] = ['entities', 'financials', 'series', 'deals', 'sites'];
 
-/** Parse the four build files in order; `read` returns a file's parsed JSON, so a reader can fail per file. */
+/** Parse the build files in order; `read` returns a file's parsed JSON, so a reader can fail per file. */
 export function parseBuild(read: (file: BuildFile) => unknown): BuildData {
   return {
     entities: validated('entities.json', read('entities'), z.array(EntitySchema)),
     facts: validated('financials.json', read('financials'), z.array(FinancialFactSchema)),
     series: validated('series.json', read('series'), z.array(SeriesSchema)),
     deals: validated('deals.json', read('deals'), z.array(DealSchema)),
+    sites: validated('sites.json', read('sites'), z.array(SiteRowSchema)),
   };
 }
 
@@ -85,11 +88,25 @@ export function asOfView(build: BuildData, asOf: string): AsOfData {
       return { ...d, statusHistory, statusAsOf };
     });
 
+  // Latest version of each site known by asOf (ties: later file position wins).
+  let sites: SiteRow[] | undefined;
+  const sitesAsOf = () => {
+    if (sites) return sites;
+    const latest = new Map<string, SiteRow>();
+    for (const r of build.sites ?? []) {
+      if (r.asKnownAt > asOf) continue;
+      const prev = latest.get(r.siteId);
+      if (!prev || r.asKnownAt >= prev.asKnownAt) latest.set(r.siteId, r);
+    }
+    return (sites = [...latest.values()]);
+  };
+
   return {
     asOf,
     entities: build.entities,
     fact: (entityId, metric, quarter, segment) => factIndex().get(key(entityId, metric, quarter, segment)),
     series: id => seriesOf(id),
     deals,
+    get sites() { return sitesAsOf(); },
   };
 }

@@ -161,3 +161,24 @@ export const DealSchema = z.object({
 }).strict().refine(d => d.terms.asKnownAt === undefined || d.terms.asKnownAt >= d.announced,
   { message: 'terms.asKnownAt is before announced', path: ['terms', 'asKnownAt'] });
 export type Deal = z.infer<typeof DealSchema>;
+
+// --- Data-centre sites (Step A, design 2026-12-01 §5.1) ---
+const IsoDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD date');
+/** One version of a data-centre site as known at `asKnownAt`; several rows per site are versions over time. */
+export const SiteRowSchema = z.object({
+  siteId: z.string().min(1),
+  owner: z.string().min(1),
+  region: z.string().min(1),
+  /** Contracted/planned IT power (MW). */
+  mw: z.number().positive(),
+  connection: z.enum(['firm', 'non-firm', 'onsite']),
+  expectedEnergised: IsoDateSchema,
+  /** MW energised as of `asKnownAt` (0..mw). */
+  energisedMw: z.number().nonnegative(),
+  asKnownAt: IsoDateSchema,
+  sourceUrl: z.string().url(),
+  sourceTitle: z.string().min(1),
+  retrieved: IsoDateSchema,
+  status: VerificationStatusSchema,
+}).refine(r => r.energisedMw <= r.mw, { message: 'energised_mw exceeds mw' });
+export type SiteRow = z.infer<typeof SiteRowSchema>;

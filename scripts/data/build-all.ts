@@ -6,13 +6,14 @@ import { extractQuarterly, loadMetricMap } from '../../src/data/xbrl';
 import { fredToSeries, loadManualSeries } from '../../src/data/series';
 import { buildFxTable, loadManualFinancials } from '../../src/data/manual-financials';
 import { loadDeals } from '../../src/data/deals';
+import { loadSites, type PowerRegion } from '../../src/data/sites';
 import { coverageReport } from '../../src/data/coverage';
 import { quarterRange } from '../../src/data/quarters';
 
 const FROM = '2022Q1';
 /** Phase 4 series files in data/manual/ (docs/data/phase4-data.md), built like series.csv. */
 const PHASE4_FILES = ['deal-realisation', 'export-policy-events', 'policy-drivers', 'lab-quality', 'lab-prices',
-  'ai-vendor-share', 'compute-per-task', 'construction-delays'];
+  'ai-vendor-share', 'compute-per-task', 'construction-delays', 'power'];
 const OUT = 'data/build';
 
 const FredConfigSchema = z.array(z.object({
@@ -79,6 +80,9 @@ function main() {
   }
 
   const deals = step('data/deals/deals.json', () => loadDeals('data/deals/deals.json', entities));
+  const regions = step('config/power-regions.json', () => (JSON.parse(readText('config/power-regions.json')) as { regions: PowerRegion[] }).regions);
+  const sites = step('data/manual/sites.csv', () => loadSites(readText('data/manual/sites.csv'), known, new Set(regions.map(r => r.id))))
+    .sort((a, b) => a.siteId.localeCompare(b.siteId) || a.asKnownAt.localeCompare(b.asKnownAt));
   const reporting = new Set(inWindow.map(f => f.entityId));
   const coverage = coverageReport(entities.filter(e => e.xbrl || reporting.has(e.id)), inWindow, FROM, latest);
 
@@ -87,7 +91,7 @@ function main() {
     builtAt: new Date().toISOString(),
     counts: {
       entities: entities.length, facts: inWindow.length, factsAllQuarters: facts.length, series: series.length,
-      seriesPoints: series.reduce((n, s) => n + s.points.length, 0), deals: deals.length, coverageRows: coverage.length,
+      seriesPoints: series.reduce((n, s) => n + s.points.length, 0), deals: deals.length, sites: new Set(sites.map(x => x.siteId)).size, coverageRows: coverage.length,
     },
     unverifiedCounts: {
       facts: unverified(inWindow), deals: deals.reduce((n, d) => n + d.sources.filter(s => s.status === "unverified").length, 0),
@@ -103,6 +107,7 @@ function main() {
   writeJson('financials.json', inWindow);
   writeJson('series.json', series);
   writeJson('deals.json', deals);
+  writeJson('sites.json', sites);
   writeJson('coverage.json', coverage);
   writeJson('manifest.json', manifestOut);
 
