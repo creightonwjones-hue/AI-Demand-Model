@@ -56,3 +56,14 @@ describe('renderScene', () => {
     expect(overlaps).toBe(0)
   })
 })
+
+describe('Step A: power line on hover', () => {
+  it("a company card with a power note shows it as its hover title and in its label", () => {
+    const s = buildScene(run, build.entities, '2027Q4', layout)
+    const m = s.blocks.flatMap(b => b.members).find(x => x.id === 'microsoft')!
+    m.note = 'Power: 1.2 GW on of 1.6 GW contracted'
+    const out = renderScene(s, { motion: false })
+    expect(out).toMatch(/data-id="microsoft"[^>]*aria-label="[^"]*Power: 1\.2 GW on of 1\.6 GW contracted"/)
+    expect(out).toMatch(/<title>Power: 1\.2 GW on of 1\.6 GW contracted<\/title>/)
+  })
+})

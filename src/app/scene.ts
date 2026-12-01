@@ -18,7 +18,8 @@ export interface CanvasLayout {
   /** Canvas label for a flow label (merges, e.g. Interest and Repays loan → Debt service). */
   labels?: Record<string, string>;
 }
-export interface SceneMember { id: string; name: string; status: Status; x: number; w: number }
+/** `note`: one plain line shown on hover and read by screen readers (e.g. a cloud's power, Step A). */
+export interface SceneMember { id: string; name: string; status: Status; x: number; w: number; note?: string }
 export interface SceneBlock {
   id: string; label: string; layer: Layer; group: boolean; big: boolean;
   x: number; y: number; w: number; h: number; status: Status; members: SceneMember[];
@@ -52,12 +53,25 @@ const RANK: Record<Status, number> = { ok: 0, stressed: 1, default: 2 };
 const cardWidth = (label: string) => Math.max(110, Math.round(30 + 7.7 * label.length));
 const pillWidth = (name: string) => Math.max(70, Math.round(24 + 7.7 * name.length));
 
-/** Health of one entity in a quarter: defaulted → default; Ponzi (operating cash below interest) → stressed. */
+/** Health of one entity in a quarter: defaulted → default; Ponzi (operating cash below interest), or GPUs idle
+ *  without power this quarter and last (Step A) → stressed. */
 function memberStatus(run: RunResult, id: string, qi: number): Status {
   const row = run.entities[id]?.[qi];
-  if (!row) return 'ok';
-  if (row.defaulted) return 'default';
-  return row.modelled && row.minsky === 'ponzi' ? 'stressed' : 'ok';
+  if (row?.defaulted) return 'default';
+  if (row?.modelled && row.minsky === 'ponzi') return 'stressed';
+  const q = run.grid.quarters[qi];
+  const power = run.power?.[id];
+  const idle = (quarter: string) => (power?.find(x => x.quarter === quarter)?.strandedUnits ?? 0) > 0;
+  return power && idle(q) && idle(addQuarters(q, -1)) ? 'stressed' : 'ok';
+}
+
+const fmtPower = (mw: number) => (mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${Math.round(mw)} MW`);
+/** A cloud's power line for the quarter, e.g. "Power: 1.2 GW on of 1.6 GW contracted · 200k GPUs idle". */
+function powerNote(run: RunResult, id: string, quarter: QuarterKey): string | undefined {
+  const x = run.power?.[id]?.find(r => r.quarter === quarter);
+  if (!x) return undefined;
+  const idle = x.strandedUnits >= 500 ? ` · ${Math.round(x.strandedUnits / 1000)}k GPUs idle` : '';
+  return `Power: ${fmtPower(x.energisedMw)} on of ${fmtPower(x.contractedMw)} contracted${idle}`;
 }
 
 export function buildScene(run: RunResult, entities: readonly EntityLite[], quarter: QuarterKey, layout: CanvasLayout): Scene {
@@ -120,7 +134,10 @@ export function buildScene(run: RunResult, entities: readonly EntityLite[], quar
     // A group with a single company shown is drawn as that company's card, not an almost-empty container.
     const group = !!d.group && memberIds.length > 1;
     if (d.group && memberIds.length === 1) d = { ...d, label: byId.get(memberIds[0])?.name ?? d.label };
-    const members: SceneMember[] = memberIds.map(id => ({ id, name: byId.get(id)?.name ?? id, status: memberStatus(run, id, qi), x: 0, w: 0 }));
+    const members: SceneMember[] = memberIds.map(id => {
+      const note = powerNote(run, id, quarter);
+      return { id, name: byId.get(id)?.name ?? id, status: memberStatus(run, id, qi), x: 0, w: 0, ...(note ? { note } : {}) };
+    });
     const status = members.reduce<Status>((w, m) => (RANK[m.status] > RANK[w] ? m.status : w), 'ok');
     let w: number;
     if (group) {

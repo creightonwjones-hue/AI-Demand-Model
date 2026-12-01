@@ -110,3 +110,25 @@ describe('final review: defaulted companies stay visible', () => {
     expect(m?.status).toBe('default')
   })
 })
+
+describe('Step A: power on cloud cards', () => {
+  /** Copy of the run with Microsoft's power for two quarters (stranded in both when `idle`). */
+  function withPower(r: RunResult, idle: number): RunResult {
+    const row = (quarter: string) => ({ quarter, contractedMw: 1600, energisedMw: 1200, strandedUnits: idle }) as never
+    return { ...r, power: { microsoft: [row('2027Q3'), row('2027Q4')] } }
+  }
+  const member = (s: ReturnType<typeof buildScene>, id: string) => s.blocks.flatMap(b => b.members).find(m => m.id === id)
+  it('a cloud card carries its power line; idle GPUs in two quarters running mark it stressed', () => {
+    const s = buildScene(withPower(run, 200_000), entities, '2027Q4', layout)
+    expect(member(s, 'microsoft')?.note).toBe('Power: 1.2 GW on of 1.6 GW contracted · 200k GPUs idle')
+    expect(member(s, 'microsoft')?.status).toBe('stressed')
+  })
+  it('without idle GPUs the line has no idle part and the card is not stressed by power', () => {
+    const s = buildScene(withPower(run, 0), entities, '2027Q4', layout)
+    expect(member(s, 'microsoft')?.note).toBe('Power: 1.2 GW on of 1.6 GW contracted')
+    expect(member(s, 'microsoft')?.status).toBe(member(sc, 'microsoft')?.status)
+  })
+  it('a rules-mode run has no power line', () => {
+    expect(sc.blocks.flatMap(b => b.members).every(m => m.note === undefined)).toBe(true)
+  })
+})

@@ -143,11 +143,13 @@ function flag(x: number, y: number, w: number, h: number, status: Status): strin
 
 const STATUS_WORD: Record<Status, string> = { ok: '', stressed: ', stressed', default: ', in default' };
 
-function card(id: string, label: string, x: number, y: number, w: number, h: number, layer: Layer, status: Status, big: boolean, sub?: string): string {
+function card(id: string, label: string, x: number, y: number, w: number, h: number, layer: Layer, status: Status, big: boolean, sub?: string, note?: string): string {
   const text = big
     ? `<text x="${x + 16}" y="${y + 27}" class="nl big">${esc(label)}</text>${sub ? `<text x="${x + 16}" y="${y + 45}" class="nsub">${esc(sub)}</text>` : ''}`
     : `<text x="${x + w / 2}" y="${y + h / 2 + 4.5}" text-anchor="middle" class="nl">${esc(label)}</text>`;
-  return `<g class="card${big ? ' big' : ''}" data-id="${esc(id)}" tabindex="0" role="button" aria-label="${esc(label + STATUS_WORD[status])}">`
+  const aria = label + STATUS_WORD[status] + (note ? `. ${note}` : '');
+  return `<g class="card${big ? ' big' : ''}" data-id="${esc(id)}" tabindex="0" role="button" aria-label="${esc(aria)}">`
+    + (note ? `<title>${esc(note)}</title>` : '')
     + flag(x, y, w, h, status) + `<rect class="body" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${LAYER_COLOUR[layer]}"/>${text}</g>`;
 }
 
@@ -162,8 +164,8 @@ function blockCards(b: SceneBlock, sub?: string): string {
   return `<g class="blk" data-block="${esc(b.id)}">${blockCardsInner(b, sub)}</g>`;
 }
 function blockCardsInner(b: SceneBlock, sub?: string): string {
-  if (!b.group) return card(b.members[0]?.id ?? b.id, b.label, b.x, b.y, b.w, b.h, b.layer, b.status, b.big, sub);
-  return b.members.map(m => card(m.id, m.name, b.x + m.x, b.y + 18, m.w, PILL_H, b.layer, m.status, false)).join('');
+  if (!b.group) return card(b.members[0]?.id ?? b.id, b.label, b.x, b.y, b.w, b.h, b.layer, b.status, b.big, sub, b.members[0]?.note);
+  return b.members.map(m => card(m.id, m.name, b.x + m.x, b.y + 18, m.w, PILL_H, b.layer, m.status, false, undefined, m.note)).join('');
 }
 
 /** Up to one callout per company and kind (the latest), beside its block. */
