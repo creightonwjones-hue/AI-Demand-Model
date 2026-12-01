@@ -47,6 +47,8 @@ export interface MarketState {
   gpuResale: number;
   /** Phase 4 lab competition state (players/lab-competition.ts); undefined without lab quality data. */
   competition?: Competition;
+  /** Capacity TSMC (CoWoS) and SK Hynix (HBM) decided to add, in accelerators per quarter, and when it arrives. */
+  capacityAdds: { supplier: 'tsmc' | 'sk-hynix'; units: number; arrives: QuarterKey }[];
 }
 
 /**
@@ -285,7 +287,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
   return {
     grid, q, ledger, obligations,
     market: {
-      labShares, labShareBasis, installedGpus, backlogUnits: 0,
+      labShares, labShareBasis, installedGpus, backlogUnits: 0, capacityAdds: [],
       competition: initCompetition(data, labShares, Object.fromEntries(Object.entries(openingLabRevenue).map(([k, v]) => [k.slice(4), v])), params),
       effectiveTokenPrice: param(params, 'tokenPriceIndexBase'),
       gpuRental: param(params, 'gpuRentalNoDataUsdPerGpuHour'),

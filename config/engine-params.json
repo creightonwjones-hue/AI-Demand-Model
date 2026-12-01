@@ -928,5 +928,69 @@
     "source": "assumption; calibrated in phase 4 Task 15",
     "min": 0,
     "max": 20
+  },
+  "cowosLeadQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "Quarters from TSMC deciding to add CoWoS packaging capacity to it producing chips.",
+    "source": "assumption (spec: build lead times; TSMC CoWoS expansions take about a year)",
+    "min": 1,
+    "max": 12
+  },
+  "hbmLeadQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "Quarters from SK Hynix deciding to add HBM memory capacity to it shipping memory.",
+    "source": "assumption (about a year for a new HBM line)",
+    "min": 1,
+    "max": 12
+  },
+  "capacityCostPerUnit": {
+    "value": 40000,
+    "unit": "USD per accelerator-per-quarter of capacity",
+    "description": "Capital cost for a supplier to add capacity for one more accelerator a quarter (packaging or memory).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1000000
+  },
+  "overcapacityCost": {
+    "value": 0.5,
+    "unit": "fraction of lost revenue",
+    "description": "Cost a supplier attaches to capacity left idle (fixed costs, price pressure), per dollar of revenue the idle capacity could have earned.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 5
+  },
+  "lambdaSupplier": {
+    "value": 5,
+    "unit": "choice sharpness",
+    "description": "How reliably suppliers pick their best capacity option (quantal choice).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 100
+  },
+  "kalmanQ": {
+    "value": 0.0004,
+    "unit": "growth rate squared per quarter",
+    "description": "How much firms think the underlying growth of demand can shift from one quarter to the next (learning filter).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "kalmanR": {
+    "value": 0.0025,
+    "unit": "growth rate squared",
+    "description": "How noisy firms think one quarter's observed demand growth is (learning filter); larger means they react more slowly.",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
+  },
+  "capacityLifeQuarters": {
+    "value": 20,
+    "unit": "quarters",
+    "description": "Useful life of packaging or memory capacity a supplier builds; its build cost is charged over this life.",
+    "source": "assumption (about five years for packaging and memory tools)",
+    "min": 4,
+    "max": 60
   }
 }

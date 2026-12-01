@@ -1,7 +1,7 @@
 // Chips layer (spec §8.2–8.3): GPU retirement and replacement, bullwhip ordering, weakest-link supply cap
 // (CoWoS, HBM, power), chip-maker revenue and supplier payments. Units are accelerator-equivalents priced at the
 // NVIDIA average selling price. Mutates s.market (installed base, backlog), s.pipeline and s.memory.
-import { aspAt, capacityFactorAt } from '../supply-path';
+import { aspAt, capacityFactorAt, SUPPLY_ANCHOR } from '../supply-path';
 import type { EngineState } from '../init';
 import { param } from '../params';
 import type { Conditions, EngineEvent, EngineParams, Flow, NvidiaQuarter } from '../types';
@@ -28,13 +28,27 @@ const WEEKS_PER_QUARTER = 13;
 const KW_PER_GW = 1e6;
 
 /** Shipment ceiling this quarter and which input binds it. Power caps the installed base, so its limit is headroom. */
+/**
+ * CoWoS (TSMC) or HBM (SK Hynix) ceiling in accelerators per quarter. Up to the anchor quarter (end-2026, where the
+ * estimates are sourced) and in rules mode: the published path. In games mode after the anchor: the anchor level plus
+ * the additions the supplier decided that have arrived (players/suppliers.ts).
+ */
+export function supplierCapacity(s: EngineState, p: EngineParams, supplier: 'tsmc' | 'sk-hynix'): number {
+  const q = s.grid.quarters[s.q];
+  const base = param(p, supplier === 'tsmc' ? 'cowosUnitsPerQuarter' : 'hbmUnitsPerQuarter');
+  const decided = Object.keys(s.plan.supplierCapacityAdds).length > 0;
+  if (!decided || q <= SUPPLY_ANCHOR) return base * capacityFactorAt(p, q);
+  const added = s.market.capacityAdds.filter(a => a.supplier === supplier && a.arrives <= q && a.arrives > SUPPLY_ANCHOR)
+    .reduce((t, a) => t + a.units, 0);
+  return base * capacityFactorAt(p, SUPPLY_ANCHOR) + added;
+}
+
 export function supplyCapacity(s: EngineState, c: Conditions, p: EngineParams): { units: number; binding: Exclude<Binding, 'none'> } {
   const installed = s.market.installedGpus.reduce((a, v) => a + v.units, 0);
-  const grow = capacityFactorAt(p, s.grid.quarters[s.q]);
   const powerUnits = (c.powerGw.values[s.q] * KW_PER_GW * param(p, 'powerLoadFactor')) / param(p, 'kwPerAccelerator');
   const caps: [Exclude<Binding, 'none'>, number][] = [
-    ['cowos', param(p, 'cowosUnitsPerQuarter') * grow],
-    ['hbm', param(p, 'hbmUnitsPerQuarter') * grow],
+    ['cowos', supplierCapacity(s, p, 'tsmc')],
+    ['hbm', supplierCapacity(s, p, 'sk-hynix')],
     ['power', Math.max(0, powerUnits - installed)],
   ];
   const [binding, units] = caps.reduce((a, b) => (b[1] < a[1] ? b : a));
@@ -88,6 +102,8 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
   const fill = demandUnits > 0 ? Math.min(1, shippedUnits / demandUnits) : 0;
   s.memory['chips:fill'] = demandUnits > 0 ? fill : 1; // read by players next quarter
   s.memory['chips:bound'] = bound ? 1 : 0;
+  if (s.memory['chips:demandUnits'] !== undefined) s.memory['chips:demandUnits-1'] = s.memory['chips:demandUnits'];
+  s.memory['chips:demandUnits'] = demandUnits; // order history for the suppliers' learning filter
   for (const [cloud, usd] of Object.entries(wantUsd.nvidia ?? {})) s.memory[`chips:want:${cloud}`] = usd;
   // Games mode, supply-bound: NVIDIA's allocation decides who gets the scarce chips (players/nvidia.ts).
   const allocating = bound && Object.keys(s.plan.nvidia.allocation).length > 0;
