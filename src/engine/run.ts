@@ -8,6 +8,7 @@ import { RULES_MODE } from './decisions';
 import { rescheduleCommitment, scheduleObligations } from './contracts';
 import { realisationFactors } from './players/deals';
 import { param } from './params';
+import { initPower, powerStep } from './power/sites';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
 import { stepChips } from './layers/chips';
@@ -111,6 +112,7 @@ export function runOnePath(input: EngineInput): RunResult {
   if (theories.decisionsMode === 'games') {
     seedCloudVintages(s, CLOUDS);
     s.theories = theories;
+    s.power = initPower(data, s, params, CLOUDS);
     const { factors } = realisationFactors(data, theories, params);
     s.obligations = s.obligations.map(o => (Object.hasOwn(factors, o.dealId) ? { ...o, amountUsd: o.amountUsd * factors[o.dealId] } : o));
   }
@@ -134,6 +136,7 @@ export function runOnePath(input: EngineInput): RunResult {
     const next = [quarterEnd(q), knownUntil].sort()[0];
     if (next > knownDate) { knownDate = next; refreshObligations(s, build, params, knownDate, i); }
 
+    if (s.power) powerStep(s, data, params, CLOUDS);
     for (const d of decide(s, conditions, params, theories)) decisions.push(d);
     applyCommitments(s, params); // before the clouds layer counts this quarter's contracted rent
     const demand = stepDemand(s, conditions, params);

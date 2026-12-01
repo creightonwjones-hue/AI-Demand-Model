@@ -512,7 +512,7 @@
     "unit": "index",
     "description": "Token price index level at which the AI-spend condition applies unchanged; elasticity scales spend relative to it.",
     "source": "assumption \u2014 conditions express token price as an index of 1 at the as-of quarter",
-    "min": 0.000001
+    "min": 1e-06
   },
   "capexPerQuarterlyRentUsd": {
     "value": 10,
@@ -1032,5 +1032,29 @@
     "source": "assumption; calibrated in phase 4 Task 15",
     "min": 0,
     "max": 1
+  },
+  "defaultConnectionDelayQuarters": {
+    "value": 8,
+    "unit": "quarters",
+    "description": "Quarters from a power request to energisation where the region's NERC reserve margin is at or above its reference level (no grid upgrade needed). Firms plan power this far ahead, so only longer upgrade waits strand GPUs. Also the ramp length for pending contracted power with no stated date.",
+    "source": "assumption \u2014 calibrated in Step A Task 9 to CoreWeave's contracted-to-active ramp (data/manual/power.csv)",
+    "min": 2,
+    "max": 24
+  },
+  "ghostDerateNonFirm": {
+    "value": 0.5,
+    "unit": "fraction",
+    "description": "Share of announced site MW counted when they are due more than firmHorizonQuarters after the forecast start (ghost demand: speculative requests that may never be built).",
+    "source": "assumption \u2014 PJM treats loads three to eight years out as non-firm and discounts them against milestone evidence (Mughees et al. 2026, \u00a7IV-A)",
+    "min": 0,
+    "max": 1
+  },
+  "firmHorizonQuarters": {
+    "value": 12,
+    "unit": "quarters",
+    "description": "Announced site MW due within this many quarters of the forecast start count in full.",
+    "source": "PJM large-load adjustment: loads energising within three years need an electric service obligation or construction commitment (Mughees et al. 2026, \u00a7IV-A)",
+    "min": 4,
+    "max": 32
   }
 }

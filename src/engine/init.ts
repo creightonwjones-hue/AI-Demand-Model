@@ -23,6 +23,7 @@
 //   Expectations start at the long-run AI spend growth for every cloud. Nothing is in the pipeline and backlog is zero.
 import { aspAt } from './supply-path';
 import { addQuarters } from '../data/quarters';
+import type { PowerState } from './power/sites';
 import type { Metric, QuarterKey } from '../data/schema';
 import type { AsOfData, DealView } from './asof';
 import { initCompetition, type Competition } from './players/lab-competition';
@@ -126,6 +127,8 @@ export interface EngineState {
   modelDeals: DealView[];
   /** Games mode only: the theory switches (read where the schedule is rebuilt). */
   theories?: Theories;
+  /** Games mode only: data-centre sites and their energisation (power/sites.ts). */
+  power?: PowerState;
 }
 
 /** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
