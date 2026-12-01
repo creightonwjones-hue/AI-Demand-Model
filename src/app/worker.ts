@@ -6,13 +6,15 @@ import { makeGrid } from '../engine/grid';
 import { runOnePath } from '../engine/run';
 import type { ConditionId, Conditions } from '../engine/types';
 import type { RunReply, RunRequest } from './run-client';
+import { LOCKED_CONDITIONS } from './url-state';
 
 const grid = makeGrid();
 const base = buildConditions(asOfView(bundle.build, bundle.asOf), grid, bundle.asOf, { specs: bundle.specs, params: bundle.params });
 
 export function runRequest(req: RunRequest): RunReply {
   let conditions: Conditions = base;
-  for (const [id, values] of Object.entries(req.overrides)) conditions = withUserPath(conditions, id as ConditionId, values!, grid);
+  // Locked conditions are model outputs: ignored even if a request carries them (url-state drops them too).
+  for (const [id, values] of Object.entries(req.overrides)) if (!LOCKED_CONDITIONS.has(id)) conditions = withUserPath(conditions, id as ConditionId, values!, grid);
   const run = runOnePath({ build: bundle.build, params: bundle.params, asOf: bundle.asOf, start: bundle.start, conditions, theories: bundle.theories });
   return { id: req.id, run, conditions, base };
 }

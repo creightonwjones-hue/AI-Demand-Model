@@ -23,6 +23,10 @@ export function objective(rows: readonly BacktestRow[]): number {
 
 export const fitRows = (rows: readonly BacktestRow[]) => rows.filter(r => FIT_ORIGINS.includes(r.origin) && r.quarter <= '2025Q4');
 export const holdoutRows = (rows: readonly BacktestRow[]) => rows.filter(r => r.quarter >= '2026Q1');
+/** Phase 4 three-way split: decision parameters are fitted on target quarters up to 2025Q2, theories are chosen on the
+ *  2025Q3–Q4 validation slice, and 2026 is kept for the backtest gate only. */
+export const decisionFitRows = (rows: readonly BacktestRow[]) => rows.filter(r => FIT_ORIGINS.includes(r.origin) && r.quarter <= '2025Q2');
+export const validationRows = (rows: readonly BacktestRow[]) => rows.filter(r => r.quarter >= '2025Q3' && r.quarter <= '2025Q4');
 
 function withValues(p: EngineParams, values: Record<string, number>): EngineParams {
   const out = { ...p };
@@ -63,7 +67,7 @@ export function calibrateDecisions(build: BuildData, params: EngineParams, keys:
   for (const k of keys) param(params, k);
   const origins = opts.origins ?? ALL_ORIGINS;
   const score = (p: EngineParams) => rollingBacktest(build, p, origins, theories).rows;
-  let best = params, bestFit = objective(fitRows(score(params))), tried = 0;
+  let best = params, bestFit = objective(decisionFitRows(score(params))), tried = 0;
   for (let sweep = 0; sweep < opts.sweeps; sweep++) {
     for (const k of keys) {
       const { value, min, max } = best[k];
@@ -73,7 +77,7 @@ export function calibrateDecisions(build: BuildData, params: EngineParams, keys:
       for (const v of raw.map(x => Math.min(hi, Math.max(lo, x)))) {
         tried++;
         const p = withValues(best, { [k]: v });
-        const fit = objective(fitRows(score(p)));
+        const fit = objective(decisionFitRows(score(p)));
         if (fit < bestFit) { best = p; bestFit = fit; }
       }
     }

@@ -1,7 +1,7 @@
 /**
- * Phase 4 calibration, theory ablation and backtest gate (plan Task 15):
- *   1. coordinate search over the decision parameters (games-mode rolling backtest, fit 2023–2025);
- *   2. ablation: each theory is kept only if switching it off worsens the held-out 2026 error by ≥ 0.5 points;
+ * Phase 4 calibration, theory ablation and backtest gate (plan Task 15), on a three-way split:
+ *   1. coordinate search over the decision parameters (games-mode rolling backtest, target quarters to 2025Q2);
+ *   2. ablation: each theory is kept only if switching it off worsens the 2025Q3–Q4 validation error by ≥ 0.5 points;
  *   3. gate: games mode must beat naive, drift and ETS on NVIDIA revenue, Data Center and hyperscaler capex, else the
  *      model stays on the phase 2 rules (config/theories.json decisionsMode).
  * Writes config/engine-params.json, config/theories.json and data/build/ablation.json. Then run `npm run engine:baseline`.
@@ -22,7 +22,7 @@ export const DECISION_KEYS = [
   'kalmanQ', 'kalmanR', 'entryCost',
 ];
 const today = new Date().toISOString().slice(0, 10);
-const LABEL = `calibrated ${today}, games-mode fit 2023Q1–2025Q4`;
+const LABEL = `calibrated ${today}, games-mode fit 2023Q1–2025Q2`;
 
 const build = loadBuild();
 const params = loadParams();
@@ -45,7 +45,7 @@ console.log(`calibrated (${cal.tried} runs): fit ${cal.fitMape.toFixed(1)}% hold
 
 const rows = ablate(build, cal.best, allOn);
 const kept: Theories = { decisionsMode: 'games', theories: Object.fromEntries(Object.entries(allOn.theories).map(([k, v]) => [k, { ...v, enabled: rows.find(r => r.theory === k)!.kept }])) };
-for (const r of rows) console.log(`${r.theory.padEnd(26)} with ${r.heldOutWith.toFixed(2)} without ${r.heldOutWithout.toFixed(2)} ${r.kept ? 'KEPT' : 'off'}`);
+for (const r of rows) console.log(`${r.theory.padEnd(26)} with ${r.validationWith.toFixed(2)} without ${r.validationWithout.toFixed(2)} ${r.kept ? 'KEPT' : 'off'}`);
 
 const gamesReport = rollingBacktest(build, cal.best, ALL_ORIGINS, kept);
 const gate = backtestGate(gamesReport.summary);
@@ -56,7 +56,7 @@ writeJson('config/engine-params.json', cal.best);
 writeJson('config/theories.json', { ...kept, decisionsMode });
 writeJson('data/build/ablation.json', {
   computed: today,
-  calibration: { keys: DECISION_KEYS, changed, tried: cal.tried, fitMape: cal.fitMape, holdoutMape: cal.holdoutMape },
+  calibration: { keys: DECISION_KEYS, changed, tried: cal.tried, fitMape: cal.fitMape, holdoutMape: cal.holdoutMape, split: 'fit ≤2025Q2, validation 2025Q3–Q4, test 2026' },
   ablation: rows,
   gate: { ...gate, decisionsMode, games: gamesReport.summary, rules: rulesReport.summary,
     gamesHoldoutMape: objective(holdoutRows(gamesReport.rows)), rulesHoldoutMape: objective(holdoutRows(rulesReport.rows)) },

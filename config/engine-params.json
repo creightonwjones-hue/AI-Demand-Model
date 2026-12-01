@@ -594,10 +594,10 @@
     "max": 200
   },
   "lambdaHyperscaler": {
-    "value": 20,
+    "value": 40,
     "unit": "choice sharpness",
     "description": "How reliably hyperscalers pick their best capex option (0 = at random, large = always the best); quantal choice.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 20; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 100
   },
@@ -642,10 +642,10 @@
     "max": 20
   },
   "customChipCostRatio": {
-    "value": 0.7,
+    "value": 1.4,
     "unit": "fraction of NVIDIA price",
     "description": "Cost of an own-design accelerator per unit of work as a share of NVIDIA's price for the same work.",
-    "source": "assumption; calibrated in phase 4 Task 15",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.7; prior: assumption; calibrated in phase 4 Task 15)",
     "min": 0.1,
     "max": 1.5
   },
@@ -682,26 +682,26 @@
     "max": 100
   },
   "collateralHaircut": {
-    "value": 0.25,
+    "value": 0.375,
     "unit": "fraction of resale value",
     "description": "Share of the resale value of a cloud's GPUs that lenders will lend against (the financial accelerator's collateral term).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 1
   },
   "ocfMultiple": {
-    "value": 1,
+    "value": 1.5,
     "unit": "quarters of operating cash flow",
     "description": "New credit lenders extend per dollar of a cloud's quarterly operating cash flow (the financial accelerator's cash-flow term).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 2; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 2; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 20
   },
   "demandGrowthSpread": {
-    "value": 0.4,
+    "value": 0.6000000000000001,
     "unit": "growth rate per quarter",
     "description": "How far a cloud thinks next quarter's demand growth could land above or below its expectation when weighing expansion.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.4; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 1
   },

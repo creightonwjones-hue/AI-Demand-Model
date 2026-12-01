@@ -18,11 +18,11 @@ describe('theory ablation', () => {
   it('returns one row per theory', () => expect(rows.map(r => r.theory).sort()).toEqual(Object.keys(theories.theories).sort()));
   it('does not keep a theory whose switch changes nothing', () => {
     const capture = rows.find(r => r.theory === 'regulatoryCapture')!; // no lobbying data: the term is always zero
-    expect(capture.heldOutWithout).toBeCloseTo(capture.heldOutWith, 10);
+    expect(capture.validationWithout).toBeCloseTo(capture.validationWith, 10);
     expect(capture.kept).toBe(false);
   });
-  it('keeps a theory only when removing it worsens held-out error by at least half a point', () =>
-    expect(rows.every(r => r.kept === (r.heldOutWithout - r.heldOutWith >= 0.5))).toBe(true));
+  it('keeps a theory only when removing it worsens validation error by at least half a point', () =>
+    expect(rows.every(r => r.kept === (r.validationWithout - r.validationWith >= 0.5))).toBe(true));
 });
 
 describe('backtest gate', () => {
@@ -41,7 +41,7 @@ describe('backtest gate', () => {
 
 describe('decision calibration', () => {
   it('searches inside each parameter\'s bounds and reports fit and held-out error', () => {
-    const res = calibrateDecisions(build, params, ['behindPenalty'], games, { points: 3, sweeps: 1, origins: [...ORIGINS] });
+    const res = calibrateDecisions(build, params, ['behindPenalty'], games, { points: 3, sweeps: 1, origins: ['2024Q4', ...ORIGINS] });
     const v = res.best.behindPenalty.value;
     expect(v).toBeGreaterThanOrEqual(params.behindPenalty.min!);
     expect(v).toBeLessThanOrEqual(params.behindPenalty.max!);

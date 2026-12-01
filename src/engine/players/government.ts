@@ -17,7 +17,7 @@ import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Grid, Theories } from '../types';
 
 const STEP = 0.25;
-const DIRS = [1, 0, -1] as const; // tighten, hold, loosen
+export const DIRS = [1, 0, -1] as const; // tighten, hold, loosen
 const LABELS = ['Tighten', 'Hold', 'Loosen'] as const;
 const PLAYER = 'us-government';
 const QUARTERS_PER_YEAR = 4;
@@ -81,7 +81,12 @@ const utility = (w: GovWeights, f: Record<keyof GovWeights, number>) =>
   (Object.keys(w) as (keyof GovWeights)[]).reduce((t, k) => t + w[k] * f[k], 0);
 
 /** Maximum-likelihood weights (logit over tighten / hold / loosen) with a normal prior centred on equal weights. */
-export function fitGovernment(g: GovernmentState, th: Theories, p: EngineParams): { weights: GovWeights; logLik: number; hitRate: number; moves: number; notes: string[] } {
+/** Utility of option d for a history row under fitted weights (what the fit's predictions use). */
+export const govUtility = (w: GovWeights, r: GovRow, d: number, th: Theories): number => utility(w, features(r, d, th));
+
+/** `hitRate`: share of past moves where the most likely option was the actual move (tighten or loosen);
+ *  `directionRate`: share where the actual direction merely scored above the opposite one (a weaker measure). */
+export function fitGovernment(g: GovernmentState, th: Theories, p: EngineParams): { weights: GovWeights; logLik: number; hitRate: number; directionRate: number; moves: number; notes: string[] } {
   const keys = ['security', 'economy', 'election', 'statusQuo', 'momentum'] as const;
   const on: Record<string, number> = { security: theoryOn(th, 'publicInterest'), economy: theoryOn(th, 'publicInterest'),
     election: theoryOn(th, 'publicChoice'), statusQuo: theoryOn(th, 'pathDependence'), momentum: theoryOn(th, 'pathDependence') };
@@ -113,13 +118,17 @@ export function fitGovernment(g: GovernmentState, th: Theories, p: EngineParams)
     for (let j = 0; j < K; j++) if (active[j]) wv[j] += (FIT_RATE * grad[j]) / Math.max(1, n);
   }
   keys.forEach((k, j) => { w[k] = wv[j]; });
-  let logLik = 0, hits = 0, moves = 0;
+  let logLik = 0, hits = 0, direction = 0, moves = 0;
   fs.forEach((f, i) => {
     const u = f.map(x => utility(w, x));
     logLik += Math.log(quantal(u, 1, 1)[actual[i]]);
-    if (g.rows[i].dir !== 0) { moves++; if (u[actual[i]] > u[DIRS.indexOf(-g.rows[i].dir as -1 | 1)]) hits++; }
+    if (g.rows[i].dir !== 0) {
+      moves++;
+      if (u[actual[i]] > u[DIRS.indexOf(-g.rows[i].dir as -1 | 1)]) direction++;
+      if (u.indexOf(Math.max(...u)) === actual[i]) hits++;
+    }
   });
-  return { weights: w, logLik, hitRate: moves ? hits / moves : 0, moves,
+  return { weights: w, logLik, hitRate: moves ? hits / moves : 0, directionRate: moves ? direction / moves : 0, moves,
     notes: ['Regulatory capture has no weight: no public lobbying data was reachable (lda.senate.gov was down).',
       'Baptists and bootleggers has no weight: no public signal of security-hawk or beneficiary pressure was reachable.'] };
 }
@@ -173,5 +182,5 @@ export function decideGovernment(s: EngineState, _c: Conditions, p: EngineParams
       baptistsBootleggers: 0, pathDependence: share(['statusQuo', 'momentum']) },
     reason: `${LABELS[i]} (regime ${regime.toFixed(2)} → ${next.toFixed(2)}): China catching up by ${fmtSign(row.gapShrink)} ECI points a year, `
       + `NVIDIA Data Center revenue $${(row.revenue * 100).toFixed(0)}B a quarter, ${monthsToElection(quarterEnd(quarter))} months to the election`
-      + (blocked ? '; too soon after the last rule to change again' : '') + ` (fit hits ${Math.round(fit.hitRate * 100)}% of ${fit.moves} past moves)` }];
+      + (blocked ? '; too soon after the last rule to change again' : '') + ` (the fitted model's most likely choice matches ${Math.round(fit.hitRate * fit.moves)} of ${fit.moves} past rule changes)` }];
 }

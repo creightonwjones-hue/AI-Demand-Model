@@ -34,7 +34,9 @@ describe('hyperscaler capex race', () => {
     expect(recs.map(r => r.playerId).sort()).toEqual([...HYPERSCALERS].sort());
     for (const r of recs) {
       expect(r.game).toBe('payoff-table');
-      expect(r.options.reduce((t, o) => t + o.prob, 0)).toBeCloseTo(1, 10);
+      // A near-certain choice is stored as a one-line summary (compactRecord); otherwise probabilities sum to one.
+      if (r.options.length > 1) expect(r.options.reduce((t, o) => t + o.prob, 0)).toBeCloseTo(1, 10);
+      else expect(r.options[0].prob).toBeGreaterThanOrEqual(0.99);
       expect(Number.isFinite(s.plan.capexGrowth[r.playerId])).toBe(true);
     }
   });

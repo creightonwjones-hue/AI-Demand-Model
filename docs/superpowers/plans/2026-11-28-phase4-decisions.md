@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-> **Status 2026-11-30:** Tasks 1–8 built inline on branch `claude/gifted-knuth-kutpla`, then reviewed by a separate reviewer with one fix pass (commit 3616580). Stopped for the owner before Task 9. Every ruling, review fix and deferred minor is in `docs/superpowers/plans/2026-11-30-phase4-midpoint-ledger.md`; read it before resuming at Task 9. The final whole-branch review after Task 15 is still owed.
+> **Status 2026-12-01:** Tasks 1–15 built on branch `claude/gifted-knuth-kutpla`; gate passed (games mode is the default). Final review: fixes #1–#4 done, #5–#10 pending — start with `docs/superpowers/plans/2026-12-01-phase4-handoff.md`, then the ledger `docs/superpowers/plans/2026-11-30-phase4-midpoint-ledger.md`.
 >
 > **Handoff (for a new session):** Plan approved in outline by the owner on 2026-11-30. Phases 1–3 are merged to `main` (canvas live). Branch `claude/confident-carson-piulz8`. Execution method not yet chosen — proposed: inline build (superpowers:executing-plans), a design check on the decision view (Task 14), an Opus mid-point review after Task 8, and a final Opus whole-branch review. Ask the owner to confirm before starting. Owner preferences: plain-language summaries, token-efficient work, no behaviour set by opinion (theories and data instead), public data only.
 

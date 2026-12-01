@@ -41,16 +41,11 @@ describe('Kalman learning', () => {
   });
 });
 
-describe('measured over-extrapolation', () => {
-  it('is measured from capex guidance where the guided year is mostly reported, else the calibrated value', () => {
-    const s = fresh(); s.theories = games;
-    const measured = ['microsoft', 'alphabet', 'amazon', 'meta'].map(id => overExtrapolationFor(s, id, params));
-    expect(measured.every(x => Number.isFinite(x) && x > 0)).toBe(true);
-    expect(measured.some(x => x !== params.overExtrapolation.value)).toBe(true);
-    expect(overExtrapolationFor(s, 'coreweave', params)).toBe(params.overExtrapolation.value);
-  });
-  it('is 1 with extrapolative expectations off and the calibrated value in rules mode', () => {
+describe('over-extrapolation', () => {
+  it('is the calibrated value in games mode, 1 with extrapolative expectations off, and the calibrated value in rules mode', () => {
     const s = fresh();
+    expect(overExtrapolationFor(s, 'microsoft', params)).toBe(params.overExtrapolation.value);
+    s.theories = games;
     expect(overExtrapolationFor(s, 'microsoft', params)).toBe(params.overExtrapolation.value);
     s.theories = off('extrapolativeExpectations');
     expect(overExtrapolationFor(s, 'microsoft', params)).toBe(1);

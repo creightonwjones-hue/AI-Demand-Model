@@ -108,7 +108,8 @@ describe('I3: interior decisions', () => {
     let ctx = hyperscalerContext(s, cond, params, 'alphabet');
     const path: number[] = [];
     for (let k = 0; k < 60; k++) {
-      const i = argmaxIndex(customShareOptions(ctx, params, games).map(o => o.utility));
+      // Mechanism test at the pre-calibration cost ratio 0.7 (calibration later raised it, which settles the share at 0).
+      const i = argmaxIndex(customShareOptions(ctx, { ...params, customChipCostRatio: { ...params.customChipCostRatio, value: 0.7 } }, games).map(o => o.utility));
       ctx = { ...ctx, customShare: Math.min(1, Math.max(0, ctx.customShare + [-0.02, 0, 0.02][i])) };
       path.push(ctx.customShare);
     }

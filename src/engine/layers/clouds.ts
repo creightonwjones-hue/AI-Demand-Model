@@ -142,13 +142,12 @@ export function updateExpectation(s: EngineState, id: string, observed: number, 
 }
 
 /**
- * How far a buyer extends recent growth into its plans (Greenwood & Shleifer 2014). Games mode with
- * extrapolativeExpectations: measured from the firm's own capex guidance against its reported pace that year
- * (memory `overx:<id>`) where available, else the calibrated overExtrapolation; switched off, 1 (no over-extrapolation).
- * Rules mode: the calibrated value.
+ * How far a buyer extends recent growth into its plans (Greenwood & Shleifer 2014): the calibrated overExtrapolation,
+ * or 1 (none) in games mode with extrapolativeExpectations off. (A guidance-based measure was dropped after the final
+ * review: no backtest origin could see the guidance, and guidance ÷ year-to-date pace measures Q4 seasonality.)
  */
 export function overExtrapolationFor(s: EngineState, id: string, p: EngineParams): number {
   if (!s.theories) return param(p, 'overExtrapolation');
   if (!theoryOn(s.theories, 'extrapolativeExpectations')) return 1;
-  return s.memory[`overx:${id}`] ?? param(p, 'overExtrapolation');
+  return param(p, 'overExtrapolation');
 }

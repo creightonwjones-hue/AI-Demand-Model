@@ -22,7 +22,7 @@
       "note": "Firms whose market value exceeds book value invest more (Tobin 1969)."
     },
     "empireBuilding": {
-      "enabled": true,
+      "enabled": false,
       "where": "hyperscalers",
       "note": "Managers with free cash flow overinvest (Jensen 1986)."
     },
@@ -32,7 +32,7 @@
       "note": "Firms extend recent growth too far (Greenwood & Shleifer 2014)."
     },
     "kalmanLearning": {
-      "enabled": false,
+      "enabled": true,
       "where": "clouds, suppliers",
       "note": "Firms learn about demand growth gradually with a learning filter."
     },
@@ -102,7 +102,7 @@
       "note": "Rules tighten when security hawks and protected beneficiaries push together (Yandle 1983)."
     },
     "pathDependence": {
-      "enabled": true,
+      "enabled": false,
       "where": "US government",
       "note": "Rules favour the status quo and change only after a process lag."
     }

@@ -3,6 +3,11 @@ import type { QuarterKey } from '../data/schema';
 import { CONDITION_IDS } from '../engine/conditions';
 import { makeGrid } from '../engine/grid';
 import type { ConditionId } from '../engine/types';
+import boundsJson from '../../config/condition-bounds.json';
+
+/** Conditions the model sets itself (owner decision 2026-11-28): a link cannot override them. */
+export const LOCKED_CONDITIONS: ReadonlySet<string> = new Set(Object.entries(boundsJson.conditions as Record<string, { locked?: boolean }>)
+  .filter(([, b]) => b.locked).map(([id]) => id));
 
 export type Overrides = Partial<Record<ConditionId, Partial<Record<QuarterKey, number>>>>;
 export interface AppState {
@@ -45,7 +50,7 @@ export function decodeState(hash: string, bundle: { start: QuarterKey }): { stat
   let dropped = false;
   const overrides: Overrides = {};
   for (const [id, path] of Object.entries((raw.overrides ?? {}) as Record<string, unknown>)) {
-    if (!ids.has(id) || !path || typeof path !== 'object') { dropped = true; continue; }
+    if (!ids.has(id) || LOCKED_CONDITIONS.has(id) || !path || typeof path !== 'object') { dropped = true; continue; }
     const kept: Partial<Record<QuarterKey, number>> = {};
     for (const [q, v] of Object.entries(path as Record<string, unknown>)) {
       if (quarters.has(q as QuarterKey) && typeof v === 'number' && Number.isFinite(v)) kept[q as QuarterKey] = v;

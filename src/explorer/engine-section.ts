@@ -27,7 +27,7 @@ export interface EngineSummary {
 
 /** data/build/ablation.json (scripts/engine/ablate.ts). */
 export interface AblationReport {
-  ablation: { theory: string; heldOutWith: number; heldOutWithout: number; kept: boolean }[];
+  ablation: { theory: string; validationWith: number; validationWithout: number; kept: boolean }[];
   gate: { pass: boolean; failing: string[]; gamesHoldoutMape: number; rulesHoldoutMape: number };
 }
 
@@ -168,7 +168,7 @@ export function engineSection(s: EngineSummary): string {
     <div class="covnotes ev">${eventGroups}</div>
     ${ablationBlock(s)}
     <div class="note"><p>${s.mode === 'games'
-      ? 'Company behaviour here is strategic decisions: each quarter hyperscalers, clouds, labs, venture investors, NVIDIA, suppliers and the US government choose from real options by small solved games, using only the finance and economics theories that improved the held-out backtest. Ranges of outcomes arrive in phase 6, and credit contagion between firms in phase 5.'
+      ? 'Company behaviour here is strategic decisions: each quarter hyperscalers, clouds, labs, venture investors, NVIDIA, suppliers and the US government choose from real options by small solved games, using only the finance and economics theories that improved the error on validation quarters (2025Q3–Q4); 2026 is kept for the backtest gate. Ranges of outcomes arrive in phase 6, and credit contagion between firms in phase 5.'
       : 'Company behaviour here is simple rules: clouds extend their recent spending, labs buy the compute their revenue needs, and firms borrow or default mechanically. The strategic version did not pass the backtest gate. Credit contagion between firms arrives in phase 5.'}</p></div>
   </section>`;
 }
@@ -176,11 +176,12 @@ export function engineSection(s: EngineSummary): string {
 /** Which theories survived ablation: held-out (2026) error with every theory on, and with each one switched off. */
 function ablationBlock(s: EngineSummary): string {
   if (!s.ablation?.length) return '';
-  const rows = [...s.ablation].sort((a, b) => Number(b.kept) - Number(a.kept) || (b.heldOutWithout - b.heldOutWith) - (a.heldOutWithout - a.heldOutWith))
-    .map(r => `<tr><td>${esc(r.theory)}</td><td class="num">${pct(r.heldOutWithout)}</td><td class="num">${r.heldOutWithout - r.heldOutWith >= 0 ? '+' : '−'}${Math.abs(r.heldOutWithout - r.heldOutWith).toFixed(1)} pts</td><td>${r.kept ? '<b>Kept</b>' : 'Off'}</td></tr>`).join('');
+  const rows = [...s.ablation].sort((a, b) => Number(b.kept) - Number(a.kept) || (b.validationWithout - b.validationWith) - (a.validationWithout - a.validationWith))
+    .map(r => `<tr><td>${esc(r.theory)}</td><td class="num">${pct(r.validationWithout)}</td><td class="num">${r.validationWithout - r.validationWith >= 0 ? '+' : '−'}${Math.abs(r.validationWithout - r.validationWith).toFixed(1)} pts</td><td>${r.kept ? '<b>Kept</b>' : 'Off'}</td></tr>`).join('');
   const gate = s.gate ? `Backtest gate ${s.gate.pass ? 'passed' : `failed (${esc(s.gate.failing.join(', '))})`}: held-out error ${pct(s.gate.gamesHoldoutMape)} with strategic decisions against ${pct(s.gate.rulesHoldoutMape)} with simple rules.` : '';
   return `<h3>Theory ablation</h3>
-    <p class="foot lead">Each finance and economics theory is a switch. A theory is kept only if switching it off makes the held-out 2026 error
-      worse by at least half a point (with every theory on, the error is ${pct(s.ablation[0].heldOutWith)}). ${gate}</p>
-    <div class="scroll"><table class="t stack"><thead><tr><th>Theory</th><th class="num">Error without it</th><th class="num">Change</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <p class="foot lead">Each finance and economics theory is a switch. A theory is kept only if switching it off makes the error on the
+      2025Q3–Q4 validation quarters worse by at least half a point (with every theory on, it is ${pct(s.ablation[0].validationWith)}). Parameters are fitted on
+      quarters up to 2025Q2, and 2026 is used only for the gate. ${gate}</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Theory</th><th class="num">Validation error without it</th><th class="num">Change</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
