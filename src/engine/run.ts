@@ -8,14 +8,14 @@ import { RULES_MODE } from './decisions';
 import { rescheduleCommitment, scheduleObligations } from './contracts';
 import { realisationFactors } from './players/deals';
 import { param } from './params';
-import { initPower, powerStep } from './power/sites';
+import { energisedMw, initPower, pipelineMw, powerStep } from './power/sites';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
 import { stepChips } from './layers/chips';
 import { CLOUDS, stepClouds } from './layers/clouds';
 import { stepDemand } from './layers/demand';
 import { applyCommitments, stepFinance } from './layers/finance';
-import type { Conditions, DecisionRecord, EngineEvent, EngineParams, EntityQuarter, Flow, NvidiaQuarter, RunResult, Theories } from './types';
+import type { Conditions, DecisionRecord, EngineEvent, EngineParams, EntityQuarter, Flow, NvidiaQuarter, PowerQuarter, RunResult, Theories } from './types';
 
 export interface EngineInput {
   build: BuildData;
@@ -109,10 +109,12 @@ export function runOnePath(input: EngineInput): RunResult {
   const decisions: DecisionRecord[] = [];
   const theories = input.theories ?? RULES_MODE;
   const invariantErrors: string[] = [];
+  let power: Record<string, PowerQuarter[]> | undefined;
   if (theories.decisionsMode === 'games') {
     seedCloudVintages(s, CLOUDS);
     s.theories = theories;
     s.power = initPower(data, s, params, CLOUDS);
+    power = Object.fromEntries(CLOUDS.map(c => [c, [] as PowerQuarter[]]));
     const { factors } = realisationFactors(data, theories, params);
     s.obligations = s.obligations.map(o => (Object.hasOwn(factors, o.dealId) ? { ...o, amountUsd: o.amountUsd * factors[o.dealId] } : o));
   }
@@ -151,9 +153,11 @@ export function runOnePath(input: EngineInput): RunResult {
     nvidia.push({ quarter: q, ...chips.nvidia, physicalAi: demand.physicalAiSpend,
       revenue: chips.nvidia.revenue + demand.physicalAiSpend, netIncome, eps: shares ? netIncome / shares : 0 });
     for (const fl of fin.flows) flows.push(fl);
-    for (const e of [...chips.events, ...fin.events]) events.push(e);
+    for (const e of [...clouds.events, ...chips.events, ...fin.events]) events.push(e);
+    if (power) for (const c of CLOUDS) power[c].push({ quarter: q, contractedMw: pipelineMw(s, c), energisedMw: energisedMw(s, c, i),
+      strandedUnits: s.memory[`stranded:${c}`] ?? 0 });
     for (const e of fin.invariantErrors) invariantErrors.push(e);
   }
 
-  return { grid, flows, entities, nvidia, events, decisions, invariantErrors, asOf, start };
+  return { grid, flows, entities, nvidia, events, decisions, invariantErrors, asOf, start, ...(power ? { power } : {}) };
 }

@@ -163,7 +163,7 @@ export function pipelineMw(s: EngineState, owner: string): number {
   return (s.power?.sites ?? []).reduce((t, x) => (x.owner === owner ? t + x.mw * x.derate : t), 0);
 }
 
-/** Start of each forecast quarter: clouds whose GPUs need more power than their pipeline holds request it — energised
+/** Start of each forecast quarter: clouds whose GPUs need more power than is energised (or already requested) request it — energised
  *  at once where the grid is healthy (planned a base delay ahead), after the extra upgrade wait where it is stressed. */
 export function powerStep(s: EngineState, view: AsOfData, p: EngineParams, clouds: readonly string[]): void {
   if (!s.power) return;
@@ -171,7 +171,10 @@ export function powerStep(s: EngineState, view: AsOfData, p: EngineParams, cloud
   for (const c of clouds) {
     if (s.active[c] === false || s.defaulted[c]) continue;
     const need = mwFor(cloudUnits(s, c, p), p);
-    const short = need - pipelineMw(s, c);
+    // Shortfall against power energised now plus requests already waiting (announced sites ramping in later do not
+    // cover GPUs bought now: firms plan a base delay ahead, so they request what they lack).
+    const waiting = s.power.sites.reduce((t, x) => (x.owner === c && x.id.includes(REQUEST_TAG) && x.energisedQuarter > q ? t + x.mw : t), 0);
+    const short = need - energisedMw(s, c, s.q) - waiting;
     if (short > 1e-9) {
       const region = s.power.sites.find(x => x.id === `${c}${FLEET_TAG}`)?.region ?? regionOf(view, c);
       let wait = extraDelayQuarters(view, region, q, p);

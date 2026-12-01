@@ -45,7 +45,7 @@ const LEFT = 150; // row labels sit left of this
 const ROW_GAP = 165;
 const TOP = 70;
 const CARD_H = 42, BIG_W = 230, BIG_H = 58, GROUP_H = 78, GAP = 28, PILL_GAP = 8, GROUP_PAD = 14;
-const SHOWN_EVENTS = new Set<EngineEvent['kind']>(['default', 'minsky-change', 'supply-bound']);
+const SHOWN_EVENTS = new Set<EngineEvent['kind']>(['default', 'minsky-change', 'supply-bound', 'stranded']);
 const RANK: Record<Status, number> = { ok: 0, stressed: 1, default: 2 };
 
 // Mona Sans 600 at 13px averages ~7.7px per character.

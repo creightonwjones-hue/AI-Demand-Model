@@ -99,7 +99,7 @@ export interface NvidiaQuarter {
 export interface EngineEvent {
   quarter: QuarterKey;
   entityId: string;
-  kind: 'default' | 'minsky-change' | 'supply-bound' | 'contract-missed' | 'equity-raise' | 'loan-draw' | 'asset-sale';
+  kind: 'default' | 'minsky-change' | 'supply-bound' | 'contract-missed' | 'equity-raise' | 'loan-draw' | 'asset-sale' | 'stranded';
   reason: string; // one plain-language line
 }
 
@@ -157,4 +157,16 @@ export interface RunResult {
   invariantErrors: string[];
   asOf: string;
   start: QuarterKey;
+  /** Games mode only (Step A): each cloud's power by forecast quarter. */
+  power?: Record<string, PowerQuarter[]>;
+}
+
+/** A cloud's power in a forecast quarter (Step A). */
+export interface PowerQuarter {
+  quarter: QuarterKey;
+  /** Energised plus contracted or requested (pipeline), MW. */
+  contractedMw: number;
+  energisedMw: number;
+  /** Accelerators without energised power. */
+  strandedUnits: number;
 }

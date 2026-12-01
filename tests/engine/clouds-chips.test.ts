@@ -36,7 +36,7 @@ function demandOut(computeNeedUsd: Record<string, number>): DemandOut {
 }
 function cloudsOut(chipBudgetEach: number): CloudsOut {
   const chipBudgetByCloud = Object.fromEntries(CLOUDS.map(c => [c, chipBudgetEach]))
-  return { rentByCloud: {}, aiCapexByCloud: chipBudgetByCloud, chipBudgetByCloud, buildingsCapexByCloud: {}, newLoans: [], flows: [] }
+  return { rentByCloud: {}, aiCapexByCloud: chipBudgetByCloud, chipBudgetByCloud, buildingsCapexByCloud: {}, newLoans: [], flows: [], events: [] }
 }
 
 describe('stepClouds', () => {

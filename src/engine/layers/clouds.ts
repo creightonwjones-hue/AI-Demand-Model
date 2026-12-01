@@ -4,7 +4,8 @@ import type { EngineState } from '../init';
 import { theoryOn } from '../decisions';
 import { kalmanStep } from '../games';
 import { param } from '../params';
-import type { Conditions, EngineParams, Flow } from '../types';
+import { acceleratorsFor, cloudUnits, energisedMw, mwFor, pipelineMw } from '../power/sites';
+import type { Conditions, EngineEvent, EngineParams, Flow } from '../types';
 import type { DemandOut } from './demand';
 
 export const CASH_FUNDED = ['microsoft', 'alphabet', 'amazon', 'meta'] as const;
@@ -28,16 +29,29 @@ export interface CloudsOut {
   buildingsCapexByCloud: Record<string, number>;
   newLoans: NewLoan[];
   flows: Flow[];
+  /** Games mode: clouds with GPUs but no energised power for some of them (Step A). */
+  events: EngineEvent[];
 }
 
 /** Each cloud's share of installed capacity (chip vintages at cost); equal shares when nobody has any yet. */
 /** A cloud that has entered the model and has not defaulted. */
 export const operating = (s: EngineState, c: string) => s.active[c] !== false && !s.defaulted[c];
 
-function capacityShares(s: EngineState): Record<string, number> {
-  // Only clouds in the model (active, not defaulted) take uncontracted rent.
+/**
+ * Share of a cloud's GPUs (bought within their economic life) that have energised power this quarter (Step A, games
+ * mode). 1 in rules mode, and for a cloud with no GPUs. The rest are stranded: they earn no rent.
+ */
+export function usableShare(s: EngineState, cloud: string, p: EngineParams): number {
+  if (!s.power) return 1;
+  const units = cloudUnits(s, cloud, p);
+  if (units <= 0) return 1;
+  return Math.min(1, acceleratorsFor(energisedMw(s, cloud, s.q), p) / units);
+}
+
+function capacityShares(s: EngineState, usable: Record<string, number>): Record<string, number> {
+  // Only clouds in the model (active, not defaulted) take uncontracted rent, in proportion to their usable capacity.
   const open = CLOUDS.filter(c => operating(s, c));
-  const w = Object.fromEntries(open.map(c => [c, (s.ledger.sheets[c]?.chipVintages ?? []).reduce((a, v) => a + v.costUsd, 0)]));
+  const w = Object.fromEntries(open.map(c => [c, (s.ledger.sheets[c]?.chipVintages ?? []).reduce((a, v) => a + v.costUsd, 0) * usable[c]]));
   const tot = Object.values(w).reduce((a, b) => a + b, 0);
   return Object.fromEntries(CLOUDS.map(c => [c, !open.includes(c) ? 0 : tot > 0 ? w[c] / tot : 1 / open.length]));
 }
@@ -47,7 +61,17 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
   const quarter = s.grid.quarters[qi];
   const rentByCloud: Record<string, number> = Object.fromEntries(CLOUDS.map(x => [x, 0]));
   const flows: Flow[] = [];
-  const shares = capacityShares(s);
+  const events: EngineEvent[] = [];
+  const usable = Object.fromEntries(CLOUDS.map(c => [c, usableShare(s, c, p)]));
+  const shares = capacityShares(s, usable);
+  const undelivered: Record<string, number> = {};
+  // Games mode: contracted rent is delivered (and paid) only on the payee's usable share; the rest of the need goes
+  // back to the lab's uncontracted compute, rented from clouds that have power.
+  if (s.power) for (const o of s.obligations) {
+    if (o.quarter !== quarter || o.kind !== 'compute-rent' || !(o.payee in rentByCloud) || usable[o.payee] >= 1) continue;
+    undelivered[o.payee] = (undelivered[o.payee] ?? 0) + o.amountUsd * (1 - usable[o.payee]);
+    o.amountUsd *= usable[o.payee];
+  }
 
   // 1. Rent: contracted clouds first (paid as obligations by the finance layer), remainder by capacity share.
   for (const [lab, need] of Object.entries(d.computeNeedUsd)) {
@@ -122,8 +146,22 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
         arrives: s.grid.quarters[Math.min(s.grid.quarters.length - 1, qi + param(p, 'buildingLeadQuarters'))] });
     }
   }
-  return { rentByCloud, aiCapexByCloud, chipBudgetByCloud, buildingsCapexByCloud, newLoans, flows };
+  // Stranded GPUs: memory for the default tests (phase 5) and one event per cloud with its reason.
+  if (s.power) for (const cloud of CLOUDS) {
+    const units = cloudUnits(s, cloud, p);
+    const idle = units * (1 - usable[cloud]);
+    s.memory[`stranded:${cloud}`] = idle;
+    if (mwFor(idle, p) < 1 || !operating(s, cloud)) continue; // under 1 MW idle is rounding, not stranding
+    const on = energisedMw(s, cloud, qi);
+    const need = on / Math.max(usable[cloud], 1e-12);
+    const lost = undelivered[cloud] ? `; $${(undelivered[cloud] / 1e9).toFixed(1)}B of contracted rent not delivered` : '';
+    events.push({ quarter, entityId: cloud, kind: 'stranded', reason: `${fmtMw(need - on)} of GPUs idle without power: `
+      + `${fmtMw(on)} energised of ${fmtMw(need)} needed (${fmtMw(pipelineMw(s, cloud))} contracted or requested)${lost}` });
+  }
+  return { rentByCloud, aiCapexByCloud, chipBudgetByCloud, buildingsCapexByCloud, newLoans, flows, events };
 }
+
+const fmtMw = (mw: number) => (mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${Math.round(mw)} MW`);
 
 /**
  * Updates a buyer's expected quarterly demand growth with this quarter's observed growth. Games mode with

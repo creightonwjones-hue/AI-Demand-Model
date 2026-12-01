@@ -82,3 +82,16 @@ describe('power sites', () => {
     expect(initState(asOfView(build, asOf), params, grid, START).power).toBeUndefined();
   });
 });
+
+describe('requests are made against power energised now, not against announced sites years out', () => {
+  it('a cloud whose GPUs outgrow its energised power requests the shortfall even when announced sites cover it later', () => {
+    const { s, view } = gamesState();
+    const c = 'microsoft'; // has the 1 GW Anthropic–Azure site ramping in over the connection delay
+    const now = energisedMw(s, c, s.q);
+    s.ledger.sheets[c].chipVintages.push({ quarter: START, units: acceleratorsFor(now - mwFor(units(s, c), params) + 300, params), costUsd: 1 });
+    powerStep(s, view, params, CLOUDS);
+    expect(energisedMw(s, c, s.q)).toBeGreaterThanOrEqual(mwFor(units(s, c), params) - 1e-6);
+    powerStep(s, view, params, CLOUDS); // a second call in the same quarter does not request again
+    expect(s.power!.sites.filter(x => x.owner === c && x.id.includes(':req:')).length).toBe(1);
+  });
+});
