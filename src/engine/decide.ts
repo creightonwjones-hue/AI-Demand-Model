@@ -11,6 +11,7 @@ import { decideLabs } from './players/labs';
 import { decideDeals } from './players/deals';
 import { decideGovernment } from './players/government';
 import { decideNvidia } from './players/nvidia';
+import { decidePower } from './players/power';
 import { decideSuppliers } from './players/suppliers';
 import { decideVCs } from './players/vcs';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from './types';
@@ -19,7 +20,7 @@ export type Player = (s: EngineState, c: Conditions, p: EngineParams, th: Theori
 
 /** Player modules in decision order (filled in as each player type is built). */
 // VCs decide before the labs so a lab knows whether its round closed.
-export const PLAYERS: Player[] = [decideGovernment, decideSuppliers, decideNvidia, decideHyperscalers, decideDebtClouds, decideVCs, decideLabs, decideLabCompetition, decideDeals];
+export const PLAYERS: Player[] = [decideGovernment, decideSuppliers, decideNvidia, decideHyperscalers, decideDebtClouds, decidePower, decideVCs, decideLabs, decideLabCompetition, decideDeals];
 
 export function decide(s: EngineState, c: Conditions, p: EngineParams, th: Theories): DecisionRecord[] {
   if (th.decisionsMode !== 'games') return [];

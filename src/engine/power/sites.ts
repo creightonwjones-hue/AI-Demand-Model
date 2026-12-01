@@ -41,6 +41,10 @@ export interface PowerState {
   sites: SiteState[];
   /** MW a cloud needs for its GPUs but does not have energised this quarter (players/power.ts reads it). */
   stuckMw: Record<string, number>;
+  /** Regions short of power this quarter (margin below reference, or requests beyond headroom); set by powerStep. */
+  stressed?: Record<string, boolean>;
+  /** Share of non-firm MW the grid operator cuts in a stressed quarter (param nonFirmCurtailmentShare). */
+  curtailShare: number;
 }
 
 /** Accelerators a power capacity can run (the conversion supplyCapacity uses). */
@@ -146,7 +150,7 @@ export function initPower(view: AsOfData, s: EngineState, p: EngineParams, cloud
     if (mw > 0) sites.push({ id: `${c}${FLEET_TAG}`, owner: c, region: regionOf(view, c), connection: 'firm', mw,
       energisedQuarter: s.grid.quarters[0], derate: 1, aggregate: true });
   }
-  return { sites, stuckMw: {} };
+  return { sites, stuckMw: {}, curtailShare: param(p, 'nonFirmCurtailmentShare') };
 }
 
 /** MW energised for an owner by grid quarter qi (0 when it has none, or in rules mode). */
@@ -154,7 +158,11 @@ export function energisedMw(s: EngineState, owner: string, qi: number): number {
   if (!s.power) return 0;
   const q = s.grid.quarters[Math.min(qi, s.grid.quarters.length - 1)];
   let mw = 0;
-  for (const x of s.power.sites) if (x.owner === owner && x.energisedQuarter <= q) mw += x.mw * x.derate;
+  for (const x of s.power.sites) {
+    if (x.owner !== owner || x.energisedQuarter > q) continue;
+    const cut = x.connection === 'non-firm' && s.power.stressed?.[x.region] ? s.power.curtailShare : 0;
+    mw += x.mw * x.derate * (1 - cut);
+  }
   return mw;
 }
 
@@ -168,6 +176,12 @@ export function pipelineMw(s: EngineState, owner: string): number {
 export function powerStep(s: EngineState, view: AsOfData, p: EngineParams, clouds: readonly string[]): void {
   if (!s.power) return;
   const q = s.grid.quarters[s.q];
+  const stressed: Record<string, boolean> = {};
+  for (const x of s.power.sites) if (!(x.region in stressed)) {
+    const m = regionMarginPp(view, x.region, q);
+    stressed[x.region] = m !== undefined && m < 0;
+  }
+  s.power.stressed = stressed;
   for (const c of clouds) {
     if (s.active[c] === false || s.defaulted[c]) continue;
     const need = mwFor(cloudUnits(s, c, p), p);

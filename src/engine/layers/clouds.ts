@@ -146,6 +146,14 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
         arrives: s.grid.quarters[Math.min(s.grid.quarters.length - 1, qi + param(p, 'buildingLeadQuarters'))] });
     }
   }
+  // On-site gas running cost (players/power.ts), booked as an operating cost.
+  if (s.power) for (const cloud of CLOUDS) {
+    if (!operating(s, cloud)) continue;
+    const gasMw = s.power.sites.reduce((t, x) => (x.owner === cloud && x.connection === 'onsite' && x.energisedQuarter <= quarter ? t + x.mw : t), 0);
+    const cost = gasMw * param(p, 'onsiteGasCostPerMwQuarter');
+    if (cost > 0) flows.push({ quarter, from: cloud, to: BUILDINGS_PAYEE, amountUsd: cost, kind: 'operating-cost', label: 'On-site power' });
+  }
+
   // Stranded GPUs: memory for the default tests (phase 5) and one event per cloud with its reason.
   if (s.power) for (const cloud of CLOUDS) {
     const units = cloudUnits(s, cloud, p);

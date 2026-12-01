@@ -1056,5 +1056,45 @@
     "source": "PJM large-load adjustment: loads energising within three years need an electric service obligation or construction commitment (Mughees et al. 2026, \u00a7IV-A)",
     "min": 4,
     "max": 32
+  },
+  "onsiteGasBuildQuarters": {
+    "value": 6,
+    "unit": "quarters",
+    "description": "Quarters to build on-site gas generation for a stuck site (simple- or combined-cycle).",
+    "source": "Mughees et al. 2026 (arXiv 2610.09060), Table III: gas build time 1-2 years; midpoint",
+    "min": 4,
+    "max": 12
+  },
+  "onsiteGasCostPerMwQuarter": {
+    "value": 70000,
+    "unit": "USD per MW per quarter",
+    "description": "Extra cost of running a MW of IT load on on-site gas instead of grid power: turbine capital (~$1.5M/MW over 20 years, ~$19k a quarter) plus a fuel and operating premium (~$30/MWh over grid power at the powerLoadFactor, ~$52k a quarter).",
+    "source": "assumption \u2014 no public cost series reachable from this environment; cross-check: Mughees et al. Table III gives $90-170/MWh for small nuclear, the dearer option",
+    "min": 10000,
+    "max": 300000
+  },
+  "nonFirmConnectionQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "Quarters to energise a site on a non-firm (curtailable) connection instead of waiting for firm grid service.",
+    "source": "assumption \u2014 flexible/non-firm connections are offered to connect faster than firm service (Mughees et al. 2026 \u00a7IV-A4; Ofgem/NESO, ERCOT proposals); no published timeline",
+    "min": 1,
+    "max": 12
+  },
+  "nonFirmCurtailmentShare": {
+    "value": 0.1,
+    "unit": "fraction",
+    "description": "Share of non-firm MW the grid operator cuts in a quarter when the region is short of power.",
+    "source": "assumption \u2014 curtailable connections give the operator authority to cut load in stress (Mughees et al. 2026 \u00a7IV-A4); no published rate",
+    "min": 0,
+    "max": 1
+  },
+  "lambdaPower": {
+    "value": 5,
+    "unit": "1 per utility unit",
+    "description": "Quantal-response precision for a stuck cloud's power choice (higher = closer to always picking the best option).",
+    "source": "assumption \u2014 same as the other company players (lambdaSupplier, lambdaNvidia)",
+    "min": 0.1,
+    "max": 100
   }
 }
