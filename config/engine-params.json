@@ -1024,5 +1024,13 @@
     "source": "assumption (shrinkage prior)",
     "min": 0.01,
     "max": 100
+  },
+  "signalDiscount": {
+    "value": 0.2,
+    "unit": "fraction of announced value",
+    "description": "Extra discount on an announced deal when the announcing company raised capital within two quarters of the announcement (an announcement that may be a signal to investors).",
+    "source": "assumption; calibrated in phase 4 Task 15",
+    "min": 0,
+    "max": 1
   }
 }

@@ -30,7 +30,7 @@ import { initGovernment, type fitGovernment, type GovernmentState } from './play
 import { loanPositions, scheduleObligations, type Obligation } from './contracts';
 import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './ledger';
 import { param } from './params';
-import type { EngineParams, Grid } from './types';
+import type { EngineParams, Grid, Theories } from './types';
 
 export interface PipelineItem { owner: string; kind: 'gpus' | 'buildings'; units: number; costUsd: number; arrives: QuarterKey }
 
@@ -122,6 +122,10 @@ export interface EngineState {
   government?: GovernmentState;
   /** Fitted export-control weights, cached per theory combination. */
   govFit?: Record<string, ReturnType<typeof fitGovernment>>;
+  /** Deals the model created in forecast quarters (players/deals.ts); scheduled like real deals. */
+  modelDeals: DealView[];
+  /** Games mode only: the theory switches (read where the schedule is rebuilt). */
+  theories?: Theories;
 }
 
 /** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
@@ -306,6 +310,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
     commitmentLog: [],
     government: initGovernment(data, grid, start),
+    modelDeals: [],
   };
 }
 

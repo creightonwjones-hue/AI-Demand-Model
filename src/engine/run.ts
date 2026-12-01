@@ -6,6 +6,7 @@ import { buildConditions } from './conditions';
 import { decide } from './decide';
 import { RULES_MODE } from './decisions';
 import { rescheduleCommitment, scheduleObligations } from './contracts';
+import { realisationFactors } from './players/deals';
 import { param } from './params';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
@@ -73,8 +74,11 @@ function latestShares(data: AsOfData, grid: { quarters: QuarterKey[] }, before: 
  */
 export function refreshObligations(s: EngineState, build: BuildData, params: EngineParams, knownDate: string, qi: number): void {
   const now = s.grid.quarters[qi];
-  const deals = asOfView(build, knownDate).deals;
-  let all = scheduleObligations(deals, s.grid, params);
+  const view = asOfView(build, knownDate);
+  const deals = [...view.deals, ...s.modelDeals];
+  // Games mode: announced deals are discounted by their track record (players/deals.ts).
+  const factors = s.theories ? realisationFactors(view, s.theories, params).factors : {};
+  let all = scheduleObligations(deals, s.grid, params, factors);
   // Commitments already delayed, renegotiated or walked away from stay that way when the schedule is rebuilt (replayed
   // before past quarters are dropped, so a payment delayed into this quarter survives).
   for (const c of s.commitmentLog) all = rescheduleCommitment(all, c.key, c.quarter, c.outcome, c.share, param(params, 'delayPenaltyRate'), s.grid);
@@ -104,7 +108,12 @@ export function runOnePath(input: EngineInput): RunResult {
   const decisions: DecisionRecord[] = [];
   const theories = input.theories ?? RULES_MODE;
   const invariantErrors: string[] = [];
-  if (theories.decisionsMode === 'games') seedCloudVintages(s, CLOUDS);
+  if (theories.decisionsMode === 'games') {
+    seedCloudVintages(s, CLOUDS);
+    s.theories = theories;
+    const { factors } = realisationFactors(data, theories, params);
+    s.obligations = s.obligations.map(o => (Object.hasOwn(factors, o.dealId) ? { ...o, amountUsd: o.amountUsd * factors[o.dealId] } : o));
+  }
 
   for (let i = 0; i < startIdx; i++) {
     const q = grid.quarters[i];

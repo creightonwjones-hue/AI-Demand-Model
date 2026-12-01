@@ -162,11 +162,13 @@ export function loanPositions(deals: readonly DealView[], params: EngineParams):
 }
 
 /** Obligations from each deal's hard minimum over the grid; see the rules at the top of this file. */
-export function scheduleObligations(deals: readonly DealView[], grid: Grid, params: EngineParams): Obligation[] {
+/** `factors` (games mode): realisation discount per deal id for announced deals (players/deals.ts); default 1. */
+export function scheduleObligations(deals: readonly DealView[], grid: Grid, params: EngineParams, factors: Readonly<Record<string, number>> = {}): Obligation[] {
   const inGrid = new Set(grid.quarters);
   const out: Obligation[] = [];
   for (const d of deals) {
-    const total = d.values.hardMinimumUsd;
+    const raw = d.values.hardMinimumUsd;
+    const total = raw === undefined ? undefined : Object.hasOwn(factors, d.id) ? raw * factors[d.id] : raw;
     const rule = d.types.length > 0 ? RULES[d.types[0]] : undefined;
     if (total === undefined || !rule || d.payers.length === 0 || d.payees.length === 0) continue;
     const cutoff = cutoffQuarter(d);

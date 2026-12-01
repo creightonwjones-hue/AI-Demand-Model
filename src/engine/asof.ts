@@ -9,7 +9,7 @@ import {
 export interface BuildData { entities: Entity[]; facts: FinancialFact[]; series: Series[]; deals: Deal[] }
 
 /** `termsHidden`: terms were not yet public at asOf, so `terms` is reduced to unknowns (no look-ahead). */
-export type DealView = Deal & { statusAsOf: DealStatus; termsHidden?: true };
+export type DealView = Deal & { statusAsOf: DealStatus; termsHidden?: true; /** Created by the model in a forecast quarter (players/deals.ts). */ modelCreated?: true };
 
 export interface AsOfData {
   asOf: string;
