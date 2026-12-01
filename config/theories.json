@@ -105,6 +105,11 @@
       "enabled": true,
       "where": "US government",
       "note": "Rules favour the status quo and change only after a process lag."
+    },
+    "bottleneck": {
+      "enabled": false,
+      "where": "suppliers (CoWoS, HBM); power through stranded rent",
+      "note": "Whoever owns the ecosystem's binding constraint captures value, and the bottleneck moves (Adner & Kapoor 2010; Hannah & Eisenhardt 2018). Kept only if ablation shows it helps."
     }
   }
 }

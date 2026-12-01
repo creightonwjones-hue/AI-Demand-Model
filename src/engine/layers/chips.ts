@@ -3,6 +3,7 @@
 // NVIDIA average selling price. Mutates s.market (installed base, backlog), s.pipeline and s.memory.
 import { aspAt, capacityFactorAt, SUPPLY_ANCHOR } from '../supply-path';
 import type { EngineState } from '../init';
+import { theoryOn } from '../decisions';
 import { param } from '../params';
 import type { Conditions, EngineEvent, EngineParams, Flow, NvidiaQuarter } from '../types';
 import { CASH_FUNDED, type CloudsOut } from './clouds';
@@ -41,6 +42,16 @@ export function supplierCapacity(s: EngineState, p: EngineParams, supplier: 'tsm
   const added = s.market.capacityAdds.filter(a => a.supplier === supplier && a.arrives <= q && a.arrives > SUPPLY_ANCHOR)
     .reduce((t, a) => t + a.units, 0);
   return base * capacityFactorAt(p, SUPPLY_ANCHOR) + added;
+}
+
+/**
+ * Bottleneck theory (Adner & Kapoor 2010; Hannah & Eisenhardt 2018): the owner of the binding constraint gains pricing
+ * power. Multiplier on its share of chip cost: 1 + bottleneckPremium × shortfall ÷ capacity, capped at 1 + premium.
+ */
+export function bottleneckShareMultiplier(available: number, cap: number, p: EngineParams): number {
+  const b = param(p, 'bottleneckPremium');
+  if (!(cap > 0)) return 1 + b;
+  return 1 + b * Math.min(1, Math.max(0, available - cap) / cap);
 }
 
 export function supplyCapacity(s: EngineState, c: Conditions, p: EngineParams): { units: number; binding: Exclude<Binding, 'none'> } {
@@ -135,9 +146,13 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     }
   }
   const chipRevenue = Object.values(revenueByMaker).reduce((a, b) => a + b, 0);
+  // Games mode with the bottleneck theory: the binding supplier's share rises with the shortfall. With power binding
+  // there is no price premium here: energised clouds already take the rent stranded ones lose (layers/clouds.ts).
+  const premium = (who: 'cowos' | 'hbm') => (s.theories && theoryOn(s.theories, 'bottleneck') && bound && cap.binding === who
+    ? bottleneckShareMultiplier(available, cap.units, p) : 1);
   const supplierRevenue = {
-    tsmc: chipRevenue * param(p, 'tsmcShareOfChipCost'),
-    'sk-hynix': chipRevenue * param(p, 'skHynixShareOfChipCost'),
+    tsmc: chipRevenue * param(p, 'tsmcShareOfChipCost') * premium('cowos'),
+    'sk-hynix': chipRevenue * param(p, 'skHynixShareOfChipCost') * premium('hbm'),
     asml: 0,
   };
   supplierRevenue.asml = supplierRevenue.tsmc * param(p, 'asmlShareOfTsmcCapex');

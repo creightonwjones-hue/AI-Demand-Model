@@ -1096,5 +1096,13 @@
     "source": "assumption \u2014 same as the other company players (lambdaSupplier, lambdaNvidia)",
     "min": 0.1,
     "max": 100
+  },
+  "bottleneckPremium": {
+    "value": 0.5,
+    "unit": "fraction",
+    "description": "Bottleneck theory: largest rise in the binding supplier's share of chip cost when orders exceed its capacity (reached at a shortfall equal to its capacity).",
+    "source": "assumption \u2014 calibrated in Step A Task 9; pattern check against TSMC and SK Hynix margins in the quarters each bound (2023-2026)",
+    "min": 0,
+    "max": 2
   }
 }
