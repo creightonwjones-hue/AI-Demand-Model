@@ -1,6 +1,8 @@
 // Clouds layer (spec §8.3): labs rent compute (contracts first), clouds set AI capex by extrapolating rent growth
 // (Sterman overshoot), bounded by funds; debt-funded clouds borrow while credit is open.
 import type { EngineState } from '../init';
+import { theoryOn } from '../decisions';
+import { kalmanStep } from '../games';
 import { param } from '../params';
 import type { Conditions, EngineParams, Flow } from '../types';
 import type { DemandOut } from './demand';
@@ -67,7 +69,6 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
   }
 
   // 2. Capex: expected rent growth updates toward observed growth; capacity is built for expected rent × overshoot.
-  const gain = param(p, 'expectationGain');
   const creditOpen = c.creditSpread.values[qi] <= param(p, 'maxLendingCreditSpread');
   const loanRate = (c.riskFree.values[qi] + c.creditSpread.values[qi] + param(p, 'newLoanRateSpreadOverRiskFree')) / PCT / QUARTERS_PER_YEAR;
   const aiCapexByCloud: Record<string, number> = {};
@@ -78,7 +79,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const rent = rentByCloud[cloud];
     const lastKey = `rent:${cloud}`;
     const last = s.memory[lastKey];
-    if (last !== undefined && last > 0) s.expectations[cloud] += gain * (rent / last - 1 - s.expectations[cloud]);
+    if (last !== undefined && last > 0) updateExpectation(s, cloud, rent / last - 1, p);
     s.memory[lastKey] = rent;
     const expectedRent = rent * (1 + (s.expectations[cloud] ?? 0));
     // Capex momentum: last quarter's AI capex (opening: last reported capex × hyperscalerAiCapexShare) extrapolated with
@@ -87,7 +88,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const capexKey = `capex:${cloud}`;
     if (!operating(s, cloud)) { aiCapexByCloud[cloud] = 0; chipBudgetByCloud[cloud] = 0; buildingsCapexByCloud[cloud] = 0; continue; }
     const lastCapex = s.memory[`aicapex:${cloud}`] ?? (s.memory[capexKey] ?? 0) * param(p, 'hyperscalerAiCapexShare');
-    const momentum = lastCapex * (1 + (s.expectations[cloud] ?? 0)) * param(p, 'overExtrapolation');
+    const momentum = lastCapex * (1 + (s.expectations[cloud] ?? 0)) * overExtrapolationFor(s, cloud, p);
     const rentDriven = Math.max(0, (expectedRent - rent) * param(p, 'capexPerQuarterlyRentUsd'));
     // Games mode: a hyperscaler's capex is last quarter's times its chosen growth (players/hyperscalers.ts).
     const chosen = s.plan.capexGrowth[cloud];
@@ -122,4 +123,32 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     }
   }
   return { rentByCloud, aiCapexByCloud, chipBudgetByCloud, buildingsCapexByCloud, newLoans, flows };
+}
+
+/**
+ * Updates a buyer's expected quarterly demand growth with this quarter's observed growth. Games mode with
+ * kalmanLearning: a local-level Kalman filter (belief variance in memory `exp:<id>:v`), so a slowdown is recognised
+ * gradually. Otherwise (and in rules mode): the phase 2 partial adjustment by expectationGain.
+ */
+export function updateExpectation(s: EngineState, id: string, observed: number, p: EngineParams): void {
+  if (s.theories && theoryOn(s.theories, 'kalmanLearning')) {
+    const b = kalmanStep({ mean: s.expectations[id] ?? 0, variance: s.memory[`exp:${id}:v`] ?? param(p, 'kalmanR') },
+      observed, param(p, 'kalmanQ'), param(p, 'kalmanR'));
+    s.expectations[id] = b.mean;
+    s.memory[`exp:${id}:v`] = b.variance;
+    return;
+  }
+  s.expectations[id] += param(p, 'expectationGain') * (observed - s.expectations[id]);
+}
+
+/**
+ * How far a buyer extends recent growth into its plans (Greenwood & Shleifer 2014). Games mode with
+ * extrapolativeExpectations: measured from the firm's own capex guidance against its reported pace that year
+ * (memory `overx:<id>`) where available, else the calibrated overExtrapolation; switched off, 1 (no over-extrapolation).
+ * Rules mode: the calibrated value.
+ */
+export function overExtrapolationFor(s: EngineState, id: string, p: EngineParams): number {
+  if (!s.theories) return param(p, 'overExtrapolation');
+  if (!theoryOn(s.theories, 'extrapolativeExpectations')) return 1;
+  return s.memory[`overx:${id}`] ?? param(p, 'overExtrapolation');
 }

@@ -291,6 +291,12 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     const ocf = opening(e.id, 'operatingCashFlow');
     if (ocf) memory[`corecash:${e.id}`] = Math.max(0, ocf.value - (f?.value ?? 0) * (1 - param(params, 'hyperscalerAiCapexShare')));
     Object.assign(memory, financialProfile(data, e.id, prev));
+    // Guidance vs reported pace in the as-of year (Greenwood–Shleifer): plans ÷ outcomes, when Q1–Q3 are reported.
+    const gy = data.asOf.slice(0, 4), gid = `guidance-capex-${e.id}-cy${gy}`;
+    const guide = g(gid) ?? ((g(`${gid}-low`) ?? NaN) + (g(`${gid}-high`) ?? NaN)) / 2;
+    const done = ['Q1', 'Q2', 'Q3'].map(k => data.fact(e.id, 'capex', `${gy}${k}` as QuarterKey)?.value);
+    if (Number.isFinite(guide) && done.every(v => v !== undefined && v > 0))
+      memory[`overx:${e.id}`] = guide / ((done as number[]).reduce((a, b) => a + b, 0) * (4 / 3));
   }
 
   return {
