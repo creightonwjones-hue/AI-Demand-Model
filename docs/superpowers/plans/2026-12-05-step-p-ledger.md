@@ -29,3 +29,4 @@ Task 7: New npm commands data:fetch-sec, data:fetch-fred, data:derive-phase4 (th
 Task 7: complete (commits 6983341..afcb6ac, tests: npm test → 88 passed in 16.74s)
 Task 8: Clean run (fresh uv venv): data:build → engine:ablate → engine:baseline — calibration changed nothing (220 runs, {}), same kept theories (peckingOrder, tobinsQ, extrapolativeExpectations, herding, pathDependence), gate PASSED; held-out 15.5% games vs 17.0% rules; NVIDIA revenue 14.9%, Data Center 20.2%, hyperscaler capex 10.0% — identical to before Step P. ablation.json differs only by its run date and an empty "changed". Vitest 426/426, pytest 88/88, site builds. No estimation code left in src/ or scripts/.
 Final: review: self-review only — the owner asked to save usage (no subagents); no fresh reviewer read Step P.
+Task 8: complete (commits afcb6ac..7744f10, tests: npm test → 88 passed in 15.48s)
