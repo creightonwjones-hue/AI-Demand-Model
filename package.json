@@ -11,7 +11,7 @@
     "data:build": "tsx scripts/data/build-all.ts",
     "data:check-fresh": "tsx scripts/data/check-build-fresh.ts",
     "engine:calibrate": "tsx scripts/engine/calibrate.ts",
-    "engine:baseline": "tsx scripts/engine/run-baseline.ts",
+    "engine:baseline": "node scripts/py.mjs backtest && tsx scripts/engine/run-baseline.ts",
     "dev": "vite",
     "build": "vite build",
     "engine:ablate": "tsx scripts/engine/ablate.ts"

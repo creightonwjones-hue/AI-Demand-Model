@@ -1,13 +1,14 @@
 /**
- * Baseline engine outputs for the site: data/build/engine-baseline.json (one path from the latest build date) and
- * data/build/backtest.json (rolling backtest plus fit/holdout error). Deterministic, so CI can check freshness.
+ * Baseline engine outputs for the site: data/build/engine-baseline.json (one path from the latest build date) and its
+ * rules-mode reference. The rolling backtest and its scores (data/build/backtest.json) are written first by Python
+ * (`aidm backtest`, Step P); the overfit warning is read from there. Deterministic, so CI can check freshness.
  *
  *   npm run engine:baseline
  */
 import { asOfView } from '../../src/engine/asof';
 import { loadBuild } from '../../src/engine/node-io';
-import { latestBuildDate, rollingBacktest } from '../../src/engine/backtest';
-import { ALL_ORIGINS, fitRows, holdoutRows, objective } from '../../src/engine/calibrate';
+import { readFileSync } from 'node:fs';
+import { latestBuildDate } from '../../src/engine/backtest';
 import { makeGrid } from '../../src/engine/grid';
 import { param } from '../../src/engine/params';
 import { loadParams, loadTheories } from '../../src/engine/node-io';
@@ -26,12 +27,9 @@ const start = grid.quarters.find(q => !view.fact('nvidia', 'revenue', q) && grid
 const theories = loadTheories();
 const rules = { ...theories, decisionsMode: 'rules' as const };
 const run = runOnePath({ build, params, asOf, start, theories });
-const report = rollingBacktest(build, params, ALL_ORIGINS, theories);
 const rulesRun = runOnePath({ build, params, asOf, start, theories: rules });
-const rulesReport = rollingBacktest(build, params, ALL_ORIGINS, rules);
-const fitMape = objective(fitRows(report.rows));
-const holdoutMape = objective(holdoutRows(report.rows));
-const overfitWarning = holdoutMape > 2 * fitMape;
+const { fitMape, holdoutMape, overfitWarning } = JSON.parse(readFileSync('data/build/backtest.json', 'utf8')).calibration as
+  { fitMape: number; holdoutMape: number; overfitWarning: boolean };
 
 const latestValue = (id: string) => view.series(id).at(-1)?.value;
 const mid = (id: string) => latestValue(id) ?? (((latestValue(`${id}-low`) ?? NaN) + (latestValue(`${id}-high`) ?? NaN)) / 2);
@@ -48,7 +46,5 @@ const comparisons: BaselineComparisons = {
 };
 const baseline: EngineBaseline = { ...run, overfitWarning, comparisons };
 writeJson('data/build/engine-baseline.json', baseline);
-writeJson('data/build/backtest.json', { ...report, decisionsMode: theories.decisionsMode, calibration: { fitMape, holdoutMape, overfitWarning } });
 writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons });
-writeJson('data/build/backtest-rules.json', { rows: rulesReport.rows, summary: rulesReport.summary });
 console.log(`baseline asOf ${asOf} start ${start}; fit ${fitMape.toFixed(1)}% holdout ${holdoutMape.toFixed(1)}%${overfitWarning ? ' (overfit warning)' : ''}`);
