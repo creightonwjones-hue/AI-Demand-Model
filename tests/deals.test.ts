@@ -1,22 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { loadDeals, sumValues, dealsTouching } from '../src/data/deals';
+import { readFileSync } from 'node:fs';
 import { type Deal } from '../src/data/schema';
-import { loadEntities } from '../src/data/load-entities';
 
-const dealWith = (values: Deal['values'], over: Partial<Deal> = {}): Deal => ({
-  id: 'x',
-  name: 'X',
-  payers: ['openai'],
-  payees: ['oracle'],
-  guarantors: [],
-  types: ['compute-lease'],
-  announced: '2026-01-01',
-  values,
-  terms: { recourse: 'unknown', takeOrPay: 'unknown', hellOrHighWater: 'unknown' },
-  statusHistory: [{ date: '2026-01-01', asKnownAt: '2026-01-01', status: 'announced' }],
-  sources: [{ url: 'https://example.com', retrieved: '2026-11-25', status: 'secondary' }],
-  ...over,
-});
+// The deal database as validated by the build (Step P: the loader is tested in python/tests/test_data_loaders.py).
+const loadDeals = (): Deal[] => JSON.parse(readFileSync('data/build/deals.json', 'utf8'));
 
 describe('loadDeals', () => {
   const deals = loadDeals();
@@ -215,49 +202,5 @@ describe('loadDeals', () => {
     expect(s1!.note).toMatch(/\$114\.5B/);
     expect(csp.values).toEqual({ hardMinimumUsd: 121.3e9 }); // the S-1 figure is not a value field
     expect(csp.sources.some(s => /anthropicpbc-sx1\.htm$/.test(s.url))).toBe(true);
-  });
-
-  it('throws naming the unknown entity', () => {
-    expect(() => loadDeals('tests/fixtures/deal-unknown-party.json')).toThrow(/unknown entity.*not-a-company/i);
-    expect(() => loadDeals('tests/fixtures/deal-unknown-vehicle.json'))
-      .toThrow(/fixture-unknown-vehicle.*unknown entity.*no-such-spv/i);
-  });
-
-  it('throws on duplicate ids and on schema errors, naming the deal', () => {
-    expect(() => loadDeals('tests/fixtures/deal-duplicate-id.json')).toThrow(/duplicate deal id.*fixture-dup/i);
-    expect(() => loadDeals('tests/fixtures/deal-bad-schema.json')).toThrow(/fixture-bad-schema/);
-  });
-
-  it('accepts an explicit entity list', () => {
-    const entities = loadEntities().filter(e => e.id !== 'openai');
-    expect(() => loadDeals('tests/fixtures/deal-duplicate-id.json', entities)).toThrow(/unknown entity.*openai/i);
-  });
-});
-
-describe('sumValues', () => {
-  it('sums exactly one field and skips deals without it', () => {
-    expect(sumValues([dealWith({ hardMinimumUsd: 10, ceilingUsd: 30 })], 'hardMinimumUsd')).toBe(10);
-    expect(sumValues([dealWith({ hardMinimumUsd: 10 }), dealWith({ ceilingUsd: 30 }), dealWith({ hardMinimumUsd: 5 })],
-      'hardMinimumUsd')).toBe(15);
-    expect(sumValues([dealWith({ ceilingUsd: 30 })], 'estimateUsd')).toBe(0);
-  });
-});
-
-describe('dealsTouching', () => {
-  it('finds deals where the entity is payer, payee, guarantor or vehicle', () => {
-    const deals = [
-      dealWith({}, { id: 'a', payers: ['nvidia'], payees: ['openai'] }),
-      dealWith({}, { id: 'b', payers: ['openai'], payees: ['sb-energy'], guarantors: ['nvidia'] }),
-      dealWith({}, { id: 'c', payers: ['spacex'], payees: ['spv-saturn-funding-trust'], vehicle: 'spv-saturn-funding-trust' }),
-      dealWith({}, { id: 'd', payers: ['meta'], payees: ['nebius'] }),
-    ];
-    expect(dealsTouching(deals, 'nvidia').map(d => d.id)).toEqual(['a', 'b']);
-    expect(dealsTouching(deals, 'spv-saturn-funding-trust').map(d => d.id)).toEqual(['c']);
-    expect(dealsTouching(deals, 'amd')).toEqual([]);
-  });
-  it('finds the NVIDIA exposure deals in the real database', () => {
-    const ids = dealsTouching(loadDeals(), 'nvidia').map(d => d.id);
-    for (const id of ['nvidia-openai-ohio-backstop', 'nvidia-coreweave-capacity-backstop', 'nvidia-openai-loi-10gw'])
-      expect(ids).toContain(id);
   });
 });

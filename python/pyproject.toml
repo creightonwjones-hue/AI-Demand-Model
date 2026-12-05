@@ -6,7 +6,6 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
   "numpy>=2.1",
   "pandas>=2.2",
-  "pydantic>=2.9",
 ]
 
 [dependency-groups]

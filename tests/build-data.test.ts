@@ -2,10 +2,19 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { FinancialFact } from '../src/data/schema';
 import { quarterRange } from '../src/data/quarters';
-import { valueAsOf } from '../src/data/xbrl';
 
 // Checks over the committed build output (data/build/financials.json). Run `npm run data:build` first after changes.
 const facts: FinancialFact[] = JSON.parse(readFileSync('data/build/financials.json', 'utf8'));
+
+/** The latest-filed version of a quarter's value known by asOf. */
+function valueAsOf(fs: FinancialFact[], entityId: string, metric: FinancialFact['metric'], quarter: string, asOf: string): FinancialFact | undefined {
+  let best: FinancialFact | undefined;
+  for (const f of fs) {
+    if (f.entityId !== entityId || f.metric !== metric || f.quarter !== quarter || f.asKnownAt > asOf) continue;
+    if (!best || f.asKnownAt >= best.asKnownAt) best = f;
+  }
+  return best;
+}
 
 /**
  * Vintages that differ from the latest vintage of the same quarter by more than 25%, reviewed and accepted.

@@ -8,8 +8,11 @@
   },
   "scripts": {
     "test": "vitest run && node scripts/py.mjs test",
-    "data:build": "tsx scripts/data/build-all.ts && node scripts/py.mjs estimates",
-    "data:check-fresh": "tsx scripts/data/check-build-fresh.ts",
+    "data:build": "node scripts/py.mjs data build",
+    "data:fetch-sec": "node scripts/py.mjs data fetch-sec",
+    "data:fetch-fred": "node scripts/py.mjs data fetch-fred",
+    "data:derive-phase4": "node scripts/py.mjs data derive-phase4",
+    "data:check-fresh": "node scripts/py.mjs data check-fresh",
     "engine:calibrate": "node scripts/py.mjs calibrate",
     "engine:baseline": "node scripts/py.mjs backtest && tsx scripts/engine/run-baseline.ts",
     "dev": "vite",

@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest';
-import { loadEntities } from '../src/data/load-entities';
+
+type Entity = { id: string; layer: string; kind: string; ticker?: string; cik?: string; xbrl: boolean; currency: string; group?: string }
+// Content of the registry (Step P: loading and validation are tested in python/tests/test_data_loaders.py).
+const loadEntities = (): Entity[] => JSON.parse(readFileSync('config/entities.json', 'utf8'))
 
 describe('entity registry', () => {
   it('loads a valid registry', () => {
@@ -23,8 +27,5 @@ describe('entity registry', () => {
     expect(e.get('large-enterprises')).toMatchObject({ layer: 'money', kind: 'aggregate' });
     for (const id of ['family-offices', 'endowments-foundations', 'pension-funds', 'sovereign-wealth-funds'])
       expect(e.get(id), id).toMatchObject({ layer: 'money', kind: 'aggregate' });
-  });
-  it('throws on duplicate ids', () => {
-    expect(() => loadEntities('tests/fixtures/entities-duplicate.json')).toThrow(/duplicate/i);
   });
 });

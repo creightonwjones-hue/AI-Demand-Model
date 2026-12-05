@@ -45,12 +45,36 @@ def _estimates(args: argparse.Namespace) -> int:
     return 0
 
 
+def _data(args: argparse.Namespace) -> int:
+    if args.what == "build":
+        from .data.build import build_all
+        build_all(ROOT)
+        return _estimates(args)
+    if args.what == "check-fresh":
+        from .data.fresh import check_fresh
+        return check_fresh(ROOT)
+    if args.what == "fetch-sec":
+        from .data.fetch import fetch_sec
+        fetch_sec(ROOT)
+    elif args.what == "fetch-fred":
+        from .data.fetch import fetch_fred
+        fetch_fred(ROOT)
+    elif args.what == "derive-phase4":
+        from .data.phase4 import derive_phase4
+        derive_phase4(ROOT, fetch=args.fetch)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="aidm", description="AI demand model: data and statistics")
     sub = p.add_subparsers(dest="command", required=True)
     t = sub.add_parser("test", help="run the Python tests")
     t.add_argument("rest", nargs=argparse.REMAINDER)
     t.set_defaults(fn=_test)
+    d = sub.add_parser("data", help="the data pipeline")
+    d.add_argument("what", choices=["build", "check-fresh", "fetch-sec", "fetch-fred", "derive-phase4"])
+    d.add_argument("--fetch", action="store_true", help="derive-phase4: refresh the snapshots first")
+    d.set_defaults(fn=_data)
     sub.add_parser("estimates", help="the engine's precomputed estimates → data/build/estimates.json").set_defaults(fn=_estimates)
     sub.add_parser("ablate", help="calibration, theory ablation and gate → config/, data/build/ablation.json").set_defaults(fn=_ablate)
     sub.add_parser("calibrate", help="grid calibration of a few behavioural params (rules mode)").set_defaults(fn=_calibrate)
