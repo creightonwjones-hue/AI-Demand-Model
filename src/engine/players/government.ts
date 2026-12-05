@@ -107,6 +107,11 @@ export function fitGovernment(g: GovernmentState, th: Theories): GovFit & { note
 }
 
 const fmtSign = (x: number) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+const WEIGHT_LABEL: Record<keyof GovWeights, string> = { security: 'security', economy: 'China revenue', capture: 'lobbying',
+  election: 'election timing', statusQuo: 'status quo', momentum: 'momentum', coalition: 'hawks and beneficiaries' };
+/** The fitted weights with ± one standard error, for the theories switched on (Step P upgrade 3). */
+const fmtWeights = (fit: GovFit) => (Object.keys(fit.weights) as (keyof GovWeights)[]).filter(k => fit.sd[k] > 0)
+  .map(k => `${WEIGHT_LABEL[k]} ${fit.weights[k].toFixed(2)} ± ${fit.sd[k].toFixed(2)}`).join(', ');
 
 export function decideGovernment(s: EngineState, _c: Conditions, p: EngineParams, th: Theories): DecisionRecord[] {
   const g = s.government;
@@ -155,5 +160,6 @@ export function decideGovernment(s: EngineState, _c: Conditions, p: EngineParams
       baptistsBootleggers: 0, pathDependence: share(['statusQuo', 'momentum']) },
     reason: `${LABELS[i]} (regime ${regime.toFixed(2)} → ${next.toFixed(2)}): China catching up by ${fmtSign(row.gapShrink)} ECI points a year, `
       + `NVIDIA Data Center revenue $${(row.revenue * 100).toFixed(0)}B a quarter, ${monthsToElection(quarterEnd(quarter))} months to the election`
-      + (blocked ? '; too soon after the last rule to change again' : '') + ` (the fitted model's most likely choice matches ${Math.round(fit.hitRate * fit.moves)} of ${fit.moves} past rule changes)` }];
+      + (blocked ? '; too soon after the last rule to change again' : '') + ` (the fitted model's most likely choice matches ${Math.round(fit.hitRate * fit.moves)} of ${fit.moves} past rule changes`
+      + (fmtWeights(fit) ? `; weights ± one standard error: ${fmtWeights(fit)})` : ')') }];
 }

@@ -40,8 +40,20 @@ def _calibrate(args: argparse.Namespace) -> int:
 def _estimates(args: argparse.Namespace) -> int:
     from .engine import Engine
     from .estimates.build import build_estimates
-    with Engine() as e:
-        build_estimates(e)
+    # The engine checks estimates.json when it starts, but the ops that gather estimation inputs never read it: move the
+    # old file aside so an out-of-date one cannot block its own rebuild, and put it back if the build fails.
+    est = ROOT / "data" / "build" / "estimates.json"
+    old = est.with_name("estimates.json.old")
+    if est.exists():
+        est.replace(old)
+    try:
+        with Engine() as e:
+            build_estimates(e)
+    except BaseException:
+        if old.exists() and not est.exists():
+            old.replace(est)
+        raise
+    old.unlink(missing_ok=True)
     return 0
 
 

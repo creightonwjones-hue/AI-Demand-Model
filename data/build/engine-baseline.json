@@ -73093,35 +73093,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -1.8054445228684664,
+                  "us-government": -1.805444525228427,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.2246177834644696,
-              "china": 0.2813003280419378
+              "us-government": -1.2246177858321647,
+              "china": 0.2813003280085353
             },
-            "prob": 0.018948123285075967
+            "prob": 0.018948123299871954
           },
           {
             "id": "us-0",
@@ -73132,36 +73132,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6269682037099829,
+            "prob": 0.6269682034963193,
             "chosen": true
           },
           {
@@ -73173,40 +73173,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3540836730049412
+            "prob": 0.3540836732038087
           }
         ],
         "payoffs": {
-          "us-government": 1.1329200579803327,
-          "china": 0.11567418361529347
+          "us-government": 1.1329200602694143,
+          "china": 0.11567418351510801
         },
         "chosen": true
       },
@@ -73214,43 +73214,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.018948123285075967,
+          "utility": -0.860329525228427,
+          "prob": 0.018948123299871954,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6269682037099829,
+          "utility": 1.3289425656659797,
+          "prob": 0.6269682034963193,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3540836730049412,
+          "utility": 0.860329525228427,
+          "prob": 0.3540836732038087,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -73262,7 +73262,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $89B a quarter, 1 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $89B a quarter, 1 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2026Q3",
@@ -74301,35 +74301,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -1.8712683516684665,
+                  "us-government": -1.8712683540284272,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.2458503169891204,
-              "china": 0.2813003280419378
+              "us-government": -1.2458503193588812,
+              "china": 0.2813003280085353
             },
-            "prob": 0.018414770094571313
+            "prob": 0.018414770110100346
           },
           {
             "id": "us-0",
@@ -74340,36 +74340,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6273090577460747,
+            "prob": 0.6273090575318316,
             "chosen": true
           },
           {
@@ -74381,40 +74381,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35427617215935414
+            "prob": 0.354276172358068
           }
         ],
         "payoffs": {
-          "us-government": 1.1338107516283247,
-          "china": 0.11558414022955865
+          "us-government": 1.133810753917828,
+          "china": 0.11558414012945926
         },
         "chosen": true
       },
@@ -74422,43 +74422,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.018414770094571313,
+          "utility": -0.860329525228427,
+          "prob": 0.018414770110100346,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6273090577460747,
+          "utility": 1.3289425656659797,
+          "prob": 0.6273090575318316,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35427617215935414,
+          "utility": 0.860329525228427,
+          "prob": 0.354276172358068,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -74470,7 +74470,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $102B a quarter, 22 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $102B a quarter, 22 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2026Q4",
@@ -76264,35 +76264,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -1.8741578257361367,
+                  "us-government": -1.8741578280960973,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.246782363272797,
-              "china": 0.2813003280419378
+              "us-government": -1.2467823656426487,
+              "china": 0.2813003280085353
             },
-            "prob": 0.01839169804335497
+            "prob": 0.01839169805891497
           },
           {
             "id": "us-0",
@@ -76303,36 +76303,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6273238025754261,
+            "prob": 0.6273238023611584,
             "chosen": true
           },
           {
@@ -76344,40 +76344,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3542844993812191
+            "prob": 0.3542844995799266
           }
         ],
         "payoffs": {
-          "us-government": 1.1338495433821965,
-          "china": 0.11558024508906946
+          "us-government": 1.1338495456717186,
+          "china": 0.11558024498897367
         },
         "chosen": true
       },
@@ -76385,43 +76385,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.01839169804335497,
+          "utility": -0.860329525228427,
+          "prob": 0.01839169805891497,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6273238025754261,
+          "utility": 1.3289425656659797,
+          "prob": 0.6273238023611584,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3542844993812191,
+          "utility": 0.860329525228427,
+          "prob": 0.3542844995799266,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -76433,7 +76433,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $103B a quarter, 19 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $103B a quarter, 19 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2027Q1",
@@ -77632,35 +77632,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -1.8913309628516246,
+                  "us-government": -1.8913309652115853,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.2523218345581262,
-              "china": 0.2813003280419378
+              "us-government": -1.2523218369285167,
+              "china": 0.2813003280085353
             },
-            "prob": 0.01825515706828451
+            "prob": 0.018255157084026474
           },
           {
             "id": "us-0",
@@ -77671,36 +77671,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6274110628436184,
+            "prob": 0.627411062629206,
             "chosen": true
           },
           {
@@ -77712,40 +77712,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3543337800880972
+            "prob": 0.35433378028676743
           }
         ],
         "payoffs": {
-          "us-government": 1.134079563567999,
-          "china": 0.11555719355041597
+          "us-government": 1.1340795658576366,
+          "china": 0.11555719345034125
         },
         "chosen": true
       },
@@ -77753,43 +77753,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.01825515706828451,
+          "utility": -0.860329525228427,
+          "prob": 0.018255157084026474,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6274110628436184,
+          "utility": 1.3289425656659797,
+          "prob": 0.627411062629206,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3543337800880972,
+          "utility": 0.860329525228427,
+          "prob": 0.35433378028676743,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -77801,7 +77801,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $106B a quarter, 16 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $106B a quarter, 16 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2027Q2",
@@ -78978,35 +78978,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -1.904519819624848,
+                  "us-government": -1.9045198219848087,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.2565761122064252,
-              "china": 0.2813003280419378
+              "us-government": -1.2565761145772294,
+              "china": 0.2813003280085353
             },
-            "prob": 0.018150970353833985
+            "prob": 0.01815097036971332
           },
           {
             "id": "us-0",
@@ -79017,36 +79017,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6274776462310618,
+            "prob": 0.6274776460165401,
             "chosen": true
           },
           {
@@ -79058,40 +79058,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35437138341510416
+            "prob": 0.3543713836137466
           }
         ],
         "payoffs": {
-          "us-government": 1.134255598822638,
-          "china": 0.11553960422183457
+          "us-government": 1.1342556011123652,
+          "china": 0.11553960412177572
         },
         "chosen": true
       },
@@ -79099,43 +79099,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.018150970353833985,
+          "utility": -0.860329525228427,
+          "prob": 0.01815097036971332,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6274776462310618,
+          "utility": 1.3289425656659797,
+          "prob": 0.6274776460165401,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35437138341510416,
+          "utility": 0.860329525228427,
+          "prob": 0.3543713836137466,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -79147,7 +79147,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $109B a quarter, 13 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $109B a quarter, 13 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2027Q3",
@@ -80234,35 +80234,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -1.9168551029091314,
+                  "us-government": -1.916855105269092,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.2605550560121006,
-              "china": 0.2813003280419378
+              "us-government": -1.260555058383292,
+              "china": 0.2813003280085353
             },
-            "prob": 0.0180540548385382
+            "prob": 0.018054054854544133
           },
           {
             "id": "us-0",
@@ -80273,36 +80273,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6275395827585574,
+            "prob": 0.6275395825439345,
             "chosen": true
           },
           {
@@ -80314,40 +80314,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3544063624029045
+            "prob": 0.3544063626015214
           }
         ],
         "payoffs": {
-          "us-government": 1.1344197549271888,
-          "china": 0.11552324245390513
+          "us-government": 1.134419757217001,
+          "china": 0.1155232423538608
         },
         "chosen": true
       },
@@ -80355,43 +80355,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.0180540548385382,
+          "utility": -0.860329525228427,
+          "prob": 0.018054054854544133,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6275395827585574,
+          "utility": 1.3289425656659797,
+          "prob": 0.6275395825439345,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3544063624029045,
+          "utility": 0.860329525228427,
+          "prob": 0.3544063626015214,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -80403,7 +80403,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $111B a quarter, 10 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $111B a quarter, 10 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2027Q4",
@@ -81490,35 +81490,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -1.9898804717844791,
+                  "us-government": -1.9898804741444396,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.2841105619901396,
-              "china": 0.2813003280419378
+              "us-government": -1.2841105643636226,
+              "china": 0.2813003280085353
             },
-            "prob": 0.017490631196319557
+            "prob": 0.01749063121303908
           },
           {
             "id": "us-0",
@@ -81529,36 +81529,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6278996541444583,
+            "prob": 0.6278996539292622,
             "chosen": true
           },
           {
@@ -81570,40 +81570,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3546097146592221
+            "prob": 0.35460971485769877
           }
         ],
         "payoffs": {
-          "us-government": 1.135381949486472,
-          "china": 0.11542812242227951
+          "us-government": 1.135381951776807,
+          "china": 0.11542812232231586
         },
         "chosen": true
       },
@@ -81611,43 +81611,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.017490631196319557,
+          "utility": -0.860329525228427,
+          "prob": 0.01749063121303908,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6278996541444583,
+          "utility": 1.3289425656659797,
+          "prob": 0.6278996539292622,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3546097146592221,
+          "utility": 0.860329525228427,
+          "prob": 0.35460971485769877,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -81659,7 +81659,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $126B a quarter, 7 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $126B a quarter, 7 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2028Q1",
@@ -82746,35 +82746,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.074636695433731,
+                  "us-government": -2.0746366977936916,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.311450043646903,
-              "china": 0.2813003280419378
+              "us-government": -1.3114500460230458,
+              "china": 0.2813003280085353
             },
-            "prob": 0.016858330565950104
+            "prob": 0.016858330583423554
           },
           {
             "id": "us-0",
@@ -82785,36 +82785,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6283037432653669,
+            "prob": 0.6283037430495573,
             "chosen": true
           },
           {
@@ -82826,40 +82826,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.354837926168683
+            "prob": 0.3548379263670191
           }
         ],
         "payoffs": {
-          "us-government": 1.136478132436356,
-          "china": 0.1153213742288228
+          "us-government": 1.1364781347273394,
+          "china": 0.11532137412894178
         },
         "chosen": true
       },
@@ -82867,43 +82867,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.016858330565950104,
+          "utility": -0.860329525228427,
+          "prob": 0.016858330583423554,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6283037432653669,
+          "utility": 1.3289425656659797,
+          "prob": 0.6283037430495573,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.354837926168683,
+          "utility": 0.860329525228427,
+          "prob": 0.3548379263670191,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -82915,7 +82915,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $143B a quarter, 4 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $143B a quarter, 4 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2028Q2",
@@ -84002,35 +84002,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.010903329808267,
+                  "us-government": -2.0109033321682275,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.290891822605202,
-              "china": 0.2813003280419378
+              "us-government": -1.2908918249793446,
+              "china": 0.2813003280085353
             },
-            "prob": 0.017331656456415996
+            "prob": 0.017331656473329807
           },
           {
             "id": "us-0",
@@ -84041,36 +84041,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.628001251327521,
+            "prob": 0.6280012511121675,
             "chosen": true
           },
           {
@@ -84082,40 +84082,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35466709221606296
+            "prob": 0.35466709241450256
           }
         ],
         "payoffs": {
-          "us-government": 1.135655904528738,
-          "china": 0.1154012835018754
+          "us-government": 1.1356559068192291,
+          "china": 0.11540128340193331
         },
         "chosen": true
       },
@@ -84123,43 +84123,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.017331656456415996,
+          "utility": -0.860329525228427,
+          "prob": 0.017331656473329807,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.628001251327521,
+          "utility": 1.3289425656659797,
+          "prob": 0.6280012511121675,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35466709221606296,
+          "utility": 0.860329525228427,
+          "prob": 0.35466709241450256,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -84171,7 +84171,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $130B a quarter, 1 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $130B a quarter, 1 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2028Q3",
@@ -85258,35 +85258,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.0371274272035715,
+                  "us-government": -2.037127429563532,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.2993508265442058,
-              "china": 0.2813003280419378
+              "us-government": -1.2993508289191715,
+              "china": 0.2813003280085353
             },
-            "prob": 0.017135338557491983
+            "prob": 0.017135338574641352
           },
           {
             "id": "us-0",
@@ -85297,36 +85297,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.628126713684167,
+            "prob": 0.628126713468622,
             "chosen": true
           },
           {
@@ -85338,40 +85338,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35473794775834117
+            "prob": 0.3547379479567366
           }
         ],
         "payoffs": {
-          "us-government": 1.1359957333676476,
-          "china": 0.1153681401203148
+          "us-government": 1.1359957356583381,
+          "china": 0.11536814002039861
         },
         "chosen": true
       },
@@ -85379,43 +85379,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.017135338557491983,
+          "utility": -0.860329525228427,
+          "prob": 0.017135338574641352,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.628126713684167,
+          "utility": 1.3289425656659797,
+          "prob": 0.628126713468622,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35473794775834117,
+          "utility": 0.860329525228427,
+          "prob": 0.3547379479567366,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -85427,7 +85427,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $135B a quarter, 22 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $135B a quarter, 22 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2028Q4",
@@ -86582,35 +86582,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.0722285732079397,
+                  "us-government": -2.0722285755679004,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.3106732651333661,
-              "china": 0.2813003280419378
+              "us-government": -1.3106732675094335,
+              "china": 0.2813003280085353
             },
-            "prob": 0.016875981705570496
+            "prob": 0.01687598172302357
           },
           {
             "id": "us-0",
@@ -86621,36 +86621,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6282924628187729,
+            "prob": 0.62829246260298,
             "chosen": true
           },
           {
@@ -86662,40 +86662,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35483155547565665
+            "prob": 0.35483155567399643
           }
         ],
         "payoffs": {
-          "us-government": 1.136447291696771,
-          "china": 0.11532435418357287
+          "us-government": 1.1364472939877353,
+          "china": 0.11532435408368963
         },
         "chosen": true
       },
@@ -86703,43 +86703,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.016875981705570496,
+          "utility": -0.860329525228427,
+          "prob": 0.01687598172302357,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6282924628187729,
+          "utility": 1.3289425656659797,
+          "prob": 0.62829246260298,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35483155547565665,
+          "utility": 0.860329525228427,
+          "prob": 0.35483155567399643,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -86751,7 +86751,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $142B a quarter, 19 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $142B a quarter, 19 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2029Q1",
@@ -87928,35 +87928,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.098756248847481,
+                  "us-government": -2.098756251207442,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.319230193112427,
-              "china": 0.2813003280419378
+              "us-government": -1.3192301954893266,
+              "china": 0.2813003280085353
             },
-            "prob": 0.016682536277062246
+            "prob": 0.016682536294736247
           },
           {
             "id": "us-0",
@@ -87967,36 +87967,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6284160894441394,
+            "prob": 0.6284160892281649,
             "chosen": true
           },
           {
@@ -88008,40 +88008,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3549013742787984
+            "prob": 0.3549013744770987
           }
         ],
         "payoffs": {
-          "us-government": 1.1367860506781156,
-          "china": 0.11529169574700979
+          "us-government": 1.1367860529692915,
+          "china": 0.11529169564715018
         },
         "chosen": true
       },
@@ -88049,43 +88049,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.016682536277062246,
+          "utility": -0.860329525228427,
+          "prob": 0.016682536294736247,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6284160894441394,
+          "utility": 1.3289425656659797,
+          "prob": 0.6284160892281649,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3549013742787984,
+          "utility": 0.860329525228427,
+          "prob": 0.3549013744770987,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -88097,7 +88097,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $148B a quarter, 16 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $148B a quarter, 16 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2029Q2",
@@ -89252,35 +89252,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.129102261504964,
+                  "us-government": -2.1291022638649246,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.329018787043163,
-              "china": 0.2813003280419378
+              "us-government": -1.329018789421015,
+              "china": 0.2813003280085353
             },
-            "prob": 0.016463918861697038
+            "prob": 0.01646391887961482
           },
           {
             "id": "us-0",
@@ -89291,36 +89291,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6285558029205257,
+            "prob": 0.6285558027043501,
             "chosen": true
           },
           {
@@ -89332,40 +89332,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35498027821777717
+            "prob": 0.354980278416035
           }
         ],
         "payoffs": {
-          "us-government": 1.1371709292707275,
-          "china": 0.11525478764819169
+          "us-government": 1.1371709315621514,
+          "china": 0.11525478754835783
         },
         "chosen": true
       },
@@ -89373,43 +89373,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.016463918861697038,
+          "utility": -0.860329525228427,
+          "prob": 0.01646391887961482,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6285558029205257,
+          "utility": 1.3289425656659797,
+          "prob": 0.6285558027043501,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35498027821777717,
+          "utility": 0.860329525228427,
+          "prob": 0.354980278416035,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -89421,7 +89421,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $154B a quarter, 13 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $154B a quarter, 13 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2029Q3",
@@ -90576,35 +90576,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.166620795615546,
+                  "us-government": -2.1666207979755066,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.341120993004459,
-              "china": 0.2813003280419378
+              "us-government": -1.3411209953834884,
+              "china": 0.2813003280085353
             },
-            "prob": 0.016197520826005122
+            "prob": 0.01619752084421145
           },
           {
             "id": "us-0",
@@ -90615,36 +90615,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6287260519174177,
+            "prob": 0.6287260517010023,
             "chosen": true
           },
           {
@@ -90656,40 +90656,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35507642725657723
+            "prob": 0.3550764274547864
           }
         ],
         "payoffs": {
-          "us-government": 1.1376428892970425,
-          "china": 0.11520981298315949
+          "us-government": 1.1376428915887802,
+          "china": 0.11520981288335552
         },
         "chosen": true
       },
@@ -90697,43 +90697,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.016197520826005122,
+          "utility": -0.860329525228427,
+          "prob": 0.01619752084421145,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6287260519174177,
+          "utility": 1.3289425656659797,
+          "prob": 0.6287260517010023,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35507642725657723,
+          "utility": 0.860329525228427,
+          "prob": 0.3550764274547864,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -90745,7 +90745,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $161B a quarter, 10 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $161B a quarter, 10 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2029Q4",
@@ -91832,35 +91832,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.2109063663242496,
+                  "us-government": -2.2109063686842103,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.3554060153417018,
-              "china": 0.2813003280419378
+              "us-government": -1.3554060177221208,
+              "china": 0.2813003280085353
             },
-            "prob": 0.01588852575519647
+            "prob": 0.01588852577372556
           },
           {
             "id": "us-0",
@@ -91871,36 +91871,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6289235237220167,
+            "prob": 0.6289235235053305,
             "chosen": true
           },
           {
@@ -91912,40 +91912,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.35518795052278684
+            "prob": 0.3551879507209438
           }
         ],
         "payoffs": {
-          "us-government": 1.1381944575289984,
-          "china": 0.1151576468710103
+          "us-government": 1.1381944598211173,
+          "china": 0.11515764677123899
         },
         "chosen": true
       },
@@ -91953,43 +91953,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.01588852575519647,
+          "utility": -0.860329525228427,
+          "prob": 0.01588852577372556,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6289235237220167,
+          "utility": 1.3289425656659797,
+          "prob": 0.6289235235053305,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.35518795052278684,
+          "utility": 0.860329525228427,
+          "prob": 0.3551879507209438,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -92001,7 +92001,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $170B a quarter, 7 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $170B a quarter, 7 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2030Q1",
@@ -93209,35 +93209,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.2519069531662064,
+                  "us-government": -2.251906955526167,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.3686314133551976,
-              "china": 0.2813003280419378
+              "us-government": -1.3686314157369033,
+              "china": 0.2813003280085353
             },
-            "prob": 0.015607625139257675
+            "prob": 0.015607625158068832
           },
           {
             "id": "us-0",
@@ -93248,36 +93248,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6291030409919759,
+            "prob": 0.6291030407750511,
             "chosen": true
           },
           {
@@ -93289,40 +93289,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3552893338687665
+            "prob": 0.3552893340668802
           }
         ],
         "payoffs": {
-          "us-government": 1.138699803244321,
-          "china": 0.11511022380696112
+          "us-government": 1.1386998055368038,
+          "china": 0.11511022370721763
         },
         "chosen": true
       },
@@ -93330,43 +93330,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.015607625139257675,
+          "utility": -0.860329525228427,
+          "prob": 0.015607625158068832,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6291030409919759,
+          "utility": 1.3289425656659797,
+          "prob": 0.6291030407750511,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3552893338687665,
+          "utility": 0.860329525228427,
+          "prob": 0.3552893340668802,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -93378,7 +93378,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $178B a quarter, 4 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $178B a quarter, 4 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2030Q2",
@@ -94609,35 +94609,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.2447908658412765,
+                  "us-government": -2.244790868201237,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.366336005059366,
-              "china": 0.2813003280419378
+              "us-government": -1.3663360074408484,
+              "china": 0.2813003280085353
             },
-            "prob": 0.015656025475369935
+            "prob": 0.015656025494133276
           },
           {
             "id": "us-0",
@@ -94648,36 +94648,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.629072109425041,
+            "prob": 0.6290721092081567,
             "chosen": true
           },
           {
@@ -94689,40 +94689,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3552718650995892
+            "prob": 0.35527186529771
           }
         ],
         "payoffs": {
-          "us-government": 1.1386124604368837,
-          "china": 0.11511839499673152
+          "us-government": 1.1386124627293022,
+          "china": 0.11511839489698333
         },
         "chosen": true
       },
@@ -94730,43 +94730,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.015656025475369935,
+          "utility": -0.860329525228427,
+          "prob": 0.015656025494133276,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.629072109425041,
+          "utility": 1.3289425656659797,
+          "prob": 0.6290721092081567,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3552718650995892,
+          "utility": 0.860329525228427,
+          "prob": 0.35527186529771,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -94778,7 +94778,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $177B a quarter, 1 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $177B a quarter, 1 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2030Q3",
@@ -96077,35 +96077,35 @@
                 "id": "1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": -2.260051906626168,
+                  "us-government": -2.260051908986129,
                   "china": 0.25
                 },
-                "prob": 0.32256606629741974
+                "prob": 0.3225660663288008
               },
               {
                 "id": "1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": -1.0103295228684663,
+                  "us-government": -1.010329525228427,
                   "china": 0.4
                 },
-                "prob": 0.3961748856487833
+                "prob": 0.39617488550262087
               },
               {
                 "id": "1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": -0.8603295228684664,
+                  "us-government": -0.860329525228427,
                   "china": 0.15
                 },
-                "prob": 0.28125904805379687
+                "prob": 0.28125904816857833
               }
             ],
             "payoffs": {
-              "us-government": -1.371258698952953,
-              "china": 0.2813003280419378
+              "us-government": -1.3712587013349142,
+              "china": 0.2813003280085353
             },
-            "prob": 0.015552407646335037
+            "prob": 0.015552407665200363
           },
           {
             "id": "us-0",
@@ -96116,36 +96116,36 @@
                 "id": "0-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": -0.25
                 },
-                "prob": 0.23012539404889884
+                "prob": 0.23012539425586792
               },
               {
                 "id": "0-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.1
                 },
-                "prob": 0.3717552918993602
+                "prob": 0.37175529182929523
               },
               {
                 "id": "0-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 1.3289425630602745,
+                  "us-government": 1.3289425656659797,
                   "china": 0.15
                 },
-                "prob": 0.39811931405174095,
+                "prob": 0.3981193139148368,
                 "chosen": true
               }
             ],
             "payoffs": {
-              "us-government": 1.3289425630602745,
-              "china": 0.039362077785472446
+              "us-government": 1.3289425656659795,
+              "china": 0.03936207770618806
             },
-            "prob": 0.6291383292506019,
+            "prob": 0.629138329033631,
             "chosen": true
           },
           {
@@ -96157,40 +96157,40 @@
                 "id": "-1-ret",
                 "label": "Retaliate",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": -0.25
                 },
-                "prob": 0.18483652807819623
+                "prob": 0.18483652836081105
               },
               {
                 "id": "-1-acc",
                 "label": "Accelerate domestic chips",
                 "payoffs": {
-                  "us-government": 0.8603295228684664,
+                  "us-government": 0.860329525228427,
                   "china": 0.1
                 },
-                "prob": 0.2985935460680764
+                "prob": 0.29859354619980183
               },
               {
                 "id": "-1-neg",
                 "label": "Negotiate",
                 "payoffs": {
-                  "us-government": 0.9603295228684664,
+                  "us-government": 0.960329525228427,
                   "china": 0.5
                 },
-                "prob": 0.5165699258537273
+                "prob": 0.5165699254393872
               }
             ],
             "payoffs": {
-              "us-government": 0.9119865154538391,
-              "china": 0.24193518551412224
+              "us-government": 0.9119865177723657,
+              "china": 0.241935185249471
             },
-            "prob": 0.3553092631030631
+            "prob": 0.3553092633011687
           }
         ],
         "payoffs": {
-          "us-government": 1.1387995862848883,
-          "china": 0.11510090171026599
+          "us-government": 1.1387995885774442,
+          "china": 0.11510090161052773
         },
         "chosen": true
       },
@@ -96198,43 +96198,43 @@
       "options": [
         {
           "label": "Tighten",
-          "utility": -0.8603295228684664,
-          "prob": 0.015552407646335037,
+          "utility": -0.860329525228427,
+          "prob": 0.015552407665200363,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": -0.8603295228684664,
+            "momentum": -0.860329525228427,
             "coalition": 0
           }
         },
         {
           "label": "Hold",
-          "utility": 1.3289425630602745,
-          "prob": 0.6291383292506019,
+          "utility": 1.3289425656659797,
+          "prob": 0.629138329033631,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
-            "statusQuo": 1.3289425630602745,
+            "statusQuo": 1.3289425656659797,
             "momentum": 0,
             "coalition": 0
           }
         },
         {
           "label": "Loosen",
-          "utility": 0.8603295228684664,
-          "prob": 0.3553092631030631,
+          "utility": 0.860329525228427,
+          "prob": 0.3553092633011687,
           "parts": {
             "security": 0,
             "economy": 0,
             "capture": 0,
             "election": 0,
             "statusQuo": 0,
-            "momentum": 0.8603295228684664,
+            "momentum": 0.860329525228427,
             "coalition": 0
           }
         }
@@ -96246,7 +96246,7 @@
         "baptistsBootleggers": 0,
         "pathDependence": 1
       },
-      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $180B a quarter, 22 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes)"
+      "reason": "Hold (regime 0.50 \u2192 0.50): China catching up by +0.00 ECI points a year, NVIDIA Data Center revenue $180B a quarter, 22 months to the election (the fitted model's most likely choice matches 0 of 7 past rule changes; weights \u00b1 one standard error: status quo 1.33 \u00b1 0.48, momentum 0.86 \u00b1 0.46)"
     },
     {
       "quarter": "2030Q4",

@@ -3,3 +3,4 @@ dist
 python/.venv/
 __pycache__/
 .pytest_cache/
+data/build/estimates.json.old

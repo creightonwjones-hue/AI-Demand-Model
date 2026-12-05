@@ -155,6 +155,8 @@ conditions panel.
 2. **Backtest scoring:** add the scores the main design names but the code lacks — CRPS / quantile loss and
    interval coverage (main design §13) — once Step C gives ranges.
 3. **Export-policy fit:** a statsmodels or PyMC multinomial logit with the same prior, with standard errors.
+   **Done 2026-12-05:** exact Newton fit with Laplace standard errors (checked against sampling) instead of
+   statsmodels/PyMC; ledger `plans/2026-12-05-step-p-upgrade3-ledger.md`.
 4. **Condition ranges:** ranges from historical forecast errors where history allows (main design §8.6).
 5. **Calibration:** approximate Bayesian computation over the decision parameters (main design §13), shipping
    distributions rather than single values — prepares Step C.

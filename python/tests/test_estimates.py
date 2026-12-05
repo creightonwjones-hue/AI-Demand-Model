@@ -29,15 +29,23 @@ def test_condition_estimates_match_typescript():
             assert close(start_growth(c["points"], c["lastQ"], c["lookback"], c["growthSeriesLast"], c["longRunLogGrowth"]), c["growth"]), cid
 
 
-def test_government_fit_matches_typescript():
+def test_government_fit_improves_on_the_typescript_fit():
+    """Upgrade 3: the exact optimum sits within 1e-3 of the old 2,000-step fit and is never worse on the posterior;
+    the move count is the same."""
+    import numpy as np
+    from aidm.estimates.government import DIRS, log_posterior
     f = load("government.json")
     for g in f["fits"]:
         got, want = fit(g["inputs"], f["priorSd"]), g["output"]
         key = (g["asOf"], g["start"], g["combo"])
         assert got["moves"] == want["moves"], key
-        assert close(got["hitRate"], want["hitRate"]) and close(got["directionRate"], want["directionRate"]), key
-        assert close(got["logLik"], want["logLik"]), key
-        assert got["weights"].keys() == want["weights"].keys() and all(close(got["weights"][k], want["weights"][k]) for k in want["weights"]), key
+        assert got["weights"].keys() == want["weights"].keys(), key
+        assert all(abs(got["weights"][k] - want["weights"][k]) < 1e-3 for k in want["weights"]), key
+        inp = g["inputs"]
+        X = np.array(inp["X"], dtype=float).reshape(len(inp["X"]), len(DIRS), len(inp["keys"]))
+        post = lambda w: log_posterior(np.array([w[k] for k in inp["keys"]]), X, np.array(inp["actual"], dtype=int),
+                                       np.array(inp["active"], dtype=bool), f["priorSd"])
+        assert post(got["weights"]) >= post(want["weights"]) - 1e-12, key
 
 
 def test_growth_is_never_measured_across_a_change_of_source():

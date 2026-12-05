@@ -48,6 +48,15 @@ describe('export-control fit', () => {
     expect(alone.weights.statusQuo).toBe(0);
     expect(alone.weights).not.toEqual(fit.weights);
   });
+  it('every weight carries a standard error (Step P upgrade 3): positive when fitted, zero when switched off', () => {
+    for (const k of Object.keys(fit.weights) as (keyof typeof fit.weights)[]) {
+      if (k === 'capture' || k === 'coalition') expect(fit.sd[k]).toBe(0);
+      else expect(fit.sd[k]).toBeGreaterThan(0);
+    }
+    expect(fit.cov).toHaveLength(7);
+    const alone = fitGovernment(s.government!, only('publicInterest'));
+    expect(alone.sd.statusQuo).toBe(0);
+  });
   it('theories with no public data carry no weight and say so', () => {
     expect(fit.weights.capture).toBe(0);
     expect(fit.weights.coalition).toBe(0);
@@ -65,6 +74,9 @@ describe('the US–China game each quarter', () => {
     expect(r.tree!.children!.map(c => c.label)).toEqual(['Tighten', 'Hold', 'Loosen']);
     expect(r.tree!.children![0].children!.map(c => c.label)).toEqual(['Retaliate', 'Accelerate domestic chips', 'Negotiate']);
     expect(r.theories).toBeDefined();
+    // the fitted weights and their uncertainty are stated in plain words (Step P upgrade 3)
+    expect(r.reason).toMatch(/status quo \d\.\d\d ± \d\.\d\d/);
+    expect(r.reason).not.toMatch(/capture/);
   });
   it('with path dependence on, no change within the minimum gap after the last rule', () => {
     const s = fresh();

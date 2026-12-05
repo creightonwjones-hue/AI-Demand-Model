@@ -4,9 +4,14 @@ import { z } from 'zod';
 import type { AsOfData } from './asof';
 import type { GovWeights } from './players/government';
 
+const GovWeightsSchema = z.object({ security: z.number(), economy: z.number(), capture: z.number(), election: z.number(),
+  statusQuo: z.number(), momentum: z.number(), coalition: z.number() });
 const GovFitSchema = z.object({
-  weights: z.object({ security: z.number(), economy: z.number(), capture: z.number(), election: z.number(),
-    statusQuo: z.number(), momentum: z.number(), coalition: z.number() }),
+  weights: GovWeightsSchema,
+  /** Standard error of each weight (Laplace approximation at the fitted optimum; 0 for switched-off theories). */
+  sd: GovWeightsSchema,
+  /** Covariance of the weights, 7×7 in the order of `weights` (for drawing correlated weights). */
+  cov: z.array(z.array(z.number())),
   logLik: z.number(), hitRate: z.number(), directionRate: z.number(), moves: z.number(),
 });
 export const EstimatesSchema = z.object({
@@ -21,7 +26,7 @@ export const EstimatesSchema = z.object({
   government: z.record(z.string(), GovFitSchema),
 });
 export type Estimates = z.infer<typeof EstimatesSchema>;
-export type GovFit = { weights: GovWeights; logLik: number; hitRate: number; directionRate: number; moves: number };
+export type GovFit = { weights: GovWeights; sd: GovWeights; cov: number[][]; logLik: number; hitRate: number; directionRate: number; moves: number };
 
 const missing = (key: string) => new Error(`estimate missing: ${key} — run npm run data:build`);
 
