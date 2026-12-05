@@ -31,7 +31,10 @@ describe('engineSummary', () => {
     expect(s.backtest.every(b => typeof b.beatsAllBenchmarks === 'boolean')).toBe(true)
     expect(s.backtest.map(b => b.target)).not.toContain('anthropicRevenue') // no rows yet
     const nv = s.backtest.find(b => b.target === 'nvidiaRevenue')!
-    expect(['naive', 'drift', 'ETS']).toContain(nv.bestBenchmark)
+    expect(['naive', 'drift', 'Holt', 'damped ETS', 'ARIMA']).toContain(nv.bestBenchmark)
+    const bench = Math.min(nv.naiveMape, nv.driftMape, nv.etsMape, nv.etsDampedMape, nv.arimaMape)
+    expect(nv.beatsAllBenchmarks).toBe(nv.modelMape < bench)
+    expect(engineSection(s)).toMatch(/<th class="num">ARIMA<\/th>/)
     expect(s.nvidiaBacktest.length).toBeGreaterThan(0)
     expect(new Set(s.nvidiaBacktest.map(r => r.quarter)).size).toBe(s.nvidiaBacktest.length)
   })

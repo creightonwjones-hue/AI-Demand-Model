@@ -1,8 +1,8 @@
 """Theory ablation and the backtest gate (port of src/engine/ablation.ts).
 
 Each theory is kept only if switching it off worsens the 2025Q3–Q4 validation error by at least ABLATION_MIN_GAIN
-points; 2026 is left for the gate. The gate: games mode must beat the naive, drift and exponential-smoothing benchmarks
-on NVIDIA revenue, Data Center and hyperscaler capex, else the model stays on the phase 2 rules."""
+points; 2026 is left for the gate. The gate: games mode must beat the naive, drift, Holt, damped-ETS and ARIMA
+benchmarks on NVIDIA revenue, Data Center and hyperscaler capex, else the model stays on the phase 2 rules."""
 from __future__ import annotations
 
 from ..backtest.scoring import ALL_ORIGINS, objective, validation_rows

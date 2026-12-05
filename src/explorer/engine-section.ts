@@ -11,6 +11,7 @@ export interface EngineSummary {
   nvidiaFy: { fy: number; model: number; consensus?: number }[];
   capex: { year: number; model: number; guidance?: number }[];
   backtest: { target: BacktestTarget; modelMape: number; naiveMape: number; driftMape: number; etsMape: number;
+    etsDampedMape: number; arimaMape: number;
     bestBenchmark: string; beatsAllBenchmarks: boolean; n: number }[];
   /** One-quarter-ahead NVIDIA revenue from each backtest origin, against what was reported. */
   nvidiaBacktest: { quarter: QuarterKey; actual: number; model: number }[];
@@ -56,10 +57,11 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   const rows = Object.entries(backtest.summary)
     .filter(([, v]) => v.n > 0)
     .map(([target, v]) => {
-      const bench: [string, number][] = [['naive', v.naiveMape], ['drift', v.driftMape], ['ETS', v.etsMape]];
+      const bench: [string, number][] = [['naive', v.naiveMape], ['drift', v.driftMape], ['Holt', v.etsMape],
+        ['damped ETS', v.etsDampedMape], ['ARIMA', v.arimaMape]];
       const best = bench.reduce((a, b) => (b[1] < a[1] ? b : a));
       return { target: target as BacktestTarget, modelMape: v.modelMape, naiveMape: v.naiveMape, driftMape: v.driftMape,
-        etsMape: v.etsMape, bestBenchmark: best[0], beatsAllBenchmarks: v.beatsAllBenchmarks, n: v.n };
+        etsMape: v.etsMape, etsDampedMape: v.etsDampedMape, arimaMape: v.arimaMape, bestBenchmark: best[0], beatsAllBenchmarks: v.beatsAllBenchmarks, n: v.n };
     });
   const nvidiaBacktest = backtest.rows
     .filter(r => r.target === 'nvidiaRevenue' && r.horizon === 1)
@@ -125,9 +127,10 @@ export function engineSection(s: EngineSummary): string {
     <td class="num" data-label="Model vs guidance">${gap(r.model, r.guidance)}</td></tr>`).join('');
   const btRows = s.backtest.map(b => `<tr><td>${esc(TARGET_LABEL[b.target])}</td>
     <td class="num" data-label="Model">${pct(b.modelMape)}</td><td class="num" data-label="Naive">${pct(b.naiveMape)}</td>
-    <td class="num" data-label="Drift">${pct(b.driftMape)}</td><td class="num" data-label="ETS">${pct(b.etsMape)}</td>
+    <td class="num" data-label="Drift">${pct(b.driftMape)}</td><td class="num" data-label="Holt">${pct(b.etsMape)}</td>
+    <td class="num" data-label="Damped ETS">${pct(b.etsDampedMape)}</td><td class="num" data-label="ARIMA">${pct(b.arimaMape)}</td>
     <td class="num" data-label="Scored">${b.n}</td>
-    <td data-label="Result">${b.beatsAllBenchmarks ? `<span class="badge" data-tone="good">Beats all three</span>` : `<span class="badge" data-tone="warn">Loses to ${esc(b.bestBenchmark)}</span>`}</td></tr>`).join('');
+    <td data-label="Result">${b.beatsAllBenchmarks ? `<span class="badge" data-tone="good">Beats all five</span>` : `<span class="badge" data-tone="warn">Loses to ${esc(b.bestBenchmark)}</span>`}</td></tr>`).join('');
   const byKind = (k: string) => collapse(s.events.filter(e => e.kind === k));
   const eventGroups = ['default', 'minsky-change', 'supply-bound'].map(k => {
     const list = byKind(k);
@@ -160,8 +163,9 @@ export function engineSection(s: EngineSummary): string {
     <h3>Backtest</h3>
     <p class="foot lead">Average error (MAPE) one to eight quarters ahead, from each quarter 2023Q1–2026Q2, starting from what was public
       45 days after the quarter ended. Later conditions and deals follow what actually happened. Benchmarks: naive (last value),
-      drift (recent average change), ETS (smoothed trend).</p>
-    <div class="scroll"><table class="t stack"><thead><tr><th>Target</th><th class="num">Model</th><th class="num">Naive</th><th class="num">Drift</th><th class="num">ETS</th><th class="num">Scored</th><th>Result</th></tr></thead><tbody>${btRows}</tbody></table></div>
+      drift (recent average change), Holt (smoothed trend), damped ETS (smoothed trend that levels off) and ARIMA (the
+      best-fitting standard time-series model); the model must beat all five.</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Target</th><th class="num">Model</th><th class="num">Naive</th><th class="num">Drift</th><th class="num">Holt</th><th class="num">Damped ETS</th><th class="num">ARIMA</th><th class="num">Scored</th><th>Result</th></tr></thead><tbody>${btRows}</tbody></table></div>
     <div class="echart-wide">${lineChart(s.nvidiaBacktest.map(r => ({ x: r.quarter, a: r.actual, b: r.model })), { a: 'Reported', b: 'Model, one quarter ahead' }, 'NVIDIA revenue one quarter ahead, model against reported')}</div>
 
     <h3>What happened in the baseline run</h3>

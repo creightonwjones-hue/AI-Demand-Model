@@ -3,7 +3,7 @@
 ablate — phase 4 calibration, theory ablation and backtest gate on a three-way split:
   1. coordinate search over the decision parameters (games-mode rolling backtest, target quarters to 2025Q2);
   2. ablation: each theory is kept only if switching it off worsens the 2025Q3–Q4 validation error by >= 0.5 points;
-  3. gate: games mode must beat naive, drift and ETS on NVIDIA revenue, Data Center and hyperscaler capex, else the
+  3. gate: games mode must beat naive, drift, Holt, damped ETS and ARIMA on NVIDIA revenue, Data Center and hyperscaler capex, else the
      model stays on the phase 2 rules.
 Writes config/engine-params.json, config/theories.json and data/build/ablation.json. Then run `npm run engine:baseline`.
 """

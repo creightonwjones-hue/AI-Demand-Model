@@ -8,10 +8,15 @@ export { asOfFor, BACKTEST_TARGETS, latestBuildDate, type BacktestTarget } from 
 
 export interface BacktestRow {
   origin: QuarterKey; horizon: number; target: BacktestTarget; quarter: QuarterKey;
-  actual: number; model: number; naive: number; drift: number; ets: number;
+  actual: number; model: number; naive: number; drift: number;
+  /** Holt's exponential smoothing, grid-searched. */
+  ets: number;
+  /** Damped-trend exponential smoothing and ARIMA (statsmodels; Step P upgrade 1). */
+  etsDamped: number; arima: number;
 }
 export interface TargetSummary {
-  modelMape: number; naiveMape: number; driftMape: number; etsMape: number; beatsAllBenchmarks: boolean; n: number;
+  modelMape: number; naiveMape: number; driftMape: number; etsMape: number; etsDampedMape: number; arimaMape: number;
+  beatsAllBenchmarks: boolean; n: number;
 }
 export interface BacktestReport {
   rows: BacktestRow[];

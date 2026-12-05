@@ -150,6 +150,8 @@ conditions panel.
 
 1. **Forecast benchmarks:** statsmodels exponential smoothing (estimated, with damped trend) and an ARIMA benchmark,
    replacing the grid-searched Holt. A stronger benchmark makes the gate harder to pass — that is the point.
+   **Done 2026-12-05:** Holt kept (the estimated forms were weaker), damped ETS and ARIMA added; gate still passes;
+   ledger `plans/2026-12-05-step-p-upgrade1-ledger.md`.
 2. **Backtest scoring:** add the scores the main design names but the code lacks — CRPS / quantile loss and
    interval coverage (main design §13) — once Step C gives ranges.
 3. **Export-policy fit:** a statsmodels or PyMC multinomial logit with the same prior, with standard errors.

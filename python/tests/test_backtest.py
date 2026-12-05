@@ -38,10 +38,38 @@ def test_ets_matches_typescript():
         assert all(close(x, y) for x, y in zip(out, c["out"])), c["hist"][:3]
 
 
+NEW_ROW_KEYS = {"etsDamped", "arima"}  # Step P upgrade 1: benchmarks the TypeScript never had
+NEW_SUMMARY_KEYS = {"etsDampedMape", "arimaMape"}
+
+
+def _old_shape(report: dict) -> dict:
+    """The report without upgrade 1's benchmarks; beatsAllBenchmarks recomputed over the old three."""
+    strip = lambda r: {k: v for k, v in r.items() if k not in NEW_ROW_KEYS}
+    summary = {}
+    for t, v in report["summary"].items():
+        old = {k: x for k, x in v.items() if k not in NEW_SUMMARY_KEYS}
+        old["beatsAllBenchmarks"] = bool(v["n"]) and v["modelMape"] < min(v["naiveMape"], v["driftMape"], v["etsMape"])
+        summary[t] = old
+    return {**report, "rows": [strip(r) for r in report["rows"]], "turningPoints": [strip(r) for r in report["turningPoints"]],
+            "summary": summary}
+
+
 def test_report_matches_typescript():
+    """Every key the TypeScript report had is unchanged."""
     for name in ["rules", "games"]:
         f = load(f"backtest-{name}.json")
-        assert same(json.loads(json.dumps(rolling_report(f["paths"]), allow_nan=True)), f["report"]), name
+        out = _old_shape(rolling_report(f["paths"]))
+        assert same(json.loads(json.dumps(out, allow_nan=True)), f["report"]), name
+
+
+def test_report_scores_damped_ets_and_arima():
+    f = load("backtest-games.json")
+    rep = rolling_report(f["paths"])
+    assert all(NEW_ROW_KEYS <= r.keys() and math.isfinite(r["etsDamped"]) and math.isfinite(r["arima"]) for r in rep["rows"])
+    for t, v in rep["summary"].items():
+        if v["n"]:
+            bench = min(v["naiveMape"], v["driftMape"], v["etsMape"], v["etsDampedMape"], v["arimaMape"])
+            assert v["beatsAllBenchmarks"] == (v["modelMape"] < bench), t
 
 
 def test_objective_and_splits_match():

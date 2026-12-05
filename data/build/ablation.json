@@ -175,6 +175,8 @@
         "naiveMape": 54.03895972704259,
         "driftMape": 36.7442668864742,
         "etsMape": 28.590628519349,
+        "etsDampedMape": 39.19284144798703,
+        "arimaMape": 30.342128285694887,
         "beatsAllBenchmarks": true,
         "n": 76
       },
@@ -183,6 +185,8 @@
         "naiveMape": 57.54408476939206,
         "driftMape": 37.91151845870272,
         "etsMape": 32.909980660656466,
+        "etsDampedMape": 47.96263925782724,
+        "arimaMape": 37.362937934545315,
         "beatsAllBenchmarks": true,
         "n": 84
       },
@@ -191,6 +195,8 @@
         "naiveMape": 37.45735036627786,
         "driftMape": 27.772941800392303,
         "etsMape": 31.563764532023725,
+        "etsDampedMape": 31.338953197699983,
+        "arimaMape": 26.29463513936295,
         "beatsAllBenchmarks": true,
         "n": 84
       },
@@ -199,6 +205,8 @@
         "naiveMape": null,
         "driftMape": null,
         "etsMape": null,
+        "etsDampedMape": null,
+        "arimaMape": null,
         "beatsAllBenchmarks": false,
         "n": 0
       }
@@ -209,6 +217,8 @@
         "naiveMape": 54.03895972704259,
         "driftMape": 36.7442668864742,
         "etsMape": 28.590628519349,
+        "etsDampedMape": 39.19284144798703,
+        "arimaMape": 30.342128285694887,
         "beatsAllBenchmarks": true,
         "n": 76
       },
@@ -217,6 +227,8 @@
         "naiveMape": 57.54408476939206,
         "driftMape": 37.91151845870272,
         "etsMape": 32.909980660656466,
+        "etsDampedMape": 47.96263925782724,
+        "arimaMape": 37.362937934545315,
         "beatsAllBenchmarks": true,
         "n": 84
       },
@@ -225,6 +237,8 @@
         "naiveMape": 37.45735036627786,
         "driftMape": 27.772941800392303,
         "etsMape": 31.563764532023725,
+        "etsDampedMape": 31.338953197699983,
+        "arimaMape": 26.29463513936295,
         "beatsAllBenchmarks": true,
         "n": 84
       },
@@ -233,6 +247,8 @@
         "naiveMape": null,
         "driftMape": null,
         "etsMape": null,
+        "etsDampedMape": null,
+        "arimaMape": null,
         "beatsAllBenchmarks": false,
         "n": 0
       }
