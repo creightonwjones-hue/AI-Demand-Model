@@ -1,7 +1,8 @@
 # Parity fixtures (Step P Task 3)
 
 Exported on 2026-12-05 at commit c2dccbb by `npx tsx scripts/engine/export-parity.ts`, from the TypeScript estimation code
-before Python replaced it. Python ports must reproduce the outputs within 1e-9 relative (integers and categories exactly).
+before Python replaced it. The script was deleted with the TypeScript it exported from (Step P Task 5); it is in git
+history at that commit. Python ports must reproduce the outputs within 1e-9 relative (integers and categories exactly).
 Each file holds the **inputs** as well as the outputs, so the tests keep proving the port after the data or the model change.
 
 | File | Inputs | Outputs |

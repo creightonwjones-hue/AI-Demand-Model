@@ -2,10 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { allTheoriesOn } from './games-config';
 import { decodeState } from '../../src/app/url-state';
-import { ablate } from '../../src/engine/ablation';
 import { asOfView } from '../../src/engine/asof';
-import { latestBuildDate, rollingBacktest } from '../../src/engine/backtest';
-import { objective, validationRows } from '../../src/engine/calibrate';
+import { latestBuildDate } from '../../src/engine/backtest';
 import { buildConditions } from '../../src/engine/conditions';
 import { conditionsAt } from '../../src/engine/decisions';
 import { makeGrid } from '../../src/engine/grid';
@@ -55,14 +53,7 @@ describe('2: the government fit reports how many past moves its top choice predi
   });
 });
 
-describe('3: theories are chosen on a validation slice, not on the 2026 test quarters', () => {
-  it('ablation compares validation-slice (2025Q3–Q4) error', () => {
-    const rows = ablate(build, params, games, ['2025Q2']);
-    const v = objective(validationRows(rollingBacktest(build, params, ['2025Q2'], games).rows));
-    expect(rows[0].validationWith).toBeCloseTo(v, 10);
-    expect(rows.every(r => r.validationWith !== undefined && r.validationWithout !== undefined)).toBe(true);
-  });
-});
+// 3: theories are chosen on the validation slice — ported to python/tests/test_calibrate.py::test_ablation_rules (Step P).
 
 describe('4: forecasts use the backtested over-extrapolation', () => {
   it('uses the calibrated value, not the untested guidance measure', () => {

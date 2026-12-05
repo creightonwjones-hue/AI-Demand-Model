@@ -14,6 +14,11 @@ from pathlib import Path
 from typing import Any
 
 
+def js_number(x: float) -> str:
+    """A number as JavaScript prints it (String(x) / JSON.stringify)."""
+    return _js_number(x)
+
+
 def _js_number(x: float) -> str:
     if not math.isfinite(x):
         return "null"

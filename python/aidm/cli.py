@@ -21,12 +21,30 @@ def _backtest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _ablate(args: argparse.Namespace) -> int:
+    from .calibrate.run import run_ablate
+    from .engine import Engine
+    with Engine() as e:
+        run_ablate(e)
+    return 0
+
+
+def _calibrate(args: argparse.Namespace) -> int:
+    from .calibrate.run import run_calibrate
+    from .engine import Engine
+    with Engine() as e:
+        run_calibrate(e)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="aidm", description="AI demand model: data and statistics")
     sub = p.add_subparsers(dest="command", required=True)
     t = sub.add_parser("test", help="run the Python tests")
     t.add_argument("rest", nargs=argparse.REMAINDER)
     t.set_defaults(fn=_test)
+    sub.add_parser("ablate", help="calibration, theory ablation and gate → config/, data/build/ablation.json").set_defaults(fn=_ablate)
+    sub.add_parser("calibrate", help="grid calibration of a few behavioural params (rules mode)").set_defaults(fn=_calibrate)
     sub.add_parser("backtest", help="rolling backtest → data/build/backtest.json, backtest-rules.json").set_defaults(fn=_backtest)
     args = p.parse_args(argv)
     return int(args.fn(args) or 0)

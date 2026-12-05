@@ -10,11 +10,11 @@
     "test": "vitest run && node scripts/py.mjs test",
     "data:build": "tsx scripts/data/build-all.ts",
     "data:check-fresh": "tsx scripts/data/check-build-fresh.ts",
-    "engine:calibrate": "tsx scripts/engine/calibrate.ts",
+    "engine:calibrate": "node scripts/py.mjs calibrate",
     "engine:baseline": "node scripts/py.mjs backtest && tsx scripts/engine/run-baseline.ts",
     "dev": "vite",
     "build": "vite build",
-    "engine:ablate": "tsx scripts/engine/ablate.ts"
+    "engine:ablate": "node scripts/py.mjs ablate"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

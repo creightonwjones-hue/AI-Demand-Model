@@ -1,0 +1,30 @@
+"""Theory ablation and the backtest gate (port of src/engine/ablation.ts).
+
+Each theory is kept only if switching it off worsens the 2025Q3–Q4 validation error by at least ABLATION_MIN_GAIN
+points; 2026 is left for the gate. The gate: games mode must beat the naive, drift and exponential-smoothing benchmarks
+on NVIDIA revenue, Data Center and hyperscaler capex, else the model stays on the phase 2 rules."""
+from __future__ import annotations
+
+from ..backtest.scoring import ALL_ORIGINS, objective, validation_rows
+from ..engine import Engine
+from .search import score
+
+ABLATION_MIN_GAIN = 0.5  # percentage points of validation MAPE
+GATE_TARGETS = ["nvidiaRevenue", "nvidiaDataCenter", "hyperscalerCapex"]
+
+
+def ablate(engine: Engine, params: dict, theories: dict, origins: list[str] | None = None) -> list[dict]:
+    origins = origins or ALL_ORIGINS
+    run = lambda th: objective(validation_rows(score(engine, params, origins, th)))
+    with_all = run(theories)
+    rows = []
+    for name, t in theories["theories"].items():
+        without = run({**theories, "theories": {**theories["theories"], name: {**t, "enabled": False}}})
+        rows.append({"theory": name, "validationWith": with_all, "validationWithout": without,
+                     "kept": without - with_all >= ABLATION_MIN_GAIN})
+    return rows
+
+
+def backtest_gate(summary: dict) -> dict:
+    failing = [t for t in GATE_TARGETS if not (summary.get(t) or {}).get("beatsAllBenchmarks")]
+    return {"pass": not failing, "failing": failing}
