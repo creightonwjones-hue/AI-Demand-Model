@@ -26,6 +26,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Python tools (data and statistics, Step P): uv installs the pinned Python and packages from python/uv.lock.
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --project python --locked
       - run: npm test
       # Rebuild data/build from the committed inputs and fail if it differs from the committed output
       # (manifest.json builtAt ignored).

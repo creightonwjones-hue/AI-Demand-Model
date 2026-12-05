@@ -1,0 +1,26 @@
+[project]
+name = "aidm"
+version = "0.1.0"
+description = "AI demand model: data pipeline and statistics (Step P). The simulation engine and canvas are TypeScript."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "pydantic>=2.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+aidm = "aidm.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aidm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
