@@ -1,5 +1,5 @@
 {
-  "computed": "2026-12-01",
+  "computed": "2026-12-05",
   "calibration": {
     "keys": [
       "lambdaHyperscaler",
@@ -25,12 +25,7 @@
       "kalmanR",
       "entryCost"
     ],
-    "changed": {
-      "collateralHaircut": [
-        0.375,
-        0.28125
-      ]
-    },
+    "changed": {},
     "tried": 220,
     "fitMape": 9.82694041395186,
     "holdoutMape": 11.9465807565289,

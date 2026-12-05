@@ -20,9 +20,9 @@ and verification status) and are built into `data/build/series.json` by `npm run
   **Only one case so far** (the Abilene 600 MW expansion cancellation). The news sites that report delays are not
   reachable from this environment; more cases need a Claude-in-Chrome capture. Used in phase 5.
 
-## Derived from saved snapshots (`npx tsx scripts/data/derive-phase4.ts`, add `--fetch` to refresh the snapshots)
+## Derived from saved snapshots (`npm run data:derive-phase4`, add `-- --fetch` to refresh the snapshots)
 
-Snapshots live in `data/raw/epoch/`, `data/raw/ramp/` and `data/raw/openrouter/`; the code is `src/data/phase4-derive.ts`.
+Snapshots live in `data/raw/epoch/`, `data/raw/ramp/` and `data/raw/openrouter/`; the code is `python/aidm/data/phase4.py`.
 
 - **`lab-quality.csv`**: `lab-quality-<lab>` (openai, anthropic, alphabet, spacex for xAI, meta, mistral) and
   `lab-quality-open` (any open-weight model): Epoch AI's Capabilities Index (ECI) for each model, dated at the model's

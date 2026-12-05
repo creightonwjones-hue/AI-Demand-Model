@@ -428,6 +428,8 @@ session (or by editing the data file following a documented template).
 ## 14. Technical shape
 
 - TypeScript throughout (engine, UI, data scripts), so there is one language and no Python dependency.
+  **Superseded 2026-12-05** (owner): Python now owns data preparation and all statistics, TypeScript the simulation and
+  the page — see `docs/superpowers/specs/2026-12-05-python-statistics-design.md`.
 - Static site built and deployed to GitHub Pages by GitHub Actions.
 - Engine in Web Workers; typed arrays; seeded random numbers. WebAssembly not needed (measured ~1.3× gain only).
 - Rendering approach for the canvas (SVG vs Canvas/WebGL, pan/zoom library) is left to the builder, subject to the

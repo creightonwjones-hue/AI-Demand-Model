@@ -49,17 +49,44 @@ in `data/verification/`. The build counts unverified figures in `data/build/mani
 
 ### Refreshing the data
 
-In the cloud sandbox, from the project folder:
+From the project folder:
 
 ```
-NODE_USE_ENV_PROXY=1 npx tsx scripts/data/fetch-sec.ts     # company filings data from the SEC
-NODE_USE_ENV_PROXY=1 npx tsx scripts/data/fetch-fred.ts    # market series from FRED
-npm run data:build                                         # check everything and rewrite data/build/
+npm run data:fetch-sec      # company filings data from the SEC
+npm run data:fetch-fred     # market series from FRED
+npm run data:build          # check everything, rewrite data/build/ and the model's estimates
 npm test
 ```
 
 Then commit `data/raw/` and `data/build/` together. Manual files (`data/manual/`, `data/deals/`) are edited by hand,
 followed by `npm run data:build` and `npm test`. The website build on GitHub re-runs the data build and fails if the
-committed `data/build/` is out of date.
+committed `data/build/` is out of date. (In the cloud sandbox the downloads go through its proxy as configured.)
 
 To look at the data, run `npm run dev` and open the address it prints.
+
+## Setting up on your computer
+
+The model runs on your own computer. Two parts work together: the simulation and the page you look at are
+TypeScript (run by Node.js); the data preparation and all the statistics — estimates, forecast benchmarks, backtest
+scores, calibration — are Python (`python/`). You never edit either; you run the commands below.
+
+Install once:
+
+1. **Node.js 22 or newer** — the "LTS" download from nodejs.org.
+2. **Git** — git-scm.com.
+3. **uv** (installs the right Python and its packages for you):
+   - macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+4. In the project folder: `npm install`, then `uv sync --project python`.
+
+Everyday use: `npm run dev`, then open the address it prints (usually http://localhost:5173).
+
+Refresh data and recalibrate (each takes a few minutes):
+
+```
+npm run data:build        # rebuild data/build/ and the model's estimates
+npm run engine:ablate     # calibrate, choose theories, run the backtest gate
+npm run engine:baseline   # rerun the backtest and the baseline the page shows
+```
+
+If a command says "Python tools need uv", install uv (step 3) and run `uv sync --project python`.
