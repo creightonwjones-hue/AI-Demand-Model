@@ -43,7 +43,7 @@ describe('2: the government fit reports how many past moves its top choice predi
   it('hitRate counts past moves where the most likely option is the actual move', () => {
     const s = fresh();
     for (const th of [games, shipped]) {
-      const fit = fitGovernment(s.government!, th, params);
+      const fit = fitGovernment(s.government!, th);
       const exact = s.government!.rows.filter(r => r.dir !== 0).filter(r => {
         const u = DIRS.map(d => govUtility(fit.weights, r, d, th));
         return DIRS[u.indexOf(Math.max(...u))] === r.dir;

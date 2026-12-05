@@ -5,8 +5,10 @@ import {
   DealSchema, EntitySchema, FinancialFactSchema, SeriesSchema, SiteRowSchema,
   type Deal, type DealStatus, type Entity, type FinancialFact, type Metric, type QuarterKey, type Series, type SeriesPoint, type SiteRow,
 } from '../data/schema';
+import { EstimatesSchema, type Estimates } from './estimates';
 
-export interface BuildData { entities: Entity[]; facts: FinancialFact[]; series: Series[]; deals: Deal[]; /** Data-centre site versions (Step A); absent in older fixtures. */ sites?: SiteRow[] }
+export interface BuildData { entities: Entity[]; facts: FinancialFact[]; series: Series[]; deals: Deal[]; /** Data-centre site versions (Step A); absent in older fixtures. */ sites?: SiteRow[];
+  /** Estimates precomputed by Python (Step P, data/build/estimates.json); absent before the first `aidm estimates`. */ estimates?: Estimates }
 
 /** `termsHidden`: terms were not yet public at asOf, so `terms` is reduced to unknowns (no look-ahead). */
 export type DealView = Deal & { statusAsOf: DealStatus; termsHidden?: true; /** Created by the model in a forecast quarter (players/deals.ts). */ modelCreated?: true };
@@ -20,6 +22,8 @@ export interface AsOfData {
   deals: readonly DealView[];
   /** One row per data-centre site: its latest version known by asOf. */
   sites: readonly SiteRow[];
+  /** Estimates precomputed by Python (estimates.ts looks them up). */
+  estimates?: Estimates;
 }
 
 function validated<T>(file: string, raw: unknown, schema: z.ZodType<T>): T {
@@ -29,8 +33,8 @@ function validated<T>(file: string, raw: unknown, schema: z.ZodType<T>): T {
 }
 
 /** Validate the build files (already parsed JSON) into BuildData. Reading them is node-io's job. */
-export type BuildFile = 'entities' | 'financials' | 'series' | 'deals' | 'sites';
-export const BUILD_FILES: readonly BuildFile[] = ['entities', 'financials', 'series', 'deals', 'sites'];
+export type BuildFile = 'entities' | 'financials' | 'series' | 'deals' | 'sites' | 'estimates';
+export const BUILD_FILES: readonly BuildFile[] = ['entities', 'financials', 'series', 'deals', 'sites', 'estimates'];
 
 /** Parse the build files in order; `read` returns a file's parsed JSON, so a reader can fail per file. */
 export function parseBuild(read: (file: BuildFile) => unknown): BuildData {
@@ -40,6 +44,7 @@ export function parseBuild(read: (file: BuildFile) => unknown): BuildData {
     series: validated('series.json', read('series'), z.array(SeriesSchema)),
     deals: validated('deals.json', read('deals'), z.array(DealSchema)),
     sites: validated('sites.json', read('sites'), z.array(SiteRowSchema)),
+    ...(() => { const raw = read('estimates'); return raw === undefined ? {} : { estimates: validated('estimates.json', raw, EstimatesSchema) }; })(),
   };
 }
 
@@ -108,5 +113,6 @@ export function asOfView(build: BuildData, asOf: string): AsOfData {
     series: id => seriesOf(id),
     deals,
     get sites() { return sitesAsOf(); },
+    ...(build.estimates ? { estimates: build.estimates } : {}),
   };
 }

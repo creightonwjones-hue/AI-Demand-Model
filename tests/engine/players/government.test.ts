@@ -34,7 +34,7 @@ describe('election timing (2 U.S.C. §7)', () => {
 
 describe('export-control fit', () => {
   const s = fresh();
-  const fit = fitGovernment(s.government!, games, params);
+  const fit = fitGovernment(s.government!, games);
   // Final review: the plan's 70% bar is met only by the weak measure (actual direction scored above the opposite one);
   // the most likely option matches far fewer past moves (hitRate) — reported, not hidden.
   it('the actual direction scores above the opposite one in at least 70% of past moves (weak measure)', () => {
@@ -44,7 +44,7 @@ describe('export-control fit', () => {
     expect(Number.isFinite(fit.logLik)).toBe(true);
   });
   it('turning off every theory but public interest changes the weights report', () => {
-    const alone = fitGovernment(s.government!, only('publicInterest'), params);
+    const alone = fitGovernment(s.government!, only('publicInterest'));
     expect(alone.weights.statusQuo).toBe(0);
     expect(alone.weights).not.toEqual(fit.weights);
   });

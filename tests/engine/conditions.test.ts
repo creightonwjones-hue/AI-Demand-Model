@@ -135,12 +135,13 @@ describe('buildConditions (detail)', () => {
     expect(cc.aiSpend.notes).toMatch(/OpenAI is missing in 6 of 7/)
   })
 
-  it('aiSpend trend growth is never measured across a change in the lab mix', () => {
-    const custom = structuredClone(specs)
-    custom.aiSpend.labs![1].revenueSeries = { id: 'openai-arr-axios', unit: 'USD per year' }
-    const cc = buildConditions(asOfData(AS_OF), grid, AS_OF, { specs: custom })
-    // 2026Q3 has OpenAI, 2026Q2 does not: the starting growth comes from Anthropic-only 2026Q1->Q2 instead
-    expect(cc.aiSpend.notes).toMatch(/growth starts at 1\.4424 a quarter/)
+  // Step P: the growth is estimated in Python (never across a change in the lab mix: python/tests/test_estimates.py);
+  // the engine writes the estimate and its basis into the notes.
+  it('aiSpend notes state the estimated starting growth and its basis', () => {
+    const v = asOfData(AS_OF)
+    const e = v.estimates!
+    const withGrowth = { ...v, estimates: { ...e, conditions: { ...e.conditions, [AS_OF]: { ...e.conditions[AS_OF], aiSpend: { growth: Math.log(1.4424), basis: 'history' as const, steps: 2 } } } } }
+    expect(buildConditions(withGrowth, grid, AS_OF).aiSpend.notes).toMatch(/growth starts at 0\.4424 a quarter from latest history growth \(2 steps\)/)
   })
 
   it('quarters before the first data point are flagged, not passed off as history', () => {
@@ -161,9 +162,10 @@ describe('buildConditions (detail)', () => {
         expect(c[id].rangeSource.startsWith('Assumption:'), id).toBe(true)
       }
     }
-    // a measured volatility that falls back to an assumed one is relabelled too
+    // a volatility that cannot be measured (Python finds no move: sigma null) falls back to an assumed one, relabelled
     const v = asOfData(AS_OF)
-    const one = { ...v, series: (sid: string) => (sid === 'gpu-rent-h100-reserved-semianalysis' ? v.series(sid).slice(-1) : v.series(sid)) }
+    const e = v.estimates!
+    const one = { ...v, estimates: { ...e, conditions: { ...e.conditions, [AS_OF]: { ...e.conditions[AS_OF], gpuRental: { sigma: null } } } } }
     const c1 = buildConditions(one, grid, AS_OF)
     expect(c1.gpuRental.rangeSource.startsWith('Assumption: too little history')).toBe(true)
     expect(c.gpuRental.rangeSource.startsWith('SemiAnalysis')).toBe(true)

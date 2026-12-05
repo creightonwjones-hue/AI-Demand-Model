@@ -31,7 +31,11 @@ export function makeBundle(full: BuildData, params: EngineParams, specs: Conditi
   const view = asOfView(full, asOf);
   const grid = makeGrid();
   const start = grid.quarters.find((q, i) => !view.fact('nvidia', 'revenue', q) && grid.quarters.slice(0, i).some(p => view.fact('nvidia', 'revenue', p)))!;
-  return { build: trimBuild(full), params, specs, asOf, start, comparisons, theories };
+  // Estimates for this as-of date and start only (the page runs no other), all 8 export-policy combinations.
+  const e = full.estimates;
+  const estimates = e && { realisation: e.realisation.filter(x => x.from <= asOf).slice(-1), conditions: { [asOf]: e.conditions[asOf] ?? {} },
+    government: Object.fromEntries(Object.entries(e.government).filter(([k]) => k.startsWith(`${asOf}|${start}|`))) };
+  return { build: { ...trimBuild(full), ...(estimates ? { estimates } : {}) }, params, specs, asOf, start, comparisons, theories };
 }
 
 /** The small part of the bundle the page itself needs (the worker gets the rest): served by `virtual:engine-meta`. */

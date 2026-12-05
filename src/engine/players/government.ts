@@ -13,6 +13,7 @@ import type { QuarterKey } from '../../data/schema';
 import { argmaxIndex, quantal, solveTree, type GameNode } from '../games';
 import { theoryOn } from '../decisions';
 import type { EngineState } from '../init';
+import { governmentFit, type Estimates, type GovFit } from '../estimates';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Grid, Theories } from '../types';
 
@@ -23,11 +24,11 @@ const PLAYER = 'us-government';
 const QUARTERS_PER_YEAR = 4;
 const MONTHS_PER_YEAR = 12;
 const USD_UNIT = 1e11; // revenue enters in $100B a quarter
-const FIT_STEPS = 2000;
-const FIT_RATE = 0.05;
 
 export interface GovRow { quarter: QuarterKey; dir: -1 | 0 | 1; gapShrink: number; revenue: number; proximity: number; lastDir: number; sinceChange: number }
-export interface GovernmentState { regime: number; rows: GovRow[]; lastChange?: number }
+export interface GovernmentState { regime: number; rows: GovRow[]; lastChange?: number;
+  /** Where the fit is looked up (Step P): the run's as-of date, start quarter and the build's estimates. */
+  asOf: string; start: QuarterKey; estimates?: Estimates }
 export type GovWeights = { security: number; economy: number; capture: number; election: number; statusQuo: number; momentum: number; coalition: number };
 
 /** Whole months from an ISO date to the next US federal election (Tuesday after the first Monday of November, even years). */
@@ -67,7 +68,7 @@ export function initGovernment(data: AsOfData, grid: Grid, start: QuarterKey): G
     if (dir !== 0) { lastDir = dir; since = 0; lastChange = grid.idx(q); } else since++;
   }
   const regime = events.length ? events[events.length - 1].value : 1;
-  return { regime, rows, ...(lastChange !== undefined ? { lastChange } : {}) };
+  return { regime, rows, ...(lastChange !== undefined ? { lastChange } : {}), asOf: data.asOf, start, ...(data.estimates ? { estimates: data.estimates } : {}) };
 }
 
 /** Feature values of option d (+1 tighten, 0 hold, −1 loosen), each switched by its theory. */
@@ -95,51 +96,12 @@ export function governmentFitInputs(g: GovernmentState, th: Theories): { keys: s
     actual: g.rows.map(r => DIRS.indexOf(r.dir)), active: keys.map(k => on[k] === 1), dir: g.rows.map(r => r.dir) };
 }
 
-/** `hitRate`: share of past moves where the most likely option was the actual move (tighten or loosen);
- *  `directionRate`: share where the actual direction merely scored above the opposite one (a weaker measure). */
-export function fitGovernment(g: GovernmentState, th: Theories, p: EngineParams): { weights: GovWeights; logLik: number; hitRate: number; directionRate: number; moves: number; notes: string[] } {
-  const keys = ['security', 'economy', 'election', 'statusQuo', 'momentum'] as const;
-  const on: Record<string, number> = { security: theoryOn(th, 'publicInterest'), economy: theoryOn(th, 'publicInterest'),
-    election: theoryOn(th, 'publicChoice'), statusQuo: theoryOn(th, 'pathDependence'), momentum: theoryOn(th, 'pathDependence') };
-  const w: GovWeights = { security: on.security, economy: on.economy, capture: 0, election: on.election, statusQuo: on.statusQuo, momentum: on.momentum, coalition: 0 };
-  const sd = param(p, 'govPriorSd');
-  const fs = g.rows.map(r => DIRS.map(d => features(r, d, th)));
-  const actual = g.rows.map(r => DIRS.indexOf(r.dir));
-  // Flat feature array [row][option][key] so the gradient loop does plain arithmetic (it runs on every model run).
-  const K = keys.length, O = DIRS.length, n = g.rows.length;
-  const X = new Float64Array(n * O * K);
-  fs.forEach((f, i) => f.forEach((x, o) => keys.forEach((k, j) => { X[(i * O + o) * K + j] = x[k]; })));
-  const wv = Float64Array.from(keys.map(k => w[k]));
-  const active = keys.map(k => on[k] === 1);
-  const grad = new Float64Array(K), u = new Float64Array(O);
-  for (let it = 0; it < FIT_STEPS; it++) {
-    for (let j = 0; j < K; j++) grad[j] = active[j] ? -(wv[j] - 1) / (sd * sd) : 0;
-    for (let i = 0; i < n; i++) {
-      let top = -Infinity;
-      for (let o = 0; o < O; o++) { let t = 0; for (let j = 0; j < K; j++) t += wv[j] * X[(i * O + o) * K + j]; u[o] = t; if (t > top) top = t; }
-      let sum = 0;
-      for (let o = 0; o < O; o++) { u[o] = Math.exp(u[o] - top); sum += u[o]; }
-      for (let j = 0; j < K; j++) {
-        if (!active[j]) continue;
-        let e = 0;
-        for (let o = 0; o < O; o++) e += (u[o] / sum) * X[(i * O + o) * K + j];
-        grad[j] += X[(i * O + actual[i]) * K + j] - e;
-      }
-    }
-    for (let j = 0; j < K; j++) if (active[j]) wv[j] += (FIT_RATE * grad[j]) / Math.max(1, n);
-  }
-  keys.forEach((k, j) => { w[k] = wv[j]; });
-  let logLik = 0, hits = 0, direction = 0, moves = 0;
-  fs.forEach((f, i) => {
-    const u = f.map(x => utility(w, x));
-    logLik += Math.log(quantal(u, 1, 1)[actual[i]]);
-    if (g.rows[i].dir !== 0) {
-      moves++;
-      if (u[actual[i]] > u[DIRS.indexOf(-g.rows[i].dir as -1 | 1)]) direction++;
-      if (u.indexOf(Math.max(...u)) === actual[i]) hits++;
-    }
-  });
-  return { weights: w, logLik, hitRate: moves ? hits / moves : 0, directionRate: moves ? direction / moves : 0, moves,
+/** The export-policy fit for this run (fitted in Python, python/aidm/estimates/government.py): maximum-likelihood
+ *  weights with a normal prior centred on equal weights. `hitRate`: share of past moves where the most likely option was
+ *  the actual move; `directionRate`: share where the actual direction merely scored above the opposite one. */
+export function fitGovernment(g: GovernmentState, th: Theories): GovFit & { notes: string[] } {
+  const combo = ['publicInterest', 'publicChoice', 'pathDependence'].map(t => theoryOn(th, t)).join('');
+  return { ...governmentFit(g.estimates, g.asOf, g.start, combo),
     notes: ['Regulatory capture has no weight: no public lobbying data was reachable (lda.senate.gov was down).',
       'Baptists and bootleggers has no weight: no public signal of security-hawk or beneficiary pressure was reachable.'] };
 }
@@ -151,7 +113,7 @@ export function decideGovernment(s: EngineState, _c: Conditions, p: EngineParams
   if (!g) return [];
   const quarter = s.grid.quarters[s.q];
   const fitKey = `gov:fit:${['publicInterest', 'publicChoice', 'pathDependence'].map(t => theoryOn(th, t)).join('')}`;
-  const fit = (s.govFit ??= {})[fitKey] ??= fitGovernment(g, th, p);
+  const fit = (s.govFit ??= {})[fitKey] ??= fitGovernment(g, th);
   const regime = s.memory['gov:regime'] ?? g.regime;
   s.memory['gov:regime0'] = regime;
   // Today's drivers: the capability gap from the lab-competition model when it runs (frontier minus open models), else

@@ -6,8 +6,13 @@
  *   npx tsx scripts/engine/serve.ts
  */
 import { createInterface } from 'node:readline';
-import { backtestPaths } from '../../src/engine/backtest-paths';
-import { loadBuild, loadParams } from '../../src/engine/node-io';
+import { addQuarters } from '../../src/data/quarters';
+import { asOfView } from '../../src/engine/asof';
+import { asOfFor, backtestPaths, latestBuildDate } from '../../src/engine/backtest-paths';
+import { buildConditions, type ConditionEstimation } from '../../src/engine/conditions';
+import { makeGrid } from '../../src/engine/grid';
+import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
+import { governmentFitInputs, initGovernment } from '../../src/engine/players/government';
 import type { EngineParams, Theories } from '../../src/engine/types';
 
 // Replies own stdout: route every console method that writes to stdout to stderr instead.
@@ -16,6 +21,12 @@ console.log = toErr; console.info = toErr; console.debug = toErr;
 
 const build = loadBuild();
 const baseParams = loadParams();
+const shipped = loadTheories();
+const grid = makeGrid();
+const GOV_THEORIES = ['publicInterest', 'publicChoice', 'pathDependence'];
+/** Shipped theories with the three the export-policy fit reads set by `combo` (e.g. "101"). */
+const comboTheories = (combo: string): Theories => ({ ...shipped, theories: { ...shipped.theories,
+  ...Object.fromEntries(GOV_THEORIES.map((t, j) => [t, { ...shipped.theories[t], enabled: combo[j] === '1' }])) } });
 
 /** Parameter overrides {key: value}, checked like the params file: known key, finite, within min/max. */
 function withOverrides(over: Record<string, number> | undefined): EngineParams {
@@ -34,6 +45,19 @@ function withOverrides(over: Record<string, number> | undefined): EngineParams {
 type Req = { id: number; op: string; [k: string]: unknown };
 const ops: Record<string, (r: Req) => unknown> = {
   ping: r => { if (r.noise) console.log('noise from the engine'); return { pong: true }; },
+  /** The (asOf, start) pairs the pipeline runs: the baseline and each backtest origin. */
+  pipeline_keys: r => {
+    const latest = latestBuildDate(build);
+    const view = asOfView(build, latest);
+    const baselineStart = grid.quarters.find((q, i) => !view.fact('nvidia', 'revenue', q) && grid.quarters.slice(0, i).some(p => view.fact('nvidia', 'revenue', p)))!;
+    return { latest, baselineStart, pairs: (r.origins as string[]).map(o => [asOfFor(o), addQuarters(o, 1)]) };
+  },
+  government_rows: r => governmentFitInputs(initGovernment(asOfView(build, r.asOf as string), grid, r.start as string), comboTheories(r.combo as string)),
+  condition_inputs: r => {
+    const collect: Record<string, ConditionEstimation> = {};
+    buildConditions(asOfView(build, r.asOf as string), grid, r.asOf as string, { params: baseParams, collect });
+    return collect;
+  },
   backtest_paths: r => backtestPaths(build, withOverrides(r.params_override as Record<string, number> | undefined),
     r.origins as string[], r.theories as Theories | undefined),
 };

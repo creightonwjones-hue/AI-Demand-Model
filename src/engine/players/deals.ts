@@ -17,13 +17,13 @@ import { makeRecord, theoryOn } from '../decisions';
 import { nashBargain } from '../games';
 import type { EngineState } from '../init';
 import { CLOUDS, DEBT_FUNDED } from '../layers/clouds';
+import { realisationRates } from '../estimates';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 
 export const LEASE_KIND = 'compute-lease';
 /** Model loans come from the aggregate lender: there is no lender-specific data to choose among named lenders. */
 export const AGGREGATE_LENDER = 'private-credit-other';
-const MIN_CASES = 3;
 const LOOKAHEAD = 4;
 const GAP_THRESHOLD = 0.1; // a gap under 10% of need is left to the spot market
 const SIGNAL_QUARTERS = 2;
@@ -31,10 +31,6 @@ const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
 const SPOT_PRICE = 1; // uncontracted compute is rented at list price
 
-const median = (xs: number[]) => {
-  const s = [...xs].sort((a, b) => a - b), m = s.length / 2;
-  return s.length === 0 ? NaN : s.length % 2 ? s[Math.floor(m)] : (s[m - 1] + s[m]) / 2;
-};
 const dateQuarter = (iso: string): QuarterKey => `${iso.slice(0, 4)}Q${Math.floor((Number(iso.slice(5, 7)) - 1) / 3) + 1}` as QuarterKey;
 const quarterStart = (q: QuarterKey) => `${q.slice(0, 4)}-${String((Number(q[5]) - 1) * 3 + 1).padStart(2, '0')}-01`;
 const quarterEnd = (q: QuarterKey) => ({ 1: `${q.slice(0, 4)}-03-31`, 2: `${q.slice(0, 4)}-06-30`, 3: `${q.slice(0, 4)}-09-30`, 4: `${q.slice(0, 4)}-12-31` })[Number(q[5]) as 1 | 2 | 3 | 4];
@@ -43,16 +39,8 @@ const NOT_SCALED: readonly string[] = ['loan', 'spv-financing'];
 
 /** Realisation rates by deal type from cases known at asOf, and the factor for each still-announced deal. */
 export function realisationFactors(view: AsOfData, th: Theories, p: EngineParams): { rates: Record<string, number>; factors: Record<string, number> } {
-  const byType: Record<string, number[]> = {};
-  const ids = new Set(view.deals.flatMap(d => d.types));
-  for (const t of [...ids, 'equity', 'capacity-guarantee', 'compute-lease', 'chip-purchase', 'loan']) byType[t] ??= [];
-  const pooled: number[] = [];
-  for (const t of Object.keys(byType)) {
-    const pts = view.series(`realisation-${t}`).map(x => x.value);
-    byType[t].push(...pts); pooled.push(...pts);
-  }
-  const pooledRate = pooled.length ? median(pooled) : 1;
-  const rates = Object.fromEntries(Object.entries(byType).map(([t, xs]) => [t, xs.length >= MIN_CASES ? median(xs) : pooledRate]));
+  // Rates by deal type from the cases known at asOf, estimated in Python (python/aidm/estimates/realisation.py).
+  const { rates, pooled: pooledRate } = realisationRates(view);
   const factors: Record<string, number> = {};
   if (!theoryOn(th, 'referenceClass')) return { rates, factors };
   for (const d of view.deals) {

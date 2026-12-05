@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { QuarterKey, SeriesPoint } from '../data/schema';
 import type { AsOfData } from './asof';
 import { makeGrid } from './grid';
+import { conditionEstimate } from './estimates';
 import { param } from './params';
 import type { ConditionId, ConditionPath, Conditions, EngineParams, Grid } from './types';
 
@@ -200,22 +201,6 @@ const clamp = (v: number, b?: { min?: number; max?: number }) =>
 const histPoints = (h: History): [number, number, string][] =>
   [...h.values.keys()].sort((a, b) => a - b).map(q => [q, h.values.get(q)!, h.sourceOf.get(q) ?? '']);
 
-function historyVol(h: History, mode: 'level' | 'log', lastQ: number, lookback: number): number | undefined {
-  const qs = [...h.values.keys()].filter(q => q <= lastQ && q > lastQ - lookback).sort((a, b) => a - b);
-  const steps: number[] = [];
-  for (let i = 1; i < qs.length; i++) {
-    const a = qs[i - 1];
-    const b = qs[i];
-    if (h.sourceOf.get(a) !== h.sourceOf.get(b)) continue; // never measure a splice as a move
-    const va = h.values.get(a)!;
-    const vb = h.values.get(b)!;
-    const d = mode === 'log' ? Math.log(vb / va) : vb - va;
-    steps.push(d / Math.sqrt(b - a)); // random walk: variance grows with the gap
-  }
-  if (!steps.length) return undefined;
-  return Math.sqrt(steps.reduce((acc, d) => acc + d * d, 0) / steps.length);
-}
-
 /** Build every condition path on the grid as seen at asOf. */
 export function buildConditions(
   data: AsOfData, grid: Grid, asOf: string,
@@ -229,10 +214,11 @@ export function buildConditions(
   return out;
 }
 
-/** What a condition's range or default growth is estimated from, and today's estimate (Step P parity and bridge). */
+/** What a condition's range or default growth is estimated from (Step P: Python estimates it from these). With
+ *  `collect`, buildConditions only gathers them (the paths it returns then use placeholder estimates). */
 export type ConditionEstimation =
-  | { method: 'hold-last'; volMode: 'level' | 'log'; lookback: number; lastQ: number; points: [number, number, string][]; sigma: number | null }
-  | { method: 'trend-decay'; lookback: number; lastQ: number; points: [number, number, string][]; growthSeriesLast: number | null; longRunLogGrowth: number; growth: number };
+  | { method: 'hold-last'; volMode: 'level' | 'log'; lookback: number; lastQ: number; points: [number, number, string][] }
+  | { method: 'trend-decay'; lookback: number; lastQ: number; points: [number, number, string][]; growthSeriesLast: number | null; longRunLogGrowth: number };
 
 function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Grid, asOf: string, P: EngineParams,
   collect?: Record<string, ConditionEstimation>): ConditionPath {
@@ -374,40 +360,37 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
       const lastQ = g0q + last;
       if (spec.defaultMethod === 'hold-last') {
         for (let i = last + 1; i < n; i++) values[i] = values[last];
-        let sigma = historyVol(hist!, spec.volMode!, lastQ, param(P, 'holdLastVolLookbackQuarters'));
+        let sigma: number | undefined;
         if (collect) collect[id] = { method: 'hold-last', volMode: spec.volMode!, lookback: param(P, 'holdLastVolLookbackQuarters'), lastQ,
-          points: histPoints(hist!), sigma: sigma ?? null };
-        if (sigma === undefined || sigma === 0) {
+          points: histPoints(hist!) };
+        else sigma = conditionEstimate(data, id).sigma ?? undefined;
+        if (!collect && (sigma === undefined || sigma === 0)) {
           sigma = p('fallbackVol');
           notes.push(`Too little history for a volatility estimate: the range uses the assumed volatility in engine param ${spec.params.fallbackVol}.`);
           if (!rangeSource.startsWith('Assumption:')) {
             rangeSource = `Assumption: too little history to measure volatility, so the range uses an assumed quarterly volatility of ${sigma} (engine param ${spec.params.fallbackVol}). ${rangeSource}`;
           }
         }
-        volBand(distances(histIdx), sigma, spec.volMode!);
+        volBand(distances(histIdx), sigma ?? 0, spec.volMode!); // collect mode: placeholder range, inputs only
         if (last < n - 1) notes.push(`Default from ${grid.quarters[last + 1]}: held at the ${grid.quarters[last]} value.`);
       } else {
         // trend-decay: starting log growth from the latest history steps, else a growth series, else the long-run rate.
         const gLR = Math.log(1 + p('longRunGrowth'));
-        const allQ = [...hist!.values.keys()].filter(q => q <= lastQ).sort((a, b) => a - b);
         const look = param(P, 'trendDecayGrowthLookbackQuarters');
-        const steps: number[] = [];
-        for (let k = allQ.length - 1; k > 0 && steps.length < look; k--) {
-          if (hist!.sourceOf.get(allQ[k]) !== hist!.sourceOf.get(allQ[k - 1])) continue; // mix changed: not growth
-          steps.push(Math.log(hist!.values.get(allQ[k])! / hist!.values.get(allQ[k - 1])!) / (allQ[k] - allQ[k - 1]));
-        }
+        const gs = spec.initialGrowthSeries ? data.series(spec.initialGrowthSeries.id).filter(pt => pt.asKnownAt <= asOf) : [];
         let g0: number;
         let g0Text: string;
-        if (steps.length) { g0 = meanOf(steps); g0Text = `latest history growth (${steps.length} step${steps.length > 1 ? 's' : ''})`; }
-        else {
-          const s = spec.initialGrowthSeries ? data.series(spec.initialGrowthSeries.id).filter(pt => pt.asKnownAt <= asOf) : [];
-          if (s.length) { g0 = Math.log(1 + s[s.length - 1].value / 100) / 4; g0Text = `${spec.initialGrowthSeries!.id} (${s[s.length - 1].value}% a year)`; }
-          else { g0 = gLR; g0Text = 'the long-run rate (no growth observed yet)'; }
-        }
         if (collect) {
-          const gs = spec.initialGrowthSeries ? data.series(spec.initialGrowthSeries.id).filter(pt => pt.asKnownAt <= asOf) : [];
           collect[id] = { method: 'trend-decay', lookback: look, lastQ, points: histPoints(hist!), growthSeriesLast: gs.length ? gs[gs.length - 1].value : null,
-            longRunLogGrowth: gLR, growth: g0 };
+            longRunLogGrowth: gLR };
+          g0 = gLR; g0Text = 'the long-run rate (placeholder while collecting inputs)';
+        } else {
+          // Starting growth estimated in Python from the latest same-source history steps, else the growth series, else
+          // the long-run rate (python/aidm/estimates/conditions.py).
+          const est = conditionEstimate(data, id);
+          g0 = est.growth!;
+          g0Text = est.basis === 'history' ? `latest history growth (${est.steps} step${est.steps! > 1 ? 's' : ''})`
+            : est.basis === 'series' ? `${spec.initialGrowthSeries!.id} (${gs[gs.length - 1].value}% a year)` : 'the long-run rate (no growth observed yet)';
         }
         const decay = Math.pow(0.5, 1 / p('halfLife'));
         let cum = 0;

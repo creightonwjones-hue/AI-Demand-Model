@@ -1,5 +1,5 @@
 // The engine's only file reads (Node: tests, scripts, the Vite build). Everything else in src/engine is browser-safe.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseBuild, type BuildData } from './asof';
 import { parseConditionSpecs, registerConditionDefaults, type ConditionSpecs } from './conditions';
@@ -13,7 +13,7 @@ function readJson(path: string, label = path.split('/').pop()!): unknown {
 }
 
 export function loadBuild(dir = 'data/build'): BuildData {
-  return parseBuild(file => readJson(join(dir, `${file}.json`)));
+  return parseBuild(file => (file === 'estimates' && !existsSync(join(dir, 'estimates.json')) ? undefined : readJson(join(dir, `${file}.json`))));
 }
 
 export function loadParams(path = 'config/engine-params.json'): EngineParams {
