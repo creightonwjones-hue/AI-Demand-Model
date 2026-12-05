@@ -84,6 +84,17 @@ const utility = (w: GovWeights, f: Record<keyof GovWeights, number>) =>
 /** Utility of option d for a history row under fitted weights (what the fit's predictions use). */
 export const govUtility = (w: GovWeights, r: GovRow, d: number, th: Theories): number => utility(w, features(r, d, th));
 
+/** What the export-policy fit is estimated from (Step P: python/aidm/estimates/government.py fits it): per history row
+ *  and option (tighten, hold, loosen) the feature values of the five fitted weights, the index of the actual move, which
+ *  weights the theory switches leave active, and the row's direction (for the hit rates). */
+export function governmentFitInputs(g: GovernmentState, th: Theories): { keys: string[]; X: number[][][]; actual: number[]; active: boolean[]; dir: number[] } {
+  const keys = ['security', 'economy', 'election', 'statusQuo', 'momentum'] as const;
+  const on: Record<string, number> = { security: theoryOn(th, 'publicInterest'), economy: theoryOn(th, 'publicInterest'),
+    election: theoryOn(th, 'publicChoice'), statusQuo: theoryOn(th, 'pathDependence'), momentum: theoryOn(th, 'pathDependence') };
+  return { keys: [...keys], X: g.rows.map(r => DIRS.map(d => { const f = features(r, d, th); return keys.map(k => f[k]); })),
+    actual: g.rows.map(r => DIRS.indexOf(r.dir)), active: keys.map(k => on[k] === 1), dir: g.rows.map(r => r.dir) };
+}
+
 /** `hitRate`: share of past moves where the most likely option was the actual move (tighten or loosen);
  *  `directionRate`: share where the actual direction merely scored above the opposite one (a weaker measure). */
 export function fitGovernment(g: GovernmentState, th: Theories, p: EngineParams): { weights: GovWeights; logLik: number; hitRate: number; directionRate: number; moves: number; notes: string[] } {

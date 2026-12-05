@@ -196,6 +196,10 @@ const clamp = (v: number, b?: { min?: number; max?: number }) =>
   Math.min(b?.max ?? Infinity, Math.max(b?.min ?? -Infinity, v));
 
 /** Per-quarter step size from history (RMS of gap-scaled changes within one source), or undefined if none. */
+/** A history as [quarter number, value, source id] sorted by quarter. */
+const histPoints = (h: History): [number, number, string][] =>
+  [...h.values.keys()].sort((a, b) => a - b).map(q => [q, h.values.get(q)!, h.sourceOf.get(q) ?? '']);
+
 function historyVol(h: History, mode: 'level' | 'log', lastQ: number, lookback: number): number | undefined {
   const qs = [...h.values.keys()].filter(q => q <= lastQ && q > lastQ - lookback).sort((a, b) => a - b);
   const steps: number[] = [];
@@ -215,17 +219,23 @@ function historyVol(h: History, mode: 'level' | 'log', lastQ: number, lookback: 
 /** Build every condition path on the grid as seen at asOf. */
 export function buildConditions(
   data: AsOfData, grid: Grid, asOf: string,
-  opts: { specs?: ConditionSpecs; params?: EngineParams } = {},
+  opts: { specs?: ConditionSpecs; params?: EngineParams; collect?: Record<string, ConditionEstimation> } = {},
 ): Conditions {
   if (data.asOf !== asOf) throw new Error(`buildConditions: asOf ${asOf} does not match the data view's asOf ${data.asOf}`);
   const specs = opts.specs ?? defaultSpecs();
   const params = opts.params ?? defaultParams();
   const out = {} as Conditions;
-  for (const id of CONDITION_IDS) out[id] = buildOne(id, specs[id], data, grid, asOf, params);
+  for (const id of CONDITION_IDS) out[id] = buildOne(id, specs[id], data, grid, asOf, params, opts.collect);
   return out;
 }
 
-function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Grid, asOf: string, P: EngineParams): ConditionPath {
+/** What a condition's range or default growth is estimated from, and today's estimate (Step P parity and bridge). */
+export type ConditionEstimation =
+  | { method: 'hold-last'; volMode: 'level' | 'log'; lookback: number; lastQ: number; points: [number, number, string][]; sigma: number | null }
+  | { method: 'trend-decay'; lookback: number; lastQ: number; points: [number, number, string][]; growthSeriesLast: number | null; longRunLogGrowth: number; growth: number };
+
+function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Grid, asOf: string, P: EngineParams,
+  collect?: Record<string, ConditionEstimation>): ConditionPath {
   const n = grid.quarters.length;
   const g0q = qNum(grid.quarters[0]);
   const asOfIdx = Math.min(n - 1, Math.max(0, dateQNum(asOf) - g0q));
@@ -365,6 +375,8 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
       if (spec.defaultMethod === 'hold-last') {
         for (let i = last + 1; i < n; i++) values[i] = values[last];
         let sigma = historyVol(hist!, spec.volMode!, lastQ, param(P, 'holdLastVolLookbackQuarters'));
+        if (collect) collect[id] = { method: 'hold-last', volMode: spec.volMode!, lookback: param(P, 'holdLastVolLookbackQuarters'), lastQ,
+          points: histPoints(hist!), sigma: sigma ?? null };
         if (sigma === undefined || sigma === 0) {
           sigma = p('fallbackVol');
           notes.push(`Too little history for a volatility estimate: the range uses the assumed volatility in engine param ${spec.params.fallbackVol}.`);
@@ -391,6 +403,11 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
           const s = spec.initialGrowthSeries ? data.series(spec.initialGrowthSeries.id).filter(pt => pt.asKnownAt <= asOf) : [];
           if (s.length) { g0 = Math.log(1 + s[s.length - 1].value / 100) / 4; g0Text = `${spec.initialGrowthSeries!.id} (${s[s.length - 1].value}% a year)`; }
           else { g0 = gLR; g0Text = 'the long-run rate (no growth observed yet)'; }
+        }
+        if (collect) {
+          const gs = spec.initialGrowthSeries ? data.series(spec.initialGrowthSeries.id).filter(pt => pt.asKnownAt <= asOf) : [];
+          collect[id] = { method: 'trend-decay', lookback: look, lastQ, points: histPoints(hist!), growthSeriesLast: gs.length ? gs[gs.length - 1].value : null,
+            longRunLogGrowth: gLR, growth: g0 };
         }
         const decay = Math.pow(0.5, 1 / p('halfLife'));
         let cum = 0;
