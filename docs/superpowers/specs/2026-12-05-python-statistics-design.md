@@ -162,6 +162,8 @@ conditions panel.
    ten-year yield kept the random walk); ledger `plans/2026-12-06-step-p-upgrade4-ledger.md`.
 5. **Calibration:** approximate Bayesian computation over the decision parameters (main design §13), shipping
    distributions rather than single values — prepares Step C.
+   **Done 2026-12-06:** ABC-SMC on the shipped theories → `config/engine-param-posterior.json`; found the One path
+   values fit worse than 95% of the posterior; ledger `plans/2026-12-06-step-p-upgrade5-ledger.md`.
 6. Later phases use Python from the start: default odds (SciPy; QuantLib if needed) in Step B, sensitivity (SALib) and
    model averaging in Step C.
 

@@ -1,0 +1,3726 @@
+{
+  "computed": "2026-12-06",
+  "method": "ABC-SMC (Beaumont et al. 2009): log-uniform priors \u00bc\u00d7\u20134\u00d7 the One path value; distance = games-mode backtest MAPE on target quarters to 2025Q2 (validation 2025Q3\u2013Q4 and 2026 held out, recorded only)",
+  "configuration": "shipped theories (config/theories.json)",
+  "seed": 20261206,
+  "origins": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+  ],
+  "runs": 6669,
+  "stopped": "generations",
+  "generations": [
+    {
+      "generation": 0,
+      "epsilon": null,
+      "proposed": 200,
+      "accepted": 200,
+      "acceptance": 1
+    },
+    {
+      "generation": 1,
+      "epsilon": 16.457919873212997,
+      "proposed": 386,
+      "accepted": 200,
+      "acceptance": 0.5181347150259067
+    },
+    {
+      "generation": 2,
+      "epsilon": 15.658557327539281,
+      "proposed": 601,
+      "accepted": 200,
+      "acceptance": 0.33277870216306155
+    },
+    {
+      "generation": 3,
+      "epsilon": 14.327244263532968,
+      "proposed": 844,
+      "accepted": 200,
+      "acceptance": 0.23696682464454977
+    },
+    {
+      "generation": 4,
+      "epsilon": 12.903449919874754,
+      "proposed": 1401,
+      "accepted": 200,
+      "acceptance": 0.14275517487508924
+    },
+    {
+      "generation": 5,
+      "epsilon": 12.316034394665081,
+      "proposed": 3080,
+      "accepted": 200,
+      "acceptance": 0.06493506493506493
+    }
+  ],
+  "point": {
+    "fit": 14.9980356245375,
+    "validation": 14.413401952842529,
+    "holdout": 15.520619083526803
+  },
+  "posteriorMean": {
+    "fit": 11.9668070311039,
+    "validation": 10.935861162266209,
+    "holdout": 12.735221978871099
+  },
+  "sampled": [
+    "lambdaHyperscaler",
+    "behindPenalty",
+    "qWeight",
+    "switchingCost",
+    "demandGrowthSpread",
+    "relationshipWeight"
+  ],
+  "inert": [
+    "leverageCost",
+    "empireWeight",
+    "customChipCostRatio",
+    "lambdaDebtCloud",
+    "collateralHaircut",
+    "ocfMultiple",
+    "reputationCost",
+    "distressFundingCost",
+    "betaQuality",
+    "scarcityPremium",
+    "investmentLeverage",
+    "capacityCostPerUnit",
+    "overcapacityCost",
+    "kalmanQ",
+    "kalmanR",
+    "entryCost"
+  ],
+  "prior": {
+    "lambdaHyperscaler": {
+      "lo": 5,
+      "hi": 80
+    },
+    "behindPenalty": {
+      "lo": 0.125,
+      "hi": 2
+    },
+    "leverageCost": {
+      "lo": 0.0125,
+      "hi": 0.2
+    },
+    "qWeight": {
+      "lo": 0.005,
+      "hi": 0.08
+    },
+    "empireWeight": {
+      "lo": 0.037500000000000006,
+      "hi": 0.6000000000000001
+    },
+    "customChipCostRatio": {
+      "lo": 0.35,
+      "hi": 1.5
+    },
+    "switchingCost": {
+      "lo": 0.028125000000000004,
+      "hi": 0.45000000000000007
+    },
+    "lambdaDebtCloud": {
+      "lo": 0.625,
+      "hi": 10
+    },
+    "collateralHaircut": {
+      "lo": 0.0703125,
+      "hi": 1
+    },
+    "ocfMultiple": {
+      "lo": 0.375,
+      "hi": 6
+    },
+    "demandGrowthSpread": {
+      "lo": 0.16875,
+      "hi": 1
+    },
+    "reputationCost": {
+      "lo": 0.025,
+      "hi": 0.4
+    },
+    "distressFundingCost": {
+      "lo": 0.125,
+      "hi": 2
+    },
+    "betaQuality": {
+      "lo": 0.125,
+      "hi": 2
+    },
+    "scarcityPremium": {
+      "lo": 0.0125,
+      "hi": 0.2
+    },
+    "relationshipWeight": {
+      "lo": 0.125,
+      "hi": 2
+    },
+    "investmentLeverage": {
+      "lo": 0.75,
+      "hi": 12
+    },
+    "capacityCostPerUnit": {
+      "lo": 10000,
+      "hi": 160000
+    },
+    "overcapacityCost": {
+      "lo": 0.125,
+      "hi": 2
+    },
+    "kalmanQ": {
+      "lo": 0.00007500000000000001,
+      "hi": 0.0012000000000000001
+    },
+    "kalmanR": {
+      "lo": 0.0009375,
+      "hi": 0.015
+    },
+    "entryCost": {
+      "lo": 500000000,
+      "hi": 8000000000
+    }
+  },
+  "summary": {
+    "lambdaHyperscaler": {
+      "p05": 5.665922794829453,
+      "median": 25.592016980405337,
+      "p95": 71.32033305223702,
+      "priorP05": 5.743491774985175,
+      "priorP95": 69.64404506368992,
+      "shrink": 1.0149807198943623
+    },
+    "behindPenalty": {
+      "p05": 0.13486622767267642,
+      "median": 0.35137867137542,
+      "p95": 1.3551523375930337,
+      "priorP05": 0.1435872943746294,
+      "priorP95": 1.741101126592248,
+      "shrink": 0.9246816697238182
+    },
+    "qWeight": {
+      "p05": 0.006456820588515751,
+      "median": 0.03473037967857979,
+      "p95": 0.04819798580299474,
+      "priorP05": 0.005743491774985176,
+      "priorP95": 0.06964404506368992,
+      "shrink": 0.8055769477417398
+    },
+    "switchingCost": {
+      "p05": 0.03610709172428527,
+      "median": 0.10565097507501432,
+      "p95": 0.3930587795262873,
+      "priorP05": 0.03230714123429162,
+      "priorP95": 0.39174775348325586,
+      "shrink": 0.9567752632755383
+    },
+    "demandGrowthSpread": {
+      "p05": 0.19182736457211635,
+      "median": 0.4040783572671004,
+      "p95": 0.9536033285935239,
+      "priorP05": 0.18445124562667614,
+      "priorP95": 0.9148759035303291,
+      "shrink": 1.0014042108662338
+    },
+    "relationshipWeight": {
+      "p05": 0.140047060123097,
+      "median": 0.4999912106118236,
+      "p95": 1.6671453521089874,
+      "priorP05": 0.1435872943746294,
+      "priorP95": 1.741101126592248,
+      "shrink": 0.9926100803460958
+    },
+    "leverageCost": {
+      "inert": true,
+      "priorP05": 0.01435872943746294,
+      "priorP95": 0.17411011265922482
+    },
+    "empireWeight": {
+      "inert": true,
+      "priorP05": 0.043076188312388825,
+      "priorP95": 0.5223303379776745
+    },
+    "customChipCostRatio": {
+      "inert": true,
+      "priorP05": 0.376416979185679,
+      "priorP95": 1.394729858190132
+    },
+    "lambdaDebtCloud": {
+      "inert": true,
+      "priorP05": 0.7179364718731469,
+      "priorP95": 8.70550563296124
+    },
+    "collateralHaircut": {
+      "inert": true,
+      "priorP05": 0.08029359679406076,
+      "priorP95": 0.875692493641049
+    },
+    "ocfMultiple": {
+      "inert": true,
+      "priorP05": 0.4307618831238882,
+      "priorP95": 5.223303379776744
+    },
+    "reputationCost": {
+      "inert": true,
+      "priorP05": 0.02871745887492588,
+      "priorP95": 0.34822022531844965
+    },
+    "distressFundingCost": {
+      "inert": true,
+      "priorP05": 0.1435872943746294,
+      "priorP95": 1.741101126592248
+    },
+    "betaQuality": {
+      "inert": true,
+      "priorP05": 0.1435872943746294,
+      "priorP95": 1.741101126592248
+    },
+    "scarcityPremium": {
+      "inert": true,
+      "priorP05": 0.01435872943746294,
+      "priorP95": 0.17411011265922482
+    },
+    "investmentLeverage": {
+      "inert": true,
+      "priorP05": 0.8615237662477764,
+      "priorP95": 10.446606759553488
+    },
+    "capacityCostPerUnit": {
+      "inert": true,
+      "priorP05": 11486.983549970351,
+      "priorP95": 139288.09012737984
+    },
+    "overcapacityCost": {
+      "inert": true,
+      "priorP05": 0.1435872943746294,
+      "priorP95": 1.741101126592248
+    },
+    "kalmanQ": {
+      "inert": true,
+      "priorP05": 0.00008615237662477764,
+      "priorP95": 0.001044660675955349
+    },
+    "kalmanR": {
+      "inert": true,
+      "priorP05": 0.0010769047078097204,
+      "priorP95": 0.01305825844944186
+    },
+    "entryCost": {
+      "inert": true,
+      "priorP05": 574349177.4985175,
+      "priorP95": 6964404506.368992
+    }
+  },
+  "particles": [
+    {
+      "values": {
+        "lambdaHyperscaler": 18.310444610802918,
+        "behindPenalty": 0.25232070258119915,
+        "qWeight": 0.03903514919388246,
+        "switchingCost": 0.2965688687631297,
+        "demandGrowthSpread": 0.5657642172062631,
+        "relationshipWeight": 0.26807968374336305
+      },
+      "weight": 0.0033071507465449656,
+      "distance": 12.31404869023998,
+      "info": {
+        "fit": 12.31404869023998,
+        "validation": 10.960686968740589,
+        "holdout": 12.545173542852012
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.4808547395448715,
+        "behindPenalty": 0.162415886121545,
+        "qWeight": 0.04871287182796492,
+        "switchingCost": 0.12790501903230792,
+        "demandGrowthSpread": 0.433412668703622,
+        "relationshipWeight": 0.4355792596636288
+      },
+      "weight": 0.0026476973700405625,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.651431536451128
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 38.8686024870729,
+        "behindPenalty": 0.2569696813662486,
+        "qWeight": 0.04317696956166067,
+        "switchingCost": 0.25510827703536954,
+        "demandGrowthSpread": 0.4927245080044398,
+        "relationshipWeight": 0.5007665778385532
+      },
+      "weight": 0.0031519811623024222,
+      "distance": 12.290830540615161,
+      "info": {
+        "fit": 12.290830540615161,
+        "validation": 11.088477247113417,
+        "holdout": 11.503404075978267
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 44.69093885225141,
+        "behindPenalty": 0.15127030732629765,
+        "qWeight": 0.04349758804085885,
+        "switchingCost": 0.19603079313290486,
+        "demandGrowthSpread": 0.5472009519666499,
+        "relationshipWeight": 0.851328779865866
+      },
+      "weight": 0.004270142891481135,
+      "distance": 12.222025796134934,
+      "info": {
+        "fit": 12.222025796134934,
+        "validation": 10.942700030894605,
+        "holdout": 13.956310353514368
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 39.91706084353608,
+        "behindPenalty": 0.17112875117039883,
+        "qWeight": 0.044584069032925784,
+        "switchingCost": 0.17337407587549697,
+        "demandGrowthSpread": 0.21727397071507756,
+        "relationshipWeight": 1.2106601868527174
+      },
+      "weight": 0.004345991551832712,
+      "distance": 12.31419290667107,
+      "info": {
+        "fit": 12.31419290667107,
+        "validation": 11.052330373985596,
+        "holdout": 12.730732467865876
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 14.784489817076306,
+        "behindPenalty": 0.17453374219998463,
+        "qWeight": 0.04334399669083839,
+        "switchingCost": 0.37744647842413004,
+        "demandGrowthSpread": 0.22003399304939597,
+        "relationshipWeight": 0.3437932395601012
+      },
+      "weight": 0.004225969148812539,
+      "distance": 12.247038348858526,
+      "info": {
+        "fit": 12.247038348858526,
+        "validation": 10.935429853693135,
+        "holdout": 12.922891222327925
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 15.564712139820374,
+        "behindPenalty": 0.2065128456314063,
+        "qWeight": 0.042304340198737946,
+        "switchingCost": 0.259596410379258,
+        "demandGrowthSpread": 0.46857834501985357,
+        "relationshipWeight": 0.2516910607142196
+      },
+      "weight": 0.0030163425672862436,
+      "distance": 12.31404869023998,
+      "info": {
+        "fit": 12.31404869023998,
+        "validation": 11.051941024320522,
+        "holdout": 12.54022205392598
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 15.568187318865302,
+        "behindPenalty": 0.12830455254910825,
+        "qWeight": 0.042465552994104316,
+        "switchingCost": 0.18894248075126657,
+        "demandGrowthSpread": 0.3074723148639968,
+        "relationshipWeight": 1.1333155183421193
+      },
+      "weight": 0.004145163120444531,
+      "distance": 12.267492806221798,
+      "info": {
+        "fit": 12.267492806221798,
+        "validation": 11.001485621765335,
+        "holdout": 13.827883824073368
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 42.91389120583266,
+        "behindPenalty": 0.8527685065212035,
+        "qWeight": 0.022949640547854592,
+        "switchingCost": 0.034269484647123656,
+        "demandGrowthSpread": 0.22211250095663915,
+        "relationshipWeight": 0.9871668650171627
+      },
+      "weight": 0.008490350755374533,
+      "distance": 11.974436077329047,
+      "info": {
+        "fit": 11.974436077329047,
+        "validation": 10.492874566520488,
+        "holdout": 11.550068467045051
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 21.914100942698866,
+        "behindPenalty": 0.1758476137250527,
+        "qWeight": 0.04365811420466516,
+        "switchingCost": 0.16637739850425923,
+        "demandGrowthSpread": 0.5740568050708905,
+        "relationshipWeight": 0.5469637616360036
+      },
+      "weight": 0.0026602438678684013,
+      "distance": 12.246894132427437,
+      "info": {
+        "fit": 12.246894132427437,
+        "validation": 10.979169476826351,
+        "holdout": 13.047440729922243
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 23.705464493680303,
+        "behindPenalty": 0.22688923779521805,
+        "qWeight": 0.041679601735864984,
+        "switchingCost": 0.10774828477279048,
+        "demandGrowthSpread": 0.38474775318738064,
+        "relationshipWeight": 1.5770229974545291
+      },
+      "weight": 0.002856080514957925,
+      "distance": 12.31404869023998,
+      "info": {
+        "fit": 12.31404869023998,
+        "validation": 10.960686968740589,
+        "holdout": 12.674140228269748
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 32.68485407658106,
+        "behindPenalty": 0.9771932209949872,
+        "qWeight": 0.008986732611303921,
+        "switchingCost": 0.06901808093668461,
+        "demandGrowthSpread": 0.6784075844874087,
+        "relationshipWeight": 0.8220713525316318
+      },
+      "weight": 0.004423780693707506,
+      "distance": 11.804690017434877,
+      "info": {
+        "fit": 11.804690017434877,
+        "validation": 12.940844042458137,
+        "holdout": 15.678692345555861
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 15.149755932268503,
+        "behindPenalty": 0.6528849854530651,
+        "qWeight": 0.01210177761768563,
+        "switchingCost": 0.13202243650679227,
+        "demandGrowthSpread": 0.5838166454215801,
+        "relationshipWeight": 0.22075910290763126
+      },
+      "weight": 0.0037493969100912653,
+      "distance": 12.156235878434167,
+      "info": {
+        "fit": 12.156235878434167,
+        "validation": 10.090112537930947,
+        "holdout": 11.431474624011047
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 26.93106193285162,
+        "behindPenalty": 0.3365213631626688,
+        "qWeight": 0.03929091536182329,
+        "switchingCost": 0.08810689000061975,
+        "demandGrowthSpread": 0.19894360367675654,
+        "relationshipWeight": 0.2198767120500321
+      },
+      "weight": 0.00394912633860169,
+      "distance": 12.07326712215613,
+      "info": {
+        "fit": 12.07326712215613,
+        "validation": 10.364647386731168,
+        "holdout": 11.42089517332893
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 10.38135297111265,
+        "behindPenalty": 0.3124468149471889,
+        "qWeight": 0.035159833065166735,
+        "switchingCost": 0.10180186179809057,
+        "demandGrowthSpread": 0.6902375878479051,
+        "relationshipWeight": 0.904494238001985
+      },
+      "weight": 0.0030315772408962094,
+      "distance": 11.978147067271186,
+      "info": {
+        "fit": 11.978147067271186,
+        "validation": 10.779742311552932,
+        "holdout": 12.240647682298325
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 15.94308403031,
+        "behindPenalty": 0.3419936048713857,
+        "qWeight": 0.03608463346572468,
+        "switchingCost": 0.09266146579682386,
+        "demandGrowthSpread": 0.36321862252324477,
+        "relationshipWeight": 0.7649197613600432
+      },
+      "weight": 0.0024850058115308406,
+      "distance": 11.863152960439757,
+      "info": {
+        "fit": 11.863152960439757,
+        "validation": 10.391139853475478,
+        "holdout": 11.59261421262419
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.273123810612839,
+        "behindPenalty": 0.23859205372234032,
+        "qWeight": 0.0398505048152539,
+        "switchingCost": 0.03879131766657246,
+        "demandGrowthSpread": 0.506235905266854,
+        "relationshipWeight": 0.8582315308670022
+      },
+      "weight": 0.0032040910801610666,
+      "distance": 12.31404869023998,
+      "info": {
+        "fit": 12.31404869023998,
+        "validation": 10.960686968740589,
+        "holdout": 12.577211092007696
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 61.70947804982164,
+        "behindPenalty": 1.398295502227122,
+        "qWeight": 0.010196902527919447,
+        "switchingCost": 0.040517596607286294,
+        "demandGrowthSpread": 0.569278187622391,
+        "relationshipWeight": 1.2627375893100552
+      },
+      "weight": 0.007831483983349541,
+      "distance": 11.69888221939253,
+      "info": {
+        "fit": 11.69888221939253,
+        "validation": 12.667728385683773,
+        "holdout": 15.684897421732027
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.722223821069248,
+        "behindPenalty": 0.2143738135400065,
+        "qWeight": 0.04511516189278228,
+        "switchingCost": 0.14478745639419144,
+        "demandGrowthSpread": 0.3347776566047781,
+        "relationshipWeight": 0.7462443076932517
+      },
+      "weight": 0.002604575483180792,
+      "distance": 11.82905106000228,
+      "info": {
+        "fit": 11.82905106000228,
+        "validation": 10.029763762697938,
+        "holdout": 12.245809895381933
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 47.10677359869035,
+        "behindPenalty": 0.13628791478944458,
+        "qWeight": 0.04300502191067345,
+        "switchingCost": 0.04026355921428335,
+        "demandGrowthSpread": 0.4038324133114993,
+        "relationshipWeight": 0.23914825129490452
+      },
+      "weight": 0.007716113715714093,
+      "distance": 12.284026053786768,
+      "info": {
+        "fit": 12.284026053786768,
+        "validation": 10.942700030894605,
+        "holdout": 13.89185255685473
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.008789555416097,
+        "behindPenalty": 0.3374587936133304,
+        "qWeight": 0.03569425528296008,
+        "switchingCost": 0.131623968537235,
+        "demandGrowthSpread": 0.3464431762593394,
+        "relationshipWeight": 0.1318543860703884
+      },
+      "weight": 0.0037675135553581784,
+      "distance": 11.786237670765239,
+      "info": {
+        "fit": 11.786237670765239,
+        "validation": 10.14062094336899,
+        "holdout": 11.730983289956141
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 42.33728773866942,
+        "behindPenalty": 0.14255673573157138,
+        "qWeight": 0.04428710980509799,
+        "switchingCost": 0.1052378867818417,
+        "demandGrowthSpread": 0.226227887125166,
+        "relationshipWeight": 1.0133024928888037
+      },
+      "weight": 0.005229209345805954,
+      "distance": 12.070285936637008,
+      "info": {
+        "fit": 12.070285936637008,
+        "validation": 10.888984600068683,
+        "holdout": 13.930566488355465
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.3675577211522105,
+        "behindPenalty": 0.1662804161209248,
+        "qWeight": 0.04044414450912072,
+        "switchingCost": 0.06547590813636717,
+        "demandGrowthSpread": 0.9503388620111851,
+        "relationshipWeight": 0.25043857550919163
+      },
+      "weight": 0.0053398080870763675,
+      "distance": 12.301933625298437,
+      "info": {
+        "fit": 12.301933625298437,
+        "validation": 11.001485621765335,
+        "holdout": 13.882698785550224
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 25.65600791138096,
+        "behindPenalty": 0.2196761373613972,
+        "qWeight": 0.041676769774454225,
+        "switchingCost": 0.32896435953245434,
+        "demandGrowthSpread": 0.20230728716808286,
+        "relationshipWeight": 1.9669681418880804
+      },
+      "weight": 0.005371881666993377,
+      "distance": 12.31426821044281,
+      "info": {
+        "fit": 12.31426821044281,
+        "validation": 10.961220131648412,
+        "holdout": 12.737220983726637
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 17.46935562730727,
+        "behindPenalty": 0.6549333917433664,
+        "qWeight": 0.014558551709723396,
+        "switchingCost": 0.26664786593565093,
+        "demandGrowthSpread": 0.8044981216218983,
+        "relationshipWeight": 0.550416925667487
+      },
+      "weight": 0.0048496564530269015,
+      "distance": 12.312952692700192,
+      "info": {
+        "fit": 12.312952692700192,
+        "validation": 9.93505674828894,
+        "holdout": 11.424662339312638
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 31.709392586081435,
+        "behindPenalty": 0.973779062806913,
+        "qWeight": 0.007190105721495346,
+        "switchingCost": 0.048096239829877256,
+        "demandGrowthSpread": 0.3675433464463311,
+        "relationshipWeight": 0.8658282969154372
+      },
+      "weight": 0.00478053132432132,
+      "distance": 11.804690017434877,
+      "info": {
+        "fit": 11.804690017434877,
+        "validation": 12.940844042458137,
+        "holdout": 15.684645423392604
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 12.76232534692208,
+        "behindPenalty": 0.37295527320901617,
+        "qWeight": 0.03334784604830488,
+        "switchingCost": 0.051091812982342735,
+        "demandGrowthSpread": 0.2431475904032162,
+        "relationshipWeight": 1.7154610583737797
+      },
+      "weight": 0.004973353485437188,
+      "distance": 11.918289503862757,
+      "info": {
+        "fit": 11.918289503862757,
+        "validation": 10.297604614371275,
+        "holdout": 11.965204988090425
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.543351970513673,
+        "behindPenalty": 0.491388011372437,
+        "qWeight": 0.021428184366489095,
+        "switchingCost": 0.3156633506554077,
+        "demandGrowthSpread": 0.32744844448761473,
+        "relationshipWeight": 0.26011917335188617
+      },
+      "weight": 0.004332909935312065,
+      "distance": 12.1531093645281,
+      "info": {
+        "fit": 12.1531093645281,
+        "validation": 9.879406579185757,
+        "holdout": 12.089227706123042
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.333850576977465,
+        "behindPenalty": 0.16027852181175148,
+        "qWeight": 0.048635180514666754,
+        "switchingCost": 0.04974369170392088,
+        "demandGrowthSpread": 0.412411506116881,
+        "relationshipWeight": 0.7474754382339031
+      },
+      "weight": 0.0030690097653170412,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.694571798433822
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.672459603810055,
+        "behindPenalty": 0.18519344244226493,
+        "qWeight": 0.03827711874293915,
+        "switchingCost": 0.041764514582559004,
+        "demandGrowthSpread": 0.9410447315036434,
+        "relationshipWeight": 1.0929210965224239
+      },
+      "weight": 0.005074911652064647,
+      "distance": 12.301933625298437,
+      "info": {
+        "fit": 12.301933625298437,
+        "validation": 11.001485621765335,
+        "holdout": 14.037188319923871
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.0340204651493154,
+        "behindPenalty": 0.2955169537904827,
+        "qWeight": 0.03678223854013679,
+        "switchingCost": 0.0944344714744741,
+        "demandGrowthSpread": 0.7569673157952169,
+        "relationshipWeight": 0.41196772250889113
+      },
+      "weight": 0.003849652597973237,
+      "distance": 11.954686837425063,
+      "info": {
+        "fit": 11.954686837425063,
+        "validation": 10.038534383826468,
+        "holdout": 12.93508565871691
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 12.686046500984384,
+        "behindPenalty": 0.5668462593662963,
+        "qWeight": 0.016812339498174154,
+        "switchingCost": 0.0404511893033097,
+        "demandGrowthSpread": 0.3591737141821994,
+        "relationshipWeight": 0.8780828413311796
+      },
+      "weight": 0.003588560908314429,
+      "distance": 11.996896633295735,
+      "info": {
+        "fit": 11.996896633295735,
+        "validation": 9.759056712057737,
+        "holdout": 11.4538598210748
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.5888362380458165,
+        "behindPenalty": 0.2071838858106854,
+        "qWeight": 0.03806509096547816,
+        "switchingCost": 0.08183608253763341,
+        "demandGrowthSpread": 0.8016137354576206,
+        "relationshipWeight": 0.1441110826405766
+      },
+      "weight": 0.005175934733861253,
+      "distance": 12.256468088482038,
+      "info": {
+        "fit": 12.256468088482038,
+        "validation": 10.942700030894605,
+        "holdout": 13.906553799174041
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 62.81586936073419,
+        "behindPenalty": 0.15435060525625935,
+        "qWeight": 0.04479153374629414,
+        "switchingCost": 0.08697472970183637,
+        "demandGrowthSpread": 0.8246960002209581,
+        "relationshipWeight": 1.504063692844766
+      },
+      "weight": 0.007535066711477871,
+      "distance": 12.208257361175773,
+      "info": {
+        "fit": 12.208257361175773,
+        "validation": 11.159141611906099,
+        "holdout": 14.108872233118484
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 11.37271192186162,
+        "behindPenalty": 0.28897710403717786,
+        "qWeight": 0.03897254634448608,
+        "switchingCost": 0.1985867908705121,
+        "demandGrowthSpread": 0.7828007461201919,
+        "relationshipWeight": 0.3111409492962825
+      },
+      "weight": 0.0036274322238832963,
+      "distance": 11.899333695050698,
+      "info": {
+        "fit": 11.899333695050698,
+        "validation": 10.016611259793477,
+        "holdout": 12.092687007936084
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 42.13934240749634,
+        "behindPenalty": 0.19002684522150973,
+        "qWeight": 0.04418668609714266,
+        "switchingCost": 0.40149377987774754,
+        "demandGrowthSpread": 0.5794396285398836,
+        "relationshipWeight": 0.39858189346579026
+      },
+      "weight": 0.004846873319323499,
+      "distance": 12.31404869023998,
+      "info": {
+        "fit": 12.31404869023998,
+        "validation": 11.1229537654837,
+        "holdout": 12.63565238710658
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 12.953633860719657,
+        "behindPenalty": 0.63535904134911,
+        "qWeight": 0.010740451347565827,
+        "switchingCost": 0.12290064836940964,
+        "demandGrowthSpread": 0.23035101670078548,
+        "relationshipWeight": 0.32469158061376485
+      },
+      "weight": 0.004440192904954932,
+      "distance": 12.157975406453964,
+      "info": {
+        "fit": 12.157975406453964,
+        "validation": 10.225007847725331,
+        "holdout": 11.536032287288768
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 14.91826430343035,
+        "behindPenalty": 0.21628185984509538,
+        "qWeight": 0.04544209858735746,
+        "switchingCost": 0.23310477832224094,
+        "demandGrowthSpread": 0.40924743571143424,
+        "relationshipWeight": 0.3024097196730823
+      },
+      "weight": 0.002657123141402641,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.786718108420905,
+        "holdout": 11.970732845703608
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.623651823689549,
+        "behindPenalty": 0.12701994197904945,
+        "qWeight": 0.041524336887605734,
+        "switchingCost": 0.4107714852757852,
+        "demandGrowthSpread": 0.7923100740460293,
+        "relationshipWeight": 0.14087322971250055
+      },
+      "weight": 0.011413367619532473,
+      "distance": 12.301933625298437,
+      "info": {
+        "fit": 12.301933625298437,
+        "validation": 11.001485621765335,
+        "holdout": 13.867336156192517
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 28.333683453813514,
+        "behindPenalty": 0.18083724701978734,
+        "qWeight": 0.04944959524553513,
+        "switchingCost": 0.06851878829815887,
+        "demandGrowthSpread": 0.2941487999494758,
+        "relationshipWeight": 1.6057851145002475
+      },
+      "weight": 0.0036643531222132534,
+      "distance": 12.093939373392038,
+      "info": {
+        "fit": 12.093939373392038,
+        "validation": 10.886472039335652,
+        "holdout": 12.158450037676934
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.94978723961077,
+        "behindPenalty": 0.3359279065944103,
+        "qWeight": 0.0338064349521306,
+        "switchingCost": 0.151263085822262,
+        "demandGrowthSpread": 0.753225717597291,
+        "relationshipWeight": 0.2328314578797695
+      },
+      "weight": 0.003749207482900589,
+      "distance": 11.892686579773232,
+      "info": {
+        "fit": 11.892686579773232,
+        "validation": 10.573556727929521,
+        "holdout": 12.097948442352845
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 12.543805701737135,
+        "behindPenalty": 0.15116819226933903,
+        "qWeight": 0.04897865956349313,
+        "switchingCost": 0.03715485965139042,
+        "demandGrowthSpread": 0.6868485198246941,
+        "relationshipWeight": 0.47269054625485524
+      },
+      "weight": 0.003834080600273671,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.656593529620823
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 61.09558443746746,
+        "behindPenalty": 1.3103641796589942,
+        "qWeight": 0.014043865695185105,
+        "switchingCost": 0.1022480366817439,
+        "demandGrowthSpread": 0.39082982676373884,
+        "relationshipWeight": 0.15590297044086424
+      },
+      "weight": 0.005738637158862872,
+      "distance": 11.91247913745361,
+      "info": {
+        "fit": 11.91247913745361,
+        "validation": 12.457143225517138,
+        "holdout": 15.533417032369675
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 62.05046568865502,
+        "behindPenalty": 0.1684786580307212,
+        "qWeight": 0.045137478403835724,
+        "switchingCost": 0.06841557304222766,
+        "demandGrowthSpread": 0.23964764870829455,
+        "relationshipWeight": 0.93450895556524
+      },
+      "weight": 0.005430284960913612,
+      "distance": 12.314124695439583,
+      "info": {
+        "fit": 12.314124695439583,
+        "validation": 10.948238431522604,
+        "holdout": 12.595762158719523
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 35.14373852390797,
+        "behindPenalty": 0.1394994497149165,
+        "qWeight": 0.04336405828234093,
+        "switchingCost": 0.04695316429841665,
+        "demandGrowthSpread": 0.19581026942520904,
+        "relationshipWeight": 0.9674702100931526
+      },
+      "weight": 0.007058701755536404,
+      "distance": 12.222272717777306,
+      "info": {
+        "fit": 12.222272717777306,
+        "validation": 10.94325060110828,
+        "holdout": 13.92455160976288
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.138380409011215,
+        "behindPenalty": 0.19892066718267612,
+        "qWeight": 0.04497290736443416,
+        "switchingCost": 0.10155428633245837,
+        "demandGrowthSpread": 0.4699903898816068,
+        "relationshipWeight": 0.44482370155938
+      },
+      "weight": 0.002637183343403561,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.652718126645903
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.306105949909666,
+        "behindPenalty": 0.5282815580279864,
+        "qWeight": 0.01893252135454927,
+        "switchingCost": 0.15449144956809413,
+        "demandGrowthSpread": 0.42429242520034915,
+        "relationshipWeight": 1.5231220182724898
+      },
+      "weight": 0.004563452787259934,
+      "distance": 12.13428833040396,
+      "info": {
+        "fit": 12.13428833040396,
+        "validation": 9.750212939211478,
+        "holdout": 12.097483631210224
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.816424360837805,
+        "behindPenalty": 0.13452342987913987,
+        "qWeight": 0.05109523499413927,
+        "switchingCost": 0.02833040595802568,
+        "demandGrowthSpread": 0.9604141857034024,
+        "relationshipWeight": 0.19681956848764068
+      },
+      "weight": 0.00777595013810497,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.618032387902254
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.469700328706188,
+        "behindPenalty": 0.15624209843498876,
+        "qWeight": 0.04133860220344534,
+        "switchingCost": 0.14274972887523785,
+        "demandGrowthSpread": 0.6429068510940803,
+        "relationshipWeight": 0.9729234767912784
+      },
+      "weight": 0.003254779625033695,
+      "distance": 12.284026053786768,
+      "info": {
+        "fit": 12.284026053786768,
+        "validation": 10.942700030894605,
+        "holdout": 13.937999094924322
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.717554046572898,
+        "behindPenalty": 0.4191488392077992,
+        "qWeight": 0.026664270712476394,
+        "switchingCost": 0.13020549817792043,
+        "demandGrowthSpread": 0.6319324903992674,
+        "relationshipWeight": 0.14762461785310296
+      },
+      "weight": 0.004919366340524609,
+      "distance": 11.917693039411125,
+      "info": {
+        "fit": 11.917693039411125,
+        "validation": 10.11577531383992,
+        "holdout": 12.245015594758451
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 24.06314872494248,
+        "behindPenalty": 0.4207433960069048,
+        "qWeight": 0.03356070830788002,
+        "switchingCost": 0.034715242730608435,
+        "demandGrowthSpread": 0.5465626844161289,
+        "relationshipWeight": 0.1644235598891351
+      },
+      "weight": 0.005500866958822919,
+      "distance": 11.986739707870418,
+      "info": {
+        "fit": 11.986739707870418,
+        "validation": 10.135553944134017,
+        "holdout": 11.408783837985398
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 24.011614521749024,
+        "behindPenalty": 0.2254409372300947,
+        "qWeight": 0.046595403554153945,
+        "switchingCost": 0.05904977865196239,
+        "demandGrowthSpread": 0.5449034718705448,
+        "relationshipWeight": 1.1720162927589588
+      },
+      "weight": 0.003156487956815173,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.87524684695788,
+        "holdout": 11.715372920159128
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.174238382103229,
+        "behindPenalty": 0.16760897888912504,
+        "qWeight": 0.04111558975829079,
+        "switchingCost": 0.05479291266434673,
+        "demandGrowthSpread": 0.5251850847797409,
+        "relationshipWeight": 0.8572577696819883
+      },
+      "weight": 0.003277275661108136,
+      "distance": 12.284026053786768,
+      "info": {
+        "fit": 12.284026053786768,
+        "validation": 10.942700030894605,
+        "holdout": 13.564818830143727
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 74.33159982515893,
+        "behindPenalty": 0.28810454054703827,
+        "qWeight": 0.043783888229165284,
+        "switchingCost": 0.058634839026419965,
+        "demandGrowthSpread": 0.36687808547160666,
+        "relationshipWeight": 0.14189604099006015
+      },
+      "weight": 0.006695168669591147,
+      "distance": 12.20592503794249,
+      "info": {
+        "fit": 12.20592503794249,
+        "validation": 10.985781807326761,
+        "holdout": 11.423860663592466
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 50.83466882308944,
+        "behindPenalty": 1.1205174765422146,
+        "qWeight": 0.01636691224085871,
+        "switchingCost": 0.16989086314954263,
+        "demandGrowthSpread": 0.21024742062462604,
+        "relationshipWeight": 0.15281554262055283
+      },
+      "weight": 0.0059671522257922814,
+      "distance": 12.223030032913982,
+      "info": {
+        "fit": 12.223030032913982,
+        "validation": 11.938093509465078,
+        "holdout": 12.283194578595912
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 71.65385499225687,
+        "behindPenalty": 0.8850471324675897,
+        "qWeight": 0.030851343131427754,
+        "switchingCost": 0.05399131678769692,
+        "demandGrowthSpread": 0.2957104321131773,
+        "relationshipWeight": 0.16391340198662144
+      },
+      "weight": 0.010961825139499117,
+      "distance": 11.975070744795692,
+      "info": {
+        "fit": 11.975070744795692,
+        "validation": 10.483277098403642,
+        "holdout": 11.52463877259065
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 54.41513232644444,
+        "behindPenalty": 1.4096199899588695,
+        "qWeight": 0.011325519810107966,
+        "switchingCost": 0.11121633264161186,
+        "demandGrowthSpread": 0.3543734487291866,
+        "relationshipWeight": 0.13942267806954722
+      },
+      "weight": 0.005477369020608944,
+      "distance": 10.764438293050402,
+      "info": {
+        "fit": 10.764438293050402,
+        "validation": 10.492815244268934,
+        "holdout": 11.522647623863262
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.40388743241653,
+        "behindPenalty": 0.5124889963852268,
+        "qWeight": 0.019939528073824337,
+        "switchingCost": 0.1204077907079993,
+        "demandGrowthSpread": 0.30947352556237273,
+        "relationshipWeight": 1.0444041818296574
+      },
+      "weight": 0.0031545180035639775,
+      "distance": 11.877205929715757,
+      "info": {
+        "fit": 11.877205929715757,
+        "validation": 9.424637124812905,
+        "holdout": 11.343365960680645
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.829017571648863,
+        "behindPenalty": 0.1898271881955654,
+        "qWeight": 0.04598125739038326,
+        "switchingCost": 0.19937626954798357,
+        "demandGrowthSpread": 0.3091961152778489,
+        "relationshipWeight": 0.23118528447772524
+      },
+      "weight": 0.0038226302935866876,
+      "distance": 12.093939373392038,
+      "info": {
+        "fit": 12.093939373392038,
+        "validation": 10.488230937499734,
+        "holdout": 12.665836561849439
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 29.82124020689937,
+        "behindPenalty": 0.34645301770567966,
+        "qWeight": 0.03896206551979775,
+        "switchingCost": 0.1532082970865572,
+        "demandGrowthSpread": 0.41774545227555004,
+        "relationshipWeight": 1.5727841534122544
+      },
+      "weight": 0.003561862411767135,
+      "distance": 12.172422277761365,
+      "info": {
+        "fit": 12.172422277761365,
+        "validation": 10.599911809247688,
+        "holdout": 11.510194070157398
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.841185758798883,
+        "behindPenalty": 0.19050730254442277,
+        "qWeight": 0.04821590258248871,
+        "switchingCost": 0.06079457174805957,
+        "demandGrowthSpread": 0.9037974118293187,
+        "relationshipWeight": 0.2772444464294653
+      },
+      "weight": 0.00410636434898637,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.886472039335652,
+        "holdout": 11.97647449910839
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 53.99069481223795,
+        "behindPenalty": 0.2626569402289311,
+        "qWeight": 0.043083629112620654,
+        "switchingCost": 0.10228252531767028,
+        "demandGrowthSpread": 0.6700316210998979,
+        "relationshipWeight": 0.43603756896629364
+      },
+      "weight": 0.003889148767818339,
+      "distance": 12.236107675212468,
+      "info": {
+        "fit": 12.236107675212468,
+        "validation": 11.052702644678527,
+        "holdout": 11.504652625708838
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 25.566853658267398,
+        "behindPenalty": 0.13497359211579135,
+        "qWeight": 0.041635177359938776,
+        "switchingCost": 0.21371561381204193,
+        "demandGrowthSpread": 0.5744068788693374,
+        "relationshipWeight": 1.5670206194765641
+      },
+      "weight": 0.0049483898619440215,
+      "distance": 12.301933625298437,
+      "info": {
+        "fit": 12.301933625298437,
+        "validation": 11.001485621765335,
+        "holdout": 14.087276665955796
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.411735971665201,
+        "behindPenalty": 0.44699960134591843,
+        "qWeight": 0.02509945793329324,
+        "switchingCost": 0.04427586115372234,
+        "demandGrowthSpread": 0.3862537342498243,
+        "relationshipWeight": 1.5582628975385138
+      },
+      "weight": 0.006367621966732252,
+      "distance": 11.917693039411125,
+      "info": {
+        "fit": 11.917693039411125,
+        "validation": 10.11577531383992,
+        "holdout": 12.451518696466039
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 23.934298323802842,
+        "behindPenalty": 0.8620797143012087,
+        "qWeight": 0.008000452959742782,
+        "switchingCost": 0.053539534709012994,
+        "demandGrowthSpread": 0.2882159177020867,
+        "relationshipWeight": 0.22641895687096186
+      },
+      "weight": 0.004756058031578644,
+      "distance": 11.544464281090221,
+      "info": {
+        "fit": 11.544464281090221,
+        "validation": 11.787120859013887,
+        "holdout": 12.010421787523084
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 14.342602562966908,
+        "behindPenalty": 0.282056304099302,
+        "qWeight": 0.04121187809995728,
+        "switchingCost": 0.16922385555968758,
+        "demandGrowthSpread": 0.1870773833067691,
+        "relationshipWeight": 0.1417712995170833
+      },
+      "weight": 0.004923057418009204,
+      "distance": 11.899562729580659,
+      "info": {
+        "fit": 11.899562729580659,
+        "validation": 10.267942208385195,
+        "holdout": 11.86507151715572
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 30.015736912056717,
+        "behindPenalty": 0.26738803071744044,
+        "qWeight": 0.04432173558658887,
+        "switchingCost": 0.06082347074500246,
+        "demandGrowthSpread": 0.2564911984264351,
+        "relationshipWeight": 0.8229804842965004
+      },
+      "weight": 0.003255397034911837,
+      "distance": 12.02471188717467,
+      "info": {
+        "fit": 12.02471188717467,
+        "validation": 10.626528934019655,
+        "holdout": 11.587223444238374
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 42.445475671191474,
+        "behindPenalty": 1.3143654186219385,
+        "qWeight": 0.007129072519368543,
+        "switchingCost": 0.17877145026274088,
+        "demandGrowthSpread": 0.38876664286779045,
+        "relationshipWeight": 0.25288958947767787
+      },
+      "weight": 0.004941240008312676,
+      "distance": 11.0504997660624,
+      "info": {
+        "fit": 11.0504997660624,
+        "validation": 11.066742004042068,
+        "holdout": 11.534088647968003
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 43.492917499262184,
+        "behindPenalty": 1.297777297680397,
+        "qWeight": 0.0060706309844674325,
+        "switchingCost": 0.03895056258491176,
+        "demandGrowthSpread": 0.38854299949389687,
+        "relationshipWeight": 0.19408053665562014
+      },
+      "weight": 0.005902739885581182,
+      "distance": 11.439523459382897,
+      "info": {
+        "fit": 11.439523459382897,
+        "validation": 12.559152752215882,
+        "holdout": 15.538763683493364
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.7770164467963205,
+        "behindPenalty": 0.4504858592887735,
+        "qWeight": 0.024274510034034046,
+        "switchingCost": 0.04342847592127453,
+        "demandGrowthSpread": 0.6855708253570946,
+        "relationshipWeight": 0.9023818887004195
+      },
+      "weight": 0.005408450588692592,
+      "distance": 11.917693039411125,
+      "info": {
+        "fit": 11.917693039411125,
+        "validation": 10.11577531383992,
+        "holdout": 12.36266917075136
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.579097683354494,
+        "behindPenalty": 0.6672228598657447,
+        "qWeight": 0.009607239559892422,
+        "switchingCost": 0.3025933114960365,
+        "demandGrowthSpread": 0.27330878061180097,
+        "relationshipWeight": 1.6556925273052456
+      },
+      "weight": 0.008700596692120217,
+      "distance": 12.175344265012953,
+      "info": {
+        "fit": 12.175344265012953,
+        "validation": 9.721168426205901,
+        "holdout": 11.557635992565489
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 29.372134253876077,
+        "behindPenalty": 0.23869711947922276,
+        "qWeight": 0.04207926809119096,
+        "switchingCost": 0.10580153495690191,
+        "demandGrowthSpread": 0.25631356441012215,
+        "relationshipWeight": 0.3568804304436914
+      },
+      "weight": 0.0027252778220831783,
+      "distance": 12.314050730847967,
+      "info": {
+        "fit": 12.314050730847967,
+        "validation": 11.115600674298088,
+        "holdout": 12.47209021235423
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.770781821217327,
+        "behindPenalty": 0.34409295345993623,
+        "qWeight": 0.036351335006018504,
+        "switchingCost": 0.1783856456932752,
+        "demandGrowthSpread": 0.21182648675277385,
+        "relationshipWeight": 0.9852944333079697
+      },
+      "weight": 0.003181951514187663,
+      "distance": 11.926479543776557,
+      "info": {
+        "fit": 11.926479543776557,
+        "validation": 10.579519437487718,
+        "holdout": 11.594449681056728
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 17.321483819458237,
+        "behindPenalty": 0.14167862953581553,
+        "qWeight": 0.04395252535787059,
+        "switchingCost": 0.048411545887150124,
+        "demandGrowthSpread": 0.4568553988452472,
+        "relationshipWeight": 0.49445583822227923
+      },
+      "weight": 0.0034518620212150614,
+      "distance": 12.208257361175773,
+      "info": {
+        "fit": 12.208257361175773,
+        "validation": 11.159141611906099,
+        "holdout": 13.942525050949328
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 17.28677769143775,
+        "behindPenalty": 0.2119191375164706,
+        "qWeight": 0.044827631324409645,
+        "switchingCost": 0.09528433965969824,
+        "demandGrowthSpread": 0.4483950182701605,
+        "relationshipWeight": 0.3743408674833726
+      },
+      "weight": 0.0023280783314124512,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.786718108420905,
+        "holdout": 12.026799915925801
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 26.131325818852833,
+        "behindPenalty": 0.26698585288993437,
+        "qWeight": 0.04123242289592371,
+        "switchingCost": 0.06898566724175746,
+        "demandGrowthSpread": 0.35941867324725724,
+        "relationshipWeight": 0.915477308728846
+      },
+      "weight": 0.0026703692389262383,
+      "distance": 12.290830540615161,
+      "info": {
+        "fit": 12.290830540615161,
+        "validation": 11.088477247113417,
+        "holdout": 11.578316234414686
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 68.05763852292372,
+        "behindPenalty": 1.3549489611265801,
+        "qWeight": 0.014560150411973304,
+        "switchingCost": 0.06845242787812215,
+        "demandGrowthSpread": 0.201886650914051,
+        "relationshipWeight": 0.4292575382020299
+      },
+      "weight": 0.0062389528444352915,
+      "distance": 12.241939216222109,
+      "info": {
+        "fit": 12.241939216222109,
+        "validation": 12.668269446546008,
+        "holdout": 15.572240659396689
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 51.94877861273892,
+        "behindPenalty": 1.2460186627833196,
+        "qWeight": 0.015941555921707675,
+        "switchingCost": 0.3599588764157055,
+        "demandGrowthSpread": 0.19904345560306616,
+        "relationshipWeight": 0.19189806120441377
+      },
+      "weight": 0.008439329099703144,
+      "distance": 11.573628450690217,
+      "info": {
+        "fit": 11.573628450690217,
+        "validation": 11.735517271354185,
+        "holdout": 11.511598623801476
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 35.1616976952819,
+        "behindPenalty": 0.2891773650932716,
+        "qWeight": 0.043821415180074715,
+        "switchingCost": 0.036684278273149816,
+        "demandGrowthSpread": 0.9619244629540254,
+        "relationshipWeight": 0.1452754286372431
+      },
+      "weight": 0.00922257768377205,
+      "distance": 12.160332484582403,
+      "info": {
+        "fit": 12.160332484582403,
+        "validation": 10.321900030299473,
+        "holdout": 11.391861114538997
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 61.32434796049523,
+        "behindPenalty": 1.3360003871647184,
+        "qWeight": 0.014098386481236886,
+        "switchingCost": 0.12055452031931155,
+        "demandGrowthSpread": 0.4323440912776027,
+        "relationshipWeight": 1.8091190573997604
+      },
+      "weight": 0.008894697350354929,
+      "distance": 11.6799730360844,
+      "info": {
+        "fit": 11.6799730360844,
+        "validation": 12.911316406289755,
+        "holdout": 14.775893809271295
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 78.31738828105453,
+        "behindPenalty": 0.12706431358857756,
+        "qWeight": 0.04382289443311841,
+        "switchingCost": 0.0568365359112124,
+        "demandGrowthSpread": 0.5687160257963438,
+        "relationshipWeight": 1.1999848080858375
+      },
+      "weight": 0.01073935659435102,
+      "distance": 12.222025796134934,
+      "info": {
+        "fit": 12.222025796134934,
+        "validation": 10.942700030894605,
+        "holdout": 14.003513461754592
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 28.697475209931223,
+        "behindPenalty": 0.9004294492520235,
+        "qWeight": 0.008753108504535902,
+        "switchingCost": 0.4486658223383593,
+        "demandGrowthSpread": 0.37558207430671137,
+        "relationshipWeight": 1.350289069935165
+      },
+      "weight": 0.009086295127656309,
+      "distance": 11.804690017434877,
+      "info": {
+        "fit": 11.804690017434877,
+        "validation": 12.98163825442493,
+        "holdout": 15.73052731410264
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 27.687803102414204,
+        "behindPenalty": 0.2671697290560271,
+        "qWeight": 0.04425701394590317,
+        "switchingCost": 0.04435845944784055,
+        "demandGrowthSpread": 0.6788294944181511,
+        "relationshipWeight": 1.1663449003568254
+      },
+      "weight": 0.00426285651171042,
+      "distance": 11.915566128993765,
+      "info": {
+        "fit": 11.915566128993765,
+        "validation": 10.213605993204332,
+        "holdout": 11.786210968228024
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 11.740364426244085,
+        "behindPenalty": 0.3032751332361923,
+        "qWeight": 0.03791703392967856,
+        "switchingCost": 0.1918663341053026,
+        "demandGrowthSpread": 0.3076359771768818,
+        "relationshipWeight": 0.13452039463495233
+      },
+      "weight": 0.003976604973562425,
+      "distance": 11.835780533135967,
+      "info": {
+        "fit": 11.835780533135967,
+        "validation": 10.059277238374163,
+        "holdout": 12.067801786837295
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.280593611800993,
+        "behindPenalty": 0.14883934760778228,
+        "qWeight": 0.04023028776704171,
+        "switchingCost": 0.1717660620142456,
+        "demandGrowthSpread": 0.519584856569482,
+        "relationshipWeight": 0.3139890275648047
+      },
+      "weight": 0.0040548729081400295,
+      "distance": 12.301933625298437,
+      "info": {
+        "fit": 12.301933625298437,
+        "validation": 11.001485621765335,
+        "holdout": 13.891576665217727
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 51.478367374551645,
+        "behindPenalty": 1.2464420693925053,
+        "qWeight": 0.011103978458504271,
+        "switchingCost": 0.28569061617580127,
+        "demandGrowthSpread": 0.2805859350606134,
+        "relationshipWeight": 0.5275378417233849
+      },
+      "weight": 0.005098345251121047,
+      "distance": 11.698914481378063,
+      "info": {
+        "fit": 11.698914481378063,
+        "validation": 12.667771952803298,
+        "holdout": 15.565798842954242
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 28.569821625744293,
+        "behindPenalty": 0.5322357512312976,
+        "qWeight": 0.02907064815068203,
+        "switchingCost": 0.18697989744298088,
+        "demandGrowthSpread": 0.3677344013421572,
+        "relationshipWeight": 0.2916898554441558
+      },
+      "weight": 0.0032088980565417365,
+      "distance": 12.184247416322089,
+      "info": {
+        "fit": 12.184247416322089,
+        "validation": 10.24115573162611,
+        "holdout": 11.514913109407674
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 64.26029199388705,
+        "behindPenalty": 1.7435550768829797,
+        "qWeight": 0.00745213483461645,
+        "switchingCost": 0.04512203185913207,
+        "demandGrowthSpread": 0.8414920908064357,
+        "relationshipWeight": 0.16311597506186162
+      },
+      "weight": 0.01018462593862845,
+      "distance": 10.69975898253143,
+      "info": {
+        "fit": 10.69975898253143,
+        "validation": 10.384836928822805,
+        "holdout": 11.48407242072553
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 18.686188118292197,
+        "behindPenalty": 0.12620943956057307,
+        "qWeight": 0.041574538197110336,
+        "switchingCost": 0.08463749084221582,
+        "demandGrowthSpread": 0.46849800347820053,
+        "relationshipWeight": 0.5978259364697187
+      },
+      "weight": 0.003733619424128608,
+      "distance": 12.301933625298437,
+      "info": {
+        "fit": 12.301933625298437,
+        "validation": 11.001485621765335,
+        "holdout": 13.8031811522022
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 18.596545181730292,
+        "behindPenalty": 0.15962870645669386,
+        "qWeight": 0.04970926212413251,
+        "switchingCost": 0.2871430089042289,
+        "demandGrowthSpread": 0.2952261207034114,
+        "relationshipWeight": 0.4862809840055429
+      },
+      "weight": 0.0029911056648628605,
+      "distance": 12.093939373392038,
+      "info": {
+        "fit": 12.093939373392038,
+        "validation": 10.786718108420905,
+        "holdout": 12.60460278299499
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 30.645897848076423,
+        "behindPenalty": 0.17242645481803182,
+        "qWeight": 0.04145102242651529,
+        "switchingCost": 0.03825623097668959,
+        "demandGrowthSpread": 0.17423206093169638,
+        "relationshipWeight": 1.022525984139542
+      },
+      "weight": 0.00672745177200054,
+      "distance": 12.284272975429138,
+      "info": {
+        "fit": 12.284272975429138,
+        "validation": 10.94325060110828,
+        "holdout": 14.000416614103964
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 32.003762292365,
+        "behindPenalty": 0.9276299741104447,
+        "qWeight": 0.01032482311234538,
+        "switchingCost": 0.11872046979564983,
+        "demandGrowthSpread": 0.3767047821453248,
+        "relationshipWeight": 0.16248755619497085
+      },
+      "weight": 0.004011145890895518,
+      "distance": 11.804690017434877,
+      "info": {
+        "fit": 11.804690017434877,
+        "validation": 12.940844042458137,
+        "holdout": 15.587580371694173
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 12.579942079745427,
+        "behindPenalty": 0.20272492821362217,
+        "qWeight": 0.04129199655583103,
+        "switchingCost": 0.15221583650898796,
+        "demandGrowthSpread": 0.18698533258515596,
+        "relationshipWeight": 0.22611631051413644
+      },
+      "weight": 0.004090540026185675,
+      "distance": 12.24712550862551,
+      "info": {
+        "fit": 12.24712550862551,
+        "validation": 10.979719033740482,
+        "holdout": 13.003413265470106
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 48.04757042944379,
+        "behindPenalty": 0.31662021418497693,
+        "qWeight": 0.04390196898220819,
+        "switchingCost": 0.10601641866557204,
+        "demandGrowthSpread": 0.4335167081354331,
+        "relationshipWeight": 0.6562228279435258
+      },
+      "weight": 0.0032627892566278916,
+      "distance": 12.172250829958678,
+      "info": {
+        "fit": 12.172250829958678,
+        "validation": 10.000319068180733,
+        "holdout": 11.488924257548751
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.548881428995585,
+        "behindPenalty": 0.2770618481834495,
+        "qWeight": 0.041221355149339736,
+        "switchingCost": 0.08607583150005896,
+        "demandGrowthSpread": 0.9319027075218059,
+        "relationshipWeight": 1.0143851030323543
+      },
+      "weight": 0.003981418957938897,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.87524684695788,
+        "holdout": 11.68353880567662
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 27.39504407757961,
+        "behindPenalty": 0.18612653372660373,
+        "qWeight": 0.04453041080361382,
+        "switchingCost": 0.4302512421634945,
+        "demandGrowthSpread": 0.2096997340165363,
+        "relationshipWeight": 0.5327523230069556
+      },
+      "weight": 0.004458211986784013,
+      "distance": 12.31426821044281,
+      "info": {
+        "fit": 12.31426821044281,
+        "validation": 10.928316351227897,
+        "holdout": 12.468030669886685
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.476236183535885,
+        "behindPenalty": 0.3172372031312555,
+        "qWeight": 0.03833413091869688,
+        "switchingCost": 0.15108120440581194,
+        "demandGrowthSpread": 0.44764606020908804,
+        "relationshipWeight": 0.1761693918393948
+      },
+      "weight": 0.0031272144015259615,
+      "distance": 11.908919013716295,
+      "info": {
+        "fit": 11.908919013716295,
+        "validation": 10.626485653843012,
+        "holdout": 11.517703257280667
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 8.122567121517443,
+        "behindPenalty": 0.3484121256224818,
+        "qWeight": 0.03180134561830199,
+        "switchingCost": 0.03614705650910141,
+        "demandGrowthSpread": 0.9928768189283195,
+        "relationshipWeight": 0.49942658288157826
+      },
+      "weight": 0.00588869199031798,
+      "distance": 12.083456396528865,
+      "info": {
+        "fit": 12.083456396528865,
+        "validation": 10.092639377234589,
+        "holdout": 12.209114125277878
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 51.59551469297925,
+        "behindPenalty": 0.2650939558791399,
+        "qWeight": 0.041887405236072116,
+        "switchingCost": 0.14328747637192057,
+        "demandGrowthSpread": 0.4697407708949639,
+        "relationshipWeight": 0.1420466026765128
+      },
+      "weight": 0.004701928511396515,
+      "distance": 12.290830540615161,
+      "info": {
+        "fit": 12.290830540615161,
+        "validation": 11.088477247113417,
+        "holdout": 11.578582777334502
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.366743421257008,
+        "behindPenalty": 0.1785547204999807,
+        "qWeight": 0.04746229883879026,
+        "switchingCost": 0.07691301108083111,
+        "demandGrowthSpread": 0.5525121474816169,
+        "relationshipWeight": 1.1381813862639352
+      },
+      "weight": 0.0034905502068297875,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.488230937499734,
+        "holdout": 12.821005347025363
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 11.721138183348167,
+        "behindPenalty": 0.20316715624215345,
+        "qWeight": 0.04482210373307442,
+        "switchingCost": 0.07592294503600286,
+        "demandGrowthSpread": 0.36326522818260465,
+        "relationshipWeight": 1.144269658481085
+      },
+      "weight": 0.002669984454731345,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.748668879191703
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 61.64015823042994,
+        "behindPenalty": 1.2445236820326406,
+        "qWeight": 0.016549483096762505,
+        "switchingCost": 0.060955104050114714,
+        "demandGrowthSpread": 0.2831365209865375,
+        "relationshipWeight": 0.24816160178272215
+      },
+      "weight": 0.005921347569959259,
+      "distance": 12.222731025250296,
+      "info": {
+        "fit": 12.222731025250296,
+        "validation": 12.911359973409281,
+        "holdout": 14.565142053218521
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 22.739408197777635,
+        "behindPenalty": 0.7994577932921464,
+        "qWeight": 0.010429771406516887,
+        "switchingCost": 0.22940981181214903,
+        "demandGrowthSpread": 0.4620969611617666,
+        "relationshipWeight": 0.1396224998795362
+      },
+      "weight": 0.005580460620109984,
+      "distance": 11.275530934060455,
+      "info": {
+        "fit": 11.275530934060455,
+        "validation": 10.856252364916811,
+        "holdout": 11.575940732794598
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 34.89166152705169,
+        "behindPenalty": 0.14475214928465147,
+        "qWeight": 0.04504138744766927,
+        "switchingCost": 0.05935431735626471,
+        "demandGrowthSpread": 0.5240281316716713,
+        "relationshipWeight": 0.48734033922514647
+      },
+      "weight": 0.003973306132890921,
+      "distance": 12.208257361175773,
+      "info": {
+        "fit": 12.208257361175773,
+        "validation": 11.11501263910781,
+        "holdout": 13.844734542108704
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 16.891035015085116,
+        "behindPenalty": 0.34407578975944664,
+        "qWeight": 0.03464411737883159,
+        "switchingCost": 0.34995689553286,
+        "demandGrowthSpread": 0.2522049383950655,
+        "relationshipWeight": 0.8860944527197284
+      },
+      "weight": 0.003492156828091811,
+      "distance": 11.97814910787917,
+      "info": {
+        "fit": 11.97814910787917,
+        "validation": 10.92343082473266,
+        "holdout": 11.76313875846357
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 24.441405370195053,
+        "behindPenalty": 0.13533486912600903,
+        "qWeight": 0.04296712460871095,
+        "switchingCost": 0.11910132171933281,
+        "demandGrowthSpread": 0.3626265848092912,
+        "relationshipWeight": 0.5482429624826067
+      },
+      "weight": 0.0034424076805994494,
+      "distance": 12.222025796134934,
+      "info": {
+        "fit": 12.222025796134934,
+        "validation": 10.942700030894605,
+        "holdout": 13.866427105907823
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 25.54099210764155,
+        "behindPenalty": 0.8383421259284984,
+        "qWeight": 0.00989895093024346,
+        "switchingCost": 0.3953707857886358,
+        "demandGrowthSpread": 0.24200472034783235,
+        "relationshipWeight": 0.6304390227652357
+      },
+      "weight": 0.006212168327270497,
+      "distance": 12.233715461522806,
+      "info": {
+        "fit": 12.233715461522806,
+        "validation": 12.480647031829223,
+        "holdout": 13.780090916741173
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 42.941851035595,
+        "behindPenalty": 1.1797275936941274,
+        "qWeight": 0.012024465286424578,
+        "switchingCost": 0.04341758646418382,
+        "demandGrowthSpread": 0.24947216271956354,
+        "relationshipWeight": 0.1686888116884227
+      },
+      "weight": 0.005670036823936568,
+      "distance": 10.235052094347438,
+      "info": {
+        "fit": 10.235052094347438,
+        "validation": 10.110816700511977,
+        "holdout": 11.557938084146246
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.6382623048974905,
+        "behindPenalty": 0.21450399688127644,
+        "qWeight": 0.040787176800225984,
+        "switchingCost": 0.034334388217629255,
+        "demandGrowthSpread": 0.9589851892579652,
+        "relationshipWeight": 1.4224451590836111
+      },
+      "weight": 0.00607009098578226,
+      "distance": 12.246894132427437,
+      "info": {
+        "fit": 12.246894132427437,
+        "validation": 10.4523019877443,
+        "holdout": 13.037747581501415
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.180098999472566,
+        "behindPenalty": 0.1774145021947983,
+        "qWeight": 0.04063786399077126,
+        "switchingCost": 0.07491925290475322,
+        "demandGrowthSpread": 0.3504756186829708,
+        "relationshipWeight": 0.34795597126583994
+      },
+      "weight": 0.0027675156093664695,
+      "distance": 12.222025796134934,
+      "info": {
+        "fit": 12.222025796134934,
+        "validation": 10.942700030894605,
+        "holdout": 13.838643715889765
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.263820054517705,
+        "behindPenalty": 0.16070970520683753,
+        "qWeight": 0.04449104962558383,
+        "switchingCost": 0.1528891704879681,
+        "demandGrowthSpread": 0.2928642960934307,
+        "relationshipWeight": 0.9406587307854427
+      },
+      "weight": 0.002845355953178692,
+      "distance": 12.246895605697906,
+      "info": {
+        "fit": 12.246895605697906,
+        "validation": 10.935040504028064,
+        "holdout": 13.004752753153612
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 69.58117365261938,
+        "behindPenalty": 0.88712643417161,
+        "qWeight": 0.03087111487602146,
+        "switchingCost": 0.29505922004452334,
+        "demandGrowthSpread": 0.6555590994581085,
+        "relationshipWeight": 0.9568942456227691
+      },
+      "weight": 0.021815872264297237,
+      "distance": 11.444807821616422,
+      "info": {
+        "fit": 11.444807821616422,
+        "validation": 10.076995576248562,
+        "holdout": 11.665074185115843
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 53.39038635916416,
+        "behindPenalty": 0.3202048718107141,
+        "qWeight": 0.04246920813870702,
+        "switchingCost": 0.189645978861691,
+        "demandGrowthSpread": 0.5971348999347156,
+        "relationshipWeight": 0.1990649696593626
+      },
+      "weight": 0.004990298687554395,
+      "distance": 12.25788276525932,
+      "info": {
+        "fit": 12.25788276525932,
+        "validation": 10.747071860324922,
+        "holdout": 11.444101855507874
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 46.28116845637859,
+        "behindPenalty": 0.1686577534700523,
+        "qWeight": 0.04587335071371704,
+        "switchingCost": 0.14540937486450548,
+        "demandGrowthSpread": 0.3604991674468471,
+        "relationshipWeight": 0.22228526596034306
+      },
+      "weight": 0.004135395434250931,
+      "distance": 12.31404869023998,
+      "info": {
+        "fit": 12.31404869023998,
+        "validation": 11.078824792685415,
+        "holdout": 12.457182851691217
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 8.519158689600463,
+        "behindPenalty": 0.472030202656754,
+        "qWeight": 0.021152041394249095,
+        "switchingCost": 0.060594125863468226,
+        "demandGrowthSpread": 0.17591108382132015,
+        "relationshipWeight": 0.2769951931884607
+      },
+      "weight": 0.005420593170667586,
+      "distance": 11.91793875399591,
+      "info": {
+        "fit": 11.91793875399591,
+        "validation": 10.093175525606812,
+        "holdout": 12.178682087460738
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.221331833258779,
+        "behindPenalty": 0.3720419585408022,
+        "qWeight": 0.03072792009512943,
+        "switchingCost": 0.08142250920135134,
+        "demandGrowthSpread": 0.42337400335274844,
+        "relationshipWeight": 0.6426445418108828
+      },
+      "weight": 0.0024340028638335917,
+      "distance": 12.106916626374984,
+      "info": {
+        "fit": 12.106916626374984,
+        "validation": 10.73792219506182,
+        "holdout": 12.09895507367956
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 28.222998832547088,
+        "behindPenalty": 0.25027138681569144,
+        "qWeight": 0.043690627332931525,
+        "switchingCost": 0.04345802470394178,
+        "demandGrowthSpread": 0.9849784409527691,
+        "relationshipWeight": 0.6741189789757451
+      },
+      "weight": 0.004980844777515546,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.87524684695788,
+        "holdout": 11.620980227703251
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 56.146113887587184,
+        "behindPenalty": 0.12838008740129034,
+        "qWeight": 0.04734341108818819,
+        "switchingCost": 0.1324155304299796,
+        "demandGrowthSpread": 0.5330450517932465,
+        "relationshipWeight": 0.2887429054744725
+      },
+      "weight": 0.0064211420396589015,
+      "distance": 12.274351297382994,
+      "info": {
+        "fit": 12.274351297382994,
+        "validation": 10.683569973071556,
+        "holdout": 13.271623955808515
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 8.613743448440605,
+        "behindPenalty": 0.306781123667978,
+        "qWeight": 0.036040398518488705,
+        "switchingCost": 0.3136741648205615,
+        "demandGrowthSpread": 0.752158094722032,
+        "relationshipWeight": 0.17166947924135734
+      },
+      "weight": 0.005620738356131886,
+      "distance": 12.008477412623614,
+      "info": {
+        "fit": 12.008477412623614,
+        "validation": 10.326174326674613,
+        "holdout": 12.166263113224778
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 16.650160993465953,
+        "behindPenalty": 0.16891547966695347,
+        "qWeight": 0.04368121591155499,
+        "switchingCost": 0.15610958527838364,
+        "demandGrowthSpread": 0.17088606213095728,
+        "relationshipWeight": 0.5614363291874307
+      },
+      "weight": 0.003969433234729818,
+      "distance": 12.24712550862551,
+      "info": {
+        "fit": 12.24712550862551,
+        "validation": 10.935590060942195,
+        "holdout": 12.953365567020185
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 27.872722962727835,
+        "behindPenalty": 0.35102907858209953,
+        "qWeight": 0.038892595020982204,
+        "switchingCost": 0.17510334103242664,
+        "demandGrowthSpread": 0.709227409549444,
+        "relationshipWeight": 0.4964637323213197
+      },
+      "weight": 0.0035867848432869945,
+      "distance": 12.017215067545484,
+      "info": {
+        "fit": 12.017215067545484,
+        "validation": 10.141693863845118,
+        "holdout": 11.405372155866203
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 33.67930510473377,
+        "behindPenalty": 0.8422425694211101,
+        "qWeight": 0.01711743837741465,
+        "switchingCost": 0.253767911744585,
+        "demandGrowthSpread": 0.2261847852204567,
+        "relationshipWeight": 0.15840763261489546
+      },
+      "weight": 0.004986647093053068,
+      "distance": 12.049062514303472,
+      "info": {
+        "fit": 12.049062514303472,
+        "validation": 11.11620275774581,
+        "holdout": 11.632869434049795
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.181936103623611,
+        "behindPenalty": 0.31541972531092555,
+        "qWeight": 0.036951443373612225,
+        "switchingCost": 0.34528610759278144,
+        "demandGrowthSpread": 0.4156768713223037,
+        "relationshipWeight": 0.27179806813298796
+      },
+      "weight": 0.0037737224591135985,
+      "distance": 11.972714359684138,
+      "info": {
+        "fit": 11.972714359684138,
+        "validation": 9.962724468161973,
+        "holdout": 12.087158735592453
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.2771203105016316,
+        "behindPenalty": 0.14952665257745487,
+        "qWeight": 0.044388228999762955,
+        "switchingCost": 0.12422691671652077,
+        "demandGrowthSpread": 0.3443436980094364,
+        "relationshipWeight": 0.4057685719582123
+      },
+      "weight": 0.0035154825391051315,
+      "distance": 12.208257361175773,
+      "info": {
+        "fit": 12.208257361175773,
+        "validation": 10.384530339983499,
+        "holdout": 13.68234306783806
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.863425287883645,
+        "behindPenalty": 0.46519936136424767,
+        "qWeight": 0.02156050480494409,
+        "switchingCost": 0.08167720615490406,
+        "demandGrowthSpread": 0.9632252639775306,
+        "relationshipWeight": 1.7521259647918042
+      },
+      "weight": 0.007209974759646725,
+      "distance": 12.206035259681677,
+      "info": {
+        "fit": 12.206035259681677,
+        "validation": 10.277794973329453,
+        "holdout": 12.986351541196571
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.564979498928885,
+        "behindPenalty": 0.14366213192951763,
+        "qWeight": 0.05098721144241911,
+        "switchingCost": 0.3909307243489509,
+        "demandGrowthSpread": 0.9367027265429736,
+        "relationshipWeight": 0.2729006730479369
+      },
+      "weight": 0.007347577451669976,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.639639570444336
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 38.40278806707747,
+        "behindPenalty": 1.1484266138460024,
+        "qWeight": 0.008942065298916689,
+        "switchingCost": 0.06041301629366142,
+        "demandGrowthSpread": 0.2489200432151441,
+        "relationshipWeight": 0.8079358319286299
+      },
+      "weight": 0.004128452248849701,
+      "distance": 10.57200471128378,
+      "info": {
+        "fit": 10.57200471128378,
+        "validation": 10.500026892913981,
+        "holdout": 11.524610959406067
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 12.817706033423136,
+        "behindPenalty": 0.47321727213315373,
+        "qWeight": 0.024766454990747255,
+        "switchingCost": 0.20714962149298502,
+        "demandGrowthSpread": 0.7027280930438766,
+        "relationshipWeight": 0.4511702170838731
+      },
+      "weight": 0.0034867137541211733,
+      "distance": 11.941516673928414,
+      "info": {
+        "fit": 11.941516673928414,
+        "validation": 10.109693539783766,
+        "holdout": 11.330438826170068
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 45.53392600852702,
+        "behindPenalty": 1.2018492688765743,
+        "qWeight": 0.0067024136776850495,
+        "switchingCost": 0.037042181868532635,
+        "demandGrowthSpread": 0.4730439603760924,
+        "relationshipWeight": 0.2721839657408161
+      },
+      "weight": 0.005374057600889698,
+      "distance": 11.926408575333063,
+      "info": {
+        "fit": 11.926408575333063,
+        "validation": 13.573570723627476,
+        "holdout": 15.757939833002206
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.60974458516705,
+        "behindPenalty": 0.2962630554373637,
+        "qWeight": 0.03661081976350763,
+        "switchingCost": 0.06126460925498894,
+        "demandGrowthSpread": 0.24152763471133254,
+        "relationshipWeight": 0.19163189128917996
+      },
+      "weight": 0.005251483224988067,
+      "distance": 11.892715442205551,
+      "info": {
+        "fit": 11.892715442205551,
+        "validation": 10.326553684827491,
+        "holdout": 12.711683356339522
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 10.429386192980779,
+        "behindPenalty": 0.5412960548245986,
+        "qWeight": 0.017190222402764077,
+        "switchingCost": 0.25448283202421257,
+        "demandGrowthSpread": 0.677437050075592,
+        "relationshipWeight": 0.5039965303957524
+      },
+      "weight": 0.004008875091969174,
+      "distance": 11.79681713386214,
+      "info": {
+        "fit": 11.79681713386214,
+        "validation": 9.96725724228496,
+        "holdout": 11.713556534882217
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 47.50778374174379,
+        "behindPenalty": 0.19310753827420687,
+        "qWeight": 0.04494478520046053,
+        "switchingCost": 0.24353754019224144,
+        "demandGrowthSpread": 0.3253804960561165,
+        "relationshipWeight": 0.2327759839494931
+      },
+      "weight": 0.0040989378617233094,
+      "distance": 12.31404869023998,
+      "info": {
+        "fit": 12.31404869023998,
+        "validation": 11.17857872360016,
+        "holdout": 12.494162761891195
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 26.45211227568755,
+        "behindPenalty": 0.3834844320506452,
+        "qWeight": 0.03688770059926111,
+        "switchingCost": 0.13549788444662778,
+        "demandGrowthSpread": 0.1792002152056347,
+        "relationshipWeight": 0.22911209835652016
+      },
+      "weight": 0.00408922837105962,
+      "distance": 11.946874143387141,
+      "info": {
+        "fit": 11.946874143387141,
+        "validation": 10.043066424612427,
+        "holdout": 11.454544888603161
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.06786339830851,
+        "behindPenalty": 0.28733293004164623,
+        "qWeight": 0.037272253879301054,
+        "switchingCost": 0.16779922785877907,
+        "demandGrowthSpread": 0.19303555588603655,
+        "relationshipWeight": 0.2528388050556586
+      },
+      "weight": 0.0035368460650188837,
+      "distance": 12.291061916813232,
+      "info": {
+        "fit": 12.291061916813232,
+        "validation": 10.93415637864669,
+        "holdout": 12.561232440412375
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 37.79129123987915,
+        "behindPenalty": 0.9819286984701052,
+        "qWeight": 0.016045539559080883,
+        "switchingCost": 0.0544800290539318,
+        "demandGrowthSpread": 0.5900744831115394,
+        "relationshipWeight": 0.6552627626621321
+      },
+      "weight": 0.004756725421669562,
+      "distance": 11.11517907658137,
+      "info": {
+        "fit": 11.11517907658137,
+        "validation": 11.174720319488202,
+        "holdout": 11.539051987550897
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 21.97828964414114,
+        "behindPenalty": 0.85613884802491,
+        "qWeight": 0.00637405788190871,
+        "switchingCost": 0.06893310550499654,
+        "demandGrowthSpread": 0.9511170190238426,
+        "relationshipWeight": 1.2665732921685606
+      },
+      "weight": 0.009630170954786625,
+      "distance": 11.092637641579813,
+      "info": {
+        "fit": 11.092637641579813,
+        "validation": 11.292123911871592,
+        "holdout": 11.531769181676813
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 76.05446344163275,
+        "behindPenalty": 0.28595631519922415,
+        "qWeight": 0.04511447297147702,
+        "switchingCost": 0.18723663508658336,
+        "demandGrowthSpread": 0.3547319629335292,
+        "relationshipWeight": 0.13354778433088002
+      },
+      "weight": 0.006287819404705216,
+      "distance": 12.011795814843424,
+      "info": {
+        "fit": 12.011795814843424,
+        "validation": 10.792427647001375,
+        "holdout": 11.583251508756748
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.638977341760942,
+        "behindPenalty": 0.16245964953362604,
+        "qWeight": 0.041001158879664046,
+        "switchingCost": 0.3549777083865446,
+        "demandGrowthSpread": 0.25391313826133316,
+        "relationshipWeight": 0.3699081974526254
+      },
+      "weight": 0.004165913483584032,
+      "distance": 12.284036501835788,
+      "info": {
+        "fit": 12.284036501835788,
+        "validation": 10.942744045991802,
+        "holdout": 13.841700412907223
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 13.700959901415525,
+        "behindPenalty": 0.16512704531430572,
+        "qWeight": 0.04319421714788817,
+        "switchingCost": 0.03851892605701404,
+        "demandGrowthSpread": 0.23281222341514643,
+        "relationshipWeight": 0.8808448689024094
+      },
+      "weight": 0.00449604316929778,
+      "distance": 12.208344091423507,
+      "info": {
+        "fit": 12.208344091423507,
+        "validation": 10.739780562412266,
+        "holdout": 13.437245855516094
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 39.56709616168941,
+        "behindPenalty": 1.1015100117864403,
+        "qWeight": 0.005766708361411325,
+        "switchingCost": 0.09592625587682309,
+        "demandGrowthSpread": 0.30367867120657543,
+        "relationshipWeight": 1.6019598060417042
+      },
+      "weight": 0.00783958803387663,
+      "distance": 11.926431953883712,
+      "info": {
+        "fit": 11.926431953883712,
+        "validation": 13.707286527144873,
+        "holdout": 15.560160289042884
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 28.596928598137886,
+        "behindPenalty": 0.15161949577352837,
+        "qWeight": 0.04325867787303387,
+        "switchingCost": 0.1287311611936262,
+        "demandGrowthSpread": 0.7155390469904017,
+        "relationshipWeight": 1.4554282129293676
+      },
+      "weight": 0.004215509556507367,
+      "distance": 12.222025796134934,
+      "info": {
+        "fit": 12.222025796134934,
+        "validation": 10.942700030894605,
+        "holdout": 13.989379403127698
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 23.444094832093676,
+        "behindPenalty": 0.888283067391607,
+        "qWeight": 0.006499365159586644,
+        "switchingCost": 0.10786363804900768,
+        "demandGrowthSpread": 0.3482857723649369,
+        "relationshipWeight": 0.308830575709049
+      },
+      "weight": 0.005250843554284628,
+      "distance": 10.76049634334849,
+      "info": {
+        "fit": 10.76049634334849,
+        "validation": 10.863420446442333,
+        "holdout": 11.52805540933773
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 30.23275347028652,
+        "behindPenalty": 0.22793245246087682,
+        "qWeight": 0.04199914957749883,
+        "switchingCost": 0.05464386282626929,
+        "demandGrowthSpread": 0.26513327759345884,
+        "relationshipWeight": 1.1711862576306868
+      },
+      "weight": 0.0035160775476810106,
+      "distance": 12.314050730847967,
+      "info": {
+        "fit": 12.314050730847967,
+        "validation": 11.211525784197322,
+        "holdout": 12.689544240234346
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 23.112083438149174,
+        "behindPenalty": 0.17922936281499605,
+        "qWeight": 0.05042461913102014,
+        "switchingCost": 0.19861723647749172,
+        "demandGrowthSpread": 0.2653556253150162,
+        "relationshipWeight": 0.3499145255366803
+      },
+      "weight": 0.002840814794920032,
+      "distance": 11.906437968767756,
+      "info": {
+        "fit": 11.906437968767756,
+        "validation": 10.207502589387861,
+        "holdout": 12.162926922507205
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 22.643829438488606,
+        "behindPenalty": 0.7923842628032299,
+        "qWeight": 0.011804335221660054,
+        "switchingCost": 0.04037836355134444,
+        "demandGrowthSpread": 0.2572709351736012,
+        "relationshipWeight": 0.8017137882075112
+      },
+      "weight": 0.004111855401263889,
+      "distance": 11.246815744926081,
+      "info": {
+        "fit": 11.246815744926081,
+        "validation": 10.669803508466515,
+        "holdout": 11.530476548969304
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 12.432960337967973,
+        "behindPenalty": 0.16014111709822307,
+        "qWeight": 0.048196485630168685,
+        "switchingCost": 0.1271336554447825,
+        "demandGrowthSpread": 0.3101324654332111,
+        "relationshipWeight": 0.3430082230953218
+      },
+      "weight": 0.002701084382388677,
+      "distance": 12.093939373392038,
+      "info": {
+        "fit": 12.093939373392038,
+        "validation": 10.735613338754641,
+        "holdout": 12.63852105302017
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 30.361547176147653,
+        "behindPenalty": 0.9804580175299141,
+        "qWeight": 0.00770412836280086,
+        "switchingCost": 0.06590023024021564,
+        "demandGrowthSpread": 0.25901076472575,
+        "relationshipWeight": 0.20852085032286388
+      },
+      "weight": 0.004805685610396862,
+      "distance": 12.053412719773094,
+      "info": {
+        "fit": 12.053412719773094,
+        "validation": 13.395060790350277,
+        "holdout": 14.612843941173537
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.243107517749641,
+        "behindPenalty": 0.4466629262019422,
+        "qWeight": 0.024445901101417186,
+        "switchingCost": 0.13974227555419688,
+        "demandGrowthSpread": 0.8077764470900335,
+        "relationshipWeight": 0.820684312340133
+      },
+      "weight": 0.005143133217503446,
+      "distance": 12.233593224986407,
+      "info": {
+        "fit": 12.233593224986407,
+        "validation": 10.277794973329453,
+        "holdout": 12.892738627938515
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 44.11173453075755,
+        "behindPenalty": 1.268345223589218,
+        "qWeight": 0.0053670482677626126,
+        "switchingCost": 0.15992560927411462,
+        "demandGrowthSpread": 0.4233375784825083,
+        "relationshipWeight": 1.742232436663369
+      },
+      "weight": 0.009404438806298973,
+      "distance": 11.69888221939253,
+      "info": {
+        "fit": 11.69888221939253,
+        "validation": 12.667728385683773,
+        "holdout": 15.729038786877249
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 26.645501137409454,
+        "behindPenalty": 0.885265222473287,
+        "qWeight": 0.007194015852909471,
+        "switchingCost": 0.15017483264004475,
+        "demandGrowthSpread": 0.2942218198187305,
+        "relationshipWeight": 0.4658007417853791
+      },
+      "weight": 0.004994086918432639,
+      "distance": 11.997036445543133,
+      "info": {
+        "fit": 11.997036445543133,
+        "validation": 12.999842795463357,
+        "holdout": 15.610513370799557
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.562863364944006,
+        "behindPenalty": 0.3521238351685087,
+        "qWeight": 0.03238400540296431,
+        "switchingCost": 0.19593445289799846,
+        "demandGrowthSpread": 0.21342808364467702,
+        "relationshipWeight": 1.1427691938883813
+      },
+      "weight": 0.003724470545939898,
+      "distance": 11.89283079620432,
+      "info": {
+        "fit": 11.89283079620432,
+        "validation": 10.326553684827491,
+        "holdout": 12.238934023214128
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 21.775638567846144,
+        "behindPenalty": 0.20531918846611144,
+        "qWeight": 0.0464636969719214,
+        "switchingCost": 0.21051826247399016,
+        "demandGrowthSpread": 0.17431506981272946,
+        "relationshipWeight": 0.767918802806367
+      },
+      "weight": 0.003597285249955445,
+      "distance": 12.094166934651533,
+      "info": {
+        "fit": 12.094166934651533,
+        "validation": 10.887007452647282,
+        "holdout": 12.135248896162521
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.613714595400835,
+        "behindPenalty": 0.1846209210168221,
+        "qWeight": 0.03894109190756443,
+        "switchingCost": 0.13034889104960312,
+        "demandGrowthSpread": 0.42390323086192283,
+        "relationshipWeight": 0.13445093975283048
+      },
+      "weight": 0.004631017169336982,
+      "distance": 12.256468088482038,
+      "info": {
+        "fit": 12.256468088482038,
+        "validation": 10.942700030894605,
+        "holdout": 13.905196449967676
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 28.59137691349834,
+        "behindPenalty": 0.3736136566698203,
+        "qWeight": 0.0356294679888324,
+        "switchingCost": 0.13159538268236864,
+        "demandGrowthSpread": 0.4730477293591366,
+        "relationshipWeight": 0.2671124927781466
+      },
+      "weight": 0.0028776254694654396,
+      "distance": 12.231216902742219,
+      "info": {
+        "fit": 12.231216902742219,
+        "validation": 10.902559671466387,
+        "holdout": 11.422223462240808
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 16.973041037059044,
+        "behindPenalty": 0.15784140291468612,
+        "qWeight": 0.04335847230493483,
+        "switchingCost": 0.07819074680552854,
+        "demandGrowthSpread": 0.2008609438682782,
+        "relationshipWeight": 0.49687820773037406
+      },
+      "weight": 0.0038917985582450844,
+      "distance": 12.20848517911765,
+      "info": {
+        "fit": 12.20848517911765,
+        "validation": 11.159674971721929,
+        "holdout": 13.61547036722874
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.570185645868705,
+        "behindPenalty": 0.5557375153144928,
+        "qWeight": 0.017600080470222386,
+        "switchingCost": 0.07681658373894153,
+        "demandGrowthSpread": 0.1920706140532719,
+        "relationshipWeight": 0.5189400999669568
+      },
+      "weight": 0.0058120686279489265,
+      "distance": 12.118172365422074,
+      "info": {
+        "fit": 12.118172365422074,
+        "validation": 9.51762512960105,
+        "holdout": 11.874125553226705
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 24.969384219791934,
+        "behindPenalty": 0.9129857231250668,
+        "qWeight": 0.007892700155693879,
+        "switchingCost": 0.04954573790251475,
+        "demandGrowthSpread": 0.40436855765123947,
+        "relationshipWeight": 0.2682255271988747
+      },
+      "weight": 0.0041927411702973255,
+      "distance": 11.886554492984539,
+      "info": {
+        "fit": 11.886554492984539,
+        "validation": 10.8456361227449,
+        "holdout": 11.501637333452868
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.038898849043671,
+        "behindPenalty": 0.4450246126744194,
+        "qWeight": 0.02723080841744921,
+        "switchingCost": 0.040920880726666053,
+        "demandGrowthSpread": 0.2803417718244654,
+        "relationshipWeight": 0.3728902619967324
+      },
+      "weight": 0.005642592962054983,
+      "distance": 12.209933984497491,
+      "info": {
+        "fit": 12.209933984497491,
+        "validation": 9.553673558001721,
+        "holdout": 12.038540139703388
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.433479022314536,
+        "behindPenalty": 0.5356747318855898,
+        "qWeight": 0.024126546309798592,
+        "switchingCost": 0.052353249007767,
+        "demandGrowthSpread": 0.48600815949277854,
+        "relationshipWeight": 0.9491172446091826
+      },
+      "weight": 0.0033560235059861164,
+      "distance": 12.276542639563571,
+      "info": {
+        "fit": 12.276542639563571,
+        "validation": 10.130840470118406,
+        "holdout": 11.415654543991572
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.758967668805631,
+        "behindPenalty": 0.3600709540356379,
+        "qWeight": 0.030801176029950705,
+        "switchingCost": 0.037054978770507285,
+        "demandGrowthSpread": 0.38074861806563337,
+        "relationshipWeight": 0.7167175842660101
+      },
+      "weight": 0.003702798277821282,
+      "distance": 12.021456138877033,
+      "info": {
+        "fit": 12.021456138877033,
+        "validation": 10.380279320082733,
+        "holdout": 12.228342438246111
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 51.56053198641902,
+        "behindPenalty": 1.1496604003977962,
+        "qWeight": 0.016704742492711026,
+        "switchingCost": 0.210215262116508,
+        "demandGrowthSpread": 0.4399429851472971,
+        "relationshipWeight": 0.2286601132662091
+      },
+      "weight": 0.0059247850409144135,
+      "distance": 10.915553786284072,
+      "info": {
+        "fit": 10.915553786284072,
+        "validation": 10.804977891558197,
+        "holdout": 11.601489208172959
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.240386187764971,
+        "behindPenalty": 0.4124796229101079,
+        "qWeight": 0.024908074493734354,
+        "switchingCost": 0.19785055994016004,
+        "demandGrowthSpread": 0.4503317660380083,
+        "relationshipWeight": 1.1107868142975268
+      },
+      "weight": 0.003485237448894115,
+      "distance": 12.206035259681677,
+      "info": {
+        "fit": 12.206035259681677,
+        "validation": 10.277794973329453,
+        "holdout": 12.86972215489773
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 18.665837686339394,
+        "behindPenalty": 0.6824577109388155,
+        "qWeight": 0.013386995446121758,
+        "switchingCost": 0.24127215212278838,
+        "demandGrowthSpread": 0.7410950558406975,
+        "relationshipWeight": 0.1915497830926973
+      },
+      "weight": 0.0052940846255070265,
+      "distance": 12.04897937244923,
+      "info": {
+        "fit": 12.04897937244923,
+        "validation": 10.217704865114094,
+        "holdout": 11.390785319961722
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 74.14828505648605,
+        "behindPenalty": 1.840841704085548,
+        "qWeight": 0.010866394619342383,
+        "switchingCost": 0.08865732118713683,
+        "demandGrowthSpread": 0.24494430444144127,
+        "relationshipWeight": 0.7300402466737296
+      },
+      "weight": 0.007054105126432191,
+      "distance": 11.508739658635767,
+      "info": {
+        "fit": 11.508739658635767,
+        "validation": 11.62751650467523,
+        "holdout": 11.545017161873018
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 11.809994589304187,
+        "behindPenalty": 0.26866458408312643,
+        "qWeight": 0.03993298822891643,
+        "switchingCost": 0.1045159310282194,
+        "demandGrowthSpread": 0.891770180487555,
+        "relationshipWeight": 0.9062622895286045
+      },
+      "weight": 0.0035556425789656206,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.170771992583582
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 47.83234717091518,
+        "behindPenalty": 1.4485510484031687,
+        "qWeight": 0.0066710342572933725,
+        "switchingCost": 0.11812220812569343,
+        "demandGrowthSpread": 0.2511240472194816,
+        "relationshipWeight": 0.19683501371315384
+      },
+      "weight": 0.005260493524359192,
+      "distance": 11.143047457644911,
+      "info": {
+        "fit": 11.143047457644911,
+        "validation": 10.879778413392792,
+        "holdout": 11.50214523771932
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 23.38185096151347,
+        "behindPenalty": 0.14783491195798634,
+        "qWeight": 0.04260966052949634,
+        "switchingCost": 0.08108845625565639,
+        "demandGrowthSpread": 0.3067998888873673,
+        "relationshipWeight": 0.7014450932917873
+      },
+      "weight": 0.003301761077205946,
+      "distance": 12.222027269405402,
+      "info": {
+        "fit": 12.222027269405402,
+        "validation": 10.942700030894605,
+        "holdout": 13.887520627339782
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 47.079583361138795,
+        "behindPenalty": 1.3139176663824308,
+        "qWeight": 0.009141057430371866,
+        "switchingCost": 0.08905616917606392,
+        "demandGrowthSpread": 0.47305438051429977,
+        "relationshipWeight": 1.1477771710343103
+      },
+      "weight": 0.004812602023368339,
+      "distance": 11.21791367613001,
+      "info": {
+        "fit": 11.21791367613001,
+        "validation": 11.167453038747368,
+        "holdout": 12.019783970115943
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 8.102654077845722,
+        "behindPenalty": 0.4155900963806927,
+        "qWeight": 0.025638283917214424,
+        "switchingCost": 0.11810488870504945,
+        "demandGrowthSpread": 0.34541554116768963,
+        "relationshipWeight": 0.1396274070568166
+      },
+      "weight": 0.004124603210700618,
+      "distance": 12.233593224986407,
+      "info": {
+        "fit": 12.233593224986407,
+        "validation": 10.257729079791991,
+        "holdout": 11.981739694337323
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 51.97693801179934,
+        "behindPenalty": 1.3512606094560686,
+        "qWeight": 0.005711586138725693,
+        "switchingCost": 0.22894920802274293,
+        "demandGrowthSpread": 0.23665200622709076,
+        "relationshipWeight": 0.12535044450100136
+      },
+      "weight": 0.011001577927767592,
+      "distance": 11.926552924989972,
+      "info": {
+        "fit": 11.926552924989972,
+        "validation": 13.57397246899815,
+        "holdout": 15.71865313166478
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 43.8300548511179,
+        "behindPenalty": 0.2572356197837834,
+        "qWeight": 0.04399835526915342,
+        "switchingCost": 0.19496561866601894,
+        "demandGrowthSpread": 0.9465825486662819,
+        "relationshipWeight": 0.8545593294937005
+      },
+      "weight": 0.00541690422393455,
+      "distance": 12.236107675212468,
+      "info": {
+        "fit": 12.236107675212468,
+        "validation": 11.004561947080392,
+        "holdout": 11.488720039033174
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 22.391543735579447,
+        "behindPenalty": 0.46890475277711535,
+        "qWeight": 0.02968114021044567,
+        "switchingCost": 0.045340468405619075,
+        "demandGrowthSpread": 0.3688856827735011,
+        "relationshipWeight": 0.32217020443301236
+      },
+      "weight": 0.0034394866889100417,
+      "distance": 12.071362028985272,
+      "info": {
+        "fit": 12.071362028985272,
+        "validation": 10.135553944134017,
+        "holdout": 11.493943476342409
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 32.25440257440374,
+        "behindPenalty": 0.33182660129310093,
+        "qWeight": 0.0391723426708798,
+        "switchingCost": 0.07219218926411007,
+        "demandGrowthSpread": 0.5220120073439346,
+        "relationshipWeight": 1.4243052289101699
+      },
+      "weight": 0.0037257346892119857,
+      "distance": 12.082224502912633,
+      "info": {
+        "fit": 12.082224502912633,
+        "validation": 10.769581990048044,
+        "holdout": 11.644751278007222
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.580303630231567,
+        "behindPenalty": 0.4271550463471176,
+        "qWeight": 0.029278864396710777,
+        "switchingCost": 0.4112191525022364,
+        "demandGrowthSpread": 0.19154672683300958,
+        "relationshipWeight": 1.388259921649472
+      },
+      "weight": 0.008744192502667336,
+      "distance": 12.26597652125343,
+      "info": {
+        "fit": 12.26597652125343,
+        "validation": 9.595068236569768,
+        "holdout": 12.246363937943554
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 7.638428832071958,
+        "behindPenalty": 0.529498317883693,
+        "qWeight": 0.01790428224441355,
+        "switchingCost": 0.0663050079381407,
+        "demandGrowthSpread": 0.28997076392629906,
+        "relationshipWeight": 1.2099457669622324
+      },
+      "weight": 0.0041988992003303095,
+      "distance": 11.674609370549783,
+      "info": {
+        "fit": 11.674609370549783,
+        "validation": 9.818175240191644,
+        "holdout": 12.108131248426366
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 37.69187858484995,
+        "behindPenalty": 0.5679204156719887,
+        "qWeight": 0.03076076883606579,
+        "switchingCost": 0.30356124586149236,
+        "demandGrowthSpread": 0.6043667246192803,
+        "relationshipWeight": 0.7452856812605395
+      },
+      "weight": 0.006116961645815082,
+      "distance": 12.235402849280476,
+      "info": {
+        "fit": 12.235402849280476,
+        "validation": 10.048533873564615,
+        "holdout": 11.553470111532851
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 8.273640401389885,
+        "behindPenalty": 0.1290517136915444,
+        "qWeight": 0.050708507605103405,
+        "switchingCost": 0.42476958794904884,
+        "demandGrowthSpread": 0.2956661886442144,
+        "relationshipWeight": 0.3759399581553848
+      },
+      "weight": 0.00481459427299491,
+      "distance": 12.093939373392038,
+      "info": {
+        "fit": 12.093939373392038,
+        "validation": 10.735613338754641,
+        "holdout": 12.654048382762769
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.124418507944018,
+        "behindPenalty": 0.5190160596237847,
+        "qWeight": 0.024492040960630384,
+        "switchingCost": 0.057632460955594295,
+        "demandGrowthSpread": 0.7331828668272959,
+        "relationshipWeight": 0.692495862383607
+      },
+      "weight": 0.003648851355314124,
+      "distance": 12.11971700717453,
+      "info": {
+        "fit": 12.11971700717453,
+        "validation": 10.285260350102957,
+        "holdout": 11.457016624064451
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 48.28925063887858,
+        "behindPenalty": 0.15895436249187483,
+        "qWeight": 0.04483356223743505,
+        "switchingCost": 0.047116752707410746,
+        "demandGrowthSpread": 0.3207603871710362,
+        "relationshipWeight": 0.5333613812140918
+      },
+      "weight": 0.004725434028854841,
+      "distance": 12.246895605697906,
+      "info": {
+        "fit": 12.246895605697906,
+        "validation": 10.999235370363815,
+        "holdout": 13.112196104811241
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 17.793649203236093,
+        "behindPenalty": 0.4024892263289998,
+        "qWeight": 0.032159018817436755,
+        "switchingCost": 0.0430969246083189,
+        "demandGrowthSpread": 0.3545438600674729,
+        "relationshipWeight": 0.19273498721265075
+      },
+      "weight": 0.004044777611864356,
+      "distance": 12.113060540891874,
+      "info": {
+        "fit": 12.113060540891874,
+        "validation": 10.449420831471707,
+        "holdout": 11.369153497131697
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 11.04861929210443,
+        "behindPenalty": 0.18451962767290858,
+        "qWeight": 0.04224724345870301,
+        "switchingCost": 0.03816892807431042,
+        "demandGrowthSpread": 0.657378423036153,
+        "relationshipWeight": 0.1912366967383338
+      },
+      "weight": 0.004587146755095741,
+      "distance": 12.246894132427437,
+      "info": {
+        "fit": 12.246894132427437,
+        "validation": 10.979169476826351,
+        "holdout": 12.98057764056822
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 8.68995233807329,
+        "behindPenalty": 0.4760870466477597,
+        "qWeight": 0.02302642943955831,
+        "switchingCost": 0.08981177219761838,
+        "demandGrowthSpread": 0.3608498996469626,
+        "relationshipWeight": 0.8383582419256008
+      },
+      "weight": 0.002988005241436754,
+      "distance": 12.314541316532095,
+      "info": {
+        "fit": 12.314541316532095,
+        "validation": 9.71630007216491,
+        "holdout": 11.815190992533863
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 27.60855537098771,
+        "behindPenalty": 0.2609861668417445,
+        "qWeight": 0.04294407884341515,
+        "switchingCost": 0.030736291691365852,
+        "demandGrowthSpread": 0.9846637222670547,
+        "relationshipWeight": 0.30426354139387946
+      },
+      "weight": 0.0065173934236560154,
+      "distance": 11.978147067271186,
+      "info": {
+        "fit": 11.978147067271186,
+        "validation": 10.87524684695788,
+        "holdout": 11.534611742585033
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 60.98848070733114,
+        "behindPenalty": 0.24374626571006447,
+        "qWeight": 0.045492643276748214,
+        "switchingCost": 0.3634635574509379,
+        "demandGrowthSpread": 0.18496873180371765,
+        "relationshipWeight": 0.555564160412047
+      },
+      "weight": 0.0054721257729372684,
+      "distance": 12.23633905141054,
+      "info": {
+        "fit": 12.23633905141054,
+        "validation": 11.0051084998516,
+        "holdout": 11.447617059559411
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 23.31185087190033,
+        "behindPenalty": 0.2901224654240408,
+        "qWeight": 0.04040392348306236,
+        "switchingCost": 0.15620168067877835,
+        "demandGrowthSpread": 0.5063234032777042,
+        "relationshipWeight": 1.1685689133641555
+      },
+      "weight": 0.0028430826646557925,
+      "distance": 11.994379501214253,
+      "info": {
+        "fit": 11.994379501214253,
+        "validation": 10.832671237466421,
+        "holdout": 11.62988378564986
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 45.474996730502575,
+        "behindPenalty": 0.19497743670454218,
+        "qWeight": 0.04532828942224364,
+        "switchingCost": 0.08782738337681792,
+        "demandGrowthSpread": 0.21453250401288532,
+        "relationshipWeight": 0.40192805026316025
+      },
+      "weight": 0.00389621569636808,
+      "distance": 12.31419290667107,
+      "info": {
+        "fit": 12.31419290667107,
+        "validation": 11.16774288088746,
+        "holdout": 12.487701851834856
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.993716007863265,
+        "behindPenalty": 0.19983395229416417,
+        "qWeight": 0.03851088206458336,
+        "switchingCost": 0.287529554082762,
+        "demandGrowthSpread": 0.22226028717421703,
+        "relationshipWeight": 0.3194799941345079
+      },
+      "weight": 0.0038734005936114564,
+      "distance": 12.256676511893234,
+      "info": {
+        "fit": 12.256676511893234,
+        "validation": 10.943090115480226,
+        "holdout": 13.87395534943501
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 33.512259558181015,
+        "behindPenalty": 0.1618545629393124,
+        "qWeight": 0.04471638773709358,
+        "switchingCost": 0.03603330135825627,
+        "demandGrowthSpread": 0.41823130661659486,
+        "relationshipWeight": 1.4843940860571483
+      },
+      "weight": 0.005040877015635606,
+      "distance": 12.246894132427437,
+      "info": {
+        "fit": 12.246894132427437,
+        "validation": 10.999235370363815,
+        "holdout": 13.241534934161406
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 19.589573528487485,
+        "behindPenalty": 0.22843320830056693,
+        "qWeight": 0.042476541675152864,
+        "switchingCost": 0.20181602665187973,
+        "demandGrowthSpread": 0.1720901278469162,
+        "relationshipWeight": 0.5713017591948315
+      },
+      "weight": 0.003439414287450894,
+      "distance": 12.314280066438053,
+      "info": {
+        "fit": 12.314280066438053,
+        "validation": 10.96123652565472,
+        "holdout": 12.549377457748372
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 28.513930476263752,
+        "behindPenalty": 0.3855844632521657,
+        "qWeight": 0.03507638111219697,
+        "switchingCost": 0.19774022482239584,
+        "demandGrowthSpread": 0.23463924207017262,
+        "relationshipWeight": 0.1252325092473938
+      },
+      "weight": 0.004598367299591482,
+      "distance": 12.231323618027105,
+      "info": {
+        "fit": 12.231323618027105,
+        "validation": 10.857155476917589,
+        "holdout": 11.43810157619599
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 68.00083550358845,
+        "behindPenalty": 1.2821296707346663,
+        "qWeight": 0.02126099134208849,
+        "switchingCost": 0.03669149407671941,
+        "demandGrowthSpread": 0.6339395860320686,
+        "relationshipWeight": 0.35402047010923365
+      },
+      "weight": 0.013629267457797486,
+      "distance": 11.320320248845606,
+      "info": {
+        "fit": 11.320320248845606,
+        "validation": 10.831783612291929,
+        "holdout": 11.499533915474311
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 10.218880613151653,
+        "behindPenalty": 0.6546439416895226,
+        "qWeight": 0.008034774790583224,
+        "switchingCost": 0.210682657791392,
+        "demandGrowthSpread": 0.6061393738812955,
+        "relationshipWeight": 1.088194353338444
+      },
+      "weight": 0.00836159299102924,
+      "distance": 11.813128480404165,
+      "info": {
+        "fit": 11.813128480404165,
+        "validation": 9.588597006000713,
+        "holdout": 11.362869770604183
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 5.706657381567281,
+        "behindPenalty": 0.4325267323124097,
+        "qWeight": 0.029319640405652683,
+        "switchingCost": 0.2300840996449412,
+        "demandGrowthSpread": 0.4468060976038488,
+        "relationshipWeight": 1.0187424762493411
+      },
+      "weight": 0.004705304569862242,
+      "distance": 12.246935289561554,
+      "info": {
+        "fit": 12.246935289561554,
+        "validation": 9.442205687860628,
+        "holdout": 11.931007918512124
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 60.0245293386761,
+        "behindPenalty": 1.3207953656389073,
+        "qWeight": 0.012476689011238148,
+        "switchingCost": 0.302838440979829,
+        "demandGrowthSpread": 0.2534449047001744,
+        "relationshipWeight": 0.8099626415988449
+      },
+      "weight": 0.006631838787654772,
+      "distance": 12.241666333527983,
+      "info": {
+        "fit": 12.241666333527983,
+        "validation": 12.667771952803298,
+        "holdout": 15.60451363377418
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.140069964000872,
+        "behindPenalty": 0.16280135710359386,
+        "qWeight": 0.04870669651092559,
+        "switchingCost": 0.3780074443116908,
+        "demandGrowthSpread": 0.4290046515459866,
+        "relationshipWeight": 0.1572471292236508
+      },
+      "weight": 0.005820885370292567,
+      "distance": 12.093937900121572,
+      "info": {
+        "fit": 12.093937900121572,
+        "validation": 10.735613338754641,
+        "holdout": 12.623393816922402
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 9.055449989616717,
+        "behindPenalty": 0.4787506593086368,
+        "qWeight": 0.021714808831148638,
+        "switchingCost": 0.0360394725121399,
+        "demandGrowthSpread": 0.44342004487273945,
+        "relationshipWeight": 1.3518118052439991
+      },
+      "weight": 0.00475901261246295,
+      "distance": 11.95935342885292,
+      "info": {
+        "fit": 11.95935342885292,
+        "validation": 10.092639377234589,
+        "holdout": 11.907517875523899
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 77.19554760132293,
+        "behindPenalty": 1.9565991868981103,
+        "qWeight": 0.006453031734465775,
+        "switchingCost": 0.07365917964048142,
+        "demandGrowthSpread": 0.6339054474626953,
+        "relationshipWeight": 1.7397775515338603
+      },
+      "weight": 0.011105454335829422,
+      "distance": 11.356803113994133,
+      "info": {
+        "fit": 11.356803113994133,
+        "validation": 12.457143225517138,
+        "holdout": 15.74800610825696
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 6.668740996958277,
+        "behindPenalty": 0.48423289306392564,
+        "qWeight": 0.020626587817722423,
+        "switchingCost": 0.035985849935309504,
+        "demandGrowthSpread": 0.30582390991772634,
+        "relationshipWeight": 0.5381975589517088
+      },
+      "weight": 0.004878791115848949,
+      "distance": 11.917694512681592,
+      "info": {
+        "fit": 11.917694512681592,
+        "validation": 10.11577531383992,
+        "holdout": 12.268113931626246
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 8.808098545315742,
+        "behindPenalty": 0.2913528157906755,
+        "qWeight": 0.037458412572096624,
+        "switchingCost": 0.060640723471265784,
+        "demandGrowthSpread": 0.26867368773708794,
+        "relationshipWeight": 0.41009479402317106
+      },
+      "weight": 0.003317198895621445,
+      "distance": 12.008479453231603,
+      "info": {
+        "fit": 12.008479453231603,
+        "validation": 10.573600008106167,
+        "holdout": 12.156789806882665
+      }
+    },
+    {
+      "values": {
+        "lambdaHyperscaler": 69.06324247082368,
+        "behindPenalty": 0.16771243891595733,
+        "qWeight": 0.04519157206602706,
+        "switchingCost": 0.04745153645459204,
+        "demandGrowthSpread": 0.25542898843373313,
+        "relationshipWeight": 0.3294556325765129
+      },
+      "weight": 0.006762657331666743,
+      "distance": 12.314050730847967,
+      "info": {
+        "fit": 12.314050730847967,
+        "validation": 10.94789236203418,
+        "holdout": 12.511922458340086
+      }
+    }
+  ]
+}
