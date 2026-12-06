@@ -158,6 +158,8 @@ conditions panel.
    **Done 2026-12-05:** exact Newton fit with Laplace standard errors (checked against sampling) instead of
    statsmodels/PyMC; ledger `plans/2026-12-05-step-p-upgrade3-ledger.md`.
 4. **Condition ranges:** ranges from historical forecast errors where history allows (main design §8.6).
+   **Done 2026-12-06:** past-error ranges chosen per condition by a real-time replay (VIX switched; credit spread and
+   ten-year yield kept the random walk); ledger `plans/2026-12-06-step-p-upgrade4-ledger.md`.
 5. **Calibration:** approximate Bayesian computation over the decision parameters (main design §13), shipping
    distributions rather than single values — prepares Step C.
 6. Later phases use Python from the start: default odds (SciPy; QuantLib if needed) in Step B, sensitivity (SALib) and

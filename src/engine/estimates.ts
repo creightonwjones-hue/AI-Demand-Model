@@ -20,6 +20,10 @@ export const EstimatesSchema = z.object({
   /** asOf → condition id → estimate (hold-last: sigma, null when there is no move to measure; trend-decay: growth). */
   conditions: z.record(z.string(), z.record(z.string(), z.object({
     sigma: z.number().nullable().optional(),
+    /** Step P upgrade 4: the range from past errors of holding the last value, per quarter ahead (log or level tails). */
+    errorBand: z.object({ lo: z.array(z.number()), hi: z.array(z.number()), origins: z.number() }).optional(),
+    /** The replay that chose between it and the random-walk range (mean interval scores; lower is better). */
+    rangeCheck: z.object({ randomWalk: z.number(), errors: z.number(), origins: z.number() }).optional(),
     growth: z.number().optional(), basis: z.enum(['history', 'series', 'long-run']).optional(), steps: z.number().optional(),
   }))),
   /** "asOf|start|combo" → export-policy fit; combo = on/off of publicInterest, publicChoice, pathDependence. */

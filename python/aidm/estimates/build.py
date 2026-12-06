@@ -23,7 +23,8 @@ def build_estimates(engine: Engine, build_dir: Path = ROOT / "data" / "build") -
     government = {f"{a}|{s}|{c}": fit(engine.request("government_rows", asOf=a, start=s, combo=c), prior_sd)
                   for a, s in pairs for c in COMBOS}
     dates = list(dict.fromkeys([keys["latest"], *EXTRA_CONDITIONS]))
-    conditions = {d: {cid: estimate(inp) for cid, inp in engine.request("condition_inputs", asOf=d).items()} for d in dates}
+    k = params["holdLastRangeK"]["value"]
+    conditions = {d: {cid: estimate(inp, k) for cid, inp in engine.request("condition_inputs", asOf=d).items()} for d in dates}
     deals = json.loads((build_dir / "deals.json").read_text())
     series = json.loads((build_dir / "series.json").read_text())
     out = {"realisation": realisation_steps(deals, series), "conditions": conditions, "government": government}

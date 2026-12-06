@@ -261,3 +261,44 @@ describe('param lookup', () => {
     expect(() => param(params, 'constructor')).toThrow(/unknown param/)
   })
 })
+
+describe('ranges from past forecast errors (Step P upgrade 4)', () => {
+  const v = asOfData(AS_OF)
+  const e = v.estimates!
+  const withEst = (id: string, est: object) => ({ ...v, estimates: { ...e, conditions: { ...e.conditions, [AS_OF]: { ...e.conditions[AS_OF], [id]: est } } } })
+  const lo = Array.from({ length: 36 }, (_, h) => -0.1 * Math.min(h + 1, 6))
+  const hi = Array.from({ length: 36 }, (_, h) => 0.2 * Math.min(h + 1, 6))
+
+  it('a hold-last condition with an error band uses it, quarter by quarter ahead, and says so', () => {
+    const c = buildConditions(withEst('equitySentiment', { sigma: 0.15, errorBand: { lo, hi, origins: 140 },
+      rangeCheck: { randomWalk: 2.2, errors: 1.9, origins: 87 } }), grid, AS_OF).equitySentiment
+    const last = c.origin.lastIndexOf('history')
+    for (const h of [1, 3, 8]) {
+      const i = last + h
+      expect(c.low[i]).toBeCloseTo(c.values[i] * Math.exp(lo[h - 1]), 10)
+      expect(c.high[i]).toBeCloseTo(c.values[i] * Math.exp(hi[h - 1]), 10)
+    }
+    expect(c.rangeSource).toMatch(/^FRED VIXCLS/)
+    expect(c.rangeSource).toMatch(/range from the past errors of holding the last value \(140 past quarters\)/)
+    expect(c.rangeSource).toMatch(/1\.90 against 2\.20/)
+  })
+
+  it('a level condition adds the errors; when the random walk scores better it is kept and that is said', () => {
+    const c = buildConditions(withEst('creditSpread', { sigma: 0.15, errorBand: { lo, hi, origins: 140 },
+      rangeCheck: { randomWalk: 1.9, errors: 2.2, origins: 87 } }), grid, AS_OF).creditSpread
+    const i = c.origin.lastIndexOf('history') + 2
+    expect(c.high[i]).toBeCloseTo(c.values[i] + hi[1], 10)
+    const kept = buildConditions(withEst('creditSpread', { sigma: 0.15, rangeCheck: { randomWalk: 1.9, errors: 2.2, origins: 87 } }), grid, AS_OF).creditSpread
+    expect(kept.rangeSource).toMatch(/scored worse in a replay of 87 past quarters \(2\.20 against 1\.90\)/)
+    expect(kept.high[i] - kept.values[i]).toBeCloseTo(param(params, 'holdLastRangeK') * 0.15 * Math.sqrt(2), 10)
+  })
+
+  it('on the real build, each range says which method it uses', () => {
+    const c = buildConditions(v, grid, AS_OF)
+    for (const id of CONDITION_IDS) {
+      const est = e.conditions[AS_OF][id]
+      if (est?.errorBand) expect(c[id].rangeSource, id).toMatch(/past errors of holding the last value/)
+      else if (est?.rangeCheck) expect(c[id].rangeSource, id).toMatch(/scored worse/)
+    }
+  })
+})

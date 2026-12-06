@@ -265,6 +265,18 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
       high[i] = clamp(mode === 'log' ? values[i] * Math.exp(w) : values[i] + w, spec.bounds);
     }
   };
+  // Step P upgrade 4: tails of the past errors of holding the last value, per quarter ahead (beyond the measured
+  // horizons they grow with √h).
+  const errorBand = (h: number[], b: { lo: number[]; hi: number[] }, mode: 'level' | 'log') => {
+    const m = b.lo.length;
+    for (let i = 0; i < n; i++) {
+      if (origin[i] === 'history') { low[i] = high[i] = values[i]; continue; }
+      const r = h[i] <= m ? 1 : Math.sqrt(h[i] / m);
+      const a = b.lo[Math.min(h[i], m) - 1] * r, z = b.hi[Math.min(h[i], m) - 1] * r;
+      low[i] = clamp(mode === 'log' ? values[i] * Math.exp(a) : values[i] + a, spec.bounds);
+      high[i] = clamp(mode === 'log' ? values[i] * Math.exp(z) : values[i] + z, spec.bounds);
+    }
+  };
   const logBand = (h: number[]) => {
     const a = p('rangeA');
     const b = p('rangeB');
@@ -361,9 +373,12 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
       if (spec.defaultMethod === 'hold-last') {
         for (let i = last + 1; i < n; i++) values[i] = values[last];
         let sigma: number | undefined;
+        let est: ReturnType<typeof conditionEstimate> | undefined;
         if (collect) collect[id] = { method: 'hold-last', volMode: spec.volMode!, lookback: param(P, 'holdLastVolLookbackQuarters'), lastQ,
           points: histPoints(hist!) };
-        else sigma = conditionEstimate(data, id).sigma ?? undefined;
+        else { est = conditionEstimate(data, id); sigma = est.sigma ?? undefined; }
+        const chk = est?.rangeCheck;
+        const scores = chk && ` in a replay of ${chk.origins} past quarters`;
         if (!collect && (sigma === undefined || sigma === 0)) {
           sigma = p('fallbackVol');
           notes.push(`Too little history for a volatility estimate: the range uses the assumed volatility in engine param ${spec.params.fallbackVol}.`);
@@ -371,7 +386,13 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
             rangeSource = `Assumption: too little history to measure volatility, so the range uses an assumed quarterly volatility of ${sigma} (engine param ${spec.params.fallbackVol}). ${rangeSource}`;
           }
         }
-        volBand(distances(histIdx), sigma ?? 0, spec.volMode!); // collect mode: placeholder range, inputs only
+        if (est?.errorBand && chk) {
+          errorBand(distances(histIdx), est.errorBand, spec.volMode!);
+          rangeSource = `${spec.rangeSourceLabel.replace(/; range .*$/, '')}; range from the past errors of holding the last value (${est.errorBand.origins} past quarters), cut at the same coverage as ±${param(P, 'holdLastRangeK')} standard deviations; it scored better than a random-walk range${scores} (${chk.errors.toFixed(2)} against ${chk.randomWalk.toFixed(2)})`;
+        } else {
+          volBand(distances(histIdx), sigma ?? 0, spec.volMode!); // collect mode: placeholder range, inputs only
+          if (chk) rangeSource += `${rangeSource.endsWith('.') ? '' : '.'} A range from the past errors of holding the last value scored worse${scores} (${chk.errors.toFixed(2)} against ${chk.randomWalk.toFixed(2)}), so this one is kept.`;
+        }
         if (last < n - 1) notes.push(`Default from ${grid.quarters[last + 1]}: held at the ${grid.quarters[last]} value.`);
       } else {
         // trend-decay: starting log growth from the latest history steps, else a growth series, else the long-run rate.
