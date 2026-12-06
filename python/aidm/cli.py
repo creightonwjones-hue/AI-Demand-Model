@@ -57,6 +57,12 @@ def _estimates(args: argparse.Namespace) -> int:
     return 0
 
 
+def _abc(args: argparse.Namespace) -> int:
+    from .calibrate.abc_run import run_abc_cli
+    run_abc_cli(args.workers)
+    return 0
+
+
 def _data(args: argparse.Namespace) -> int:
     if args.what == "build":
         from .data.build import build_all
@@ -87,6 +93,9 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("what", choices=["build", "check-fresh", "fetch-sec", "fetch-fred", "derive-phase4"])
     d.add_argument("--fetch", action="store_true", help="derive-phase4: refresh the snapshots first")
     d.set_defaults(fn=_data)
+    a = sub.add_parser("abc", help="Bayesian calibration of the decision settings → config/engine-param-posterior.json")
+    a.add_argument("--workers", type=int, default=4, help="engine processes run in parallel (default 4)")
+    a.set_defaults(fn=_abc)
     sub.add_parser("estimates", help="the engine's precomputed estimates → data/build/estimates.json").set_defaults(fn=_estimates)
     sub.add_parser("ablate", help="calibration, theory ablation and gate → config/, data/build/ablation.json").set_defaults(fn=_ablate)
     sub.add_parser("calibrate", help="grid calibration of a few behavioural params (rules mode)").set_defaults(fn=_calibrate)

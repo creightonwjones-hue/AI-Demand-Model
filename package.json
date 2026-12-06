@@ -17,7 +17,8 @@
     "engine:baseline": "node scripts/py.mjs backtest && tsx scripts/engine/run-baseline.ts",
     "dev": "vite",
     "build": "vite build",
-    "engine:ablate": "node scripts/py.mjs ablate"
+    "engine:ablate": "node scripts/py.mjs ablate",
+    "engine:abc": "node scripts/py.mjs abc"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
