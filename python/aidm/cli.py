@@ -77,6 +77,9 @@ def _data(args: argparse.Namespace) -> int:
     elif args.what == "fetch-fred":
         from .data.fetch import fetch_fred
         fetch_fred(ROOT, args.only.split(",") if args.only else None)
+    elif args.what == "fetch-prices":
+        from .data.prices import fetch_prices
+        fetch_prices(ROOT)
     elif args.what == "fetch-segments":
         from .data.segments import fetch_segments
         fetch_segments(ROOT)
@@ -93,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("rest", nargs=argparse.REMAINDER)
     t.set_defaults(fn=_test)
     d = sub.add_parser("data", help="the data pipeline")
-    d.add_argument("what", choices=["build", "check-fresh", "fetch-sec", "fetch-fred", "fetch-segments", "derive-phase4"])
+    d.add_argument("what", choices=["build", "check-fresh", "fetch-sec", "fetch-fred", "fetch-segments", "fetch-prices", "derive-phase4"])
     d.add_argument("--only", help="fetch-fred: comma-separated series ids to fetch (others kept as they are)")
     d.add_argument("--fetch", action="store_true", help="derive-phase4: refresh the snapshots first")
     d.set_defaults(fn=_data)

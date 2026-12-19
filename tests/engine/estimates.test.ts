@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { asOfView } from '../../src/engine/asof';
 import { latestBuildDate } from '../../src/engine/backtest';
-import { conditionEstimate, governmentFit, realisationRates } from '../../src/engine/estimates';
+import { bustRanges, conditionEstimate, demandEstimate, governmentFit, investorEstimate, realisationRates } from '../../src/engine/estimates';
 import { loadBuild } from '../../src/engine/node-io';
 
 const build = loadBuild();
@@ -21,5 +21,14 @@ describe('precomputed estimates', () => {
   it('the pipeline keys are all present', () => {
     expect(Object.keys(build.estimates!.government).filter(k => k.startsWith(`${latest}|`)).length).toBe(8);
     expect(Object.keys(build.estimates!.conditions)).toContain(latest);
+  });
+  // Restraint design 2026-12-19: demand volatility and drift, investor reaction and bust shapes come from Python.
+  it('demand and investor estimates name the missing key', () => {
+    expect(() => demandEstimate(build.estimates, '2020-01-01', 'microsoft')).toThrow('estimate missing: demand|2020-01-01|microsoft');
+    expect(() => investorEstimate(build.estimates, latest, 'oracle')).toThrow(`estimate missing: investor|${latest}|oracle`);
+    expect(demandEstimate(build.estimates, latest, 'amazon').sigma).toBeGreaterThan(0);
+    expect(investorEstimate(build.estimates, latest, 'meta').method).toBe('event study');
+    const r = bustRanges(build.estimates);
+    expect(r.peakToTrough[0]).toBeLessThan(r.peakToTrough[1]);
   });
 });

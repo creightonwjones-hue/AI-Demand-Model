@@ -28,6 +28,20 @@ export const EstimatesSchema = z.object({
   }))),
   /** "asOf|start|combo" → export-policy fit; combo = on/off of publicInterest, publicChoice, pathDependence. */
   government: z.record(z.string(), GovFitSchema),
+  /** Restraint design 2026-12-19 §5.2: asOf → firm → annualised log volatility and drift of its AI demand proxy (null
+   *  when there is no history to measure), with standard errors and the basis in words. */
+  demand: z.record(z.string(), z.record(z.string(), z.object({
+    sigma: z.number().nullable(), drift: z.number().nullable(), sigmaSe: z.number().nullable(), driftSe: z.number().nullable(),
+    n: z.number(), source: z.string(),
+  }))),
+  /** §5.4: asOf → firm → slope of the abnormal return on the capex surprise at earnings (event study). */
+  investor: z.record(z.string(), z.record(z.string(), z.object({
+    beta: z.number(), se: z.number().nullable(), events: z.number(), method: z.string(),
+  }))),
+  /** §6: shapes of the telecom and shale investment busts and the range across them. */
+  busts: z.object({
+    range: z.object({ peakToTrough: z.tuple([z.number(), z.number()]), slowdownToPeak: z.tuple([z.number(), z.number()]) }),
+  }).passthrough(),
 });
 export type Estimates = z.infer<typeof EstimatesSchema>;
 export type GovFit = { weights: GovWeights; sd: GovWeights; cov: number[][]; logLik: number; hitRate: number; directionRate: number; moves: number };
@@ -57,4 +71,24 @@ export function governmentFit(e: Estimates | undefined, asOf: string, start: str
   const f = e?.government[key];
   if (!f) throw missing(`government|${key}`);
   return f;
+}
+
+/** A hyperscaler's demand volatility and drift known at `asOf` (restraint design §5.2). */
+export function demandEstimate(e: Estimates | undefined, asOf: string, firm: string): Estimates['demand'][string][string] {
+  const d = e?.demand?.[asOf]?.[firm];
+  if (!d) throw missing(`demand|${asOf}|${firm}`);
+  return d;
+}
+
+/** A hyperscaler's investor reaction to capex news known at `asOf` (restraint design §5.4). */
+export function investorEstimate(e: Estimates | undefined, asOf: string, firm: string): Estimates['investor'][string][string] {
+  const d = e?.investor?.[asOf]?.[firm];
+  if (!d) throw missing(`investor|${asOf}|${firm}`);
+  return d;
+}
+
+/** The range of past busts' peak-to-trough decline and slowdown-to-peak quarters (restraint design §6). */
+export function bustRanges(e: Estimates | undefined): Estimates['busts']['range'] {
+  if (!e?.busts) throw missing('busts');
+  return e.busts.range;
 }
