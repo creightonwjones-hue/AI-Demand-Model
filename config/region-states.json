@@ -1,0 +1,24 @@
+{
+  "source": "https://www.eia.gov/electricity/gridmonitor/about",
+  "sourceTitle": "EIA Hourly Electric Grid Monitor: balancing authorities and their footprints (ISO/RTO and NERC assessment-area maps)",
+  "status": "secondary",
+  "note": "Model states (those with a data-centre load share) in each power region of config/power-regions.json. A state served by two regions (Illinois: PJM in the north, MISO elsewhere) is in both. Regions with no model state are empty. us-other splits over all model states by national share. Membership from the ISO and NERC area maps (builder's reading, politics Task 2).",
+  "regions": {
+    "PJM": ["VA", "PA", "OH", "IL"],
+    "ERCOT": ["TX"],
+    "MISO": ["IA", "IL"],
+    "SERC-E": [],
+    "SERC-C": [],
+    "SERC-SE": ["GA"],
+    "SPP": ["NE"],
+    "NPCC-NY": [],
+    "WECC-SW": ["AZ"],
+    "WECC-NW": ["OR", "WA"],
+    "WECC-CA": ["CA"],
+    "NPCC-NE": [],
+    "SERC-FP": [],
+    "WECC-BASIN": [],
+    "WECC-RM": [],
+    "rest-of-world": []
+  }
+}

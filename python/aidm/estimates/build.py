@@ -9,6 +9,7 @@ from ..engine import Engine
 from ..jsonio import write_json
 from .conditions import estimate
 from .government import fit
+from .politics import estimate as politics_estimate
 from .keys import COMBOS, EXTRA_CONDITIONS, EXTRA_GOVERNMENT
 from .realisation import realisation_steps
 from .restraint import restraint_estimates
@@ -32,7 +33,14 @@ def build_estimates(engine: Engine, build_dir: Path = ROOT / "data" / "build") -
     restraint = restraint_estimates(build_dir, r_dates, lab)
     deals = json.loads((build_dir / "deals.json").read_text())
     series = json.loads((build_dir / "series.json").read_text())
-    out = {"realisation": realisation_steps(deals, series), "conditions": conditions, "government": government, **restraint}
+    # Politics (design 2026-12-19): state shares per power region and the local block/delay rate at the same dates.
+    pol = json.loads((build_dir / "politics.json").read_text())
+    facts = json.loads((build_dir / "financials.json").read_text())
+    region_states = json.loads((ROOT / "config" / "region-states.json").read_text())
+    politics = {d: politics_estimate(pol, series, facts, region_states, d, params["politicsPipelineYears"]["value"],
+                                     params["politicsLocalDelayQuarters"]["value"]) for d in r_dates}
+    out = {"realisation": realisation_steps(deals, series), "conditions": conditions, "government": government, **restraint,
+           "politics": politics}
     write_json(build_dir / "estimates.json", out)
     print(f"estimates: {len(government)} export-policy fits, conditions at {len(dates)} date(s), "
           f"{len(out['realisation'])} realisation steps")

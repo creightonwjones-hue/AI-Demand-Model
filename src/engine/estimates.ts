@@ -38,6 +38,12 @@ export const EstimatesSchema = z.object({
   investor: z.record(z.string(), z.record(z.string(), z.object({
     beta: z.number(), se: z.number().nullable(), events: z.number(), method: z.string(),
   }))),
+  /** Politics design 2026-12-19 §5.3, §8: asOf → each power region's data-centre load split over its model states, and the
+   *  quarterly chance a planned project is blocked or delayed locally (Data Center Watch), with the method in words. */
+  politics: z.record(z.string(), z.object({
+    stateShares: z.record(z.string(), z.record(z.string(), z.number())),
+    localRisk: z.object({ blockPerQuarter: z.number(), delayPerQuarter: z.number(), delayQuarters: z.number(), n: z.number(), method: z.string() }),
+  })),
   /** §6: shapes of the telecom and shale investment busts and the range across them. */
   busts: z.object({
     range: z.object({ peakToTrough: z.tuple([z.number(), z.number()]), slowdownToPeak: z.tuple([z.number(), z.number()]) }),
@@ -84,6 +90,13 @@ export function demandEstimate(e: Estimates | undefined, asOf: string, firm: str
 export function investorEstimate(e: Estimates | undefined, asOf: string, firm: string): Estimates['investor'][string][string] {
   const d = e?.investor?.[asOf]?.[firm];
   if (!d) throw missing(`investor|${asOf}|${firm}`);
+  return d;
+}
+
+/** State shares per power region and the local block/delay rate known at `asOf` (politics design §5.3). */
+export function politicsEstimate(e: Estimates | undefined, asOf: string): Estimates['politics'][string] {
+  const d = e?.politics?.[asOf];
+  if (!d) throw missing(`politics|${asOf}`);
   return d;
 }
 

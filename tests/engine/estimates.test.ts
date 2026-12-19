@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { asOfView } from '../../src/engine/asof';
 import { latestBuildDate } from '../../src/engine/backtest';
-import { bustRanges, conditionEstimate, demandEstimate, governmentFit, investorEstimate, realisationRates } from '../../src/engine/estimates';
+import { bustRanges, conditionEstimate, demandEstimate, governmentFit, investorEstimate, politicsEstimate, realisationRates } from '../../src/engine/estimates';
 import { loadBuild } from '../../src/engine/node-io';
 
 const build = loadBuild();
@@ -23,6 +23,14 @@ describe('precomputed estimates', () => {
     expect(Object.keys(build.estimates!.conditions)).toContain(latest);
   });
   // Restraint design 2026-12-19: demand volatility and drift, investor reaction and bust shapes come from Python.
+  it('politics estimates name the missing key and split each region over its states', () => {
+    expect(() => politicsEstimate(build.estimates, '2020-01-01')).toThrow('estimate missing: politics|2020-01-01');
+    const p = politicsEstimate(build.estimates, latest);
+    expect(p.stateShares.ERCOT).toEqual({ TX: 1 });
+    expect(Object.values(p.stateShares.PJM).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
+    expect(p.localRisk.blockPerQuarter).toBeGreaterThan(0);
+  });
+
   it('demand and investor estimates name the missing key', () => {
     expect(() => demandEstimate(build.estimates, '2020-01-01', 'microsoft')).toThrow('estimate missing: demand|2020-01-01|microsoft');
     expect(() => investorEstimate(build.estimates, latest, 'oracle')).toThrow(`estimate missing: investor|${latest}|oracle`);

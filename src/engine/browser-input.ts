@@ -35,7 +35,8 @@ export function makeBundle(full: BuildData, params: EngineParams, specs: Conditi
   const e = full.estimates;
   const estimates = e && { realisation: e.realisation.filter(x => x.from <= asOf).slice(-1), conditions: { [asOf]: e.conditions[asOf] ?? {} },
     government: Object.fromEntries(Object.entries(e.government).filter(([k]) => k.startsWith(`${asOf}|${start}|`))),
-    demand: { [asOf]: e.demand[asOf] ?? {} }, investor: { [asOf]: e.investor[asOf] ?? {} }, busts: e.busts };
+    demand: { [asOf]: e.demand[asOf] ?? {} }, investor: { [asOf]: e.investor[asOf] ?? {} }, busts: e.busts,
+    politics: e.politics[asOf] ? { [asOf]: e.politics[asOf] } : {} };
   return { build: { ...trimBuild(full), ...(estimates ? { estimates } : {}) }, params, specs, asOf, start, comparisons, theories };
 }
 

@@ -1319,5 +1319,21 @@
     "source": "assumption (builder's call, restraint design \u00a76)",
     "min": 0,
     "max": 10
+  },
+  "politicsPipelineYears": {
+    "value": 3,
+    "unit": "years of four-firm capex",
+    "description": "Size of the planned data-centre pipeline that Data Center Watch's blocked-or-delayed dollars are measured against: this many years of the four hyperscalers' capex (announcement to energisation takes about two to four years).",
+    "source": "assumption (politics design \u00a75.3, \u00a711)",
+    "min": 1,
+    "max": 6
+  },
+  "politicsLocalDelayQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "How long a local delay postpones a site's energisation.",
+    "source": "assumption (politics design \u00a75.3)",
+    "min": 1,
+    "max": 12
   }
 }
