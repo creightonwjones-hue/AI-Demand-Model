@@ -214,6 +214,8 @@
 
 ### Task 10: Rerun and report
 
+> **Owner decision 2026-12-19:** run this task only after the data-centre politics step (`docs/superpowers/specs/2026-12-19-data-centre-politics-design.md`) is built, so both share one rerun. Until then the opposition warning sign stays the simple national figure from Task 2.
+
 **Files:**
 - Modify (generated): `config/engine-params.json`, `config/engine-param-posterior.json`, `data/build/ablation.json`, `data/build/backtest.json`, `data/build/engine-baseline.json`
 - Create: `docs/superpowers/plans/2026-12-19-hyperscaler-restraint-ledger.md`; modify `docs/superpowers/plans/2026-12-05-handoff.md`
