@@ -74,8 +74,10 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
   }
 
   // 1. Rent: contracted clouds first (paid as obligations by the finance layer), remainder by capacity share.
+  let needAll = 0, leftAll = 0;
   for (const [lab, need] of Object.entries(d.computeNeedUsd)) {
     let left = need;
+    needAll += Math.max(0, need);
     for (const o of s.obligations) {
       if (left <= 0) break;
       if (o.quarter !== quarter || o.payer !== lab || o.kind !== 'compute-rent' || !(o.payee in rentByCloud)) continue;
@@ -83,6 +85,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
       rentByCloud[o.payee] += take;
       left -= take;
     }
+    leftAll += Math.max(0, left);
     if (left <= 0) continue;
     for (const cloud of CLOUDS) {
       const amount = left * shares[cloud];
@@ -91,6 +94,9 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
       flows.push({ quarter, from: lab, to: cloud, amountUsd: amount, kind: 'compute-rent', label: 'Rents compute' });
     }
   }
+
+  // Share of the labs' compute need not under contract this quarter (hyperscaler restraint: contestedness).
+  if (needAll > 0) s.memory.uncontracted = leftAll / needAll;
 
   // 2. Capex: expected rent growth updates toward observed growth; capacity is built for expected rent × overshoot.
   const creditOpen = c.creditSpread.values[qi] <= param(p, 'maxLendingCreditSpread');

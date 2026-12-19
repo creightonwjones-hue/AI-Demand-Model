@@ -1135,5 +1135,69 @@
     "source": "assumption (builder's call, restraint design \u00a77)",
     "min": 0.01,
     "max": 2
+  },
+  "powerBacklogFullShare": {
+    "value": 0.5,
+    "unit": "share of energised MW",
+    "description": "GPUs waiting for power, as a share of the firm's energised MW, at which the power-backlog warning is at full strength.",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 0.05,
+    "max": 2
+  },
+  "transformerCalmWeeks": {
+    "value": 52,
+    "unit": "weeks",
+    "description": "Transformer lead time at which the transformer warning is zero (about the pre-2021 norm of ~50 weeks).",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 0,
+    "max": 200
+  },
+  "transformerBustWeeks": {
+    "value": 210,
+    "unit": "weeks",
+    "description": "Transformer lead time at which the transformer warning is at full strength (the 2024 upper end for the largest units).",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 60,
+    "max": 400
+  },
+  "oppositionFullUsd": {
+    "value": 150000000000,
+    "unit": "USD per quarter",
+    "description": "Projects blocked or delayed per quarter at which the local-opposition warning is at full strength (above the record $130B quarter).",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 1000000000,
+    "max": 1000000000000
+  },
+  "idleFullShare": {
+    "value": 0.3,
+    "unit": "share of rentable capacity",
+    "description": "Share of a firm's rentable chip capacity left unrented at which the idle-capacity warning is at full strength.",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 0.05,
+    "max": 1
+  },
+  "investorBetaFull": {
+    "value": 0.25,
+    "unit": "abnormal return per unit of capex surprise",
+    "description": "Investor reaction slope (negative: punishing capex increases) at which the investor warning is at full strength; set so the most negative measured slope (about -0.2) is near full.",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 0.01,
+    "max": 5
+  },
+  "shareSwingFull": {
+    "value": 0.1,
+    "unit": "share points over 4 quarters",
+    "description": "Movement of capacity shares among the four firms over 4 quarters (half the sum of absolute changes) counted as fully contested.",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 0.01,
+    "max": 1
+  },
+  "uncontractedDefault": {
+    "value": 0.5,
+    "unit": "share",
+    "description": "Share of the labs' compute need taken as not under contract before the model has measured it (first forecast quarter).",
+    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
+    "min": 0,
+    "max": 1
   }
 }

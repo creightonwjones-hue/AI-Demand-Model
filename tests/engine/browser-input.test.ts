@@ -3,7 +3,7 @@ import { globSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { asOfView, type BuildData } from '../../src/engine/asof'
 import { latestBuildDate } from '../../src/engine/backtest'
-import { trimBuild } from '../../src/engine/browser-input'
+import { makeBundle, trimBuild } from '../../src/engine/browser-input'
 import { buildConditions } from '../../src/engine/conditions'
 import { makeGrid } from '../../src/engine/grid'
 import { loadBuild, loadConditionSpecs, loadParams, loadTheories } from '../../src/engine/node-io'
@@ -23,6 +23,14 @@ describe('browser engine input', () => {
   it('no engine module (or data module it imports) except node-io uses node built-ins', () => {
     const files = [...globSync('src/engine/**/*.ts'), 'src/data/schema.ts', 'src/data/quarters.ts'].filter(f => !f.endsWith('node-io.ts'))
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/from 'node:/)
+  })
+
+  it('the page bundle carries the restraint estimates for its as-of date', () => {
+    const b = makeBundle(full, loadParams(), loadConditionSpecs(), { nvidiaRevenueConsensus: [], capexGuidance: [] } as never, loadTheories())
+    const e = b.build.estimates!
+    expect(Object.keys(e.demand)).toEqual([b.asOf])
+    expect(Object.keys(e.investor)).toEqual([b.asOf])
+    expect(e.busts.range.peakToTrough).toHaveLength(2)
   })
 
   it('trimmed series are smaller', () => {

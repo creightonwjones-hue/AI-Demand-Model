@@ -8,6 +8,7 @@ import { argmaxIndex, dampedBestResponse, quantal } from '../games';
 import type { EngineState } from '../init';
 import { CASH_FUNDED, overExtrapolationFor } from '../layers/clouds';
 import { param } from '../params';
+import { noteRestraintStart } from './restraint';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 
 export const HYPERSCALERS: readonly string[] = CASH_FUNDED;
@@ -49,6 +50,7 @@ export interface HyperscalerContext {
 }
 
 export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParams, id: string): HyperscalerContext {
+  noteRestraintStart(s, id, p);
   const m = s.memory;
   const lastCapex = m[`aicapex:${id}`] ?? (m[`capex:${id}`] ?? 0) * param(p, 'hyperscalerAiCapexShare');
   const growth = s.expectations[id] ?? 0;

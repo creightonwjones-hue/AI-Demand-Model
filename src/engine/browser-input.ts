@@ -34,7 +34,8 @@ export function makeBundle(full: BuildData, params: EngineParams, specs: Conditi
   // Estimates for this as-of date and start only (the page runs no other), all 8 export-policy combinations.
   const e = full.estimates;
   const estimates = e && { realisation: e.realisation.filter(x => x.from <= asOf).slice(-1), conditions: { [asOf]: e.conditions[asOf] ?? {} },
-    government: Object.fromEntries(Object.entries(e.government).filter(([k]) => k.startsWith(`${asOf}|${start}|`))) };
+    government: Object.fromEntries(Object.entries(e.government).filter(([k]) => k.startsWith(`${asOf}|${start}|`))),
+    demand: { [asOf]: e.demand[asOf] ?? {} }, investor: { [asOf]: e.investor[asOf] ?? {} }, busts: e.busts };
   return { build: { ...trimBuild(full), ...(estimates ? { estimates } : {}) }, params, specs, asOf, start, comparisons, theories };
 }
 

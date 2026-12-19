@@ -27,6 +27,7 @@ import type { PowerState } from './power/sites';
 import type { Metric, QuarterKey } from '../data/schema';
 import type { AsOfData, DealView } from './asof';
 import { initCompetition, type Competition } from './players/lab-competition';
+import { restraintProfile, type RestraintInputs } from './players/restraint';
 import { initGovernment, type fitGovernment, type GovernmentState } from './players/government';
 import { loanPositions, scheduleObligations, type Obligation } from './contracts';
 import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './ledger';
@@ -129,6 +130,8 @@ export interface EngineState {
   theories?: Theories;
   /** Games mode only: data-centre sites and their energisation (power/sites.ts). */
   power?: PowerState;
+  /** Python's restraint estimates at the run's as-of date (players/restraint.ts); absent keys mean not estimated. */
+  restraint?: RestraintInputs;
 }
 
 /** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
@@ -138,6 +141,8 @@ const LAB_REVENUE_SERIES: Record<string, { id: string; unit: 'USD per month' | '
 const MONTHS_PER_QUARTER = 3;
 const QUARTERS_PER_YEAR = 4;
 const NVIDIA = 'nvidia';
+/** The cash-funded hyperscalers (layers/clouds.ts CASH_FUNDED), whose restraint reference figures are read here. */
+const CASH_FUNDED_IDS = ['microsoft', 'alphabet', 'amazon', 'meta'];
 const DATA_CENTER = 'Data Center';
 const RESIDUAL_LENDER = 'bond-market';
 
@@ -294,6 +299,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     const ocf = opening(e.id, 'operatingCashFlow');
     if (ocf) memory[`corecash:${e.id}`] = Math.max(0, ocf.value - (f?.value ?? 0) * (1 - param(params, 'hyperscalerAiCapexShare')));
     Object.assign(memory, financialProfile(data, e.id, prev));
+    if (CASH_FUNDED_IDS.includes(e.id)) Object.assign(memory, restraintProfile(data, e.id, prev, param(params, 'hyperscalerAiCapexShare')));
   }
 
   return {
@@ -313,6 +319,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
     commitmentLog: [],
     government: initGovernment(data, grid, start),
+    restraint: { asOf: data.asOf, demand: data.estimates?.demand?.[data.asOf], investor: data.estimates?.investor?.[data.asOf] },
     modelDeals: [],
   };
 }
