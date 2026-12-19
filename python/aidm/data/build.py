@@ -11,6 +11,7 @@ from . import schema
 from .jsutil import collate_key
 from .loaders import (build_fx_table, coverage_report, fred_to_series, load_deals, load_entities, load_manual_financials,
                       load_manual_series, load_sites)
+from .politics import build_politics
 from .quarters import quarter_range
 from .segments import segment_facts
 from .xbrl import extract_quarterly, load_metric_map
@@ -104,6 +105,7 @@ def build_all(root: Path) -> dict:
     regions = _step("config/power-regions.json", lambda: json.loads(_read(root, "config/power-regions.json"))["regions"])
     sites = sorted(_step("data/manual/sites.csv", lambda: load_sites(_read(root, "data/manual/sites.csv"), known, {r["id"] for r in regions})),
                    key=lambda s: (collate_key(s["siteId"]), collate_key(s["asKnownAt"])))
+    politics = _step("data/manual/politics.csv", lambda: build_politics(_read(root, "data/manual/politics.csv"), series))
     reporting = {f["entityId"] for f in in_window}
     coverage = coverage_report([e for e in entities if e["xbrl"] or e["id"] in reporting], in_window, FROM, latest)
 
@@ -123,7 +125,7 @@ def build_all(root: Path) -> dict:
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, obj in [("entities", entities), ("financials", in_window), ("series", series), ("deals", deals), ("sites", sites),
-                      ("coverage", coverage), ("manifest", out_manifest)]:
+                      ("politics", politics), ("coverage", coverage), ("manifest", out_manifest)]:
         write_json(out_dir / f"{name}.json", obj)
     print(f"Build window {FROM}..{latest}")
     print("Counts:", json.dumps(out_manifest["counts"]))

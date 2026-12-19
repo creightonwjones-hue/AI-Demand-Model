@@ -262,7 +262,13 @@ def load_sites(text: str, entity_ids: set[str], region_ids: set[str]) -> list[di
         if conn not in ["firm", "non-firm", "onsite"] or status not in schema.STATUSES or mw <= 0 or energised < 0 \
                 or not URL.match(r["source_url"].strip()) or not r["source_title"].strip() or not r["site_id"].strip():
             raise ValueError(f"{where}: invalid connection, status, mw, url or title")
-        row = {"siteId": r["site_id"].strip(), "owner": owner, "region": region, "mw": mw, "connection": conn}
+        state = (r.get("state") or "").strip()
+        if state and not re.match(r"^[A-Z]{2}$", state):
+            raise ValueError(f'{where}: state must be a two-letter code or empty: "{state}"')
+        row = {"siteId": r["site_id"].strip(), "owner": owner, "region": region}
+        if state:
+            row["state"] = state
+        row.update({"mw": mw, "connection": conn})
         if r["expected_energised"].strip():
             row["expectedEnergised"] = r["expected_energised"].strip()
         row.update({"energisedMw": energised, "asKnownAt": r["as_known_at"].strip(), "sourceUrl": r["source_url"].strip(),

@@ -173,6 +173,8 @@ export const SiteRowSchema = z.object({
   siteId: z.string().min(1),
   owner: z.string().min(1),
   region: z.string().min(1),
+  /** Two-letter US state when known; absent for unknown US sites and the rest of the world (politics design §6). */
+  state: z.string().regex(/^[A-Z]{2}$/).optional(),
   /** Contracted/planned IT power (MW). */
   mw: z.number().positive(),
   connection: z.enum(['firm', 'non-firm', 'onsite']),

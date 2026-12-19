@@ -202,3 +202,13 @@ def test_fresh_rules():
     assert stale_build_files({"a.json": "1"}, {"b.json": "1"}) == ["a.json", "b.json"]
     assert normalize_build_file("other.json", '{"builtAt":"x"}') == {"builtAt": "x"}
     assert normalize_build_file("manifest.json", '{"builtAt":"x","n":1}') == {"n": 1}
+
+
+def test_site_state_column_is_optional_and_checked():
+    import pytest as _pt
+    from aidm.data.loaders import load_sites
+    base = SITES_HEADER + ",state\n" + "abilene-1,oracle,ERCOT,1200,firm,2026-06-30,200,2025-03-01,https://x.example,t,2026-12-01,secondary,"
+    assert "state" not in load_sites(base + "\n", {"oracle"}, {"ERCOT"})[0]
+    assert load_sites(base + "TX\n", {"oracle"}, {"ERCOT"})[0]["state"] == "TX"
+    with _pt.raises(ValueError, match="state must be"):
+        load_sites(base + "Texas\n", {"oracle"}, {"ERCOT"})
