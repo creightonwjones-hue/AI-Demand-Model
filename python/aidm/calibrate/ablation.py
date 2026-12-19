@@ -10,6 +10,15 @@ from ..engine import Engine
 from .search import score
 
 ABLATION_MIN_GAIN = 0.5  # percentage points of validation MAPE
+# Restraint design §6: 2023–25 cannot show what caution is worth, so these stay on unless switching them off *improves*
+# validation by at least ABLATION_MIN_GAIN (the reverse of the usual test).
+CAUTION_THEORIES = {"realOptions", "caughtOut"}
+
+
+def keep_theory(name: str, with_all: float, without: float) -> bool:
+    if name in CAUTION_THEORIES:
+        return with_all - without < ABLATION_MIN_GAIN
+    return without - with_all >= ABLATION_MIN_GAIN
 GATE_TARGETS = ["nvidiaRevenue", "nvidiaDataCenter", "hyperscalerCapex"]
 
 
@@ -21,7 +30,7 @@ def ablate(engine: Engine, params: dict, theories: dict, origins: list[str] | No
     for name, t in theories["theories"].items():
         without = run({**theories, "theories": {**theories["theories"], name: {**t, "enabled": False}}})
         rows.append({"theory": name, "validationWith": with_all, "validationWithout": without,
-                     "kept": without - with_all >= ABLATION_MIN_GAIN})
+                     "kept": keep_theory(name, with_all, without)})
     return rows
 
 

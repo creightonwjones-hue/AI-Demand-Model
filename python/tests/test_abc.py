@@ -69,7 +69,8 @@ def test_abc_on_the_engine_small(engine, tmp_path):
     assert saved["particles"] and saved["summary"].keys() == set(saved["sampled"]) | set(saved["inert"])
     assert set(saved["sampled"]) | set(saved["inert"]) == {"lambdaHyperscaler", "qWeight", "entryCost"}
     p = saved["particles"][0]
-    assert {"fit", "validation", "holdout"} <= p["info"].keys() and math.isclose(p["distance"], p["info"]["fit"])
+    # restraint design §6: the distance is the recency-weighted fit plus per-firm shrinkage, recorded beside the plain fit
+    assert {"fit", "validation", "holdout", "distance"} <= p["info"].keys() and math.isclose(p["distance"], p["info"]["distance"])
     assert out["point"]["fit"] > 0
     assert (ROOT / "config" / "engine-params.json").read_text() == before
 

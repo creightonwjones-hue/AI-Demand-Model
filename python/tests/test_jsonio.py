@@ -21,7 +21,7 @@ def test_strings_and_nesting_like_javascript():
 
 
 def test_committed_configs_round_trip_byte_identical():
-    for f in ["config/engine-params.json", "config/theories.json", "config/power-regions.json"]:  # conditions.json is hand-laid-out; no program writes it
+    for f in ["config/engine-params.json", "config/engine-params-reference.json", "config/theories.json", "config/power-regions.json"]:  # conditions.json is hand-laid-out; no program writes it
         text = (ROOT / f).read_text()
         assert dumps_js(json.loads(text), indent=2, ascii_only=True) + "\n" == text, f
 

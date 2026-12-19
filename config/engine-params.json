@@ -1311,5 +1311,13 @@
     "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
     "min": 0.25,
     "max": 4
+  },
+  "shrinkWeight": {
+    "value": 1,
+    "unit": "percentage points of fit error per unit of squared log caution scale",
+    "description": "Pull of each hyperscaler's own caution scale toward the shared caught-out weight in calibration: shrinkWeight \u00d7 \u03a3_firm ln(cautionScale)\u00b2, added to the fit error.",
+    "source": "assumption (builder's call, restraint design \u00a76)",
+    "min": 0,
+    "max": 10
   }
 }

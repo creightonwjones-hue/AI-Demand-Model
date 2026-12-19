@@ -14,7 +14,7 @@ from ..engine import Engine
 from ..jsonio import write_json
 from .abc import abc_smc, make_prior, summarise
 from .run import DECISION_KEYS
-from .search import load_params
+from .search import load_params, restraint_fit, theories_on
 
 ROOT = Path(__file__).resolve().parents[3]
 POSTERIOR = ROOT / "config" / "engine-param-posterior.json"
@@ -26,9 +26,12 @@ def _rows(engine: Engine, params: dict, values: dict, origins: list[str], theori
     return rolling_report(engine.backtest_paths(origins, theories, over))["rows"]
 
 
-def _scores(rows: list[dict]) -> dict:
-    return {"fit": objective(decision_fit_rows(rows)), "validation": objective(validation_rows(rows)),
-            "holdout": objective(holdout_rows(rows))}
+def _scores(rows: list[dict], params: dict | None = None) -> dict:
+    out = {"fit": objective(decision_fit_rows(rows)), "validation": objective(validation_rows(rows)),
+           "holdout": objective(holdout_rows(rows))}
+    if params is not None:  # restraint design §6: the distance is the recency-weighted fit plus per-firm shrinkage
+        out["distance"] = restraint_fit(rows, params)
+    return out
 
 
 def run_abc(engines: list[Engine], n: int = 200, generations: int = 6, max_runs: int = 8000,
@@ -62,8 +65,8 @@ def run_abc(engines: list[Engine], n: int = 200, generations: int = 6, max_runs:
     print(f"abc: point fit {point['fit']:.2f}%; {len(inert)} of {len(keys)} settings unused by the shipped theories: {', '.join(inert)}")
 
     def distance(values: list[dict]) -> list[tuple[float, dict]]:
-        res = [_scores(r) for r in batch(values)]
-        return [(s["fit"], s) for s in res]
+        res = [_scores(r, {**params, **{k: {**params[k], "value": x} for k, x in v.items()}}) for r, v in zip(batch(values), values)]
+        return [(s["distance"], s) for s in res]
 
     res = abc_smc(distance, {k: prior[k] for k in sampled}, n=n, generations=generations, max_runs=max_runs, seed=SEED)
     pool.shutdown()
@@ -76,8 +79,9 @@ def run_abc(engines: list[Engine], n: int = 200, generations: int = 6, max_runs:
     out = {
         "computed": dt.date.today().isoformat(),
         "method": "ABC-SMC (Beaumont et al. 2009): log-uniform priors ¼×–4× the One path value; distance = games-mode "
-                  "backtest MAPE on target quarters to 2025Q2 (validation 2025Q3–Q4 and 2026 held out, recorded only)",
-        "configuration": "shipped theories (config/theories.json)", "seed": SEED, "origins": origins,
+                  "backtest MAPE on target quarters to 2025Q2, recency-weighted (half-life 4 quarters), plus per-firm caution "
+                  "shrinkage (validation 2025Q3–Q4 and 2026 held out, recorded only)",
+        "configuration": "shipped theories (config/theories.json)", "theoriesOn": theories_on(theories), "seed": SEED, "origins": origins,
         "runs": res["runs"] + 1 + 2 * len(keys), "stopped": res["stopped"], "generations": res["generations"],
         "point": point, "posteriorMean": post, "sampled": sampled, "inert": inert, "prior": prior, "summary": summary,
         "particles": res["particles"],

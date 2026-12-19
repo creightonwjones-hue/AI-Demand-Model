@@ -166,22 +166,21 @@ export function signalValues(s: EngineState, c: Conditions, p: EngineParams, id:
   return { raw, scaled, unmeasured };
 }
 
+const HISTORY_MAX_QUARTERS = 200;
+
 /** Each firm's share of the firms' chip capacity bought within the economic life, as of quarter index `qi`. */
 function capacityShare(s: EngineState, firms: readonly string[], qi: number, p: EngineParams | undefined): Record<string, number> {
   const q = s.grid.quarters[Math.max(0, qi)];
   const life = p ? param(p, 'gpuEconomicLifeQuarters') : Infinity;
   const from = Number.isFinite(life) ? addQuarters(q, -life) : '';
+  const span = Number.isFinite(life) ? life : HISTORY_MAX_QUARTERS;
   // Chips bought in the run, plus reported chip spend before it; the opening fleet split (modelled vintages) stands in
   // only for a firm with no reported history.
   const cap = Object.fromEntries(firms.map(f => {
     const hist = (s.memory[`aicaphist:n:${f}`] ?? 0) > 0;
     let t = (s.ledger.sheets[f]?.chipVintages ?? [])
       .reduce((a, v) => (v.quarter <= q && v.quarter >= from && !(hist && v.modelled) ? a + v.costUsd : a), 0);
-    if (hist) for (const [k, x] of Object.entries(s.memory)) {
-      if (!k.startsWith(`aicaphist:${f}:`)) continue;
-      const hq = k.slice(`aicaphist:${f}:`.length);
-      if (hq <= q && hq >= from) t += x;
-    }
+    if (hist) for (let k = 0; k <= span; k++) t += s.memory[`aicaphist:${f}:${addQuarters(q, -k)}`] ?? 0;
     return [f, t];
   }));
   const tot = Object.values(cap).reduce((a, b) => a + b, 0);

@@ -79,9 +79,9 @@ class Engine:
         self._proc.stdin.flush()
         return self._read(rid, op)
 
-    def bust_path(self, as_of: str, start: str) -> dict:
+    def bust_path(self, as_of: str, start: str, params_override: dict[str, float] | None = None) -> dict:
         """The four hyperscalers' combined capex over 16 quarters with every warning sign at bust level (restraint §6)."""
-        return self.request("bust_path", asOf=as_of, start=start)
+        return self.request("bust_path", asOf=as_of, start=start, params_override=params_override)
 
     def backtest_paths(self, origins: list[str], theories: dict | None = None,
                        params_override: dict[str, float] | None = None) -> list[dict]:

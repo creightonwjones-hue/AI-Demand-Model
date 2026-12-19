@@ -27,6 +27,24 @@ def objective(rows: list[dict]) -> float:
     return total / len(per)
 
 
+def _qn(q: str) -> int:
+    return int(q[:4]) * 4 + int(q[5]) - 1
+
+
+def weighted_objective(rows: list[dict], last: str = "2025Q2", half_life: float = 4) -> float:
+    """Like `objective`, but recent backtest origins count more (restraint design §6): each row is weighted
+    0.5^(quarters from its origin to `last` / half_life). Used by calibration and the ABC distance only; the gate and
+    the reports keep `objective`."""
+    per = []
+    for t in SCORED:
+        rs = [r for r in rows if r["target"] == t]
+        if not rs:
+            continue
+        w = [0.5 ** ((_qn(last) - _qn(r["origin"])) / half_life) for r in rs]
+        per.append(sum(wi * abs(r["model"] - r["actual"]) / abs(r["actual"]) for wi, r in zip(w, rs)) / sum(w) * 100)
+    return sum(per) / len(per) if per else float("nan")
+
+
 def fit_rows(rows: list[dict]) -> list[dict]:
     return [r for r in rows if r["origin"] in FIT_ORIGINS and r["quarter"] <= "2025Q4"]
 

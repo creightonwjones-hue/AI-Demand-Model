@@ -9,7 +9,7 @@ import pytest
 
 from aidm.backtest.report import rolling_report
 from aidm.backtest.scoring import ALL_ORIGINS, objective, validation_rows
-from aidm.calibrate.ablation import ablate, backtest_gate
+from aidm.calibrate.ablation import ablate, backtest_gate, keep_theory
 from aidm.calibrate.search import calibrate_decisions, calibrate_grid, load_params
 from conftest import ROOT, load_theories
 
@@ -52,7 +52,7 @@ def test_ablation_rules(engine):
     assert sorted(r["theory"] for r in rows) == sorted(load_theories()["theories"])
     capture = next(r for r in rows if r["theory"] == "regulatoryCapture")  # no lobbying data: the term is always zero
     assert math.isclose(capture["validationWithout"], capture["validationWith"], rel_tol=1e-10) and not capture["kept"]
-    assert all(r["kept"] == (r["validationWithout"] - r["validationWith"] >= 0.5) for r in rows)
+    assert all(r["kept"] == keep_theory(r["theory"], r["validationWith"], r["validationWithout"]) for r in rows)
     # theories are chosen on the 2025Q3–Q4 validation slice (final review #3)
     v = objective(validation_rows(rolling_report(engine.backtest_paths(["2025Q2", "2025Q4"], all_on(load_theories())))["rows"]))
     assert math.isclose(rows[0]["validationWith"], v, rel_tol=1e-10)
@@ -89,3 +89,19 @@ def test_grid_calibration_bounds_and_unknown_keys(engine):
     assert calibrate_grid(engine, p, {"overExtrapolation": [hi + 10]})["best"]["overExtrapolation"]["value"] == p["overExtrapolation"]["value"]
     with pytest.raises(KeyError, match="unknown param: notAParam"):
         calibrate_grid(engine, p, {"notAParam": [1]})
+
+
+def test_refit_on_kept_theories_starts_from_the_better_start(engine):
+    """Refit after ablation: the coordinate search starts from whichever fits better on the fit quarters — the current
+    values or the best particle of a posterior calibrated on the same theories — and never ends worse than that start."""
+    from aidm.calibrate.search import refit_on_kept
+    params, th, origins, keys = load_params(), load_theories(), ["2024Q4", "2025Q1"], ["lambdaHyperscaler", "qWeight"]
+    good = {"configuration": "shipped theories (config/theories.json)", "theoriesOn": sorted(k for k, v in th["theories"].items() if v["enabled"]),
+            "particles": [{"values": {"lambdaHyperscaler": 7.5, "qWeight": 0.02}, "distance": 1.0},
+                          {"values": {"lambdaHyperscaler": 80.0, "qWeight": 0.5}, "distance": 9.0}]}
+    res = refit_on_kept(engine, params, th, keys, points=3, sweeps=1, origins=origins, posterior=good)
+    assert res["start"] in ("current", "posterior")
+    assert res["fitMape"] <= min(res["startFits"].values()) + 1e-12
+    other = {**good, "theoriesOn": ["peckingOrder"]}  # calibrated on other theories: ignored
+    assert refit_on_kept(engine, params, th, keys, points=3, sweeps=1, origins=origins, posterior=other)["start"] == "current"
+    assert refit_on_kept(engine, params, th, keys, points=3, sweeps=1, origins=origins, posterior=None)["start"] == "current"
