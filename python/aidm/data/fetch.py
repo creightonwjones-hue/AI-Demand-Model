@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -54,19 +55,41 @@ def fetch_sec(root: Path) -> None:
         print(f"{f}: {len(body.encode())} bytes")
 
 
-def fetch_fred(root: Path) -> None:
+def fred_table_to_csv(sid: str, html: str) -> str:
+    """FRED's table page (fred.stlouisfed.org/data/<id>.txt) as the fredgraph CSV ("." = no value → empty)."""
+    rows = re.findall(r"<t[hd][^>]*>\s*(\d{4}-\d\d-\d\d)\s*</t[hd]>\s*<t[hd][^>]*>\s*([^<]*?)\s*</t[hd]>", html)
+    if not rows:
+        raise ValueError(f"FRED {sid}: no observations on the table page")
+    return f"observation_date,{sid}\n" + "".join(f"{d},{'' if v == '.' else v}\n" for d, v in rows)
+
+
+def _fred_csv(sid: str) -> str:
+    """The fredgraph CSV; for series whose CSV download FRED refuses (HTTP 403, seen for BEA investment series), the
+    same observations from FRED's own table page."""
+    try:
+        return fetch_with_policy(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")
+    except RuntimeError as e:
+        if "HTTP 403" not in str(e):
+            raise
+        return fred_table_to_csv(sid, fetch_with_policy(f"https://fred.stlouisfed.org/data/{sid}.txt"))
+
+
+def fetch_fred(root: Path, only: list[str] | None = None) -> None:
+    """Fetch every configured FRED series, or only the ids given (the manifest keeps the others' entries)."""
     out = root / "data" / "raw" / "fred"
     out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((root / "config" / "fred-series.json").read_text())
     retrieved = dt.date.today().isoformat()
-    manifest = {}
-    for s in cfg:
-        body = fetch_with_policy(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s['id']}")
+    old = json.loads((out / "manifest.json").read_text()) if only and (out / "manifest.json").exists() else {}
+    manifest = dict(old.get("series", {}))
+    for s in [s for s in cfg if not only or s["id"] in only]:
+        body = _fred_csv(s["id"])
         series = fred_to_series(s["id"], body, {**s, "retrieved": retrieved})  # validate before writing
         if not series["points"]:
             raise ValueError(f"FRED {s['id']}: no observations")
         (out / f"{s['id']}.csv").write_text(body, encoding="utf-8")
         first, last = series["points"][0], series["points"][-1]
-        manifest[s["id"]] = {"points": len(series["points"]), "first": first["date"], "last": last["date"]}
+        manifest[s["id"]] = {"points": len(series["points"]), "first": first["date"], "last": last["date"], "retrieved": retrieved}
         print(f"{s['id']}: {len(series['points'])} points {first['date']}..{last['date']}")
-    (out / "manifest.json").write_text(json.dumps({"retrieved": retrieved, "series": manifest}, indent=2) + "\n")
+    retrieved_all = old.get("retrieved", retrieved) if only else retrieved
+    (out / "manifest.json").write_text(json.dumps({"retrieved": retrieved_all, "series": manifest}, indent=2) + "\n")

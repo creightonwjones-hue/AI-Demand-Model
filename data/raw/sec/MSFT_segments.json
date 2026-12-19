@@ -1,0 +1,632 @@
+[
+ {
+  "start": "2020-07-01",
+  "end": "2021-06-30",
+  "val": 60080000000,
+  "accn": "0001564590-21-039151",
+  "form": "10-K",
+  "filed": "2021-07-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2019-07-01",
+  "end": "2020-06-30",
+  "val": 48366000000,
+  "accn": "0001564590-21-039151",
+  "form": "10-K",
+  "filed": "2021-07-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2018-07-01",
+  "end": "2019-06-30",
+  "val": 38985000000,
+  "accn": "0001564590-21-039151",
+  "form": "10-K",
+  "filed": "2021-07-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-09-30",
+  "val": 16964000000,
+  "accn": "0001564590-21-051992",
+  "form": "10-Q",
+  "filed": "2021-10-26",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2020-07-01",
+  "end": "2020-09-30",
+  "val": 12986000000,
+  "accn": "0001564590-21-051992",
+  "form": "10-Q",
+  "filed": "2021-10-26",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-10-01",
+  "end": "2021-12-31",
+  "val": 18327000000,
+  "accn": "0001564590-22-002324",
+  "form": "10-Q",
+  "filed": "2022-01-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2020-10-01",
+  "end": "2020-12-31",
+  "val": 14601000000,
+  "accn": "0001564590-22-002324",
+  "form": "10-Q",
+  "filed": "2022-01-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-12-31",
+  "val": 35291000000,
+  "accn": "0001564590-22-002324",
+  "form": "10-Q",
+  "filed": "2022-01-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2020-07-01",
+  "end": "2020-12-31",
+  "val": 27587000000,
+  "accn": "0001564590-22-002324",
+  "form": "10-Q",
+  "filed": "2022-01-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-03-31",
+  "val": 19051000000,
+  "accn": "0001564590-22-015675",
+  "form": "10-Q",
+  "filed": "2022-04-26",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-03-31",
+  "val": 15118000000,
+  "accn": "0001564590-22-015675",
+  "form": "10-Q",
+  "filed": "2022-04-26",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2022-03-31",
+  "val": 54342000000,
+  "accn": "0001564590-22-015675",
+  "form": "10-Q",
+  "filed": "2022-04-26",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2020-07-01",
+  "end": "2021-03-31",
+  "val": 42705000000,
+  "accn": "0001564590-22-015675",
+  "form": "10-Q",
+  "filed": "2022-04-26",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2022-06-30",
+  "val": 75251000000,
+  "accn": "0001564590-22-026876",
+  "form": "10-K",
+  "filed": "2022-07-28",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2020-07-01",
+  "end": "2021-06-30",
+  "val": 60080000000,
+  "accn": "0001564590-22-026876",
+  "form": "10-K",
+  "filed": "2022-07-28",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2019-07-01",
+  "end": "2020-06-30",
+  "val": 48366000000,
+  "accn": "0001564590-22-026876",
+  "form": "10-K",
+  "filed": "2022-07-28",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-09-30",
+  "val": 20325000000,
+  "accn": "0001564590-22-035087",
+  "form": "10-Q",
+  "filed": "2022-10-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-09-30",
+  "val": 16912000000,
+  "accn": "0001564590-22-035087",
+  "form": "10-Q",
+  "filed": "2022-10-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-10-01",
+  "end": "2022-12-31",
+  "val": 21508000000,
+  "accn": "0001564590-23-000733",
+  "form": "10-Q",
+  "filed": "2023-01-24",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-10-01",
+  "end": "2021-12-31",
+  "val": 18262000000,
+  "accn": "0001564590-23-000733",
+  "form": "10-Q",
+  "filed": "2023-01-24",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-12-31",
+  "val": 41833000000,
+  "accn": "0001564590-23-000733",
+  "form": "10-Q",
+  "filed": "2023-01-24",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-12-31",
+  "val": 35174000000,
+  "accn": "0001564590-23-000733",
+  "form": "10-Q",
+  "filed": "2023-01-24",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-03-31",
+  "val": 22081000000,
+  "accn": "0000950170-23-014423",
+  "form": "10-Q",
+  "filed": "2023-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-03-31",
+  "val": 18987000000,
+  "accn": "0000950170-23-014423",
+  "form": "10-Q",
+  "filed": "2023-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2023-03-31",
+  "val": 63914000000,
+  "accn": "0000950170-23-014423",
+  "form": "10-Q",
+  "filed": "2023-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2022-03-31",
+  "val": 54161000000,
+  "accn": "0000950170-23-014423",
+  "form": "10-Q",
+  "filed": "2023-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2023-06-30",
+  "val": 87907000000,
+  "accn": "0000950170-23-035122",
+  "form": "10-K",
+  "filed": "2023-07-27",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2022-06-30",
+  "val": 74965000000,
+  "accn": "0000950170-23-035122",
+  "form": "10-K",
+  "filed": "2023-07-27",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2020-07-01",
+  "end": "2021-06-30",
+  "val": 59728000000,
+  "accn": "0000950170-23-035122",
+  "form": "10-K",
+  "filed": "2023-07-27",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-09-30",
+  "val": 24259000000,
+  "accn": "0000950170-23-054855",
+  "form": "10-Q",
+  "filed": "2023-10-24",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-09-30",
+  "val": 20325000000,
+  "accn": "0000950170-23-054855",
+  "form": "10-Q",
+  "filed": "2023-10-24",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-10-01",
+  "end": "2023-12-31",
+  "val": 25880000000,
+  "accn": "0000950170-24-008814",
+  "form": "10-Q",
+  "filed": "2024-01-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-10-01",
+  "end": "2022-12-31",
+  "val": 21508000000,
+  "accn": "0000950170-24-008814",
+  "form": "10-Q",
+  "filed": "2024-01-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-12-31",
+  "val": 50139000000,
+  "accn": "0000950170-24-008814",
+  "form": "10-Q",
+  "filed": "2024-01-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-12-31",
+  "val": 41833000000,
+  "accn": "0000950170-24-008814",
+  "form": "10-Q",
+  "filed": "2024-01-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-03-31",
+  "val": 26708000000,
+  "accn": "0000950170-24-048288",
+  "form": "10-Q",
+  "filed": "2024-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-03-31",
+  "val": 22081000000,
+  "accn": "0000950170-24-048288",
+  "form": "10-Q",
+  "filed": "2024-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2024-03-31",
+  "val": 76847000000,
+  "accn": "0000950170-24-048288",
+  "form": "10-Q",
+  "filed": "2024-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2023-03-31",
+  "val": 63914000000,
+  "accn": "0000950170-24-048288",
+  "form": "10-Q",
+  "filed": "2024-04-25",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2024-06-30",
+  "val": 105362000000,
+  "accn": "0000950170-24-087843",
+  "form": "10-K",
+  "filed": "2024-07-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2023-06-30",
+  "val": 87907000000,
+  "accn": "0000950170-24-087843",
+  "form": "10-K",
+  "filed": "2024-07-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2022-06-30",
+  "val": 74965000000,
+  "accn": "0000950170-24-087843",
+  "form": "10-K",
+  "filed": "2024-07-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-09-30",
+  "val": 24092000000,
+  "accn": "0000950170-24-118967",
+  "form": "10-Q",
+  "filed": "2024-10-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-09-30",
+  "val": 20013000000,
+  "accn": "0000950170-24-118967",
+  "form": "10-Q",
+  "filed": "2024-10-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-10-01",
+  "end": "2024-12-31",
+  "val": 25544000000,
+  "accn": "0000950170-25-010491",
+  "form": "10-Q",
+  "filed": "2025-01-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-10-01",
+  "end": "2023-12-31",
+  "val": 21525000000,
+  "accn": "0000950170-25-010491",
+  "form": "10-Q",
+  "filed": "2025-01-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-12-31",
+  "val": 49636000000,
+  "accn": "0000950170-25-010491",
+  "form": "10-Q",
+  "filed": "2025-01-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-12-31",
+  "val": 41538000000,
+  "accn": "0000950170-25-010491",
+  "form": "10-Q",
+  "filed": "2025-01-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-03-31",
+  "val": 26751000000,
+  "accn": "0000950170-25-061046",
+  "form": "10-Q",
+  "filed": "2025-04-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-03-31",
+  "val": 22141000000,
+  "accn": "0000950170-25-061046",
+  "form": "10-Q",
+  "filed": "2025-04-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2025-03-31",
+  "val": 76387000000,
+  "accn": "0000950170-25-061046",
+  "form": "10-Q",
+  "filed": "2025-04-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2024-03-31",
+  "val": 63679000000,
+  "accn": "0000950170-25-061046",
+  "form": "10-Q",
+  "filed": "2025-04-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2025-06-30",
+  "val": 106265000000,
+  "accn": "0000950170-25-100235",
+  "form": "10-K",
+  "filed": "2025-07-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2024-06-30",
+  "val": 87464000000,
+  "accn": "0000950170-25-100235",
+  "form": "10-K",
+  "filed": "2025-07-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2023-06-30",
+  "val": 72944000000,
+  "accn": "0000950170-25-100235",
+  "form": "10-K",
+  "filed": "2025-07-30",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2025-09-30",
+  "val": 30897000000,
+  "accn": "0001193125-25-256321",
+  "form": "10-Q",
+  "filed": "2025-10-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-09-30",
+  "val": 24092000000,
+  "accn": "0001193125-25-256321",
+  "form": "10-Q",
+  "filed": "2025-10-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2025-10-01",
+  "end": "2025-12-31",
+  "val": 32907000000,
+  "accn": "0001193125-26-027207",
+  "form": "10-Q",
+  "filed": "2026-01-28",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-10-01",
+  "end": "2024-12-31",
+  "val": 25544000000,
+  "accn": "0001193125-26-027207",
+  "form": "10-Q",
+  "filed": "2026-01-28",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2025-12-31",
+  "val": 63804000000,
+  "accn": "0001193125-26-027207",
+  "form": "10-Q",
+  "filed": "2026-01-28",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-12-31",
+  "val": 49636000000,
+  "accn": "0001193125-26-027207",
+  "form": "10-Q",
+  "filed": "2026-01-28",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2026-01-01",
+  "end": "2026-03-31",
+  "val": 34681000000,
+  "accn": "0001193125-26-191507",
+  "form": "10-Q",
+  "filed": "2026-04-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-03-31",
+  "val": 26751000000,
+  "accn": "0001193125-26-191507",
+  "form": "10-Q",
+  "filed": "2026-04-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2026-03-31",
+  "val": 98485000000,
+  "accn": "0001193125-26-191507",
+  "form": "10-Q",
+  "filed": "2026-04-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2025-03-31",
+  "val": 76387000000,
+  "accn": "0001193125-26-191507",
+  "form": "10-Q",
+  "filed": "2026-04-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2026-06-30",
+  "val": 137791000000,
+  "accn": "0001193125-26-323660",
+  "form": "10-K",
+  "filed": "2026-07-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2025-06-30",
+  "val": 106265000000,
+  "accn": "0001193125-26-323660",
+  "form": "10-K",
+  "filed": "2026-07-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2024-06-30",
+  "val": 87464000000,
+  "accn": "0001193125-26-323660",
+  "form": "10-K",
+  "filed": "2026-07-29",
+  "member": "IntelligentCloudMember"
+ },
+ {
+  "start": "2026-07-01",
+  "end": "2026-09-30",
+  "val": 76795000000,
+  "accn": "0001193125-26-436133",
+  "form": "10-Q",
+  "filed": "2026-10-28",
+  "member": "AgentsAndInfraMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2025-09-30",
+  "val": 61672000000,
+  "accn": "0001193125-26-436133",
+  "form": "10-Q",
+  "filed": "2026-10-28",
+  "member": "AgentsAndInfraMember"
+ }
+]

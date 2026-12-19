@@ -11,5 +11,8 @@
   { "id": "RAMPAIALL", "name": "Ramp AI Index: share of US businesses paying for AI tools", "unit": "%", "kind": "indicator", "lagDays": 45 },
   { "id": "DEXTAUS", "name": "Taiwan dollars per US dollar", "unit": "TWD per USD", "kind": "indicator", "lagDays": 7 },
   { "id": "DEXKOUS", "name": "South Korean won per US dollar", "unit": "KRW per USD", "kind": "indicator", "lagDays": 7 },
-  { "id": "DEXUSEU", "name": "US dollars per euro", "unit": "USD per EUR", "kind": "indicator", "lagDays": 7 }
+  { "id": "DEXUSEU", "name": "US dollars per euro", "unit": "USD per EUR", "kind": "indicator", "lagDays": 7 },
+  { "id": "A937RC1Q027SBEA", "name": "Private fixed investment in information processing equipment other than computers (communication equipment is its largest part; quarterly proxy for the 1996-2004 telecom bust)", "unit": "USD billions, seasonally adjusted annual rate", "kind": "bust", "lagDays": 120 },
+  { "id": "C275RC1A027NBEA", "name": "Private fixed investment in communication equipment (annual; telecom bust, checks the quarterly proxy)", "unit": "USD billions", "kind": "bust", "lagDays": 455 },
+  { "id": "E318RC1Q027SBEA", "name": "Private fixed investment in mining exploration, shafts, and wells (shale oil and gas bust, 2012-2017)", "unit": "USD billions, seasonally adjusted annual rate", "kind": "bust", "lagDays": 120 }
 ]

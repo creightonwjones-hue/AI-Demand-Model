@@ -12,5 +12,7 @@
   "dilutedShares": { "us-gaap": ["WeightedAverageNumberOfDilutedSharesOutstanding"] },
   "remainingPerformanceObligations": { "us-gaap": ["RevenueRemainingPerformanceObligation"] },
   "bookEquity": { "us-gaap": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"] },
-  "publicFloat": { "dei": ["EntityPublicFloat"] }
+  "publicFloat": { "dei": ["EntityPublicFloat"] },
+  "depreciation": { "us-gaap": ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"] },
+  "operatingIncome": { "us-gaap": ["OperatingIncomeLoss"] }
 }

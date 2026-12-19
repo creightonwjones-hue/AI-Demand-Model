@@ -66,10 +66,13 @@ fred = lambda i: fred_to_series(i, read(f"data/raw/fred/{i}.csv"), {**next(c for
 
 
 def test_fred_raw_files():
-    assert sorted(c["id"] for c in FRED) == ["AAA10Y", "BAA10Y", "BAMLC0A0CM", "BAMLH0A0HYM2", "DEXKOUS", "DEXTAUS", "DEXUSEU",
-                                             "DFF", "DGS10", "RAMPAIALL", "SOFR", "SP500", "VIXCLS"]
+    busts = ["A937RC1Q027SBEA", "C275RC1A027NBEA", "E318RC1Q027SBEA"]  # past busts (restraint design 2026-12-19 §6)
+    assert sorted(c["id"] for c in FRED) == sorted(["AAA10Y", "BAA10Y", "BAMLC0A0CM", "BAMLH0A0HYM2", "DEXKOUS", "DEXTAUS",
+                                                    "DEXUSEU", "DFF", "DGS10", "RAMPAIALL", "SOFR", "SP500", "VIXCLS", *busts])
     for c in FRED:
-        assert c["lagDays"] == (45 if c["id"] == "RAMPAIALL" else 7 if c["id"].startswith("DEX") else 1), c["id"]
+        expected = (455 if c["id"].endswith("A027NBEA") else 120) if c["id"] in busts else \
+            45 if c["id"] == "RAMPAIALL" else 7 if c["id"].startswith("DEX") else 1
+        assert c["lagDays"] == expected, c["id"]
         s = fred(c["id"])
         assert s["points"] and all(p["asKnownAt"] > p["date"] for p in s["points"])
     assert fred("BAA10Y")["points"][0]["date"] < "2022-01-01" and fred("AAA10Y")["points"][0]["date"] < "2022-01-01"

@@ -11,6 +11,7 @@
     "data:build": "node scripts/py.mjs data build",
     "data:fetch-sec": "node scripts/py.mjs data fetch-sec",
     "data:fetch-fred": "node scripts/py.mjs data fetch-fred",
+    "data:fetch-segments": "node scripts/py.mjs data fetch-segments",
     "data:derive-phase4": "node scripts/py.mjs data derive-phase4",
     "data:check-fresh": "node scripts/py.mjs data check-fresh",
     "engine:calibrate": "node scripts/py.mjs calibrate",

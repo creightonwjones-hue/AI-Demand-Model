@@ -1,0 +1,659 @@
+[
+ {
+  "start": "2020-04-01",
+  "end": "2020-06-30",
+  "val": 10808000000,
+  "accn": "0001018724-21-000020",
+  "form": "10-Q",
+  "filed": "2021-07-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-04-01",
+  "end": "2021-06-30",
+  "val": 14809000000,
+  "accn": "0001018724-21-000020",
+  "form": "10-Q",
+  "filed": "2021-07-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-06-30",
+  "val": 21027000000,
+  "accn": "0001018724-21-000020",
+  "form": "10-Q",
+  "filed": "2021-07-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-06-30",
+  "val": 28312000000,
+  "accn": "0001018724-21-000020",
+  "form": "10-Q",
+  "filed": "2021-07-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2020-07-01",
+  "end": "2020-09-30",
+  "val": 11601000000,
+  "accn": "0001018724-21-000028",
+  "form": "10-Q",
+  "filed": "2021-10-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-09-30",
+  "val": 16110000000,
+  "accn": "0001018724-21-000028",
+  "form": "10-Q",
+  "filed": "2021-10-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-09-30",
+  "val": 32628000000,
+  "accn": "0001018724-21-000028",
+  "form": "10-Q",
+  "filed": "2021-10-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-09-30",
+  "val": 44422000000,
+  "accn": "0001018724-21-000028",
+  "form": "10-Q",
+  "filed": "2021-10-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "val": 35026000000,
+  "accn": "0001018724-22-000005",
+  "form": "10-K",
+  "filed": "2022-02-04",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "val": 45370000000,
+  "accn": "0001018724-22-000005",
+  "form": "10-K",
+  "filed": "2022-02-04",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "val": 62202000000,
+  "accn": "0001018724-22-000005",
+  "form": "10-K",
+  "filed": "2022-02-04",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-03-31",
+  "val": 13503000000,
+  "accn": "0001018724-22-000013",
+  "form": "10-Q",
+  "filed": "2022-04-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-03-31",
+  "val": 18441000000,
+  "accn": "0001018724-22-000013",
+  "form": "10-Q",
+  "filed": "2022-04-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-04-01",
+  "end": "2021-06-30",
+  "val": 14809000000,
+  "accn": "0001018724-22-000019",
+  "form": "10-Q",
+  "filed": "2022-07-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-04-01",
+  "end": "2022-06-30",
+  "val": 19739000000,
+  "accn": "0001018724-22-000019",
+  "form": "10-Q",
+  "filed": "2022-07-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-06-30",
+  "val": 28312000000,
+  "accn": "0001018724-22-000019",
+  "form": "10-Q",
+  "filed": "2022-07-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-06-30",
+  "val": 38180000000,
+  "accn": "0001018724-22-000019",
+  "form": "10-Q",
+  "filed": "2022-07-29",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-09-30",
+  "val": 16110000000,
+  "accn": "0001018724-22-000023",
+  "form": "10-Q",
+  "filed": "2022-10-28",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-09-30",
+  "val": 20538000000,
+  "accn": "0001018724-22-000023",
+  "form": "10-Q",
+  "filed": "2022-10-28",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-09-30",
+  "val": 44422000000,
+  "accn": "0001018724-22-000023",
+  "form": "10-Q",
+  "filed": "2022-10-28",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-09-30",
+  "val": 58718000000,
+  "accn": "0001018724-22-000023",
+  "form": "10-Q",
+  "filed": "2022-10-28",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "val": 45370000000,
+  "accn": "0001018724-23-000004",
+  "form": "10-K",
+  "filed": "2023-02-03",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "val": 62202000000,
+  "accn": "0001018724-23-000004",
+  "form": "10-K",
+  "filed": "2023-02-03",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "val": 80096000000,
+  "accn": "0001018724-23-000004",
+  "form": "10-K",
+  "filed": "2023-02-03",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-03-31",
+  "val": 18441000000,
+  "accn": "0001018724-23-000008",
+  "form": "10-Q",
+  "filed": "2023-04-28",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-03-31",
+  "val": 21354000000,
+  "accn": "0001018724-23-000008",
+  "form": "10-Q",
+  "filed": "2023-04-28",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-04-01",
+  "end": "2022-06-30",
+  "val": 19739000000,
+  "accn": "0001018724-23-000012",
+  "form": "10-Q",
+  "filed": "2023-08-04",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-04-01",
+  "end": "2023-06-30",
+  "val": 22140000000,
+  "accn": "0001018724-23-000012",
+  "form": "10-Q",
+  "filed": "2023-08-04",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-06-30",
+  "val": 38180000000,
+  "accn": "0001018724-23-000012",
+  "form": "10-Q",
+  "filed": "2023-08-04",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-06-30",
+  "val": 43494000000,
+  "accn": "0001018724-23-000012",
+  "form": "10-Q",
+  "filed": "2023-08-04",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-09-30",
+  "val": 20538000000,
+  "accn": "0001018724-23-000018",
+  "form": "10-Q",
+  "filed": "2023-10-27",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-09-30",
+  "val": 23059000000,
+  "accn": "0001018724-23-000018",
+  "form": "10-Q",
+  "filed": "2023-10-27",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-09-30",
+  "val": 58718000000,
+  "accn": "0001018724-23-000018",
+  "form": "10-Q",
+  "filed": "2023-10-27",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-09-30",
+  "val": 66553000000,
+  "accn": "0001018724-23-000018",
+  "form": "10-Q",
+  "filed": "2023-10-27",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "val": 62202000000,
+  "accn": "0001018724-24-000008",
+  "form": "10-K",
+  "filed": "2024-02-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "val": 80096000000,
+  "accn": "0001018724-24-000008",
+  "form": "10-K",
+  "filed": "2024-02-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-12-31",
+  "val": 90757000000,
+  "accn": "0001018724-24-000008",
+  "form": "10-K",
+  "filed": "2024-02-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-03-31",
+  "val": 21354000000,
+  "accn": "0001018724-24-000083",
+  "form": "10-Q",
+  "filed": "2024-05-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-03-31",
+  "val": 25037000000,
+  "accn": "0001018724-24-000083",
+  "form": "10-Q",
+  "filed": "2024-05-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-04-01",
+  "end": "2023-06-30",
+  "val": 22140000000,
+  "accn": "0001018724-24-000130",
+  "form": "10-Q",
+  "filed": "2024-08-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-04-01",
+  "end": "2024-06-30",
+  "val": 26281000000,
+  "accn": "0001018724-24-000130",
+  "form": "10-Q",
+  "filed": "2024-08-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-06-30",
+  "val": 43494000000,
+  "accn": "0001018724-24-000130",
+  "form": "10-Q",
+  "filed": "2024-08-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-06-30",
+  "val": 51318000000,
+  "accn": "0001018724-24-000130",
+  "form": "10-Q",
+  "filed": "2024-08-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-09-30",
+  "val": 23059000000,
+  "accn": "0001018724-24-000161",
+  "form": "10-Q",
+  "filed": "2024-11-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-09-30",
+  "val": 27452000000,
+  "accn": "0001018724-24-000161",
+  "form": "10-Q",
+  "filed": "2024-11-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-09-30",
+  "val": 66553000000,
+  "accn": "0001018724-24-000161",
+  "form": "10-Q",
+  "filed": "2024-11-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-09-30",
+  "val": 78770000000,
+  "accn": "0001018724-24-000161",
+  "form": "10-Q",
+  "filed": "2024-11-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "val": 80096000000,
+  "accn": "0001018724-25-000004",
+  "form": "10-K",
+  "filed": "2025-02-07",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-12-31",
+  "val": 90757000000,
+  "accn": "0001018724-25-000004",
+  "form": "10-K",
+  "filed": "2025-02-07",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "val": 107556000000,
+  "accn": "0001018724-25-000004",
+  "form": "10-K",
+  "filed": "2025-02-07",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-03-31",
+  "val": 25037000000,
+  "accn": "0001018724-25-000036",
+  "form": "10-Q",
+  "filed": "2025-05-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-03-31",
+  "val": 29267000000,
+  "accn": "0001018724-25-000036",
+  "form": "10-Q",
+  "filed": "2025-05-02",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-04-01",
+  "end": "2024-06-30",
+  "val": 26281000000,
+  "accn": "0001018724-25-000086",
+  "form": "10-Q",
+  "filed": "2025-08-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-04-01",
+  "end": "2025-06-30",
+  "val": 30873000000,
+  "accn": "0001018724-25-000086",
+  "form": "10-Q",
+  "filed": "2025-08-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-06-30",
+  "val": 51318000000,
+  "accn": "0001018724-25-000086",
+  "form": "10-Q",
+  "filed": "2025-08-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-06-30",
+  "val": 60140000000,
+  "accn": "0001018724-25-000086",
+  "form": "10-Q",
+  "filed": "2025-08-01",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-09-30",
+  "val": 27452000000,
+  "accn": "0001018724-25-000123",
+  "form": "10-Q",
+  "filed": "2025-10-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2025-09-30",
+  "val": 33006000000,
+  "accn": "0001018724-25-000123",
+  "form": "10-Q",
+  "filed": "2025-10-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-09-30",
+  "val": 78770000000,
+  "accn": "0001018724-25-000123",
+  "form": "10-Q",
+  "filed": "2025-10-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-09-30",
+  "val": 93146000000,
+  "accn": "0001018724-25-000123",
+  "form": "10-Q",
+  "filed": "2025-10-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-12-31",
+  "val": 90757000000,
+  "accn": "0001018724-26-000004",
+  "form": "10-K",
+  "filed": "2026-02-06",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "val": 107556000000,
+  "accn": "0001018724-26-000004",
+  "form": "10-K",
+  "filed": "2026-02-06",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-12-31",
+  "val": 128725000000,
+  "accn": "0001018724-26-000004",
+  "form": "10-K",
+  "filed": "2026-02-06",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-03-31",
+  "val": 29267000000,
+  "accn": "0001018724-26-000014",
+  "form": "10-Q",
+  "filed": "2026-04-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2026-01-01",
+  "end": "2026-03-31",
+  "val": 37587000000,
+  "accn": "0001018724-26-000014",
+  "form": "10-Q",
+  "filed": "2026-04-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-04-01",
+  "end": "2025-06-30",
+  "val": 30873000000,
+  "accn": "0001018724-26-000026",
+  "form": "10-Q",
+  "filed": "2026-07-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2026-04-01",
+  "end": "2026-06-30",
+  "val": 42232000000,
+  "accn": "0001018724-26-000026",
+  "form": "10-Q",
+  "filed": "2026-07-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-06-30",
+  "val": 60140000000,
+  "accn": "0001018724-26-000026",
+  "form": "10-Q",
+  "filed": "2026-07-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2026-01-01",
+  "end": "2026-06-30",
+  "val": 79819000000,
+  "accn": "0001018724-26-000026",
+  "form": "10-Q",
+  "filed": "2026-07-31",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2025-09-30",
+  "val": 33006000000,
+  "accn": "0001018724-26-000040",
+  "form": "10-Q",
+  "filed": "2026-10-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2026-07-01",
+  "end": "2026-09-30",
+  "val": 45984000000,
+  "accn": "0001018724-26-000040",
+  "form": "10-Q",
+  "filed": "2026-10-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-09-30",
+  "val": 93146000000,
+  "accn": "0001018724-26-000040",
+  "form": "10-Q",
+  "filed": "2026-10-30",
+  "member": "AmazonWebServicesSegmentMember"
+ },
+ {
+  "start": "2026-01-01",
+  "end": "2026-09-30",
+  "val": 125803000000,
+  "accn": "0001018724-26-000040",
+  "form": "10-Q",
+  "filed": "2026-10-30",
+  "member": "AmazonWebServicesSegmentMember"
+ }
+]

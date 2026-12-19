@@ -50,6 +50,10 @@ export const MetricSchema = z.enum([
   // Market value of shares held by non-affiliates, reported once a year on the 10-K cover (dei:EntityPublicFloat;
   // an instant at the end of the second fiscal quarter, USD). A lower bound on market capitalisation.
   'publicFloat',
+  // Depreciation (and amortisation where the filer tags it so) for the quarter (USD, a flow).
+  'depreciation',
+  // Operating income for the quarter (USD, a flow).
+  'operatingIncome',
 ]);
 export type Metric = z.infer<typeof MetricSchema>;
 
@@ -92,7 +96,7 @@ export const SeriesSchema = z.object({
   name: z.string(),
   unit: z.string(),
   provider: z.string(),
-  kind: z.enum(['condition', 'indicator', 'consensus', 'guidance']),
+  kind: z.enum(['condition', 'indicator', 'consensus', 'guidance', 'bust']),
   source: SourceRefSchema,
   points: z.array(SeriesPointSchema),
 });

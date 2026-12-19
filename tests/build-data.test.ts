@@ -60,6 +60,24 @@ const ACCEPTED_LARGE_REVISIONS: Record<string, string> = {
   'oracle|bookEquity||2023Q2|2024-06-20': 'near-zero equity; restatement or NCI tag switch',
   'oracle|bookEquity||2023Q4|2023-12-12': 'near-zero equity; restatement or NCI tag switch',
   'oracle|bookEquity||2023Q4|2024-12-10': 'near-zero equity; restatement or NCI tag switch',
+  // Depreciation and operating income (added for the hyperscaler restraint, 2026-12-19). Amazon's 10-Q filed 2025-10-31
+  // tagged only Depreciation (the PP&E note, narrower than DepreciationDepletionAndAmortization), so the fourth quarter it
+  // implies differs; later filings return to the cash-flow tag. Applied Digital restates often (fiscal-year shifts) and is
+  // on the canvas only: no engine rule reads its depreciation or operating income.
+  'amazon|depreciation||2024Q4|2025-10-31': 'narrower Depreciation tag in one filing',
+  'applied-digital|depreciation||2022Q1|2023-01-10': 'later restatement (reason not checked)',
+  'applied-digital|depreciation||2022Q4|2023-01-10': 'later restatement (reason not checked)',
+  'applied-digital|depreciation||2023Q1|2023-04-06': 'later restatement (reason not checked)',
+  'applied-digital|depreciation||2024Q2|2025-07-30': 'later restatement (reason not checked)',
+  'applied-digital|depreciation||2024Q3|2024-10-09': 'later restatement (reason not checked)',
+  'applied-digital|depreciation||2024Q4|2025-01-14': 'later restatement (reason not checked)',
+  'applied-digital|depreciation||2025Q2|2025-07-30': 'later restatement (reason not checked)',
+  'applied-digital|operatingIncome||2023Q3|2023-10-10': 'later restatement (reason not checked)',
+  'applied-digital|operatingIncome||2024Q2|2025-07-30': 'later restatement (reason not checked)',
+  'applied-digital|operatingIncome||2024Q3|2024-10-09': 'later restatement (reason not checked)',
+  'applied-digital|operatingIncome||2024Q4|2025-01-14': 'later restatement (reason not checked)',
+  'applied-digital|operatingIncome||2025Q2|2025-07-30': 'later restatement (reason not checked)',
+  'applied-digital|operatingIncome||2025Q3|2025-10-09': 'later restatement (reason not checked)',
 };
 
 function largeRevisions(fs: FinancialFact[], threshold = 0.25): string[] {

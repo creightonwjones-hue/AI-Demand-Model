@@ -12,12 +12,13 @@ from .jsutil import collate_key
 from .loaders import (build_fx_table, coverage_report, fred_to_series, load_deals, load_entities, load_manual_financials,
                       load_manual_series, load_sites)
 from .quarters import quarter_range
+from .segments import segment_facts
 from .xbrl import extract_quarterly, load_metric_map
 
 FROM = "2022Q1"
 PHASE4_FILES = ["deal-realisation", "export-policy-events", "policy-drivers", "lab-quality", "lab-prices", "ai-vendor-share",
                 "compute-per-task", "construction-delays", "power"]
-FRED_KINDS = ["condition", "indicator", "consensus", "guidance"]
+FRED_KINDS = ["condition", "indicator", "consensus", "guidance", "bust"]
 
 
 def _step(file: str, fn):
@@ -54,7 +55,7 @@ def build_all(root: Path) -> dict:
         if c["id"] not in manifest["series"]:
             raise ValueError(f"series {c['id']} missing from data/raw/fred/manifest.json (no retrieval date)")
         return fred_to_series(c["id"], _read(root, f"data/raw/fred/{c['id']}.csv"),
-                              {"name": c["name"], "unit": c["unit"], "kind": c["kind"], "lagDays": c["lagDays"], "retrieved": manifest["retrieved"]})
+                              {"name": c["name"], "unit": c["unit"], "kind": c["kind"], "lagDays": c["lagDays"], "retrieved": manifest["series"].get(c["id"], {}).get("retrieved", manifest["retrieved"])})
     fred = [_step(f"data/raw/fred/{c['id']}.csv", lambda c=c: one_fred(c)) for c in cfg]
     by_id = {s["id"]: s for s in fred}
 
@@ -71,6 +72,9 @@ def build_all(root: Path) -> dict:
     for e in [e for e in entities if e["xbrl"]]:
         f = f"data/raw/sec/{e['ticker']}_companyfacts.json"
         facts.extend(_step(f, lambda f=f, e=e: extract_quarterly(json.loads(_read(root, f)), e, metric_map)))
+        seg = f"data/raw/sec/{e['ticker']}_segments.json"
+        if (root / seg).exists():
+            facts.extend(_step(seg, lambda seg=seg, e=e: segment_facts(json.loads(_read(root, seg)), e)))
     facts.extend(_step("data/manual/financials.csv", lambda: load_manual_financials(_read(root, "data/manual/financials.csv"), entities, fx)))
     _step("financials (all facts)", lambda: [schema.fact(x) for x in facts])
     known = {e["id"] for e in entities}

@@ -1,0 +1,659 @@
+[
+ {
+  "start": "2020-04-01",
+  "end": "2020-06-30",
+  "val": 3007000000,
+  "accn": "0001652044-21-000047",
+  "form": "10-Q",
+  "filed": "2021-07-28",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-04-01",
+  "end": "2021-06-30",
+  "val": 4628000000,
+  "accn": "0001652044-21-000047",
+  "form": "10-Q",
+  "filed": "2021-07-28",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-06-30",
+  "val": 5784000000,
+  "accn": "0001652044-21-000047",
+  "form": "10-Q",
+  "filed": "2021-07-28",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-06-30",
+  "val": 8675000000,
+  "accn": "0001652044-21-000047",
+  "form": "10-Q",
+  "filed": "2021-07-28",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2020-07-01",
+  "end": "2020-09-30",
+  "val": 3444000000,
+  "accn": "0001652044-21-000057",
+  "form": "10-Q",
+  "filed": "2021-10-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-09-30",
+  "val": 4990000000,
+  "accn": "0001652044-21-000057",
+  "form": "10-Q",
+  "filed": "2021-10-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-09-30",
+  "val": 9228000000,
+  "accn": "0001652044-21-000057",
+  "form": "10-Q",
+  "filed": "2021-10-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-09-30",
+  "val": 13665000000,
+  "accn": "0001652044-21-000057",
+  "form": "10-Q",
+  "filed": "2021-10-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2019-01-01",
+  "end": "2019-12-31",
+  "val": 8918000000,
+  "accn": "0001652044-22-000019",
+  "form": "10-K",
+  "filed": "2022-02-02",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "val": 13059000000,
+  "accn": "0001652044-22-000019",
+  "form": "10-K",
+  "filed": "2022-02-02",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "val": 19206000000,
+  "accn": "0001652044-22-000019",
+  "form": "10-K",
+  "filed": "2022-02-02",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-03-31",
+  "val": 4047000000,
+  "accn": "0001652044-22-000029",
+  "form": "10-Q",
+  "filed": "2022-04-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-03-31",
+  "val": 5821000000,
+  "accn": "0001652044-22-000029",
+  "form": "10-Q",
+  "filed": "2022-04-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-04-01",
+  "end": "2021-06-30",
+  "val": 4628000000,
+  "accn": "0001652044-22-000071",
+  "form": "10-Q",
+  "filed": "2022-07-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2022-04-01",
+  "end": "2022-06-30",
+  "val": 6276000000,
+  "accn": "0001652044-22-000071",
+  "form": "10-Q",
+  "filed": "2022-07-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-06-30",
+  "val": 8675000000,
+  "accn": "0001652044-22-000071",
+  "form": "10-Q",
+  "filed": "2022-07-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-06-30",
+  "val": 12097000000,
+  "accn": "0001652044-22-000071",
+  "form": "10-Q",
+  "filed": "2022-07-27",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-07-01",
+  "end": "2021-09-30",
+  "val": 4990000000,
+  "accn": "0001652044-22-000090",
+  "form": "10-Q",
+  "filed": "2022-10-26",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-09-30",
+  "val": 6868000000,
+  "accn": "0001652044-22-000090",
+  "form": "10-Q",
+  "filed": "2022-10-26",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-09-30",
+  "val": 13665000000,
+  "accn": "0001652044-22-000090",
+  "form": "10-Q",
+  "filed": "2022-10-26",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-09-30",
+  "val": 18965000000,
+  "accn": "0001652044-22-000090",
+  "form": "10-Q",
+  "filed": "2022-10-26",
+  "member": "GoogleCloudSegmentMember"
+ },
+ {
+  "start": "2020-01-01",
+  "end": "2020-12-31",
+  "val": 13059000000,
+  "accn": "0001652044-23-000016",
+  "form": "10-K",
+  "filed": "2023-02-03",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "val": 19206000000,
+  "accn": "0001652044-23-000016",
+  "form": "10-K",
+  "filed": "2023-02-03",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "val": 26280000000,
+  "accn": "0001652044-23-000016",
+  "form": "10-K",
+  "filed": "2023-02-03",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-03-31",
+  "val": 5821000000,
+  "accn": "0001652044-23-000045",
+  "form": "10-Q",
+  "filed": "2023-04-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-03-31",
+  "val": 7454000000,
+  "accn": "0001652044-23-000045",
+  "form": "10-Q",
+  "filed": "2023-04-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-04-01",
+  "end": "2022-06-30",
+  "val": 6276000000,
+  "accn": "0001652044-23-000070",
+  "form": "10-Q",
+  "filed": "2023-07-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-04-01",
+  "end": "2023-06-30",
+  "val": 8031000000,
+  "accn": "0001652044-23-000070",
+  "form": "10-Q",
+  "filed": "2023-07-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-06-30",
+  "val": 12097000000,
+  "accn": "0001652044-23-000070",
+  "form": "10-Q",
+  "filed": "2023-07-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-06-30",
+  "val": 15485000000,
+  "accn": "0001652044-23-000070",
+  "form": "10-Q",
+  "filed": "2023-07-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-07-01",
+  "end": "2022-09-30",
+  "val": 6868000000,
+  "accn": "0001652044-23-000094",
+  "form": "10-Q",
+  "filed": "2023-10-25",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-09-30",
+  "val": 8411000000,
+  "accn": "0001652044-23-000094",
+  "form": "10-Q",
+  "filed": "2023-10-25",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-09-30",
+  "val": 18965000000,
+  "accn": "0001652044-23-000094",
+  "form": "10-Q",
+  "filed": "2023-10-25",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-09-30",
+  "val": 23896000000,
+  "accn": "0001652044-23-000094",
+  "form": "10-Q",
+  "filed": "2023-10-25",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2021-01-01",
+  "end": "2021-12-31",
+  "val": 19206000000,
+  "accn": "0001652044-24-000022",
+  "form": "10-K",
+  "filed": "2024-01-31",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "val": 26280000000,
+  "accn": "0001652044-24-000022",
+  "form": "10-K",
+  "filed": "2024-01-31",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-12-31",
+  "val": 33088000000,
+  "accn": "0001652044-24-000022",
+  "form": "10-K",
+  "filed": "2024-01-31",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-03-31",
+  "val": 7454000000,
+  "accn": "0001652044-24-000053",
+  "form": "10-Q",
+  "filed": "2024-04-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-03-31",
+  "val": 9574000000,
+  "accn": "0001652044-24-000053",
+  "form": "10-Q",
+  "filed": "2024-04-26",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-04-01",
+  "end": "2023-06-30",
+  "val": 8031000000,
+  "accn": "0001652044-24-000079",
+  "form": "10-Q",
+  "filed": "2024-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-04-01",
+  "end": "2024-06-30",
+  "val": 10347000000,
+  "accn": "0001652044-24-000079",
+  "form": "10-Q",
+  "filed": "2024-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-06-30",
+  "val": 15485000000,
+  "accn": "0001652044-24-000079",
+  "form": "10-Q",
+  "filed": "2024-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-06-30",
+  "val": 19921000000,
+  "accn": "0001652044-24-000079",
+  "form": "10-Q",
+  "filed": "2024-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-07-01",
+  "end": "2023-09-30",
+  "val": 8411000000,
+  "accn": "0001652044-24-000118",
+  "form": "10-Q",
+  "filed": "2024-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-09-30",
+  "val": 11353000000,
+  "accn": "0001652044-24-000118",
+  "form": "10-Q",
+  "filed": "2024-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-09-30",
+  "val": 23896000000,
+  "accn": "0001652044-24-000118",
+  "form": "10-Q",
+  "filed": "2024-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-09-30",
+  "val": 31274000000,
+  "accn": "0001652044-24-000118",
+  "form": "10-Q",
+  "filed": "2024-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "val": 26280000000,
+  "accn": "0001652044-25-000014",
+  "form": "10-K",
+  "filed": "2025-02-05",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-12-31",
+  "val": 33088000000,
+  "accn": "0001652044-25-000014",
+  "form": "10-K",
+  "filed": "2025-02-05",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "val": 43229000000,
+  "accn": "0001652044-25-000014",
+  "form": "10-K",
+  "filed": "2025-02-05",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-03-31",
+  "val": 9574000000,
+  "accn": "0001652044-25-000043",
+  "form": "10-Q",
+  "filed": "2025-04-25",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-03-31",
+  "val": 12260000000,
+  "accn": "0001652044-25-000043",
+  "form": "10-Q",
+  "filed": "2025-04-25",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-04-01",
+  "end": "2024-06-30",
+  "val": 10347000000,
+  "accn": "0001652044-25-000062",
+  "form": "10-Q",
+  "filed": "2025-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-04-01",
+  "end": "2025-06-30",
+  "val": 13624000000,
+  "accn": "0001652044-25-000062",
+  "form": "10-Q",
+  "filed": "2025-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-06-30",
+  "val": 19921000000,
+  "accn": "0001652044-25-000062",
+  "form": "10-Q",
+  "filed": "2025-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-06-30",
+  "val": 25884000000,
+  "accn": "0001652044-25-000062",
+  "form": "10-Q",
+  "filed": "2025-07-24",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-07-01",
+  "end": "2024-09-30",
+  "val": 11353000000,
+  "accn": "0001652044-25-000091",
+  "form": "10-Q",
+  "filed": "2025-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2025-09-30",
+  "val": 15157000000,
+  "accn": "0001652044-25-000091",
+  "form": "10-Q",
+  "filed": "2025-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-09-30",
+  "val": 31274000000,
+  "accn": "0001652044-25-000091",
+  "form": "10-Q",
+  "filed": "2025-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-09-30",
+  "val": 41041000000,
+  "accn": "0001652044-25-000091",
+  "form": "10-Q",
+  "filed": "2025-10-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2023-01-01",
+  "end": "2023-12-31",
+  "val": 33088000000,
+  "accn": "0001652044-26-000018",
+  "form": "10-K",
+  "filed": "2026-02-05",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2024-01-01",
+  "end": "2024-12-31",
+  "val": 43229000000,
+  "accn": "0001652044-26-000018",
+  "form": "10-K",
+  "filed": "2026-02-05",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-12-31",
+  "val": 58705000000,
+  "accn": "0001652044-26-000018",
+  "form": "10-K",
+  "filed": "2026-02-05",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-03-31",
+  "val": 12260000000,
+  "accn": "0001652044-26-000048",
+  "form": "10-Q",
+  "filed": "2026-04-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2026-01-01",
+  "end": "2026-03-31",
+  "val": 20028000000,
+  "accn": "0001652044-26-000048",
+  "form": "10-Q",
+  "filed": "2026-04-30",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-04-01",
+  "end": "2025-06-30",
+  "val": 13624000000,
+  "accn": "0001652044-26-000071",
+  "form": "10-Q",
+  "filed": "2026-07-23",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2026-04-01",
+  "end": "2026-06-30",
+  "val": 24768000000,
+  "accn": "0001652044-26-000071",
+  "form": "10-Q",
+  "filed": "2026-07-23",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-06-30",
+  "val": 25884000000,
+  "accn": "0001652044-26-000071",
+  "form": "10-Q",
+  "filed": "2026-07-23",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2026-01-01",
+  "end": "2026-06-30",
+  "val": 44796000000,
+  "accn": "0001652044-26-000071",
+  "form": "10-Q",
+  "filed": "2026-07-23",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-07-01",
+  "end": "2025-09-30",
+  "val": 15157000000,
+  "accn": "0001652044-26-000084",
+  "form": "10-Q",
+  "filed": "2026-10-29",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2026-07-01",
+  "end": "2026-09-30",
+  "val": 30709000000,
+  "accn": "0001652044-26-000084",
+  "form": "10-Q",
+  "filed": "2026-10-29",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2025-01-01",
+  "end": "2025-09-30",
+  "val": 41041000000,
+  "accn": "0001652044-26-000084",
+  "form": "10-Q",
+  "filed": "2026-10-29",
+  "member": "GoogleCloudMember"
+ },
+ {
+  "start": "2026-01-01",
+  "end": "2026-09-30",
+  "val": 75505000000,
+  "accn": "0001652044-26-000084",
+  "form": "10-Q",
+  "filed": "2026-10-29",
+  "member": "GoogleCloudMember"
+ }
+]

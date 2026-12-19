@@ -12,7 +12,7 @@ LAYERS = ["money", "labs", "financing", "cloud", "chips", "supply"]
 KINDS = ["public-company", "private-company", "spv", "lender", "aggregate", "government"]
 METRICS = ["revenue", "capex", "operatingCashFlow", "cash", "longTermDebt", "netIncome", "epsDiluted",
            "accountsReceivable", "grossProfit", "segmentRevenue", "dilutedShares", "remainingPerformanceObligations",
-           "bookEquity", "publicFloat"]
+           "bookEquity", "publicFloat", "depreciation", "operatingIncome"]
 DEAL_TYPES = ["compute-lease", "chip-purchase", "equity", "loan", "spv-financing", "capacity-guarantee", "warrants", "jv",
               "buyer-of-last-resort", "other"]
 DEAL_STATUSES = ["announced", "active", "expanded", "delayed", "renegotiated", "cancelled", "replaced", "completed"]
@@ -98,7 +98,7 @@ def series_point(d: dict, path: str = "") -> dict:
 
 def series(d: dict, path: str = "") -> dict:
     s = _shape(d, [("id", "str", True), ("name", "str", True), ("unit", "str", True), ("provider", "str", True),
-                   ("kind", ["condition", "indicator", "consensus", "guidance"], True), ("source", "obj", True),
+                   ("kind", ["condition", "indicator", "consensus", "guidance", "bust"], True), ("source", "obj", True),
                    ("points", "list", True)], path, False)
     s["source"] = source_ref(d["source"], f"{path}.source" if path else "source")
     s["points"] = [series_point(x, f"{path}.points.{i}" if path else f"points.{i}") for i, x in enumerate(d["points"])]
