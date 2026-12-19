@@ -105,6 +105,12 @@ export function noteRestraintStart(s: EngineState, id: string, p: EngineParams):
   if (s.memory[`rent0:${id}`] === undefined && s.memory[`rent:${id}`] !== undefined) s.memory[`rent0:${id}`] = s.memory[`rent:${id}`];
 }
 
+/** The test-only floor on every warning sign this quarter (run.ts Scenario.signalFloor); 0 without one. */
+export function signalFloor(s: EngineState): number {
+  const f = s.scenario?.signalFloor;
+  return f && (f.until === undefined || s.grid.quarters[s.q] <= f.until) ? f.value : 0;
+}
+
 /** Each warning sign for a firm planning `capex` of AI capex this quarter: raw values (with units in SIGNAL_LABEL's
  *  sense) and scaled 0–1. */
 export function signalValues(s: EngineState, c: Conditions, p: EngineParams, id: string, capex: number):
@@ -112,9 +118,10 @@ export function signalValues(s: EngineState, c: Conditions, p: EngineParams, id:
   const m = s.memory;
   const unmeasured: Signal[] = [];
   const raw = {} as Record<Signal, number>, scaled = {} as Record<Signal, number>;
+  const floor = signalFloor(s);
   const set = (k: Signal, r: number, x: number, ok: boolean) => {
     raw[k] = ok && Number.isFinite(r) ? r : 0;
-    scaled[k] = ok ? clamp01(x) : 0;
+    scaled[k] = Math.max(floor, ok ? clamp01(x) : 0);
     if (!ok) unmeasured.push(k);
   };
   const opCost = param(p, 'cloudOperatingCostRatio');

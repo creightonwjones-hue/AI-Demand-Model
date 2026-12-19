@@ -13,6 +13,8 @@ import { buildConditions, type ConditionEstimation } from '../../src/engine/cond
 import { makeGrid } from '../../src/engine/grid';
 import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
 import { governmentFitInputs, initGovernment } from '../../src/engine/players/government';
+import { HYPERSCALERS } from '../../src/engine/players/hyperscalers';
+import { runOnePath } from '../../src/engine/run';
 import type { EngineParams, Theories } from '../../src/engine/types';
 
 // Replies own stdout: route every console method that writes to stdout to stderr instead.
@@ -57,6 +59,15 @@ const ops: Record<string, (r: Req) => unknown> = {
     const collect: Record<string, ConditionEstimation> = {};
     buildConditions(asOfView(build, r.asOf as string), grid, r.asOf as string, { params: baseParams, collect });
     return collect;
+  },
+  /** Restraint design §6: the four hyperscalers' combined capex over 16 quarters with every warning sign at bust level. */
+  bust_path: r => {
+    const asOf = r.asOf as string, start = r.start as string;
+    const run = runOnePath({ build, params: baseParams, asOf, start, end: addQuarters(start, 15), theories: shipped,
+      scenario: { signalFloor: { value: 1 } } });
+    const quarters = Array.from({ length: 16 }, (_, k) => addQuarters(start, k));
+    const capex = quarters.map(q => HYPERSCALERS.reduce((t, id) => t + (run.entities[id]?.find(e => e.quarter === q)?.capex ?? 0), 0));
+    return { quarters, capex };
   },
   backtest_paths: r => backtestPaths(build, withOverrides(r.params_override as Record<string, number> | undefined),
     r.origins as string[], r.theories as Theories | undefined),

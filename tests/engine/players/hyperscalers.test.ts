@@ -170,15 +170,14 @@ describe('restraint: waiting, contested race, caught out', () => {
     }
   });
 
-  it('caught-out never penalises cutting capex', () => {
+  it('caught-out never penalises cutting capex: it falls with every cut and is zero at the deepest cut', () => {
     const s = fresh();
     for (const id of HYPERSCALERS) {
       const opts = capexOptions(hyperscalerContext(s, cond, params, id), 0, params, games);
-      for (const label of ['−20%', '−10%', 'Hold']) {
-        const o = opts.find(x => x.label === label)!;
-        expect(o.parts.caughtOut).toBe(0);
-        expect(Object.entries(o.parts).filter(([k]) => k.startsWith('caught:')).every(([, v]) => v === 0)).toBe(true);
-      }
+      expect(opts[0].parts.caughtOut).toBe(0);
+      expect(Object.entries(opts[0].parts).filter(([k]) => k.startsWith('caught:')).every(([, v]) => v === 0)).toBe(true);
+      for (let i = 1; i < opts.length; i++) expect(opts[i].parts.caughtOut).toBeLessThanOrEqual(opts[i - 1].parts.caughtOut);
+      expect(opts[2].parts.caughtOut).toBeLessThan(0); // holding a record build pace still adds capacity at risk
     }
   });
 

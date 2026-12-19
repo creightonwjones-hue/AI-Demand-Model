@@ -26,6 +26,18 @@ export interface EngineInput {
   end?: QuarterKey;
   dealsKnownUntil?: string; // default asOf
   theories?: Theories; // default rules mode (phase 2 behaviour)
+  /** Tests and calibration only (restraint design §6), never set by the canvas: see Scenario. */
+  scenario?: Scenario;
+}
+
+/**
+ * Test and calibration hooks (restraint design 2026-12-19 §6). Never set by the canvas or any shipped run.
+ * signalFloor: every warning sign reads at least `value` (0–1) up to and including quarter `until` (always, if absent).
+ * demandScale: the labs' compute need is multiplied by `factor` from quarter `from` on (a demand surprise).
+ */
+export interface Scenario {
+  signalFloor?: { value: number; until?: QuarterKey };
+  demandScale?: { from: QuarterKey; factor: number };
 }
 
 const NVIDIA = 'nvidia';
@@ -99,6 +111,7 @@ export function runOnePath(input: EngineInput): RunResult {
   const conditions = input.conditions ?? buildConditions(data, grid, asOf);
   const knownUntil = input.dealsKnownUntil ?? asOf;
   const s = initState(data, params, grid, start);
+  if (input.scenario) s.scenario = input.scenario;
   activateDealParties(s);
 
   const ids = data.entities.map(e => e.id);
@@ -144,6 +157,9 @@ export function runOnePath(input: EngineInput): RunResult {
     s.decisionEvents = [];
     applyCommitments(s, params); // before the clouds layer counts this quarter's contracted rent
     const demand = stepDemand(s, conditions, params);
+    const surprise = s.scenario?.demandScale;
+    if (surprise && q >= surprise.from)
+      for (const lab of Object.keys(demand.computeNeedUsd)) demand.computeNeedUsd[lab] *= surprise.factor;
     const clouds = stepClouds(s, demand, conditions, params);
     const chips = stepChips(s, clouds, conditions, params);
     const fin = stepFinance(s, [...demand.flows, ...clouds.flows, ...chips.flows], params,

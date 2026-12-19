@@ -8,7 +8,7 @@ import { argmaxIndex, dampedBestResponse, quantal } from '../games';
 import type { EngineState } from '../init';
 import { CASH_FUNDED, overExtrapolationFor } from '../layers/clouds';
 import { param } from '../params';
-import { contestedness, noteRestraintStart, scaleCapexOcf, signalLine, signalValues, SIGNALS, type Signal } from './restraint';
+import { contestedness, noteRestraintStart, scaleCapexOcf, signalFloor, signalLine, signalValues, SIGNALS, type Signal } from './restraint';
 import type { Conditions, DecisionRecord, EngineEvent, EngineParams, Theories } from '../types';
 
 export const HYPERSCALERS: readonly string[] = CASH_FUNDED;
@@ -59,6 +59,8 @@ export interface HyperscalerContext {
   /** Cash the capex-against-cash-flow sign measures against, and the firm's usual ratio (NaN when unmeasured). */
   ocfRoom: number;
   ocfUsual: number;
+  /** Test-only floor on every warning sign (run.ts Scenario); 0 in every shipped run. */
+  signalFloor: number;
 }
 
 export interface WaitingPremium { beta: number; premium: number; floorBinds: boolean; capBinds: boolean }
@@ -121,7 +123,7 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
     fill: m['chips:fill'] ?? 1,
     contest: contest.value, contestParts: { swing: contest.swing, uncontracted: contest.uncontracted, gap: contest.gap },
     premium, ...(d ? {} : { demandMissing: `demand|${s.restraint?.asOf ?? '?'}|${id}` }),
-    signals, ocfRoom,
+    signals, ocfRoom, signalFloor: signalFloor(s),
     ocfUsual: signals.unmeasured.includes('capexOcf') ? NaN : m[`capexocf:usual:${id}`] ?? NaN,
   };
 }
@@ -149,7 +151,7 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
   const caughtScale = co * param(p, 'caughtOutWeight') * param(p, `cautionScale${capital(ctx.id)}`);
   const weight = Object.fromEntries(SIGNALS.map(k => [k, param(p, `caughtOutSignalWeight${capital(k)}`)])) as Record<Signal, number>;
   const scaledAt = (k: Signal, capex: number) => (k !== 'capexOcf' ? ctx.signals.scaled[k]
-    : Number.isFinite(ctx.ocfUsual) && ctx.ocfRoom > 0 ? scaleCapexOcf(capex / ctx.ocfRoom, ctx.ocfUsual) : 0);
+    : Math.max(ctx.signalFloor, Number.isFinite(ctx.ocfUsual) && ctx.ocfRoom > 0 ? scaleCapexOcf(capex / ctx.ocfRoom, ctx.ocfUsual) : 0));
   const nz = (x: number) => (x === 0 ? 0 : x); // no negative zeros in the record
   return CAPEX_OPTIONS.map(g => {
     const capex = ctx.lastCapex * (1 + g);
@@ -164,8 +166,10 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
     // Value of waiting: the rent of capacity added beyond holding, times (1 − 1/premium).
     const waiting = nz(-ro * Math.max(0, earned - earnedHold) / scale * (1 - 1 / eff));
     const behind = nz(-param(p, 'behindPenalty') * ctx.contest * Math.max(0, rivalsAvg - g));
-    // Caught out: weighted warning signs times growth above holding; cutting capex is never penalised.
-    const caught = Object.fromEntries(SIGNALS.map(k => [`caught:${k}`, nz(-caughtScale * weight[k] * scaledAt(k, capex) * Math.max(0, g))]));
+    // Caught out: weighted warning signs times the capacity added beyond the deepest cut. Holding capex still adds
+    // capacity each quarter (capex is a flow), so it carries risk; every cut lowers it and the deepest cut bears none
+    // (restraint design §5.4 and the §6 bust check — ledger Task 7 ruling).
+    const caught = Object.fromEntries(SIGNALS.map(k => [`caught:${k}`, nz(-caughtScale * weight[k] * scaledAt(k, capex) * (g - CAPEX_OPTIONS[0]))]));
     const caughtOut = nz(Object.values(caught).reduce((t, v) => t + v, 0));
     const levAfter = ctx.ebitda > 0 ? (ctx.debt + fromDebt) / ctx.ebitda : 0;
     const financingRisk = Number.isFinite(ctx.leverageTarget)
@@ -212,30 +216,33 @@ const SETTLED_CONTEST = 0.3;
 
 /**
  * Turn and re-acceleration events (restraint design §5.5), per firm. race = how much the top option gains on holding in
- * the missing-out term; caution = what waiting and caught-out cost the top option. `capex-turn` the first quarter
- * caution beats race; `capex-reaccelerate` a later quarter where race wins again and chosen growth rises on the quarter
- * before. Memory: `turned:<id>` (0/1), `capexg:<id>` the last chosen growth.
+ * the missing-out term; caution = how much more waiting and caught-out cost the top option than holding.
+ * `capex-turn`: caution wins — caution > race and the chosen growth is below what the firm would choose without the
+ * waiting and caught-out terms. `capex-reaccelerate`: after a turn, chosen growth rises on the quarter before and is
+ * above holding again. Memory: `turned:<id>` (0/1), `capexg:<id>` the last chosen growth.
  */
 export function capexTurn(s: EngineState, ctx: HyperscalerContext, opts: Option[], chosen: number): EngineEvent | undefined {
   const m = s.memory, id = ctx.id, quarter = s.grid.quarters[s.q];
   const top = opts[opts.length - 1].parts, hold = opts[CAPEX_OPTIONS.indexOf(0)].parts;
   const race = (top.behind ?? 0) - (hold.behind ?? 0);
-  const caution = -((top.waiting ?? 0) + (top.caughtOut ?? 0));
+  const caution = ((hold.waiting ?? 0) + (hold.caughtOut ?? 0)) - ((top.waiting ?? 0) + (top.caughtOut ?? 0));
+  const withoutCaution = argmaxIndex(opts.map(o => o.utility - (o.parts.waiting ?? 0) - (o.parts.caughtOut ?? 0)));
   const g = CAPEX_OPTIONS[chosen], prev = m[`capexg:${id}`];
   m[`capexg:${id}`] = g;
   const name = capital(id);
-  if (m[`turned:${id}`] !== 1 && caution > race) {
+  if (m[`turned:${id}`] !== 1 && caution > race && chosen < withoutCaution) {
     m[`turned:${id}`] = 1;
     const warn = SIGNALS.map(k => ({ k, w: ctx.signals.scaled[k] })).filter(x => x.w > 0).sort((a, b) => b.w - a.w).slice(0, 3)
       .map(x => signalLine(x.k, ctx.signals.raw[x.k]));
     if (ctx.contest < SETTLED_CONTEST) warn.push('rivals no longer pulling ahead');
     if (ctx.premium && top.waiting) warn.push(`waiting worth ×${(1 + (ctx.premium.premium - 1) * (1 - ctx.contest)).toFixed(2)}`);
-    return { quarter, entityId: id, kind: 'capex-turn', reason: `${quarter} ${name}: turns cautious — ${warn.join('; ') || 'caution outweighs the race'}` };
+    return { quarter, entityId: id, kind: 'capex-turn',
+      reason: `${quarter} ${name}: turns cautious, ${growthLabel(g)} instead of ${growthLabel(CAPEX_OPTIONS[withoutCaution])} — ${warn.join('; ') || 'caution outweighs the race'}` };
   }
-  if (m[`turned:${id}`] === 1 && race > caution && prev !== undefined && g > prev) {
+  if (m[`turned:${id}`] === 1 && prev !== undefined && g > prev && g > 0) {
     m[`turned:${id}`] = 0;
     return { quarter, entityId: id, kind: 'capex-reaccelerate',
-      reason: `${quarter} ${name}: speeds capex back up to ${growthLabel(g)} — the race outweighs caution again (${Math.round(ctx.contest * PCT)}% contested)` };
+      reason: `${quarter} ${name}: speeds capex back up to ${growthLabel(g)} (${Math.round(ctx.contest * PCT)}% contested)` };
   }
   return undefined;
 }

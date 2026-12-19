@@ -132,6 +132,8 @@ export interface EngineState {
   power?: PowerState;
   /** Python's restraint estimates at the run's as-of date (players/restraint.ts); absent keys mean not estimated. */
   restraint?: RestraintInputs;
+  /** Test and calibration hooks (run.ts Scenario); never set by the canvas. */
+  scenario?: import('./run').Scenario;
   /** Events raised while players decide (hyperscaler turns), moved into the run's events after each decision step. */
   decisionEvents?: EngineEvent[];
 }

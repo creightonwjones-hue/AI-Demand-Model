@@ -79,6 +79,10 @@ class Engine:
         self._proc.stdin.flush()
         return self._read(rid, op)
 
+    def bust_path(self, as_of: str, start: str) -> dict:
+        """The four hyperscalers' combined capex over 16 quarters with every warning sign at bust level (restraint §6)."""
+        return self.request("bust_path", asOf=as_of, start=start)
+
     def backtest_paths(self, origins: list[str], theories: dict | None = None,
                        params_override: dict[str, float] | None = None) -> list[dict]:
         """Per origin: history and model forecasts per target (src/engine/backtest-paths.ts OriginPaths)."""
