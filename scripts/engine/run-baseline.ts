@@ -43,6 +43,10 @@ const comparisons: BaselineComparisons = {
     return Number.isFinite(usd) ? [{ year, usd }] : [];
   }),
   aiCapexShare: param(params, 'hyperscalerAiCapexShare'),
+  capexConsensusGrowth: [2026, 2027, 2028].flatMap(year => {
+    const growth = latestValue(`consensus-capex-growth-cy${year}`);
+    return growth === undefined ? [] : [{ year, growth }];
+  }),
 };
 const baseline: EngineBaseline = { ...run, overfitWarning, comparisons };
 writeJson('data/build/engine-baseline.json', baseline);

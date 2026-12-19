@@ -9,7 +9,7 @@ import { makeGrid } from '../../../src/engine/grid';
 import { initState } from '../../../src/engine/init';
 import { loadBuild, loadParams, loadTheories } from '../../../src/engine/node-io';
 import {
-  CAPEX_OPTIONS, capexOptions, customShareOptions, decideHyperscalers, hyperscalerContext, HYPERSCALERS, waitingPremium,
+  CAPEX_OPTIONS, capexOptions, customShareOptions, decideHyperscalers, hyperscalerContext, HYPERSCALERS, waitingPremium, capexTurn,
 } from '../../../src/engine/players/hyperscalers';
 import { runOnePath } from '../../../src/engine/run';
 import type { EngineParams, Theories } from '../../../src/engine/types';
@@ -199,5 +199,38 @@ describe('restraint: waiting, contested race, caught out', () => {
     const s = fresh();
     s.restraint = { asOf: s.restraint!.asOf };
     expect(() => decideHyperscalers(s, conditionsAt(cond, s.q), params, games)).toThrow(/estimate missing: demand/);
+  });
+});
+
+const stub = (race: number, caution: number) => CAPEX_OPTIONS.map((g, i) => ({ label: String(g), utility: 0, parts: {
+  profit: 0, behind: i === CAPEX_OPTIONS.length - 1 ? 0 : i === 2 ? -race : -race * 2, waiting: i === CAPEX_OPTIONS.length - 1 ? -caution / 2 : 0,
+  caughtOut: i === CAPEX_OPTIONS.length - 1 ? -caution / 2 : 0 } }));
+
+describe('restraint: turn and re-acceleration events', () => {
+  it('a firm gets one turn event when caution first wins', () => {
+    const s = fresh();
+    const ctx = hyperscalerContext(s, cond, params, 'microsoft');
+    expect(capexTurn(s, ctx, stub(0.2, 0.1), 3)).toBeUndefined(); // race still wins
+    const e = capexTurn(s, ctx, stub(0.1, 0.3), 2)!;
+    expect(e.kind).toBe('capex-turn');
+    expect(e.entityId).toBe('microsoft');
+    expect(e.reason).toMatch(new RegExp(`^${s.grid.quarters[s.q]} Microsoft: `));
+    expect(capexTurn(s, ctx, stub(0.1, 0.3), 2)).toBeUndefined(); // only the first time
+  });
+
+  it('names "rivals no longer pulling ahead" when the market is settled', () => {
+    const s = fresh();
+    const ctx = { ...hyperscalerContext(s, cond, params, 'meta'), contest: 0.2 };
+    expect(capexTurn(s, ctx, stub(0.1, 0.3), 2)!.reason).toMatch(/rivals no longer pulling ahead/);
+  });
+
+  it('re-acceleration needs higher chosen growth', () => {
+    const s = fresh();
+    const ctx = hyperscalerContext(s, cond, params, 'amazon');
+    capexTurn(s, ctx, stub(0.1, 0.3), 2); // turns at Hold
+    expect(capexTurn(s, ctx, stub(0.4, 0.1), 2)).toBeUndefined(); // race wins again but growth did not rise
+    const e = capexTurn(s, ctx, stub(0.4, 0.1), 4)!;
+    expect(e.kind).toBe('capex-reaccelerate');
+    expect(capexTurn(s, ctx, stub(0.4, 0.1), 5)).toBeUndefined(); // once per re-acceleration
   });
 });

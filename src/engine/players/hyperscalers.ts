@@ -9,7 +9,7 @@ import type { EngineState } from '../init';
 import { CASH_FUNDED, overExtrapolationFor } from '../layers/clouds';
 import { param } from '../params';
 import { contestedness, noteRestraintStart, scaleCapexOcf, signalLine, signalValues, SIGNALS, type Signal } from './restraint';
-import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
+import type { Conditions, DecisionRecord, EngineEvent, EngineParams, Theories } from '../types';
 
 export const HYPERSCALERS: readonly string[] = CASH_FUNDED;
 export const CAPEX_OPTIONS = [-0.2, -0.1, 0, 0.1, 0.2, 0.3] as const;
@@ -208,6 +208,38 @@ function restraintNote(ctx: HyperscalerContext, opts: Option[], p: EngineParams)
   return bits.length ? `; ${bits.join('; ')}` : '';
 }
 
+const SETTLED_CONTEST = 0.3;
+
+/**
+ * Turn and re-acceleration events (restraint design §5.5), per firm. race = how much the top option gains on holding in
+ * the missing-out term; caution = what waiting and caught-out cost the top option. `capex-turn` the first quarter
+ * caution beats race; `capex-reaccelerate` a later quarter where race wins again and chosen growth rises on the quarter
+ * before. Memory: `turned:<id>` (0/1), `capexg:<id>` the last chosen growth.
+ */
+export function capexTurn(s: EngineState, ctx: HyperscalerContext, opts: Option[], chosen: number): EngineEvent | undefined {
+  const m = s.memory, id = ctx.id, quarter = s.grid.quarters[s.q];
+  const top = opts[opts.length - 1].parts, hold = opts[CAPEX_OPTIONS.indexOf(0)].parts;
+  const race = (top.behind ?? 0) - (hold.behind ?? 0);
+  const caution = -((top.waiting ?? 0) + (top.caughtOut ?? 0));
+  const g = CAPEX_OPTIONS[chosen], prev = m[`capexg:${id}`];
+  m[`capexg:${id}`] = g;
+  const name = capital(id);
+  if (m[`turned:${id}`] !== 1 && caution > race) {
+    m[`turned:${id}`] = 1;
+    const warn = SIGNALS.map(k => ({ k, w: ctx.signals.scaled[k] })).filter(x => x.w > 0).sort((a, b) => b.w - a.w).slice(0, 3)
+      .map(x => signalLine(x.k, ctx.signals.raw[x.k]));
+    if (ctx.contest < SETTLED_CONTEST) warn.push('rivals no longer pulling ahead');
+    if (ctx.premium && top.waiting) warn.push(`waiting worth ×${(1 + (ctx.premium.premium - 1) * (1 - ctx.contest)).toFixed(2)}`);
+    return { quarter, entityId: id, kind: 'capex-turn', reason: `${quarter} ${name}: turns cautious — ${warn.join('; ') || 'caution outweighs the race'}` };
+  }
+  if (m[`turned:${id}`] === 1 && race > caution && prev !== undefined && g > prev) {
+    m[`turned:${id}`] = 0;
+    return { quarter, entityId: id, kind: 'capex-reaccelerate',
+      reason: `${quarter} ${name}: speeds capex back up to ${growthLabel(g)} — the race outweighs caution again (${Math.round(ctx.contest * PCT)}% contested)` };
+  }
+  return undefined;
+}
+
 const expected = (opts: Option[], lambda: number) => quantal(opts.map(o => o.utility), lambda).reduce((t, pr, i) => t + pr * CAPEX_OPTIONS[i], 0);
 const fmtB = (usd: number) => `$${(usd / 1e9).toFixed(1)}B`;
 
@@ -242,6 +274,8 @@ export function decideHyperscalers(s: EngineState, c: Conditions, p: EngineParam
       } });
     rec.table!.chosen = [rec.chosen, col];
     s.plan.capexGrowth[id] = CAPEX_OPTIONS[rec.chosen];
+    const turn = capexTurn(s, ctx[id], opts, rec.chosen);
+    if (turn) (s.decisionEvents ??= []).push(turn);
     out.push(compactRecord(rec, false));
 
     const c0 = ctx[id].customShare;

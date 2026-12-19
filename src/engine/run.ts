@@ -140,6 +140,8 @@ export function runOnePath(input: EngineInput): RunResult {
 
     if (s.power) powerStep(s, data, params, CLOUDS);
     for (const d of decide(s, conditions, params, theories)) decisions.push(d);
+    for (const e of s.decisionEvents ?? []) events.push(e);
+    s.decisionEvents = [];
     applyCommitments(s, params); // before the clouds layer counts this quarter's contracted rent
     const demand = stepDemand(s, conditions, params);
     const clouds = stepClouds(s, demand, conditions, params);

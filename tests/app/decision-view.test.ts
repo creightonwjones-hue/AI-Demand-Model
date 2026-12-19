@@ -59,3 +59,16 @@ describe('latest decision for a company', () => {
   });
   it('returns nothing when the company made no decision (rules mode)', () => expect(latestDecision([], 'meta', '2027Q4')).toBeUndefined());
 });
+
+describe('capex decision parts', () => {
+  it('decision view shows the four parts and the signal split', () => {
+    const parts = { profit: 0.4, waiting: -0.1, behind: -0.05, caughtOut: -0.2, financingRisk: 0, tobinsQ: 0.01, empire: 0,
+      'caught:capexOcf': -0.15, 'caught:transformer': -0.05, 'caught:idle': 0 };
+    const r: DecisionRecord = { ...base, chosen: 0, playerId: 'microsoft', game: 'payoff-table', question: 'How fast to grow AI capex this quarter?',
+      options: [{ label: '+10%', utility: 0.06, prob: 1, parts }] };
+    const html = decisionHtml(r, names);
+    for (const label of ['Profit', 'Waiting cost', 'Missing out', 'Caught out', 'capex against cash flow', 'transformer lead time'])
+      expect(html).toContain(label);
+    expect(html).not.toContain('idle capacity'); // zero parts are left out
+  });
+});

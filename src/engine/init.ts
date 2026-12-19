@@ -32,7 +32,7 @@ import { initGovernment, type fitGovernment, type GovernmentState } from './play
 import { loanPositions, scheduleObligations, type Obligation } from './contracts';
 import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './ledger';
 import { param } from './params';
-import type { EngineParams, Grid, Theories } from './types';
+import type { EngineEvent, EngineParams, Grid, Theories } from './types';
 
 export interface PipelineItem { owner: string; kind: 'gpus' | 'buildings'; units: number; costUsd: number; arrives: QuarterKey }
 
@@ -132,6 +132,8 @@ export interface EngineState {
   power?: PowerState;
   /** Python's restraint estimates at the run's as-of date (players/restraint.ts); absent keys mean not estimated. */
   restraint?: RestraintInputs;
+  /** Events raised while players decide (hyperscaler turns), moved into the run's events after each decision step. */
+  decisionEvents?: EngineEvent[];
 }
 
 /** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */

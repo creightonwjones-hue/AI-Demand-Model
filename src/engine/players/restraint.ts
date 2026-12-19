@@ -10,12 +10,8 @@ import { param } from '../params';
 import { energisedMw } from '../power/sites';
 import type { Conditions, EngineParams } from '../types';
 
-export type Signal = 'capexOcf' | 'deprLoad' | 'powerBacklog' | 'transformer' | 'opposition' | 'idle' | 'investor';
-export const SIGNALS: readonly Signal[] = ['capexOcf', 'deprLoad', 'powerBacklog', 'transformer', 'opposition', 'idle', 'investor'];
-export const SIGNAL_LABEL: Record<Signal, string> = {
-  capexOcf: 'capex against cash flow', deprLoad: 'depreciation load', powerBacklog: 'GPUs waiting for power',
-  transformer: 'transformer lead time', opposition: 'local opposition', idle: 'idle capacity', investor: 'investor reaction',
-};
+import { type Signal, SIGNALS } from './signal-labels';
+export { type Signal, SIGNALS, SIGNAL_LABEL } from './signal-labels';
 
 /** A warning sign's raw value in words, e.g. "capex 104% of cash flow". */
 export function signalLine(k: Signal, raw: number): string {

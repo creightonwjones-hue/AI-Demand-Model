@@ -5,6 +5,7 @@ import { escapeHtml as esc } from '../explorer/format';
 import type { GameNode } from '../engine/games';
 import type { QuarterKey } from '../data/schema';
 import type { DecisionRecord } from '../engine/types';
+import { SIGNAL_LABEL, type Signal } from '../engine/players/signal-labels';
 
 const NOTE = 'Most likely choice shown; the range of outcomes (phase 6) varies it.';
 const THEORY_NAMES: Record<string, string> = {
@@ -84,6 +85,19 @@ function treeSvg(root: GameNode, names: Record<string, string>): string {
     + notes.map(n => `<p class="dv-assume">Assumption: ${esc(n)}</p>`).join('');
 }
 
+const CAPEX_PARTS: [string, string][] = [['profit', 'Profit'], ['waiting', 'Waiting cost'], ['behind', 'Missing out'], ['caughtOut', 'Caught out']];
+
+/** Hyperscaler capex (restraint design §8): the chosen option's profit, waiting cost, missing out and caught out, then
+ *  the caught-out split by warning sign. Empty for any other decision. */
+export function partBars(d: DecisionRecord): string {
+  const parts = d.options[d.chosen]?.parts ?? {};
+  if (!('waiting' in parts)) return '';
+  const main = bars(CAPEX_PARTS.map(([k, label]) => ({ label, value: parts[k] ?? 0 })));
+  const split = Object.entries(parts).filter(([k, v]) => k.startsWith('caught:') && v !== 0)
+    .map(([k, v]) => ({ label: SIGNAL_LABEL[k.slice('caught:'.length) as Signal] ?? k, value: v }));
+  return `<h4>Why this option (in last quarter's AI capex)</h4>${main}${split.length ? `<h4>Caught out, by warning sign</h4>${bars(split)}` : ''}`;
+}
+
 function bargaining(d: DecisionRecord): string {
   const parts = d.options[d.chosen]?.parts ?? {};
   const items = Object.entries(parts).filter(([k]) => k in PART_NAMES).map(([k, v]) => ({ label: PART_NAMES[k], value: v, chosen: /Share/.test(k) }));
@@ -97,7 +111,7 @@ function policy(d: DecisionRecord, names: Record<string, string>): string {
 }
 
 export function decisionHtml(d: DecisionRecord, names: Record<string, string>): string {
-  const body = d.game === 'payoff-table' ? payoffTable(d)
+  const body = d.game === 'payoff-table' ? payoffTable(d) + partBars(d)
     : d.game === 'game-tree' ? (d.tree ? treeSvg(d.tree, names) : optionBars(d))
       : d.game === 'bargaining' ? bargaining(d)
         : d.game === 'repeated' ? bars(d.options.map((o, i) => ({ label: o.label, value: -o.utility, chosen: i === d.chosen, extra: `${fmtValue(-o.utility)} · ${pct(o.prob)}` })))

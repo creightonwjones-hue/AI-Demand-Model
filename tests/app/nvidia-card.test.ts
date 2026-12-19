@@ -6,6 +6,7 @@ import { latestBuildDate } from '../../src/engine/backtest'
 import { makeGrid } from '../../src/engine/grid'
 import { loadBuild, loadParams } from '../../src/engine/node-io'
 import { runOnePath } from '../../src/engine/run'
+import type { EngineEvent } from '../../src/engine/types'
 
 const build = loadBuild()
 const g = makeGrid()
@@ -44,3 +45,12 @@ describe('timelineTicks', () => {
     for (const t of ticks) expect(t.markers).toBe(run.events.filter(e => e.quarter === t.quarter && (e.kind === 'default' || e.kind === 'minsky-change')).length)
   })
 })
+
+describe('restraint turn markers', () => {
+  it('turn events are timeline markers', () => {
+    const g = makeGrid();
+    const ev = (kind: EngineEvent['kind']) => ({ quarter: '2027Q1' as const, entityId: 'meta', kind, reason: 'x' });
+    const ticks = timelineTicks(g, '2026Q3', [ev('capex-turn'), ev('capex-reaccelerate'), ev('loan-draw')]);
+    expect(ticks.find(x => x.quarter === '2027Q1')!.markers).toBe(2);
+  });
+});

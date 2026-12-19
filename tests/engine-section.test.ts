@@ -61,3 +61,30 @@ describe('engine check: decisions mode and theory ablation', () => {
     for (const r of ablationFixture.ablation.filter((x: { kept: boolean }) => x.kept)) expect(html).toContain(r.theory)
   })
 })
+
+describe('consensus capex growth check', () => {
+  it('engine check shows consensus capex growth and says "none published" when absent', () => {
+    const withCons = { ...baselineFixture, comparisons: { ...baselineFixture.comparisons,
+      capexConsensusGrowth: [{ year: 2026, growth: 0.94 }, { year: 2027, growth: 0.28 }] } }
+    const s = engineSummary(withCons, backtestFixture)
+    expect(s.capexGrowth.map(r => r.year)).toEqual([2026, 2027, 2028])
+    expect(s.capexGrowth[0].consensus).toBe(0.94)
+    expect(s.capexGrowth[2].consensus).toBeUndefined()
+    const y = (yr: number) => s.capex.find(c => c.year === yr)?.model ?? NaN
+    expect(s.capexGrowth[1].model).toBeCloseTo(y(2027) / y(2026) - 1, 9)
+    const html = engineSection(s)
+    expect(html).toContain('Hyperscaler capex growth, model against consensus')
+    expect(html).toContain('none published')
+    expect(html).toMatch(/\+94%/)
+    const none = engineSummary({ ...baselineFixture, comparisons: { ...baselineFixture.comparisons, capexConsensusGrowth: [] } }, backtestFixture)
+    expect(none.capexGrowth.every(r => r.consensus === undefined)).toBe(true)
+  })
+
+  it('names the baseline turn events in one line', () => {
+    const ev = { quarter: '2027Q2' as const, entityId: 'microsoft', kind: 'capex-turn' as const, reason: '2027Q2 Microsoft: turns cautious' }
+    const s = engineSummary({ ...baselineFixture, events: [...baselineFixture.events, ev] }, backtestFixture)
+    expect(engineSection(s)).toMatch(/Turns in the baseline run: microsoft 2027Q2/)
+    const quiet = engineSummary({ ...baselineFixture, events: baselineFixture.events.filter(x => !x.kind.startsWith('capex-')) }, backtestFixture)
+    expect(engineSection(quiet)).toContain('No hyperscaler turns cautious in the baseline run.')
+  })
+})

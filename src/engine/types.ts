@@ -100,7 +100,8 @@ export interface NvidiaQuarter {
 export interface EngineEvent {
   quarter: QuarterKey;
   entityId: string;
-  kind: 'default' | 'minsky-change' | 'supply-bound' | 'contract-missed' | 'equity-raise' | 'loan-draw' | 'asset-sale' | 'stranded';
+  kind: 'default' | 'minsky-change' | 'supply-bound' | 'contract-missed' | 'equity-raise' | 'loan-draw' | 'asset-sale' | 'stranded'
+    | 'capex-turn' | 'capex-reaccelerate';
   reason: string; // one plain-language line
 }
 
@@ -112,6 +113,8 @@ export interface BaselineComparisons {
   capexGuidance: { year: number; usd: number }[];
   /** Share of hyperscaler capex the model treats as AI (to gross modelled AI capex up to total capex). */
   aiCapexShare: number;
+  /** Analysts' expected growth of the four firms' combined capex by calendar year (a check, never fitted). */
+  capexConsensusGrowth?: { year: number; growth: number }[];
 }
 
 /** data/build/engine-baseline.json */

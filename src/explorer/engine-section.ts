@@ -10,6 +10,10 @@ export interface EngineSummary {
   start: QuarterKey;
   nvidiaFy: { fy: number; model: number; consensus?: number }[];
   capex: { year: number; model: number; guidance?: number }[];
+  /** Growth of the four firms' combined capex by calendar year, model against analysts' consensus (a check only). */
+  capexGrowth: { year: number; model: number; consensus?: number }[];
+  /** Hyperscaler turn and re-acceleration events in the baseline run. */
+  turns: { quarter: QuarterKey; entityId: string; kind: 'capex-turn' | 'capex-reaccelerate' }[];
   backtest: { target: BacktestTarget; modelMape: number; naiveMape: number; driftMape: number; etsMape: number;
     etsDampedMape: number; arimaMape: number;
     bestBenchmark: string; beatsAllBenchmarks: boolean; n: number }[];
@@ -34,6 +38,7 @@ export interface AblationReport {
 
 const FISCAL_YEARS = [2027, 2028, 2029];
 const CAPEX_YEARS = [2026, 2027, 2028, 2029];
+const GROWTH_YEARS = [2026, 2027, 2028];
 const HYPERSCALERS = ['microsoft', 'alphabet', 'amazon', 'meta'];
 const EVENT_KINDS = new Set<EngineEvent['kind']>(['supply-bound', 'minsky-change', 'default']);
 
@@ -47,13 +52,14 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
     consensus: cmp.nvidiaRevenueConsensus.find(c => c.fy === fy)?.usd,
   }));
   // Reported quarters hold total capex; simulated quarters hold AI capex, grossed up by the AI share.
-  const capex = CAPEX_YEARS.map(year => ({
-    year,
-    model: HYPERSCALERS.reduce((t, id) => t + (baseline.entities[id] ?? [])
-      .filter(r => r.quarter.startsWith(String(year)))
-      .reduce((u, r) => u + (r.modelled ? r.capex / cmp.aiCapexShare : r.capex), 0), 0),
-    guidance: cmp.capexGuidance.find(g => g.year === year)?.usd,
-  }));
+  const yearCapex = (year: number) => HYPERSCALERS.reduce((t, id) => t + (baseline.entities[id] ?? [])
+    .filter(r => r.quarter.startsWith(String(year)))
+    .reduce((u, r) => u + (r.modelled ? r.capex / cmp.aiCapexShare : r.capex), 0), 0);
+  const capex = CAPEX_YEARS.map(year => ({ year, model: yearCapex(year), guidance: cmp.capexGuidance.find(g => g.year === year)?.usd }));
+  const capexGrowth = GROWTH_YEARS.map(year => ({ year, model: yearCapex(year) / yearCapex(year - 1) - 1,
+    consensus: (cmp.capexConsensusGrowth ?? []).find(g => g.year === year)?.growth }));
+  const turns = baseline.events.filter(e => e.quarter >= baseline.start && (e.kind === 'capex-turn' || e.kind === 'capex-reaccelerate'))
+    .map(e => ({ quarter: e.quarter, entityId: e.entityId, kind: e.kind as 'capex-turn' | 'capex-reaccelerate' }));
   const rows = Object.entries(backtest.summary)
     .filter(([, v]) => v.n > 0)
     .map(([target, v]) => {
@@ -71,7 +77,7 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   return {
     mode: backtest.decisionsMode ?? 'rules',
     ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
-    asOf: baseline.asOf, start: baseline.start, nvidiaFy, capex, backtest: rows, nvidiaBacktest,
+    asOf: baseline.asOf, start: baseline.start, nvidiaFy, capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
     fitMape: backtest.calibration?.fitMape, holdoutMape: backtest.calibration?.holdoutMape,
@@ -125,6 +131,12 @@ export function engineSection(s: EngineSummary): string {
   const capexRows = s.capex.map(r => `<tr><td>${r.year}</td><td class="num" data-label="Model">${formatUsd(r.model)}</td>
     <td class="num" data-label="Guidance">${r.guidance ? formatUsd(r.guidance) : '<span class="muted">none given</span>'}</td>
     <td class="num" data-label="Model vs guidance">${gap(r.model, r.guidance)}</td></tr>`).join('');
+  const sgn = (x: number) => `${x >= 0 ? '+' : '−'}${Math.round(Math.abs(x) * 100)}%`;
+  const growthRows = s.capexGrowth.map(r => `<tr><td>${r.year}</td><td class="num" data-label="Model">${Number.isFinite(r.model) ? sgn(r.model) : '—'}</td>
+    <td class="num" data-label="Consensus">${r.consensus !== undefined ? sgn(r.consensus) : '<span class="muted">none published</span>'}</td></tr>`).join('');
+  const turnLine = s.turns.length
+    ? `Turns in the baseline run: ${s.turns.map(t => `${t.entityId} ${t.quarter}${t.kind === 'capex-reaccelerate' ? ' (speeds back up)' : ''}`).join('; ')}.`
+    : 'No hyperscaler turns cautious in the baseline run.';
   const btRows = s.backtest.map(b => `<tr><td>${esc(TARGET_LABEL[b.target])}</td>
     <td class="num" data-label="Model">${pct(b.modelMape)}</td><td class="num" data-label="Naive">${pct(b.naiveMape)}</td>
     <td class="num" data-label="Drift">${pct(b.driftMape)}</td><td class="num" data-label="Holt">${pct(b.etsMape)}</td>
@@ -158,6 +170,10 @@ export function engineSection(s: EngineSummary): string {
         <div class="scroll"><table class="t stack"><thead><tr><th>Year</th><th class="num">Model</th><th class="num">Guidance</th><th class="num">Model vs guidance</th></tr></thead><tbody>${capexRows}</tbody></table></div>
         <p class="foot">Microsoft, Alphabet, Amazon and Meta together; guidance ranges use the midpoint. Modelled AI capex is grossed up to
         total capex at the model's AI share.</p></div>
+      <div><h3>Hyperscaler capex growth, model against consensus</h3>
+        <div class="scroll"><table class="t stack"><thead><tr><th>Year</th><th class="num">Model</th><th class="num">Consensus</th></tr></thead><tbody>${growthRows}</tbody></table></div>
+        <p class="foot">Growth of the four firms' combined capex on the year before. Consensus is shown as a check; the model is never
+        fitted to it. ${esc(turnLine)}</p></div>
     </div>
 
     <h3>Backtest</h3>
