@@ -16,10 +16,12 @@ export const FEDERAL_POLICIES: readonly FederalPolicy[] = ['nothing', 'grid-cost
 
 export interface PoliticsState {
   /** `pending` takes effect in quarter `pendingFrom` (a player's choice: the next quarter; an enacted law: its date). */
-  states: Record<string, { policy: Policy; since: QuarterKey; pending?: Policy; pendingFrom?: QuarterKey }>;
-  federal: { policy: FederalPolicy; since: QuarterKey; pending?: FederalPolicy; pendingFrom?: QuarterKey };
+  /** `changed`: the quarter the current policy was enacted (recorded or chosen); absent when none has been. */
+  states: Record<string, { policy: Policy; since: QuarterKey; pending?: Policy; pendingFrom?: QuarterKey; changed?: QuarterKey }>;
+  /** `alsoEnacted`: other policies enacted in the same law as the current one (still law, not offered again). */
+  federal: { policy: FederalPolicy; since: QuarterKey; pending?: FederalPolicy; pendingFrom?: QuarterKey; alsoEnacted?: FederalPolicy[]; changed?: QuarterKey };
   /** Each jurisdiction's choice in its latest decision (players fill it). */
-  lastDecision: Record<string, Policy | FederalPolicy>;
+  lastDecision: Record<string, Policy | FederalPolicy | 'vetoed'>;
   /** Each power region's data-centre load split over its model states, known at the as-of date (Python estimate). */
   stateShares: Record<string, Record<string, number>>;
   /** Political rows known at the as-of date (control, positions, policies, bills). */
@@ -32,6 +34,8 @@ export interface PoliticsState {
   localRisk: { blockPerQuarter: number; delayPerQuarter: number; delayQuarters: number };
 }
 
+const qn = (q: QuarterKey) => Number(q.slice(0, 4)) * 4 + Number(q[5]) - 1;
+const quartersBetween = (a: QuarterKey, b: QuarterKey) => qn(b) - qn(a);
 const dateQuarter = (iso: string): QuarterKey => `${iso.slice(0, 4)}Q${Math.floor((Number(iso.slice(5, 7)) - 1) / 3) + 1}` as QuarterKey;
 /** When one date enacts several federal policies, the one with a cost effect leads (H.R. 2347: grid costs and permits). */
 const FEDERAL_RANK: Record<FederalPolicy, number> = { pause: 4, preempt: 3, 'grid-cost': 2, permitting: 1, nothing: 0 };
@@ -41,31 +45,42 @@ const FEDERAL_RANK: Record<FederalPolicy, number> = { pause: 4, preempt: 3, 'gri
 export function initPolitics(view: AsOfData, start: QuarterKey): PoliticsState {
   const rows = view.politics.rows.filter(r => r.kind === 'policy');
   const pick = <P extends string>(j: string, allowed: readonly P[], rank: (p: P) => number) => {
-    let policy = 'nothing' as P, since = start, pending: P | undefined, pendingFrom: QuarterKey | undefined;
+    let policy = 'nothing' as P, since = start, pending: P | undefined, pendingFrom: QuarterKey | undefined, changed: QuarterKey | undefined;
     const mine = rows.filter(r => r.jurisdiction === j && (allowed as readonly string[]).includes(r.value))
       .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : rank(a.value as P) - rank(b.value as P)));
     for (const r of mine) {
       const q = dateQuarter(r.date);
-      if (q <= start) { policy = r.value as P; since = q; } else if (pending === undefined) { pending = r.value as P; pendingFrom = q; }
+      if (q <= start) { policy = r.value as P; since = q; changed = q; } else if (pending === undefined) { pending = r.value as P; pendingFrom = q; }
     }
-    return { policy, since, ...(pending !== undefined ? { pending, pendingFrom } : {}) };
+    return { policy, since, ...(changed !== undefined ? { changed } : {}), ...(pending !== undefined ? { pending, pendingFrom } : {}) };
   };
   const states = Object.fromEntries(view.politics.states.map(st => [st, pick<Policy>(st, STATE_POLICIES, () => 0)]));
   const est = view.politics.states.length ? politicsEstimate(view.estimates, view.asOf) : undefined;
   const poll = view.series('dc-poll-oppose-us').at(-1)?.value;
   const loadShare = Object.fromEntries(view.politics.states.map(st => [st, view.series(`dc-load-share-${st.toLowerCase()}`).at(-1)?.value ?? 0]));
-  return { states, federal: pick<FederalPolicy>('us', FEDERAL_POLICIES, p => FEDERAL_RANK[p]), lastDecision: {},
+  const federal: PoliticsState['federal'] = pick<FederalPolicy>('us', FEDERAL_POLICIES, p => FEDERAL_RANK[p]);
+  const sameLaw = rows.filter(r => r.jurisdiction === 'us' && dateQuarter(r.date) === federal.since && (FEDERAL_POLICIES as readonly string[]).includes(r.value)
+    && r.value !== federal.policy && dateQuarter(r.date) <= start).map(r => r.value as FederalPolicy);
+  if (federal.policy !== 'nothing' && sameLaw.length) federal.alsoEnacted = sameLaw;
+  return { states, federal, lastDecision: {},
     stateShares: est?.stateShares ?? {}, rows: view.politics.rows, ...(poll !== undefined ? { pollOppose: poll } : {}), loadShare,
     localRisk: est?.localRisk ?? { blockPerQuarter: 0, delayPerQuarter: 0, delayQuarters: 0 } };
 }
 
 /** Put every pending policy whose quarter has come into effect (start of each forecast quarter). */
 export function applyPending(pol: PoliticsState, q: QuarterKey): void {
-  for (const j of [...Object.values(pol.states), pol.federal] as { policy: string; since: QuarterKey; pending?: string; pendingFrom?: QuarterKey }[]) {
+  for (const j of [...Object.values(pol.states), pol.federal] as { policy: string; since: QuarterKey; pending?: string; pendingFrom?: QuarterKey; changed?: QuarterKey }[]) {
     if (j.pending === undefined || (j.pendingFrom ?? q) > q) continue;
-    if (j.pending !== j.policy) { j.policy = j.pending; j.since = q; }
+    if (j.pending !== j.policy) { j.policy = j.pending; j.since = q; j.changed = q; delete (j as { alsoEnacted?: unknown }).alsoEnacted; }
     delete j.pending; delete j.pendingFrom;
   }
+}
+/** Laws are not revisited within politicsMinGapQuarters of their enactment (legislatures sit in sessions; the same
+ *  minimum gap between rules as the export-control government). The first quarter a change can be chosen, if later than q. */
+export function lockedUntil(j: { changed?: QuarterKey }, q: QuarterKey, p: EngineParams): QuarterKey | undefined {
+  if (j.changed === undefined) return undefined;
+  const gap = param(p, 'politicsMinGapQuarters');
+  return quartersBetween(j.changed, q) < gap ? addQuarters(j.changed, gap) : undefined;
 }
 /** The quarter a choice made in `q` takes effect. */
 export const nextQuarter = (q: QuarterKey): QuarterKey => addQuarters(q, 1);

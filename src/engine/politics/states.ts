@@ -8,7 +8,7 @@ import { theoryOn, makeRecord, compactRecord } from '../decisions';
 import type { EngineState } from '../init';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
-import { applyPending, nextQuarter, splitRequest, type PoliticsState, type Policy } from './state';
+import { applyPending, lockedUntil, nextQuarter, splitRequest, type PoliticsState, type Policy } from './state';
 
 export const STATE_OPTIONS: readonly { policy: Policy; label: string; restrict: number }[] = [
   { policy: 'nothing', label: 'Do nothing', restrict: 0 },
@@ -80,7 +80,8 @@ export function stateOptions(s: EngineState, _c: Conditions, p: EngineParams, th
   const score = partyScore(pol, st, q);
   const voters = (pol.pollOppose ?? 0.5) - 0.5 + localShare(pol);
   const near = peers(pol, st);
-  return STATE_OPTIONS.filter(o => known || o.policy === 'nothing').map(o => {
+  const locked = lockedUntil(pol.states[st], q, p);
+  return STATE_OPTIONS.filter(o => (locked ? o.policy === current : known || o.policy === 'nothing')).map(o => {
     const parts: Record<string, number> = {
       lean: param(p, 'politicsPartyLean') * score * o.restrict,
       voters: theoryOn(th, 'voterPressure') * param(p, 'politicsVoterWeight') * voters * o.restrict,
@@ -110,7 +111,8 @@ export function decideStates(s: EngineState, c: Conditions, p: EngineParams, th:
     const opts = stateOptions(s, c, p, th, st);
     const rec = makeRecord({ quarter: q, playerId: `state-${st}`, game: 'policy', question: 'Data-centre policy this quarter?',
       lambda: param(p, 'lambdaPolitics'), scale: 1, options: opts.map(({ label, utility, parts }) => ({ label, utility, parts })),
-      reason: o => opts.length === 1 ? `${o.label}: no poll or party record known yet, so ${st} keeps its policy.`
+      reason: o => lockedUntil(pol.states[st], q, p) ? `${o.label}: ${st} changed its policy in ${pol.states[st].changed}; the next change can come from ${lockedUntil(pol.states[st], q, p)}.`
+        : opts.length === 1 ? `${o.label}: no poll or party record known yet, so ${st} keeps its policy.`
         : `${o.label}: ${top2(o.parts).join(' and ') || 'no part favours a change'} weigh most for ${st}.` });
     const choice = opts[rec.chosen].policy;
     pol.lastDecision[`state-${st}`] = choice;
