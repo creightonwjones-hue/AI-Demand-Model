@@ -118,7 +118,7 @@ export interface BaselineComparisons {
 }
 
 /** data/build/engine-baseline.json */
-export type EngineBaseline = RunResult & { overfitWarning: boolean; comparisons: BaselineComparisons };
+export type EngineBaseline = RunResult & { overfitWarning: boolean; comparisons: BaselineComparisons; warnings?: string[] };
 
 /** Which mini game a decision was solved with (spec §8.4); sets how the decision view draws it. */
 export type GameKind = 'payoff-table' | 'game-tree' | 'bargaining' | 'repeated' | 'cutoff' | 'policy';

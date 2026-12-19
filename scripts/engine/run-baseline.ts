@@ -14,6 +14,7 @@ import { param } from '../../src/engine/params';
 import { loadParams, loadTheories } from '../../src/engine/node-io';
 import type { BaselineComparisons, EngineBaseline } from '../../src/engine/types';
 import { runOnePath } from '../../src/engine/run';
+import { baselineWarnings } from '../../src/engine/players/hyperscalers';
 import { writeJson } from './json';
 
 const build = loadBuild();
@@ -48,7 +49,9 @@ const comparisons: BaselineComparisons = {
     return growth === undefined ? [] : [{ year, growth }];
   }),
 };
-const baseline: EngineBaseline = { ...run, overfitWarning, comparisons };
+const warnings = baselineWarnings(run.events);
+const baseline: EngineBaseline = { ...run, overfitWarning, comparisons, warnings };
 writeJson('data/build/engine-baseline.json', baseline);
 writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons });
+for (const w of warnings) console.log(`warning: ${w}`);
 console.log(`baseline asOf ${asOf} start ${start}; fit ${fitMape.toFixed(1)}% holdout ${holdoutMape.toFixed(1)}%${overfitWarning ? ' (overfit warning)' : ''}`);

@@ -247,6 +247,14 @@ export function capexTurn(s: EngineState, ctx: HyperscalerContext, opts: Option[
   return undefined;
 }
 
+/** Reported, not failed (restraint design §6): every hyperscaler turning cautious in the same quarter. */
+export function baselineWarnings(events: readonly EngineEvent[]): string[] {
+  const byQuarter = new Map<string, Set<string>>();
+  for (const e of events) if (e.kind === 'capex-turn') byQuarter.set(e.quarter, (byQuarter.get(e.quarter) ?? new Set()).add(e.entityId));
+  return [...byQuarter].filter(([, ids]) => HYPERSCALERS.every(id => ids.has(id))).sort(([a], [b]) => a.localeCompare(b))
+    .map(([q]) => `all four firms turned in the same quarter (${q})`);
+}
+
 const expected = (opts: Option[], lambda: number) => quantal(opts.map(o => o.utility), lambda).reduce((t, pr, i) => t + pr * CAPEX_OPTIONS[i], 0);
 const fmtB = (usd: number) => `$${(usd / 1e9).toFixed(1)}B`;
 

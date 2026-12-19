@@ -13,7 +13,7 @@ import { stepDemand, SEGMENT_PAYER } from '../../src/engine/layers/demand';
 import { stepFinance } from '../../src/engine/layers/finance';
 import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
 import { debtCloudContext } from '../../src/engine/players/debt-clouds';
-import { customShareOptions, hyperscalerContext } from '../../src/engine/players/hyperscalers';
+import { baselineWarnings, customShareOptions, hyperscalerContext, HYPERSCALERS } from '../../src/engine/players/hyperscalers';
 import { decideLabCompetition } from '../../src/engine/players/lab-competition';
 import { decideLabs } from '../../src/engine/players/labs';
 import { refreshObligations, runOnePath } from '../../src/engine/run';
@@ -117,9 +117,28 @@ describe('I3: interior decisions', () => {
     expect(path.at(-1)!).toBeLessThan(0.95);
     expect(new Set(path.slice(-5).map(x => x.toFixed(4))).size).toBeLessThanOrEqual(2); // settled (or one-step wobble)
   });
-  it('hyperscalers do not all pick the top capex option every quarter', () => {
-    const picks = baseline.decisions.filter(d => d.question.startsWith('How fast')).map(d => d.options.length > 1 ? d.options[d.chosen].label : d.options[0].label);
-    expect(picks.filter(x => x === '+30%').length / picks.length).toBeLessThan(0.8);
+});
+
+// Restraint design §6 plausibility checks (replace I3's shared 80% rule): per firm, over the baseline forecast with the
+// shipped theories. 60% is a builder's call, tunable after review.
+describe('plausibility: per-firm capex choices', () => {
+  const shipped = runOnePath({ build, params, asOf, start: '2026Q3', conditions: cond, theories: loadTheories() });
+  const picks = (id: string) => shipped.decisions.filter(d => d.playerId === id && d.question.startsWith('How fast'))
+    .map(d => d.options[d.chosen].label);
+  const MAX_SHARE = 0.6;
+  it.each(HYPERSCALERS.map(id => [id]))('no hyperscaler sits at +30%% in more than 60%% of forecast quarters (%s)', id => {
+    const p = picks(id);
+    expect(p.length).toBeGreaterThan(0);
+    expect(p.filter(x => x === '+30%').length / p.length).toBeLessThan(MAX_SHARE);
+  });
+  it.each(HYPERSCALERS.map(id => [id]))('no hyperscaler sits at −20%% in more than 60%% of forecast quarters (%s)', id => {
+    const p = picks(id);
+    expect(p.filter(x => x === '−20%').length / p.length).toBeLessThan(MAX_SHARE);
+  });
+  it('baseline reports a warning when all firms turn together', () => {
+    const turn = (entityId: string, quarter: string) => ({ quarter, entityId, kind: 'capex-turn' as const, reason: 'x' });
+    expect(baselineWarnings(HYPERSCALERS.map(id => turn(id, '2027Q2')))).toEqual(['all four firms turned in the same quarter (2027Q2)']);
+    expect(baselineWarnings([turn('microsoft', '2027Q2'), turn('alphabet', '2027Q2'), turn('amazon', '2027Q3'), turn('meta', '2027Q2')])).toEqual([]);
   });
 });
 

@@ -82,7 +82,7 @@ describe('consensus capex growth check', () => {
 
   it('names the baseline turn events in one line', () => {
     const ev = { quarter: '2027Q2' as const, entityId: 'microsoft', kind: 'capex-turn' as const, reason: '2027Q2 Microsoft: turns cautious' }
-    const s = engineSummary({ ...baselineFixture, events: [...baselineFixture.events, ev] }, backtestFixture)
+    const s = engineSummary({ ...baselineFixture, events: [...baselineFixture.events.filter(x => !x.kind.startsWith('capex-')), ev] }, backtestFixture)
     expect(engineSection(s)).toMatch(/Turns in the baseline run: microsoft 2027Q2/)
     const quiet = engineSummary({ ...baselineFixture, events: baselineFixture.events.filter(x => !x.kind.startsWith('capex-')) }, backtestFixture)
     expect(engineSection(quiet)).toContain('No hyperscaler turns cautious in the baseline run.')

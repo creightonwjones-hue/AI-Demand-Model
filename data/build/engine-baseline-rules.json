@@ -78847,6 +78847,20 @@
         "usd": 730000000000
       }
     ],
-    "aiCapexShare": 0.8
+    "aiCapexShare": 0.8,
+    "capexConsensusGrowth": [
+      {
+        "year": 2026,
+        "growth": 0.94
+      },
+      {
+        "year": 2027,
+        "growth": 0.28
+      },
+      {
+        "year": 2028,
+        "growth": 0.12
+      }
+    ]
   }
 }
