@@ -54,6 +54,14 @@
     "labourSubstitution": {
       "min": 0,
       "max": 100
+    },
+    "transformerLeadWeeks": {
+      "min": 0,
+      "max": 400
+    },
+    "dcOppositionUsd": {
+      "min": 0,
+      "max": 1000000000000
     }
   }
 }

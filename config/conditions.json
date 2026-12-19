@@ -180,5 +180,29 @@
     "bounds": { "min": 0, "max": 100 },
     "params": { "noDataValue": "labourSubstitutionNoDataPercent", "fallbackVol": "labourSubstitutionFallbackQuarterlyVol" },
     "rangeSourceLabel": "Assumption: business AI adoption stands in for labour substitution, using the Ramp AI Index (FRED RAMPAIALL, share of US businesses paying for AI tools, quarterly mean of monthly values); range ±k × quarterly volatility of its history × √(quarters ahead)"
+  },
+  "transformerLeadWeeks": {
+    "name": "Power transformer lead time",
+    "unit": "weeks",
+    "historyKind": "series",
+    "historySeries": ["transformer-lead-weeks-woodmac-power", "transformer-lead-weeks-niac"],
+    "defaultMethod": "hold-last",
+    "rangeMethod": "volatility",
+    "volMode": "log",
+    "bounds": { "min": 0 },
+    "params": { "noDataValue": "transformerNoDataWeeks", "fallbackVol": "transformerFallbackQuarterlyLogVol" },
+    "rangeSourceLabel": "Wood Mackenzie survey of US power transformer lead times (2024 average via the NIAC report; Q2 2025 via its executive summary; secondary). Larger generator step-up units wait longer (143 weeks in Q2 2025; up to about 210 weeks for the largest in 2024)"
+  },
+  "dcOppositionUsd": {
+    "name": "Data-centre projects blocked or delayed",
+    "unit": "USD per quarter",
+    "historyKind": "series",
+    "historySeries": ["dc-opposition-usd-dcw"],
+    "defaultMethod": "hold-last",
+    "rangeMethod": "volatility",
+    "volMode": "log",
+    "bounds": { "min": 0 },
+    "params": { "noDataValue": "dcOppositionNoDataUsd", "fallbackVol": "dcOppositionFallbackQuarterlyLogVol" },
+    "rangeSourceLabel": "Data Center Watch quarterly reports (secondary): US$ of data-centre projects blocked or delayed in the quarter, counting projects where local opposition played a role"
   }
 }

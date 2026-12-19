@@ -12,6 +12,7 @@ import type { ConditionId, ConditionPath, Conditions, EngineParams, Grid } from 
 const ID_SET: Record<ConditionId, true> = {
   aiSpend: true, tokenPrice: true, priceElasticity: true, creditSpread: true, riskFree: true, gpuResale: true,
   gpuRental: true, powerGw: true, exportRegime: true, equitySentiment: true, physicalAiGrowth: true, labourSubstitution: true,
+  transformerLeadWeeks: true, dcOppositionUsd: true,
 };
 export const CONDITION_IDS = Object.keys(ID_SET) as readonly ConditionId[];
 

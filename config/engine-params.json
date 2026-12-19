@@ -1104,5 +1104,36 @@
     "source": "assumption \u2014 calibrated in Step A Task 9; pattern check against TSMC and SK Hynix margins in the quarters each bound (2023-2026)",
     "min": 0,
     "max": 2
+  },
+  "transformerNoDataWeeks": {
+    "value": 120,
+    "unit": "weeks",
+    "description": "Transformer lead time used only when no survey value is public at the as-of date (the 2024 Wood Mackenzie average).",
+    "source": "assumption \u2014 placeholder, not data (restraint design \u00a77)",
+    "min": 0,
+    "max": 400
+  },
+  "transformerFallbackQuarterlyLogVol": {
+    "value": 0.1,
+    "unit": "log points per quarter",
+    "description": "Quarterly volatility for the transformer lead-time range when fewer than two history quarters are known; a year out it covers the larger units' waits.",
+    "source": "assumption (builder's call, restraint design \u00a77)",
+    "min": 0.01,
+    "max": 1
+  },
+  "dcOppositionNoDataUsd": {
+    "value": 0,
+    "unit": "USD per quarter",
+    "description": "Projects blocked or delayed per quarter used only when no Data Center Watch report is public at the as-of date.",
+    "source": "assumption \u2014 placeholder, not data (restraint design \u00a77)",
+    "min": 0
+  },
+  "dcOppositionFallbackQuarterlyLogVol": {
+    "value": 0.4,
+    "unit": "log points per quarter",
+    "description": "Quarterly volatility for the opposition range when fewer than two history quarters are known.",
+    "source": "assumption (builder's call, restraint design \u00a77)",
+    "min": 0.01,
+    "max": 2
   }
 }

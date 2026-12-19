@@ -3860,7 +3860,9 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "transformerLeadWeeks",
+        "dcOppositionUsd"
       ]
     },
     {
@@ -3868,7 +3870,9 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "transformerLeadWeeks",
+        "dcOppositionUsd"
       ]
     },
     {
@@ -3876,7 +3880,9 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "transformerLeadWeeks",
+        "dcOppositionUsd"
       ]
     },
     {
@@ -3884,7 +3890,9 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "transformerLeadWeeks",
+        "dcOppositionUsd"
       ]
     },
     {
@@ -3892,7 +3900,9 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "transformerLeadWeeks",
+        "dcOppositionUsd"
       ]
     },
     {
@@ -3900,7 +3910,8 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "dcOppositionUsd"
       ]
     },
     {
@@ -3908,7 +3919,8 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "dcOppositionUsd"
       ]
     },
     {
@@ -3916,14 +3928,16 @@
       "conditions": [
         "aiSpend",
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "dcOppositionUsd"
       ]
     },
     {
       "origin": "2025Q1",
       "conditions": [
         "gpuResale",
-        "gpuRental"
+        "gpuRental",
+        "dcOppositionUsd"
       ]
     },
     {

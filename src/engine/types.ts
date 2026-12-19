@@ -11,7 +11,8 @@ export interface Grid {
 
 export type ConditionId =
   | 'aiSpend' | 'tokenPrice' | 'priceElasticity' | 'creditSpread' | 'riskFree' | 'gpuResale'
-  | 'gpuRental' | 'powerGw' | 'exportRegime' | 'equitySentiment' | 'physicalAiGrowth' | 'labourSubstitution';
+  | 'gpuRental' | 'powerGw' | 'exportRegime' | 'equitySentiment' | 'physicalAiGrowth' | 'labourSubstitution'
+  | 'transformerLeadWeeks' | 'dcOppositionUsd';
 
 /** One external condition over the grid, with where each value came from and an uncertainty band. */
 export interface ConditionPath {

@@ -302,3 +302,26 @@ describe('ranges from past forecast errors (Step P upgrade 4)', () => {
     }
   })
 })
+
+// Restraint design 2026-12-19 §7: two conditions behind the hyperscalers' "caught out" warning signs.
+describe('restraint conditions', () => {
+  const c = buildConditions(asOfData(AS_OF), grid, AS_OF)
+  it('transformer lead time holds the last sourced value with a range wide enough for the larger units', () => {
+    const t = c['transformerLeadWeeks' as ConditionId]
+    expect(t.values[grid.idx('2024Q2')]).toBe(120)
+    expect(t.values[grid.idx('2026Q3')]).toBe(128)
+    const k = grid.idx('2027Q3')
+    expect(t.values[k]).toBe(128)
+    expect(t.low[k]).toBeLessThan(120)
+    expect(t.high[k]).toBeGreaterThan(143)
+    expect(t.rangeSource).toMatch(/Wood Mackenzie/)
+  })
+  it('opposition before any Data Center Watch report uses the no-data value with a stated reason', () => {
+    const early = buildConditions(asOfData('2024-06-30'), grid, '2024-06-30')['dcOppositionUsd' as ConditionId]
+    expect(new Set(early.values)).toEqual(new Set([0]))
+    expect(early.rangeSource).toMatch(/^Assumption: no data for this condition was public by 2024-06-30/)
+    const now = c['dcOppositionUsd' as ConditionId]
+    expect(now.values[grid.idx('2026Q2')]).toBe(68e9)
+    expect(now.rangeSource).toMatch(/opposition played a role/)
+  })
+})
