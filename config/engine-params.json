@@ -1359,5 +1359,61 @@
     "source": "assumption (politics design \u00a76, \u00a711)",
     "min": 0,
     "max": 0.3
+  },
+  "politicsPartyLean": {
+    "value": 1,
+    "unit": "utility per unit of party score x restrictiveness",
+    "description": "Pull of party control and the governor's pledge (-1 pro ... +1 restrict) toward restricting data centres; always on (the starting lean, not a theory).",
+    "source": "assumption (politics design \u00a76)",
+    "min": 0,
+    "max": 3
+  },
+  "politicsVoterWeight": {
+    "value": 1,
+    "unit": "utility per unit of opposition x restrictiveness",
+    "description": "Voter pressure (Downs 1957): weight on poll opposition above one half plus the share of projects hit locally in a year.",
+    "source": "assumption (politics design \u00a76)",
+    "min": 0,
+    "max": 3
+  },
+  "politicsJobsWeight": {
+    "value": 1,
+    "unit": "utility per unit of load share x restrictiveness",
+    "description": "Interest groups and jobs (Stigler 1971; Olson 1965): pull against restricting, scaled by the state's share of US data-centre load.",
+    "source": "assumption (politics design \u00a76)",
+    "min": 0,
+    "max": 5
+  },
+  "politicsCompetitionWeight": {
+    "value": 0.5,
+    "unit": "utility per unit share of new MW lost",
+    "description": "State competition (Tiebout 1956): cost of the share of new data-centre requests the state would lose to other states under the option.",
+    "source": "assumption (politics design \u00a76)",
+    "min": 0,
+    "max": 3
+  },
+  "politicsDiffusionWeight": {
+    "value": 0.5,
+    "unit": "utility per unit share of peers",
+    "description": "Policy diffusion (Berry and Berry 1990): pull toward the policy held by the share of the state's power-region peers.",
+    "source": "assumption (politics design \u00a76)",
+    "min": 0,
+    "max": 3
+  },
+  "politicsStatusQuoWeight": {
+    "value": 0.25,
+    "unit": "utility for keeping the current policy (doubled under split control)",
+    "description": "Veto players (Tsebelis 2002): bonus for keeping the current policy, doubled when the governor and chambers are not all one party.",
+    "source": "assumption (politics design \u00a76)",
+    "min": 0,
+    "max": 2
+  },
+  "lambdaPolitics": {
+    "value": 3,
+    "unit": "inverse noise per utility unit",
+    "description": "Rationality of the state and Congress quantal choices (utilities in fixed units).",
+    "source": "assumption (politics design \u00a76)",
+    "min": 0.5,
+    "max": 10
   }
 }

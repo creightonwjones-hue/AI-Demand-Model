@@ -120,6 +120,31 @@
       "enabled": true,
       "where": "hyperscalers",
       "note": "Firms that keep adding capacity while warning signs mount (cash flow, depreciation, power, transformers, opposition, idle capacity, investors) get caught out when the cycle turns (capital cycle, Chancellor 2015)."
+    },
+    "voterPressure": {
+      "enabled": true,
+      "where": "politics-states",
+      "note": "Governments move toward what voters want: data-centre polls and local blocks raise the payoff of restricting (median voter, Downs 1957; politics design 2026-12-19 \u00a76)."
+    },
+    "interestGroups": {
+      "enabled": true,
+      "where": "politics-states",
+      "note": "Concentrated winners (builders, utilities, construction unions) lobby against restricting; a state's data-centre jobs and tax revenue raise the payoff of loosening (Stigler 1971; Olson 1965)."
+    },
+    "stateCompetition": {
+      "enabled": true,
+      "where": "politics-states",
+      "note": "A state that restricts loses projects to other states; the loss weighs against restricting (Tiebout 1956; race to the bottom)."
+    },
+    "policyDiffusion": {
+      "enabled": true,
+      "where": "politics-states",
+      "note": "States copy the policies of their neighbours and peers (Berry and Berry 1990; Walker 1969)."
+    },
+    "vetoPlayers": {
+      "enabled": true,
+      "where": "politics-states",
+      "note": "Split control favours the status quo: a bonus for keeping the current policy, doubled under split control (Tsebelis 2002)."
     }
   }
 }

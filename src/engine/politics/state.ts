@@ -1,7 +1,8 @@
 // Data-centre politics state (design 2026-12-19 §5, §6): each model state's and the federal data-centre policy, set at
 // the start from enacted policies known at the as-of date and changed later only by the players (politics/players.ts).
 // Games mode only.
-import type { QuarterKey } from '../../data/schema';
+import { addQuarters } from '../../data/quarters';
+import type { PoliticsRow, QuarterKey } from '../../data/schema';
 import type { AsOfData } from '../asof';
 import { politicsEstimate } from '../estimates';
 import type { EngineState } from '../init';
@@ -14,12 +15,21 @@ export const STATE_POLICIES: readonly Policy[] = ['nothing', 'conditions', 'paus
 export const FEDERAL_POLICIES: readonly FederalPolicy[] = ['nothing', 'grid-cost', 'permitting', 'pause', 'preempt'];
 
 export interface PoliticsState {
-  states: Record<string, { policy: Policy; since: QuarterKey; pending?: Policy }>;
-  federal: { policy: FederalPolicy; since: QuarterKey; pending?: FederalPolicy };
+  /** `pending` takes effect in quarter `pendingFrom` (a player's choice: the next quarter; an enacted law: its date). */
+  states: Record<string, { policy: Policy; since: QuarterKey; pending?: Policy; pendingFrom?: QuarterKey }>;
+  federal: { policy: FederalPolicy; since: QuarterKey; pending?: FederalPolicy; pendingFrom?: QuarterKey };
   /** Each jurisdiction's choice in its latest decision (players fill it). */
   lastDecision: Record<string, Policy | FederalPolicy>;
   /** Each power region's data-centre load split over its model states, known at the as-of date (Python estimate). */
   stateShares: Record<string, Record<string, number>>;
+  /** Political rows known at the as-of date (control, positions, policies, bills). */
+  rows: readonly PoliticsRow[];
+  /** Latest national poll share opposing a nearby data centre known at as-of; undefined before the first poll. */
+  pollOppose?: number;
+  /** Each model state's share of US data-centre load (latest known). */
+  loadShare: Record<string, number>;
+  /** Local block and delay rates per quarter known at as-of (Python estimate; zeros when none). */
+  localRisk: { blockPerQuarter: number; delayPerQuarter: number; delayQuarters: number };
 }
 
 const dateQuarter = (iso: string): QuarterKey => `${iso.slice(0, 4)}Q${Math.floor((Number(iso.slice(5, 7)) - 1) / 3) + 1}` as QuarterKey;
@@ -31,19 +41,34 @@ const FEDERAL_RANK: Record<FederalPolicy, number> = { pause: 4, preempt: 3, 'gri
 export function initPolitics(view: AsOfData, start: QuarterKey): PoliticsState {
   const rows = view.politics.rows.filter(r => r.kind === 'policy');
   const pick = <P extends string>(j: string, allowed: readonly P[], rank: (p: P) => number) => {
-    let policy = 'nothing' as P, since = start, pending: P | undefined;
+    let policy = 'nothing' as P, since = start, pending: P | undefined, pendingFrom: QuarterKey | undefined;
     const mine = rows.filter(r => r.jurisdiction === j && (allowed as readonly string[]).includes(r.value))
       .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : rank(a.value as P) - rank(b.value as P)));
     for (const r of mine) {
       const q = dateQuarter(r.date);
-      if (q <= start) { policy = r.value as P; since = q; } else if (pending === undefined) pending = r.value as P;
+      if (q <= start) { policy = r.value as P; since = q; } else if (pending === undefined) { pending = r.value as P; pendingFrom = q; }
     }
-    return { policy, since, ...(pending !== undefined ? { pending } : {}) };
+    return { policy, since, ...(pending !== undefined ? { pending, pendingFrom } : {}) };
   };
   const states = Object.fromEntries(view.politics.states.map(st => [st, pick<Policy>(st, STATE_POLICIES, () => 0)]));
-  const shares = view.politics.states.length ? politicsEstimate(view.estimates, view.asOf).stateShares : {};
-  return { states, federal: pick<FederalPolicy>('us', FEDERAL_POLICIES, p => FEDERAL_RANK[p]), lastDecision: {}, stateShares: shares };
+  const est = view.politics.states.length ? politicsEstimate(view.estimates, view.asOf) : undefined;
+  const poll = view.series('dc-poll-oppose-us').at(-1)?.value;
+  const loadShare = Object.fromEntries(view.politics.states.map(st => [st, view.series(`dc-load-share-${st.toLowerCase()}`).at(-1)?.value ?? 0]));
+  return { states, federal: pick<FederalPolicy>('us', FEDERAL_POLICIES, p => FEDERAL_RANK[p]), lastDecision: {},
+    stateShares: est?.stateShares ?? {}, rows: view.politics.rows, ...(poll !== undefined ? { pollOppose: poll } : {}), loadShare,
+    localRisk: est?.localRisk ?? { blockPerQuarter: 0, delayPerQuarter: 0, delayQuarters: 0 } };
 }
+
+/** Put every pending policy whose quarter has come into effect (start of each forecast quarter). */
+export function applyPending(pol: PoliticsState, q: QuarterKey): void {
+  for (const j of [...Object.values(pol.states), pol.federal] as { policy: string; since: QuarterKey; pending?: string; pendingFrom?: QuarterKey }[]) {
+    if (j.pending === undefined || (j.pendingFrom ?? q) > q) continue;
+    if (j.pending !== j.policy) { j.policy = j.pending; j.since = q; }
+    delete j.pending; delete j.pendingFrom;
+  }
+}
+/** The quarter a choice made in `q` takes effect. */
+export const nextQuarter = (q: QuarterKey): QuarterKey => addQuarters(q, 1);
 
 /** A state's effective extra cost of building there, as a share (pause = 1: nothing is placed); `st` undefined = a site
  *  with no model state, which only federal rules reach. */
