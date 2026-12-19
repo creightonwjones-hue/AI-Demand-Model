@@ -17,6 +17,20 @@ export const SIGNAL_LABEL: Record<Signal, string> = {
   transformer: 'transformer lead time', opposition: 'local opposition', idle: 'idle capacity', investor: 'investor reaction',
 };
 
+/** A warning sign's raw value in words, e.g. "capex 104% of cash flow". */
+export function signalLine(k: Signal, raw: number): string {
+  const pct = (x: number) => `${Math.round(x * 100)}%`;
+  switch (k) {
+    case 'capexOcf': return `capex ${pct(raw)} of cash flow`;
+    case 'deprLoad': return `depreciation ${pct(raw)} of operating income`;
+    case 'powerBacklog': return `${pct(raw)} of the fleet waiting for power`;
+    case 'transformer': return `transformer lead time ${Math.round(raw)} weeks`;
+    case 'opposition': return `$${(raw / 1e9).toFixed(0)}B of projects blocked or delayed`;
+    case 'idle': return `${pct(raw)} of capacity idle`;
+    case 'investor': return `investor reaction ${raw.toFixed(2)} per unit of capex surprise`;
+  }
+}
+
 /** What the run knows about each firm from Python's restraint estimates at its as-of date. */
 export interface RestraintInputs {
   asOf: string;
@@ -61,6 +75,23 @@ export function restraintProfile(data: AsOfData, id: string, last: QuarterKey, a
   return out;
 }
 
+/**
+ * Reported chip spend by quarter before the run (memory `aicaphist:<id>:<quarter>` = reported capex × `chipPerCapex`),
+ * for the `n` quarters up to `last`, and `aicaphist:n:<id>` the number found. Contestedness reads these as the firm's
+ * own capacity history, since the opening fleet on the books is split by a single quarter's capex.
+ */
+export function chipSpendHistory(data: AsOfData, id: string, last: QuarterKey, chipPerCapex: number, n: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  let found = 0;
+  for (let k = 0; k < n; k++) {
+    const q = addQuarters(last, -k);
+    const cx = data.fact(id, 'capex', q)?.value;
+    if (cx !== undefined && cx > 0) { out[`aicaphist:${id}:${q}`] = cx * chipPerCapex; found++; }
+  }
+  out[`aicaphist:n:${id}`] = found;
+  return out;
+}
+
 /** Quarterly depreciation of the firm's modelled chip book (straight line over the accounting life). */
 export function chipDepreciation(s: EngineState, id: string, p: EngineParams): number {
   const life = param(p, 'gpuAccountingLifeQuarters');
@@ -71,10 +102,11 @@ export function chipDepreciation(s: EngineState, id: string, p: EngineParams): n
   }, 0);
 }
 
-/** Remember the firm's chip depreciation and rent at the first quarter it decides, the base the load grows from. */
+/** Remember the firm's chip depreciation at the first quarter it decides, and its rent at the first quarter rent is
+ *  known: the bases the signs grow from (reported cash flow and operating income already hold the rent of then). */
 export function noteRestraintStart(s: EngineState, id: string, p: EngineParams): void {
   if (s.memory[`aidepr0:${id}`] === undefined) s.memory[`aidepr0:${id}`] = chipDepreciation(s, id, p);
-  if (s.memory[`rent0:${id}`] === undefined) s.memory[`rent0:${id}`] = s.memory[`rent:${id}`] ?? 0;
+  if (s.memory[`rent0:${id}`] === undefined && s.memory[`rent:${id}`] !== undefined) s.memory[`rent0:${id}`] = s.memory[`rent:${id}`];
 }
 
 /** Each warning sign for a firm planning `capex` of AI capex this quarter: raw values (with units in SIGNAL_LABEL's
@@ -91,15 +123,16 @@ export function signalValues(s: EngineState, c: Conditions, p: EngineParams, id:
   };
   const opCost = param(p, 'cloudOperatingCostRatio');
   const rent = m[`rent:${id}`] ?? 0, core = m[`corecash:${id}`];
-  // Capex against the cash it can draw on: non-AI cash flow after non-AI capex, plus AI rent after operating costs.
-  const room = (core ?? 0) + rent * (1 - opCost);
+  // Capex against the cash it can draw on: reported operating cash flow after non-AI capex (which already holds the AI
+  // rent of then), plus the growth of AI rent since, after operating costs.
+  const dRent = (rent - (m[`rent0:${id}`] ?? rent)) * (1 - opCost);
+  const room = (core ?? 0) + dRent;
   const usual = m[`capexocf:usual:${id}`];
   const r = room > 0 ? capex / room : Infinity;
   set('capexOcf', r, scaleCapexOcf(r, usual ?? NaN), core !== undefined && usual !== undefined && room > 0);
 
   const d0 = m[`depr0:${id}`], oi0 = m[`opinc0:${id}`], usualD = m[`deprload:usual:${id}`];
   const dAi = chipDepreciation(s, id, p) - (m[`aidepr0:${id}`] ?? chipDepreciation(s, id, p));
-  const dRent = (rent - (m[`rent0:${id}`] ?? rent)) * (1 - opCost);
   const load = d0 !== undefined && oi0 !== undefined ? (d0 + dAi) / Math.max(1, oi0 + dRent - dAi) : NaN;
   set('deprLoad', load, (load - (usualD ?? NaN)) / (usualD ?? NaN), Number.isFinite(load) && usualD !== undefined && usualD > 0);
 
@@ -122,7 +155,7 @@ export function signalValues(s: EngineState, c: Conditions, p: EngineParams, id:
   const chips = (s.ledger.sheets[id]?.chipVintages ?? []).reduce((t, v) => (v.quarter >= from ? t + v.costUsd : t), 0);
   const capacityRent = chips / param(p, 'chipShareOfAiCapex') / param(p, 'capexPerQuarterlyRentUsd');
   const idle = capacityRent > 0 ? Math.max(0, 1 - rent / capacityRent) : 0;
-  set('idle', idle, idle / param(p, 'idleFullShare'), capacityRent > 0);
+  set('idle', idle, idle / param(p, 'idleFullShare'), capacityRent > 0 && m[`rent:${id}`] !== undefined);
 
   const inv = s.restraint?.investor?.[id];
   const measured = inv !== undefined && inv.method === 'event study';
@@ -135,8 +168,19 @@ function capacityShare(s: EngineState, firms: readonly string[], qi: number, p: 
   const q = s.grid.quarters[Math.max(0, qi)];
   const life = p ? param(p, 'gpuEconomicLifeQuarters') : Infinity;
   const from = Number.isFinite(life) ? addQuarters(q, -life) : '';
-  const cap = Object.fromEntries(firms.map(f => [f, (s.ledger.sheets[f]?.chipVintages ?? [])
-    .reduce((t, v) => (v.quarter <= q && v.quarter >= from ? t + v.costUsd : t), 0)]));
+  // Chips bought in the run, plus reported chip spend before it; the opening fleet split (modelled vintages) stands in
+  // only for a firm with no reported history.
+  const cap = Object.fromEntries(firms.map(f => {
+    const hist = (s.memory[`aicaphist:n:${f}`] ?? 0) > 0;
+    let t = (s.ledger.sheets[f]?.chipVintages ?? [])
+      .reduce((a, v) => (v.quarter <= q && v.quarter >= from && !(hist && v.modelled) ? a + v.costUsd : a), 0);
+    if (hist) for (const [k, x] of Object.entries(s.memory)) {
+      if (!k.startsWith(`aicaphist:${f}:`)) continue;
+      const hq = k.slice(`aicaphist:${f}:`.length);
+      if (hq <= q && hq >= from) t += x;
+    }
+    return [f, t];
+  }));
   const tot = Object.values(cap).reduce((a, b) => a + b, 0);
   return Object.fromEntries(firms.map(f => [f, tot > 0 ? cap[f] / tot : 1 / firms.length]));
 }

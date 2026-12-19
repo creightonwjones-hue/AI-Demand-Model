@@ -8,7 +8,7 @@ import { argmaxIndex, dampedBestResponse, quantal } from '../games';
 import type { EngineState } from '../init';
 import { CASH_FUNDED, overExtrapolationFor } from '../layers/clouds';
 import { param } from '../params';
-import { noteRestraintStart } from './restraint';
+import { contestedness, noteRestraintStart, scaleCapexOcf, signalLine, signalValues, SIGNALS, type Signal } from './restraint';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 
 export const HYPERSCALERS: readonly string[] = CASH_FUNDED;
@@ -47,7 +47,42 @@ export interface HyperscalerContext {
   nvPriceIndex: number;
   /** Share of last quarter's chip demand that supply could ship. */
   fill: number;
+  /** How much of the market is still up for grabs for this firm (0–1) and its three parts (players/restraint.ts). */
+  contest: number;
+  contestParts: { swing: number; uncontracted: number; gap: number };
+  /** The real-options waiting premium from Python's demand estimate; null when the estimate has no σ (not measured). */
+  premium: WaitingPremium | null;
+  /** Set when Python's demand estimate for this firm is absent (the key it would have): the waiting theory cannot run. */
+  demandMissing?: string;
+  /** The warning signs at holding capex (raw, scaled 0–1, and which could not be measured). */
+  signals: ReturnType<typeof signalValues>;
+  /** Cash the capex-against-cash-flow sign measures against, and the firm's usual ratio (NaN when unmeasured). */
+  ocfRoom: number;
+  ocfUsual: number;
 }
+
+export interface WaitingPremium { beta: number; premium: number; floorBinds: boolean; capBinds: boolean }
+
+/**
+ * Dixit–Pindyck waiting premium (restraint design §5.2): β is the positive root of ½σ²β(β−1) + (r−δ)β − r = 0, with
+ * δ = max(realOptionsDeltaFloor, r − drift); premium = min(realOptionsPremiumCap, β/(β−1)). σ, drift and r are annual.
+ * With σ = 0 the root is r/(r−δ); when that has no positive solution (demand expected to shrink) waiting is worth
+ * nothing and the premium is 1.
+ */
+export function waitingPremium(sigma: number, drift: number, r: number, p: EngineParams): WaitingPremium {
+  const floor = param(p, 'realOptionsDeltaFloor'), cap = param(p, 'realOptionsPremiumCap');
+  const floorBinds = r - drift < floor;
+  const delta = Math.max(floor, r - drift);
+  const a = 0.5 * sigma * sigma, b = r - delta - a;
+  let beta: number;
+  if (!(r > 0)) beta = Infinity;
+  else if (a < 1e-12) beta = b > 0 ? r / b : Infinity;
+  else beta = (-b + Math.sqrt(b * b + 4 * a * r)) / (2 * a);
+  const raw = Number.isFinite(beta) && beta > 1 ? beta / (beta - 1) : 1;
+  return { beta, premium: Math.min(cap, raw), floorBinds, capBinds: raw > cap };
+}
+
+const capital = (x: string) => x[0].toUpperCase() + x.slice(1);
 
 export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParams, id: string): HyperscalerContext {
   noteRestraintStart(s, id, p);
@@ -61,6 +96,14 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
   const rf = c.riskFree.values[s.q], spread = c.creditSpread.values[s.q];
   const debtRate = (rf + spread) / PCT / QUARTERS_PER_YEAR;
   const hasPartner = Object.hasOwn(CUSTOM_PARTNER, id);
+  const equityRatePerQuarter = (rf + param(p, 'equityCostOverRiskFree')) / PCT / QUARTERS_PER_YEAR;
+  const firms = HYPERSCALERS.filter(f => s.active[f] !== false && !s.defaulted[f]);
+  const contest = contestedness(s, id, firms.includes(id) ? firms : [...firms, id], p);
+  const d = s.restraint?.demand?.[id];
+  const premium = d && d.sigma !== null && d.drift !== null
+    ? waitingPremium(d.sigma, d.drift, equityRatePerQuarter * QUARTERS_PER_YEAR, p) : null;
+  const signals = signalValues(s, c, p, id, lastCapex);
+  const ocfRoom = core + (rent - (m[`rent0:${id}`] ?? rent)) * (1 - param(p, 'cloudOperatingCostRatio'));
   return {
     id, lastCapex, need, rent, core,
     cash: Math.max(0, sheet?.cash ?? 0),
@@ -70,12 +113,16 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
     q: m[`q:${id}`] ?? NaN,
     fcfMargin: m[`fcfm:${id}`] ?? NaN,
     debtRatePerQuarter: debtRate,
-    equityRatePerQuarter: (rf + param(p, 'equityCostOverRiskFree')) / PCT / QUARTERS_PER_YEAR,
+    equityRatePerQuarter,
     chipBudget: lastCapex * param(p, 'chipShareOfAiCapex'),
     customShare: s.plan.customShare[id] ?? (hasPartner ? param(p, 'customChipShareOfBudget') : 0),
     hasPartner,
     nvPriceIndex: s.plan.nvidia.priceIndex,
     fill: m['chips:fill'] ?? 1,
+    contest: contest.value, contestParts: { swing: contest.swing, uncontracted: contest.uncontracted, gap: contest.gap },
+    premium, ...(d ? {} : { demandMissing: `demand|${s.restraint?.asOf ?? '?'}|${id}` }),
+    signals, ocfRoom,
+    ocfUsual: signals.unmeasured.includes('capexOcf') ? NaN : m[`capexocf:usual:${id}`] ?? NaN,
   };
 }
 
@@ -91,12 +138,22 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
   const depreciation = H / param(p, 'gpuAccountingLifeQuarters');
   const funds = ctx.cash + ctx.core + ctx.rent;
   const flat = theoryOn(th, 'peckingOrder') === 0;
+  const ro = theoryOn(th, 'realOptions'), co = theoryOn(th, 'caughtOut');
+  if (ro && ctx.demandMissing) throw new Error(`estimate missing: ${ctx.demandMissing} — run npm run data:build`);
+  // Capacity up to need earns full rent; beyond it the same demand is spread over more capacity, so rent per unit
+  // falls (total rent need²/capex) — overbuilding costs depreciation and financing and lowers prices.
+  const earnedAt = (capex: number) => rentPerCapex * (capex <= ctx.need || capex <= 0 ? capex : (ctx.need * ctx.need) / capex);
+  const earnedHold = earnedAt(ctx.lastCapex);
+  // Waiting premium shrunk toward 1 by contestedness (Grenadier 2002): a fully contested market leaves nothing to wait for.
+  const eff = ctx.premium ? 1 + (ctx.premium.premium - 1) * (1 - ctx.contest) : 1;
+  const caughtScale = co * param(p, 'caughtOutWeight') * param(p, `cautionScale${capital(ctx.id)}`);
+  const weight = Object.fromEntries(SIGNALS.map(k => [k, param(p, `caughtOutSignalWeight${capital(k)}`)])) as Record<Signal, number>;
+  const scaledAt = (k: Signal, capex: number) => (k !== 'capexOcf' ? ctx.signals.scaled[k]
+    : Number.isFinite(ctx.ocfUsual) && ctx.ocfRoom > 0 ? scaleCapexOcf(capex / ctx.ocfRoom, ctx.ocfUsual) : 0);
+  const nz = (x: number) => (x === 0 ? 0 : x); // no negative zeros in the record
   return CAPEX_OPTIONS.map(g => {
     const capex = ctx.lastCapex * (1 + g);
-    // Capacity beyond the firm's own forecast of need earns nothing over the horizon.
-    // Capacity up to need earns full rent; beyond it the same demand is spread over more capacity, so rent per unit
-    // falls (total rent need²/capex) — overbuilding costs depreciation and financing and lowers prices.
-    const earned = rentPerCapex * (capex <= ctx.need || capex <= 0 ? capex : (ctx.need * ctx.need) / capex);
+    const earned = earnedAt(capex);
     // Pecking order: cash first (no cost), then debt, then equity; switched off, every dollar costs the debt rate.
     const gap = Math.max(0, capex - funds);
     const debtRoom = Math.max(0, ctx.ebitda * param(p, 'maxDebtToEbitda') - ctx.debt);
@@ -104,14 +161,19 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
     const financing = H * (flat ? capex * ctx.debtRatePerQuarter
       : fromDebt * ctx.debtRatePerQuarter + fromEquity * ctx.equityRatePerQuarter);
     const profit = (earned - depreciation * capex - financing) / scale;
-    const behind = -param(p, 'behindPenalty') * Math.max(0, rivalsAvg - g);
+    // Value of waiting: the rent of capacity added beyond holding, times (1 − 1/premium).
+    const waiting = nz(-ro * Math.max(0, earned - earnedHold) / scale * (1 - 1 / eff));
+    const behind = nz(-param(p, 'behindPenalty') * ctx.contest * Math.max(0, rivalsAvg - g));
+    // Caught out: weighted warning signs times growth above holding; cutting capex is never penalised.
+    const caught = Object.fromEntries(SIGNALS.map(k => [`caught:${k}`, nz(-caughtScale * weight[k] * scaledAt(k, capex) * Math.max(0, g))]));
+    const caughtOut = nz(Object.values(caught).reduce((t, v) => t + v, 0));
     const levAfter = ctx.ebitda > 0 ? (ctx.debt + fromDebt) / ctx.ebitda : 0;
     const financingRisk = Number.isFinite(ctx.leverageTarget)
       ? -theoryOn(th, 'tradeOff') * param(p, 'leverageCost') * Math.max(0, levAfter - ctx.leverageTarget) : 0;
     const tobinsQ = Number.isFinite(ctx.q) ? theoryOn(th, 'tobinsQ') * param(p, 'qWeight') * (ctx.q - 1) * g : 0;
     const empire = Number.isFinite(ctx.fcfMargin) ? theoryOn(th, 'empireBuilding') * param(p, 'empireWeight') * ctx.fcfMargin * g : 0;
-    const parts = { profit, behind, financingRisk, tobinsQ, empire };
-    return { label: growthLabel(g), utility: profit + behind + financingRisk + tobinsQ + empire, parts };
+    const parts = { profit, waiting, behind, caughtOut, financingRisk, tobinsQ, empire, ...caught };
+    return { label: growthLabel(g), utility: profit + waiting + behind + caughtOut + financingRisk + tobinsQ + empire, parts };
   });
 }
 
@@ -127,6 +189,23 @@ export function customShareOptions(ctx: HyperscalerContext, p: EngineParams, th:
     const switching = -param(p, 'switchingCost') * Math.abs(d);
     return { label: d === 0 ? 'Hold' : `${d > 0 ? '+' : '−'}2 points`, utility: costSaving + supplyRisk + switching, parts: { costSaving, supplyRisk, switching } };
   });
+}
+
+/** Reason text for the restraint terms, when either is non-zero: the waiting premium and the top three warning signs. */
+function restraintNote(ctx: HyperscalerContext, opts: Option[], p: EngineParams): string {
+  if (!opts.some(o => o.parts.waiting !== 0 || o.parts.caughtOut !== 0)) return '';
+  const bits: string[] = [];
+  if (ctx.premium && opts.some(o => o.parts.waiting !== 0)) {
+    const eff = 1 + (ctx.premium.premium - 1) * (1 - ctx.contest);
+    const binds = [ctx.premium.floorBinds ? "builder's floor on δ binds" : '', ctx.premium.capBinds ? "builder's cap on the premium binds" : ''].filter(Boolean);
+    bits.push(`waiting is worth ×${eff.toFixed(2)} (${Math.round(ctx.contest * PCT)}% contested)${binds.length ? ` (${binds.join('; ')})` : ''}`);
+  }
+  if (opts.some(o => o.parts.caughtOut !== 0)) {
+    const top = SIGNALS.map(k => ({ k, w: param(p, `caughtOutSignalWeight${capital(k)}`) * ctx.signals.scaled[k] }))
+      .filter(x => x.w > 0).sort((a, b) => b.w - a.w).slice(0, 3);
+    if (top.length) bits.push(`top warnings: ${top.map(x => signalLine(x.k, ctx.signals.raw[x.k])).join('; ')}`);
+  }
+  return bits.length ? `; ${bits.join('; ')}` : '';
 }
 
 const expected = (opts: Option[], lambda: number) => quantal(opts.map(o => o.utility), lambda).reduce((t, pr, i) => t + pr * CAPEX_OPTIONS[i], 0);
@@ -159,7 +238,7 @@ export function decideHyperscalers(s: EngineState, c: Conditions, p: EngineParam
       question: 'How fast to grow AI capex this quarter?',
       reason: (o, all) => {
         const next = [...all].sort((a, b) => b.prob - a.prob)[1];
-        return `${o.label} AI capex (aiming for ${fmtB(ctx[id].lastCapex * (1 + CAPEX_OPTIONS[all.indexOf(o)]))}; cash available can cap it): beats ${next?.label ?? 'the alternatives'} with rivals averaging ${growthLabel(Math.round(avg * 20) / 20)}${br.converged ? '' : ' (best responses did not settle)'}`;
+        return `${o.label} AI capex (aiming for ${fmtB(ctx[id].lastCapex * (1 + CAPEX_OPTIONS[all.indexOf(o)]))}; cash available can cap it): beats ${next?.label ?? 'the alternatives'} with rivals averaging ${growthLabel(Math.round(avg * 20) / 20)}${br.converged ? '' : ' (best responses did not settle)'}${restraintNote(ctx[id], opts, p)}`;
       } });
     rec.table!.chosen = [rec.chosen, col];
     s.plan.capexGrowth[id] = CAPEX_OPTIONS[rec.chosen];

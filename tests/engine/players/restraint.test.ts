@@ -4,10 +4,10 @@ import { asOfView } from '../../../src/engine/asof';
 import { latestBuildDate } from '../../../src/engine/backtest';
 import { buildConditions } from '../../../src/engine/conditions';
 import { makeGrid } from '../../../src/engine/grid';
-import { initState } from '../../../src/engine/init';
+import { initState, seedCloudVintages } from '../../../src/engine/init';
 import { loadBuild, loadParams } from '../../../src/engine/node-io';
 import { CAPEX_OPTIONS, HYPERSCALERS, hyperscalerContext } from '../../../src/engine/players/hyperscalers';
-import { SIGNALS, contestedness, scaleCapexOcf, signalValues } from '../../../src/engine/players/restraint';
+import { SIGNALS, contestedness, noteRestraintStart, scaleCapexOcf, signalValues } from '../../../src/engine/players/restraint';
 
 const build = loadBuild();
 const params = loadParams();
@@ -23,6 +23,31 @@ describe('warning signs', () => {
     expect(scaleCapexOcf(1.2, 0.6)).toBeCloseTo(0.7, 12);
     expect(scaleCapexOcf(0.5, 0.6)).toBe(0);
     expect(scaleCapexOcf(3, 0.6)).toBe(1);
+  });
+
+  it('idle capacity is not measured before the model has seen a quarter of rent', () => {
+    const s = fresh();
+    seedCloudVintages(s, HYPERSCALERS);
+    delete s.memory['rent:meta'];
+    const v = signalValues(s, cond, params, 'meta', 1e10);
+    expect(v.scaled.idle).toBe(0);
+    expect(v.unmeasured).toContain('idle');
+  });
+
+  it('rent counts toward cash flow only as it grows past the rent first seen (reported cash flow already holds it)', () => {
+    const s = fresh();
+    delete s.memory['rent:amazon'];
+    noteRestraintStart(s, 'amazon', params);
+    expect(s.memory['rent0:amazon']).toBeUndefined();
+    const core = s.memory['corecash:amazon'];
+    expect(signalValues(s, cond, params, 'amazon', 1e10).raw.capexOcf).toBeCloseTo(1e10 / core, 9);
+    s.memory['rent:amazon'] = 4e9;
+    noteRestraintStart(s, 'amazon', params);
+    expect(s.memory['rent0:amazon']).toBe(4e9);
+    expect(signalValues(s, cond, params, 'amazon', 1e10).raw.capexOcf).toBeCloseTo(1e10 / core, 9);
+    s.memory['rent:amazon'] = 6e9;
+    const grown = core + 2e9 * (1 - params.cloudOperatingCostRatio.value);
+    expect(signalValues(s, cond, params, 'amazon', 1e10).raw.capexOcf).toBeCloseTo(1e10 / grown, 9);
   });
 
   it('missing depreciation history gives 0 and lists the signal as unmeasured', () => {
@@ -58,9 +83,19 @@ describe('warning signs', () => {
 });
 
 describe('contestedness', () => {
+  it('at the first forecast quarter, shares and their swing come from reported capex, not the even opening split', () => {
+    const s = fresh();
+    seedCloudVintages(s, HYPERSCALERS);
+    const cs = HYPERSCALERS.map(id => contestedness(s, id, HYPERSCALERS, params));
+    expect(cs[0].swing).toBeGreaterThan(0.05); // shares moved over the last year of filings
+    expect(cs.filter(c => c.gap > 0).length).toBe(HYPERSCALERS.length - 1); // everyone but the leader trails
+    expect(cs.filter(c => c.gap === 0).length).toBe(1);
+  });
+
   const withVintages = (costs: Record<string, [number, number]>) => {
     // [cost bought 4+ quarters ago, cost bought this quarter] per firm
     const s = fresh();
+    for (const k of Object.keys(s.memory)) if (k.startsWith('aicaphist:')) delete s.memory[k]; // only these vintages
     const q = s.grid.quarters[s.q], q4 = s.grid.quarters[s.q - 4];
     for (const id of HYPERSCALERS) s.ledger.sheets[id].chipVintages = [
       { quarter: q4, units: 1, costUsd: costs[id]?.[0] ?? 0 }, { quarter: q, units: 1, costUsd: costs[id]?.[1] ?? 0 }];

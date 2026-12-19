@@ -9,7 +9,7 @@ import { makeGrid } from '../../../src/engine/grid';
 import { initState } from '../../../src/engine/init';
 import { loadBuild, loadParams, loadTheories } from '../../../src/engine/node-io';
 import {
-  CAPEX_OPTIONS, capexOptions, customShareOptions, decideHyperscalers, hyperscalerContext, HYPERSCALERS,
+  CAPEX_OPTIONS, capexOptions, customShareOptions, decideHyperscalers, hyperscalerContext, HYPERSCALERS, waitingPremium,
 } from '../../../src/engine/players/hyperscalers';
 import { runOnePath } from '../../../src/engine/run';
 import type { EngineParams, Theories } from '../../../src/engine/types';
@@ -41,10 +41,10 @@ describe('hyperscaler capex race', () => {
     }
   });
 
-  it('a rival jump raises a firm\'s chosen growth (the race term)', () => {
+  it('in a fully contested market a rival jump raises a firm\'s chosen growth (the race term)', () => {
     const s = fresh();
     for (const id of HYPERSCALERS) {
-      const ctx = hyperscalerContext(s, cond, params, id);
+      const ctx = { ...hyperscalerContext(s, cond, params, id), contest: 1 };
       expect(chosenGrowth(capexOptions(ctx, 0.3, params, games))).toBeGreaterThan(chosenGrowth(capexOptions(ctx, -0.2, params, games)));
     }
   });
@@ -101,5 +101,103 @@ describe('games mode run', () => {
     expect(r.invariantErrors).toEqual([]);
     expect(r.nvidia.every(n => Number.isFinite(n.revenue) && n.revenue >= 0)).toBe(true);
     expect(r.decisions.some(d => d.playerId === 'meta')).toBe(true);
+  });
+});
+
+const solveBeta = (sigma: number, r: number, delta: number) => {
+  const a = 0.5 * sigma * sigma, b = r - delta - a;
+  return (-b + Math.sqrt(b * b + 4 * a * r)) / (2 * a);
+};
+const only = (th: Theories, on: Record<string, boolean>): Theories =>
+  ({ ...th, theories: Object.fromEntries(Object.entries(th.theories).map(([k, v]) => [k, { ...v, enabled: on[k] ?? v.enabled }])) });
+
+describe('restraint: waiting, contested race, caught out', () => {
+  it('waiting premium matches a hand-solved case', () => {
+    const w = waitingPremium(0.2, 0.05, 0.1, params);
+    const beta = solveBeta(0.2, 0.1, 0.05);
+    expect(w.beta).toBeCloseTo(beta, 10);
+    expect(beta).toBeCloseTo(1.6085, 3);
+    expect(w.premium).toBeCloseTo(beta / (beta - 1), 10);
+    expect(w.floorBinds).toBe(false);
+    expect(w.capBinds).toBe(false);
+    // σ 0.3: β ≈ 1.436, premium ≈ 3.29, so the cap of 3 binds.
+    const hi = waitingPremium(0.3, 0.05, 0.1, params);
+    expect(hi.beta).toBeCloseTo(solveBeta(0.3, 0.1, 0.05), 10);
+    expect(hi.premium).toBe(params.realOptionsPremiumCap.value);
+    expect(hi.capBinds).toBe(true);
+  });
+
+  it('δ floor and premium cap bind in a boom and say so', () => {
+    const w = waitingPremium(0.25, 0.5, 0.1, params);
+    expect(w.floorBinds).toBe(true);
+    expect(w.beta).toBeCloseTo(solveBeta(0.25, 0.1, params.realOptionsDeltaFloor.value), 10);
+    expect(w.capBinds).toBe(true);
+    expect(Number.isFinite(w.premium)).toBe(true);
+  });
+
+  it('σ = 0 gives a finite premium', () => {
+    const w = waitingPremium(0, 0.05, 0.1, params);
+    expect(w.beta).toBeCloseTo(0.1 / (0.1 - 0.05), 10);
+    expect(Number.isFinite(w.premium)).toBe(true);
+    const falling = waitingPremium(0, -0.1, 0.1, params); // demand shrinking: build now or never, no premium
+    expect(falling.premium).toBe(1);
+  });
+
+  it('full contestedness removes the waiting premium', () => {
+    const s = fresh();
+    const ctx = { ...hyperscalerContext(s, cond, params, 'microsoft'), premium: { beta: 1.5, premium: 3, floorBinds: false, capBinds: true } };
+    const calm = capexOptions({ ...ctx, contest: 0 }, 0, params, games);
+    const hot = capexOptions({ ...ctx, contest: 1 }, 0, params, games);
+    expect(hot.every(o => o.parts.waiting === 0)).toBe(true);
+    expect(calm.some(o => o.parts.waiting < 0)).toBe(true);
+  });
+
+  it('switching both theories off reproduces today\'s utilities', () => {
+    const s = fresh();
+    const off = only(games, { realOptions: false, caughtOut: false });
+    for (const id of HYPERSCALERS) {
+      const ctx = { ...hyperscalerContext(s, cond, params, id), contest: 1 };
+      for (const rivals of [-0.2, 0.1, 0.3]) {
+        for (const [i, o] of capexOptions(ctx, rivals, params, off).entries()) {
+          const g = CAPEX_OPTIONS[i];
+          expect(o.parts.waiting).toBe(0);
+          expect(o.parts.caughtOut).toBe(0);
+          expect(o.parts.behind).toBeCloseTo(-params.behindPenalty.value * Math.max(0, rivals - g), 12);
+          const today = o.parts.profit + o.parts.behind + o.parts.financingRisk + o.parts.tobinsQ + o.parts.empire;
+          expect(o.utility).toBeCloseTo(today, 12);
+        }
+      }
+    }
+  });
+
+  it('caught-out never penalises cutting capex', () => {
+    const s = fresh();
+    for (const id of HYPERSCALERS) {
+      const opts = capexOptions(hyperscalerContext(s, cond, params, id), 0, params, games);
+      for (const label of ['−20%', '−10%', 'Hold']) {
+        const o = opts.find(x => x.label === label)!;
+        expect(o.parts.caughtOut).toBe(0);
+        expect(Object.entries(o.parts).filter(([k]) => k.startsWith('caught:')).every(([, v]) => v === 0)).toBe(true);
+      }
+    }
+  });
+
+  it('caught-out parts sum to the caught-out total', () => {
+    const s = fresh();
+    const ctx = hyperscalerContext(s, cond, params, 'meta');
+    const lit = { ...ctx, signals: { ...ctx.signals, scaled: { ...ctx.signals.scaled, powerBacklog: 0.8 } } }; // at least one sign lit
+    const opts = capexOptions(lit, 0, params, games);
+    const top = opts[opts.length - 1];
+    const sum = Object.entries(top.parts).filter(([k]) => k.startsWith('caught:')).reduce((t, [, v]) => t + v, 0);
+    expect(top.parts.caughtOut).toBeLessThan(0);
+    expect(sum).toBeCloseTo(top.parts.caughtOut, 12);
+    expect(top.utility).toBeCloseTo(['profit', 'waiting', 'behind', 'caughtOut', 'financingRisk', 'tobinsQ', 'empire']
+      .reduce((t, k) => t + top.parts[k], 0), 12);
+  });
+
+  it('a missing demand estimate stops the run when the waiting theory is on', () => {
+    const s = fresh();
+    s.restraint = { asOf: s.restraint!.asOf };
+    expect(() => decideHyperscalers(s, conditionsAt(cond, s.q), params, games)).toThrow(/estimate missing: demand/);
   });
 });

@@ -1199,5 +1199,117 @@
     "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
     "min": 0,
     "max": 1
+  },
+  "realOptionsDeltaFloor": {
+    "value": 0.02,
+    "unit": "per year",
+    "description": "Smallest shortfall of expected demand growth below the cost of capital used in the waiting premium; keeps the trigger finite when demand is expected to grow as fast as the cost of capital (common in a boom). Reported when it binds.",
+    "source": "assumption (builder's call, restraint design \u00a75.2)",
+    "min": 0.001,
+    "max": 0.1
+  },
+  "realOptionsPremiumCap": {
+    "value": 3,
+    "unit": "multiple",
+    "description": "Largest waiting premium (how much more than cost new capacity must be worth before building). Reported when it binds.",
+    "source": "assumption (builder's call, restraint design \u00a75.2)",
+    "min": 1,
+    "max": 10
+  },
+  "caughtOutWeight": {
+    "value": 1,
+    "unit": "capex-quarters per unit of growth at full warning",
+    "description": "Cost a hyperscaler attaches to growing capex while warning signs are lit: per unit of growth above holding, times the weighted 0-1 warning signs, in units of its last quarter's AI capex.",
+    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "min": 0,
+    "max": 10
+  },
+  "caughtOutSignalWeightCapexOcf": {
+    "value": 0.142857,
+    "unit": "share of the caught-out weight",
+    "description": "Weight of the capex against cash flow warning sign in the caught-out penalty (equal weights across the seven signs).",
+    "source": "assumption (builder's call, restraint design \u00a75.4)",
+    "min": 0,
+    "max": 1
+  },
+  "caughtOutSignalWeightDeprLoad": {
+    "value": 0.142857,
+    "unit": "share of the caught-out weight",
+    "description": "Weight of the depreciation load warning sign in the caught-out penalty (equal weights across the seven signs).",
+    "source": "assumption (builder's call, restraint design \u00a75.4)",
+    "min": 0,
+    "max": 1
+  },
+  "caughtOutSignalWeightPowerBacklog": {
+    "value": 0.142857,
+    "unit": "share of the caught-out weight",
+    "description": "Weight of the GPUs waiting for power warning sign in the caught-out penalty (equal weights across the seven signs).",
+    "source": "assumption (builder's call, restraint design \u00a75.4)",
+    "min": 0,
+    "max": 1
+  },
+  "caughtOutSignalWeightTransformer": {
+    "value": 0.142857,
+    "unit": "share of the caught-out weight",
+    "description": "Weight of the transformer lead time warning sign in the caught-out penalty (equal weights across the seven signs).",
+    "source": "assumption (builder's call, restraint design \u00a75.4)",
+    "min": 0,
+    "max": 1
+  },
+  "caughtOutSignalWeightOpposition": {
+    "value": 0.142857,
+    "unit": "share of the caught-out weight",
+    "description": "Weight of the local opposition warning sign in the caught-out penalty (equal weights across the seven signs).",
+    "source": "assumption (builder's call, restraint design \u00a75.4)",
+    "min": 0,
+    "max": 1
+  },
+  "caughtOutSignalWeightIdle": {
+    "value": 0.142857,
+    "unit": "share of the caught-out weight",
+    "description": "Weight of the idle capacity warning sign in the caught-out penalty (equal weights across the seven signs).",
+    "source": "assumption (builder's call, restraint design \u00a75.4)",
+    "min": 0,
+    "max": 1
+  },
+  "caughtOutSignalWeightInvestor": {
+    "value": 0.142857,
+    "unit": "share of the caught-out weight",
+    "description": "Weight of the investor reaction warning sign in the caught-out penalty (equal weights across the seven signs).",
+    "source": "assumption (builder's call, restraint design \u00a75.4)",
+    "min": 0,
+    "max": 1
+  },
+  "cautionScaleMicrosoft": {
+    "value": 1,
+    "unit": "multiple",
+    "description": "Microsoft's own scaling of the caught-out penalty, pulled toward 1 in tuning.",
+    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "min": 0.25,
+    "max": 4
+  },
+  "cautionScaleAlphabet": {
+    "value": 1,
+    "unit": "multiple",
+    "description": "Alphabet's own scaling of the caught-out penalty, pulled toward 1 in tuning.",
+    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "min": 0.25,
+    "max": 4
+  },
+  "cautionScaleAmazon": {
+    "value": 1,
+    "unit": "multiple",
+    "description": "Amazon's own scaling of the caught-out penalty, pulled toward 1 in tuning.",
+    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "min": 0.25,
+    "max": 4
+  },
+  "cautionScaleMeta": {
+    "value": 1,
+    "unit": "multiple",
+    "description": "Meta's own scaling of the caught-out penalty, pulled toward 1 in tuning.",
+    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "min": 0.25,
+    "max": 4
   }
 }

@@ -27,7 +27,7 @@ import type { PowerState } from './power/sites';
 import type { Metric, QuarterKey } from '../data/schema';
 import type { AsOfData, DealView } from './asof';
 import { initCompetition, type Competition } from './players/lab-competition';
-import { restraintProfile, type RestraintInputs } from './players/restraint';
+import { chipSpendHistory, restraintProfile, type RestraintInputs } from './players/restraint';
 import { initGovernment, type fitGovernment, type GovernmentState } from './players/government';
 import { loanPositions, scheduleObligations, type Obligation } from './contracts';
 import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './ledger';
@@ -299,7 +299,11 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     const ocf = opening(e.id, 'operatingCashFlow');
     if (ocf) memory[`corecash:${e.id}`] = Math.max(0, ocf.value - (f?.value ?? 0) * (1 - param(params, 'hyperscalerAiCapexShare')));
     Object.assign(memory, financialProfile(data, e.id, prev));
-    if (CASH_FUNDED_IDS.includes(e.id)) Object.assign(memory, restraintProfile(data, e.id, prev, param(params, 'hyperscalerAiCapexShare')));
+    if (CASH_FUNDED_IDS.includes(e.id)) {
+      Object.assign(memory, restraintProfile(data, e.id, prev, param(params, 'hyperscalerAiCapexShare')));
+      Object.assign(memory, chipSpendHistory(data, e.id, prev,
+        param(params, 'hyperscalerAiCapexShare') * param(params, 'chipShareOfAiCapex'), param(params, 'gpuEconomicLifeQuarters') + 4));
+    }
   }
 
   return {
