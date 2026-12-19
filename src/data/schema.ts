@@ -189,3 +189,22 @@ export const SiteRowSchema = z.object({
   status: VerificationStatusSchema,
 }).refine(r => r.energisedMw <= r.mw, { message: 'energised_mw exceeds mw' });
 export type SiteRow = z.infer<typeof SiteRowSchema>;
+
+/** One political fact (politics design 2026-12-19 §8): party control, a governor's position, an enacted policy or a federal
+ *  bill's status, for the US (`us`) or a state, from data/build/politics.json. */
+export const PoliticsRowSchema = z.object({
+  jurisdiction: z.string().regex(/^(us|[A-Z]{2})$/),
+  kind: z.enum(['control', 'position', 'policy', 'bill']),
+  date: IsoDateSchema,
+  value: z.string(),
+  detail: z.string().min(1),
+  asKnownAt: IsoDateSchema,
+  sourceUrl: z.string().url(),
+  sourceTitle: z.string().min(1),
+  retrieved: IsoDateSchema,
+  status: VerificationStatusSchema,
+});
+export type PoliticsRow = z.infer<typeof PoliticsRowSchema>;
+/** politics.json: every row, and the states the model gives a player. */
+export const PoliticsBuildSchema = z.object({ rows: z.array(PoliticsRowSchema), states: z.array(z.string().regex(/^[A-Z]{2}$/)) });
+export type PoliticsBuild = z.infer<typeof PoliticsBuildSchema>;

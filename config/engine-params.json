@@ -1335,5 +1335,29 @@
     "source": "assumption (politics design \u00a75.3)",
     "min": 1,
     "max": 12
+  },
+  "politicsConditionsCostShare": {
+    "value": 0.1,
+    "unit": "share of site cost",
+    "description": "Extra cost of building in a state with conditions (grid costs paid up front, water and local terms), as a share of a site's cost; new requests in the state shrink by this share.",
+    "source": "assumption (politics design \u00a76, \u00a711)",
+    "min": 0,
+    "max": 0.5
+  },
+  "politicsLoosenCostShare": {
+    "value": 0.05,
+    "unit": "share of site cost",
+    "description": "Cost saving of building in a state that loosens (tax breaks, fast permits), as a share of a site's cost; new requests in the state grow by this share.",
+    "source": "assumption (politics design \u00a76, \u00a711)",
+    "min": 0,
+    "max": 0.3
+  },
+  "politicsGridCostShare": {
+    "value": 0.05,
+    "unit": "share of site cost",
+    "description": "Extra cost everywhere in the US when federal law makes data centres pay their grid and generation costs, as a share of a site's cost.",
+    "source": "assumption (politics design \u00a76, \u00a711)",
+    "min": 0,
+    "max": 0.3
   }
 }

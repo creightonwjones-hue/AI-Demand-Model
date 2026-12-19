@@ -9,6 +9,7 @@ import { rescheduleCommitment, scheduleObligations } from './contracts';
 import { realisationFactors } from './players/deals';
 import { param } from './params';
 import { energisedMw, initPower, pipelineMw, powerStep } from './power/sites';
+import { initPolitics } from './politics/state';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
 import { stepChips } from './layers/chips';
@@ -127,6 +128,7 @@ export function runOnePath(input: EngineInput): RunResult {
     seedCloudVintages(s, CLOUDS);
     s.theories = theories;
     s.power = initPower(data, s, params, CLOUDS);
+    s.politics = initPolitics(data, start);
     power = Object.fromEntries(CLOUDS.map(c => [c, [] as PowerQuarter[]]));
     const { factors } = realisationFactors(data, theories, params);
     s.obligations = s.obligations.map(o => (Object.hasOwn(factors, o.dealId) ? { ...o, amountUsd: o.amountUsd * factors[o.dealId] } : o));

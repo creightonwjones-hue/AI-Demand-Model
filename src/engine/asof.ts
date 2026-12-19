@@ -2,13 +2,14 @@
 // facts and series points with asKnownAt <= D, deals with announced <= D, and status entries with asKnownAt <= D.
 import { z } from 'zod';
 import {
-  DealSchema, EntitySchema, FinancialFactSchema, SeriesSchema, SiteRowSchema,
-  type Deal, type DealStatus, type Entity, type FinancialFact, type Metric, type QuarterKey, type Series, type SeriesPoint, type SiteRow,
+  DealSchema, EntitySchema, FinancialFactSchema, PoliticsBuildSchema, SeriesSchema, SiteRowSchema,
+  type Deal, type DealStatus, type Entity, type FinancialFact, type Metric, type PoliticsBuild, type PoliticsRow, type QuarterKey, type Series, type SeriesPoint, type SiteRow,
 } from '../data/schema';
 import { EstimatesSchema, type Estimates } from './estimates';
 
 export interface BuildData { entities: Entity[]; facts: FinancialFact[]; series: Series[]; deals: Deal[]; /** Data-centre site versions (Step A); absent in older fixtures. */ sites?: SiteRow[];
-  /** Estimates precomputed by Python (Step P, data/build/estimates.json); absent before the first `aidm estimates`. */ estimates?: Estimates }
+  /** Estimates precomputed by Python (Step P, data/build/estimates.json); absent before the first `aidm estimates`. */ estimates?: Estimates;
+  /** Political rows and model states (politics design 2026-12-19); absent in older fixtures. */ politics?: PoliticsBuild }
 
 /** `termsHidden`: terms were not yet public at asOf, so `terms` is reduced to unknowns (no look-ahead). */
 export type DealView = Deal & { statusAsOf: DealStatus; termsHidden?: true; /** Created by the model in a forecast quarter (players/deals.ts). */ modelCreated?: true };
@@ -24,6 +25,8 @@ export interface AsOfData {
   sites: readonly SiteRow[];
   /** Estimates precomputed by Python (estimates.ts looks them up). */
   estimates?: Estimates;
+  /** Political rows known by asOf and the model's states (empty when the build has none). */
+  politics: { rows: readonly PoliticsRow[]; states: readonly string[] };
 }
 
 function validated<T>(file: string, raw: unknown, schema: z.ZodType<T>): T {
@@ -33,8 +36,8 @@ function validated<T>(file: string, raw: unknown, schema: z.ZodType<T>): T {
 }
 
 /** Validate the build files (already parsed JSON) into BuildData. Reading them is node-io's job. */
-export type BuildFile = 'entities' | 'financials' | 'series' | 'deals' | 'sites' | 'estimates';
-export const BUILD_FILES: readonly BuildFile[] = ['entities', 'financials', 'series', 'deals', 'sites', 'estimates'];
+export type BuildFile = 'entities' | 'financials' | 'series' | 'deals' | 'sites' | 'estimates' | 'politics';
+export const BUILD_FILES: readonly BuildFile[] = ['entities', 'financials', 'series', 'deals', 'sites', 'estimates', 'politics'];
 
 /** Parse the build files in order; `read` returns a file's parsed JSON, so a reader can fail per file. */
 export function parseBuild(read: (file: BuildFile) => unknown): BuildData {
@@ -45,6 +48,7 @@ export function parseBuild(read: (file: BuildFile) => unknown): BuildData {
     deals: validated('deals.json', read('deals'), z.array(DealSchema)),
     sites: validated('sites.json', read('sites'), z.array(SiteRowSchema)),
     ...(() => { const raw = read('estimates'); return raw === undefined ? {} : { estimates: validated('estimates.json', raw, EstimatesSchema) }; })(),
+    ...(() => { const raw = read('politics'); return raw === undefined ? {} : { politics: validated('politics.json', raw, PoliticsBuildSchema) }; })(),
   };
 }
 
@@ -113,6 +117,7 @@ export function asOfView(build: BuildData, asOf: string): AsOfData {
     series: id => seriesOf(id),
     deals,
     get sites() { return sitesAsOf(); },
+    politics: { rows: (build.politics?.rows ?? []).filter(r => r.asKnownAt <= asOf), states: build.politics?.states ?? [] },
     ...(build.estimates ? { estimates: build.estimates } : {}),
   };
 }

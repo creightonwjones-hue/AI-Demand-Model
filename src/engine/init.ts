@@ -24,6 +24,7 @@
 import { aspAt } from './supply-path';
 import { addQuarters } from '../data/quarters';
 import type { PowerState } from './power/sites';
+import type { PoliticsState } from './politics/state';
 import type { Metric, QuarterKey } from '../data/schema';
 import type { AsOfData, DealView } from './asof';
 import { initCompetition, type Competition } from './players/lab-competition';
@@ -130,6 +131,8 @@ export interface EngineState {
   theories?: Theories;
   /** Games mode only: data-centre sites and their energisation (power/sites.ts). */
   power?: PowerState;
+  /** Games mode only: each state's and the federal data-centre policy (politics/state.ts). */
+  politics?: PoliticsState;
   /** Python's restraint estimates at the run's as-of date (players/restraint.ts); absent keys mean not estimated. */
   restraint?: RestraintInputs;
   /** Test and calibration hooks (run.ts Scenario); never set by the canvas. */

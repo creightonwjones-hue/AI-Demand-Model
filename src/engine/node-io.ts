@@ -13,7 +13,7 @@ function readJson(path: string, label = path.split('/').pop()!): unknown {
 }
 
 export function loadBuild(dir = 'data/build'): BuildData {
-  return parseBuild(file => (file === 'estimates' && !existsSync(join(dir, 'estimates.json')) ? undefined : readJson(join(dir, `${file}.json`))));
+  return parseBuild(file => ((file === 'estimates' || file === 'politics') && !existsSync(join(dir, `${file}.json`)) ? undefined : readJson(join(dir, `${file}.json`))));
 }
 
 export function loadParams(path = 'config/engine-params.json'): EngineParams {

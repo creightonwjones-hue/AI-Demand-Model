@@ -11,6 +11,7 @@ import type { EngineState } from '../init';
 import { param } from '../params';
 import type { EngineParams } from '../types';
 import regionsJson from '../../../config/power-regions.json';
+import { splitRequest } from '../politics/state';
 
 const KW_PER_MW = 1000;
 const REQUEST_TAG = ':req:';
@@ -27,6 +28,9 @@ export interface SiteState {
   id: string;
   owner: string;
   region: string;
+  /** Two-letter US state when known (a site row's state, or a request split by state); absent otherwise — then only
+   *  federal rules reach the site (politics design §6). */
+  state?: string;
   mw: number;
   connection: 'firm' | 'non-firm' | 'onsite';
   /** First quarter the MW are energised. */
@@ -123,9 +127,9 @@ export function initPower(view: AsOfData, s: EngineState, p: EngineParams, cloud
   const sites: SiteState[] = [];
   const cloudSet = new Set(clouds);
   const atLeastStart = (q: QuarterKey) => (q < startQ ? startQ : q);
-  const add = (id: string, r: { owner: string; region: string; connection: SiteState['connection'] }, mw: number, q: QuarterKey, aggregate = false) => {
+  const add = (id: string, r: { owner: string; region: string; state?: string; connection: SiteState['connection'] }, mw: number, q: QuarterKey, aggregate = false) => {
     if (mw <= 0) return;
-    sites.push({ id, owner: r.owner, region: r.region, connection: r.connection, mw, energisedQuarter: atLeastStart(q),
+    sites.push({ id, owner: r.owner, region: r.region, ...(r.state ? { state: r.state } : {}), connection: r.connection, mw, energisedQuarter: atLeastStart(q),
       derate: q > firmEnd ? param(p, 'ghostDerateNonFirm') : 1, aggregate });
   };
   for (const r of view.sites) {
@@ -190,14 +194,26 @@ export function powerStep(s: EngineState, view: AsOfData, p: EngineParams, cloud
     const waiting = s.power.sites.reduce((t, x) => (x.owner === c && x.id.includes(REQUEST_TAG) && x.energisedQuarter > q ? t + x.mw : t), 0);
     const short = need - energisedMw(s, c, s.q) - waiting;
     if (short > 1e-9) {
-      const region = s.power.sites.find(x => x.id === `${c}${FLEET_TAG}`)?.region ?? regionOf(view, c);
-      let wait = extraDelayQuarters(view, region, q, p);
-      // Requests beyond the region's adequacy headroom wait for grid upgrades too. Owners that defaulted or left hold none.
-      const taken = s.power.sites.reduce((t, x) => (x.region === region && x.id.includes(REQUEST_TAG) && s.active[x.owner] !== false
-        && !s.defaulted[x.owner] ? t + x.mw : t), 0);
-      if (taken + short > regionalHeadroomMw(view, region, addQuarters(q, wait))) wait = Math.max(wait, upgradeWait(view, p));
-      s.power.sites.push({ id: `${c}${REQUEST_TAG}${q}`, owner: c, region, connection: 'firm', mw: short,
-        energisedQuarter: addQuarters(q, wait), derate: 1, aggregate: true });
+      const home = s.power.sites.find(x => x.id === `${c}${FLEET_TAG}`)?.region ?? regionOf(view, c);
+      // Politics (design 2026-12-19 §6): the request splits over the region's states by load share and policy; when every
+      // state there is closed it goes to the firm's other region with the most headroom, else it waits (stays stuck).
+      let region = home, split = splitRequest(s, home, short, p);
+      if (split === null) {
+        const others = [...new Set([...s.power.sites.filter(x => x.owner === c).map(x => x.region), ...view.sites.filter(r => r.owner === c).map(r => r.region)])]
+          .filter(r => r !== home).sort((a, b) => regionalHeadroomMw(view, b, q) - regionalHeadroomMw(view, a, q));
+        for (const r of others) { const sp = splitRequest(s, r, short, p); if (sp !== null) { region = r; split = sp; break; } }
+      }
+      if (split !== null) {
+        let wait = extraDelayQuarters(view, region, q, p);
+        // Requests beyond the region's adequacy headroom wait for grid upgrades too. Owners that defaulted or left hold none.
+        const taken = s.power.sites.reduce((t, x) => (x.region === region && x.id.includes(REQUEST_TAG) && s.active[x.owner] !== false
+          && !s.defaulted[x.owner] ? t + x.mw : t), 0);
+        if (taken + short > regionalHeadroomMw(view, region, addQuarters(q, wait))) wait = Math.max(wait, upgradeWait(view, p));
+        const pieces = split.length ? split.map(x => ({ id: `${c}${REQUEST_TAG}${q}:${x.state}`, state: x.state, mw: x.mw }))
+          : [{ id: `${c}${REQUEST_TAG}${q}`, state: undefined, mw: short }];
+        for (const x of pieces) s.power.sites.push({ id: x.id, owner: c, region, ...(x.state ? { state: x.state } : {}), connection: 'firm', mw: x.mw,
+          energisedQuarter: addQuarters(q, wait), derate: 1, aggregate: true });
+      }
     }
     s.power.stuckMw[c] = Math.max(0, need - energisedMw(s, c, s.q));
   }
