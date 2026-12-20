@@ -29,7 +29,8 @@ def test_weighted_objective_halves_weight_every_4_quarters_back():
 def test_shrink_penalty_is_0_at_scale_1_and_symmetric_in_log():
     p = load_params()
     firms = ["Microsoft", "Alphabet", "Amazon", "Meta"]
-    at = lambda **v: {**p, **{f"cautionScale{k}": {**p[f"cautionScale{k}"], "value": x} for k, x in v.items()}}
+    # the other firms stay at 1 whatever the calibrated values are
+    at = lambda **v: {**p, **{f"cautionScale{k}": {**p[f"cautionScale{k}"], "value": v.get(k, 1.0)} for k in firms}}
     assert shrink_penalty(at(**{f: 1.0 for f in firms})) == 0
     assert math.isclose(shrink_penalty(at(Microsoft=2.0)), shrink_penalty(at(Microsoft=0.5)), rel_tol=1e-12)
     assert math.isclose(shrink_penalty(at(Microsoft=2.0)), p["shrinkWeight"]["value"] * math.log(2) ** 2, rel_tol=1e-12)
@@ -105,3 +106,12 @@ def test_abc_reports_the_politics_weights():
     assert set(DECISION_KEYS) <= set(keys)
     assert {"politicsPartyLean", "politicsVoterWeight", "lambdaPolitics"} <= set(keys)
     assert "politicsPartyLean" not in DECISION_KEYS  # not calibrated against the backtest
+
+
+def test_the_bust_check_applies_only_when_a_caution_theory_is_on():
+    # restraint Task 10 ruling: without realOptions or caughtOut nothing can make capex fall, so no setting could pass
+    from aidm.calibrate.ablation import bust_check_applies
+    on = lambda **kw: {"theories": {k: {"enabled": v} for k, v in kw.items()}}
+    assert bust_check_applies(on(peckingOrder=True, caughtOut=True, realOptions=False)) is True
+    assert bust_check_applies(on(peckingOrder=True, caughtOut=False, realOptions=True)) is True
+    assert bust_check_applies(on(peckingOrder=True, caughtOut=False, realOptions=False)) is False

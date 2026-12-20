@@ -17,3 +17,31 @@ def test_bust_check_rejects_a_path_that_never_falls():
     out = bust_check([100 + 5 * i for i in range(16)], RANGES)
     assert out["ok"] is False
     assert out["peakToTrough"] == 0
+
+
+def test_bust_path_holds_the_warning_signs_for_a_bust_episode_then_lets_them_follow_the_model(engine):
+    # restraint Task 10 ruling: signs at bust level for BUST_EPISODE_QUARTERS, then free — so a bust can bottom out
+    from aidm.calibrate.busts import BUST_EPISODE_QUARTERS
+    from aidm.calibrate.search import load_params
+    assert BUST_EPISODE_QUARTERS == 4
+    keys = engine.request("pipeline_keys", origins=[])
+    p = {k: v["value"] for k, v in load_params().items()}
+    held = engine.bust_path(keys["latest"], keys["baselineStart"], {**p, "caughtOutWeight": 0.5}, episode_quarters=16)["capex"]
+    episode = engine.bust_path(keys["latest"], keys["baselineStart"], {**p, "caughtOutWeight": 0.5})["capex"]
+    assert episode[:BUST_EPISODE_QUARTERS] == held[:BUST_EPISODE_QUARTERS]
+    assert episode[-1] > held[-1]
+
+
+def test_bust_path_uses_the_theories_given_not_the_shipped_file(engine):
+    # restraint Task 10: the bust check must judge the configuration being calibrated, so reruns repeat
+    import json
+    from aidm.calibrate.run import ROOT
+    from aidm.calibrate.search import load_params
+    keys = engine.request("pipeline_keys", origins=[])
+    p = {k: v["value"] for k, v in load_params().items()}
+    base = json.loads((ROOT / "config" / "theories.json").read_text())
+    on = {"decisionsMode": "games", "theories": {k: {**v, "enabled": True} for k, v in base["theories"].items()}}
+    off = {**on, "theories": {**on["theories"], "caughtOut": {**on["theories"]["caughtOut"], "enabled": False}}}
+    a = engine.bust_path(keys["latest"], keys["baselineStart"], p, theories=on)["capex"]
+    b = engine.bust_path(keys["latest"], keys["baselineStart"], p, theories=off)["capex"]
+    assert a != b

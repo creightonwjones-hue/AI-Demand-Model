@@ -138,12 +138,12 @@ def refit_on_kept(engine: Engine, params: dict, theories: dict, keys: list[str],
     return {**res, "start": start, "startFits": start_fits, "tried": res["tried"] + len(starts)}
 
 
-def bust_accept(engine: Engine, as_of: str, start: str, ranges: dict):
+def bust_accept(engine: Engine, as_of: str, start: str, ranges: dict, theories: dict | None = None):
     """The bust constraint (restraint design §6): a candidate is kept only if, with every warning sign at bust level,
     the four hyperscalers' capex path falls like the telecom and shale busts (calibrate/busts.py)."""
     from .busts import bust_check
 
     def accept(params: dict) -> bool:
-        path = engine.bust_path(as_of, start, {k: v["value"] for k, v in params.items()})
+        path = engine.bust_path(as_of, start, {k: v["value"] for k, v in params.items()}, theories=theories)
         return bust_check(path["capex"], ranges)["ok"]
     return accept

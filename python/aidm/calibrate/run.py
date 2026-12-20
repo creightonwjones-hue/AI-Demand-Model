@@ -20,7 +20,7 @@ from ..backtest.report import rolling_report
 from ..backtest.scoring import ALL_ORIGINS, fit_rows, holdout_rows, objective
 from ..engine import Engine
 from ..jsonio import js_number, write_json
-from .ablation import ablate, backtest_gate
+from .ablation import ablate, backtest_gate, bust_check_applies
 from .search import (bust_accept, calibrate_decisions, calibrate_grid, load_params, refit_on_kept, restraint_fit,
                      start_params)
 
@@ -58,7 +58,8 @@ def run_ablate(engine: Engine) -> dict:
     start = start_params(params, reference, DECISION_KEYS)
     keys = engine.request("pipeline_keys", origins=[])
     ranges = json.loads((ROOT / "data" / "build" / "estimates.json").read_text())["busts"]["range"]
-    accept = bust_accept(engine, keys["latest"], keys["baselineStart"], ranges)
+    # the bust check judges the configuration being fitted: all theories on here, the kept ones in the refit
+    accept = bust_accept(engine, keys["latest"], keys["baselineStart"], ranges, all_on)
     cal = calibrate_decisions(engine, start, DECISION_KEYS, all_on, points=5, sweeps=2, fit_fn=restraint_fit, accept=accept)
     changed = {k: [params[k]["value"], cal["best"][k]["value"]] for k in DECISION_KEYS
                if cal["best"][k]["value"] != params[k]["value"]}
@@ -74,7 +75,10 @@ def run_ablate(engine: Engine) -> dict:
     post_file = ROOT / "config" / "engine-param-posterior.json"
     posterior = json.loads(post_file.read_text()) if post_file.exists() else None
     ref = refit_on_kept(engine, cal["best"], kept, DECISION_KEYS, points=5, sweeps=2, posterior=posterior,
-                        fit_fn=restraint_fit, accept=accept)
+                        fit_fn=restraint_fit,
+                        accept=bust_accept(engine, keys["latest"], keys["baselineStart"], ranges, kept) if bust_check_applies(kept) else None)
+    if not bust_check_applies(kept):
+        print("refit: no caution theory kept, so the bust check does not apply (nothing could make capex fall)")
     refit_changed = {k: [cal["best"][k]["value"], ref["best"][k]["value"]] for k in DECISION_KEYS
                      if ref["best"][k]["value"] != cal["best"][k]["value"]}
     print(f"refit on kept theories from {ref['start']} values ({ref['tried']} runs): fit {ref['fitMape']:.1f}% "
@@ -100,7 +104,7 @@ def run_ablate(engine: Engine) -> dict:
                         "holdoutMape": cal["holdoutMape"], "split": "fit ≤2025Q2, validation 2025Q3–Q4, test 2026"},
         "ablation": rows,
         "refit": {"start": ref["start"], "startFits": ref["startFits"], "changed": refit_changed, "tried": ref["tried"],
-                  "fitMape": ref["fitMape"], "holdoutMape": ref["holdoutMape"]},
+                  "bustCheck": bust_check_applies(kept), "fitMape": ref["fitMape"], "holdoutMape": ref["holdoutMape"]},
         "gate": {**gate, "decisionsMode": mode, "games": games_report["summary"], "rules": rules_report["summary"],
                  "gamesHoldoutMape": objective(holdout_rows(games_report["rows"])),
                  "rulesHoldoutMape": objective(holdout_rows(rules_report["rows"]))},

@@ -5,6 +5,9 @@ from __future__ import annotations
 
 from aidm.estimates.busts import shape
 
+# Restraint Task 10 ruling: the warning signs sit at bust level for one bust episode of 4 quarters (the re-acceleration
+# scenario's episode), then follow the model; held for all 16 quarters nothing could let a bust bottom out.
+BUST_EPISODE_QUARTERS = 4
 PTT_SLACK = 0.1
 SLOWDOWN_SLACK = 2
 

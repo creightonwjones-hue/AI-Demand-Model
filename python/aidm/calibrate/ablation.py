@@ -18,6 +18,12 @@ CAUTION_THEORIES = {"realOptions", "caughtOut"}
 POLITICS_THEORIES = {"voterPressure", "interestGroups", "stateCompetition", "policyDiffusion", "vetoPlayers"}
 
 
+def bust_check_applies(theories: dict) -> bool:
+    """The bust check needs a caution theory: without realOptions or caughtOut nothing makes capex fall, so no setting
+    could pass and the check would reject every candidate (restraint Task 10 ruling)."""
+    return any(theories["theories"].get(k, {}).get("enabled") for k in CAUTION_THEORIES)
+
+
 def history_note(name: str) -> str | None:
     return "not testable on history" if name in POLITICS_THEORIES else None
 
