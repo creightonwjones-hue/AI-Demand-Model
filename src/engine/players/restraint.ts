@@ -1,6 +1,7 @@
 // Hyperscaler restraint (design 2026-12-19 §5.3, §5.4): the warning signs of getting caught out and how contested the
 // market still is, per firm and quarter. Each sign is scaled to 0–1 (the full-scale values are labelled assumptions in
 // config/engine-params.json); a sign whose inputs are missing is 0 and listed as unmeasured, never NaN.
+import { exposure } from '../politics/effects';
 import type { AsOfData } from '../asof';
 import type { Estimates } from '../estimates';
 import { addQuarters } from '../../data/quarters';
@@ -21,7 +22,7 @@ export function signalLine(k: Signal, raw: number): string {
     case 'deprLoad': return `depreciation ${pct(raw)} of operating income`;
     case 'powerBacklog': return `${pct(raw)} of the fleet waiting for power`;
     case 'transformer': return `transformer lead time ${Math.round(raw)} weeks`;
-    case 'opposition': return `$${(raw / 1e9).toFixed(0)}B of projects blocked or delayed`;
+    case 'opposition': return `${Math.round(raw * 100)}% of planned power facing pauses, conditions or local opposition`;
     case 'idle': return `${pct(raw)} of capacity idle`;
     case 'investor': return `investor reaction ${raw.toFixed(2)} per unit of capex surprise`;
   }
@@ -148,8 +149,10 @@ export function signalValues(s: EngineState, c: Conditions, p: EngineParams, id:
   const calm = param(p, 'transformerCalmWeeks'), bust = param(p, 'transformerBustWeeks');
   set('transformer', weeks ?? 0, ((weeks ?? 0) - calm) / (bust - calm), weeks !== undefined);
 
-  const opp = c.dcOppositionUsd?.values[s.q];
-  set('opposition', opp ?? 0, (opp ?? 0) / param(p, 'oppositionFullUsd'), opp !== undefined);
+  // Opposition (politics design 2026-12-19 §7): the share of the firm's planned power facing pauses, conditions or
+  // local blocks and delays, from the politics step; not measured where politics is not modelled.
+  const opp = s.politics ? exposure(s, id, p) : 0;
+  set('opposition', opp, opp, s.politics !== undefined);
 
   // Idle capacity: the share of the firm's rentable chip capacity (chips bought within their accounting life, at the
   // rent each dollar of AI capex earns a quarter) that last quarter's rent did not use.

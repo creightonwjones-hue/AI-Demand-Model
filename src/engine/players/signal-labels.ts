@@ -4,5 +4,5 @@ export type Signal = 'capexOcf' | 'deprLoad' | 'powerBacklog' | 'transformer' | 
 export const SIGNALS: readonly Signal[] = ['capexOcf', 'deprLoad', 'powerBacklog', 'transformer', 'opposition', 'idle', 'investor'];
 export const SIGNAL_LABEL: Record<Signal, string> = {
   capexOcf: 'capex against cash flow', deprLoad: 'depreciation load', powerBacklog: 'GPUs waiting for power',
-  transformer: 'transformer lead time', opposition: 'local opposition', idle: 'idle capacity', investor: 'investor reaction',
+  transformer: 'transformer lead time', opposition: 'politics and local opposition', idle: 'idle capacity', investor: 'investor reaction',
 };

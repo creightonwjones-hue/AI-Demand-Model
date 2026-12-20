@@ -1160,14 +1160,6 @@
     "min": 60,
     "max": 400
   },
-  "oppositionFullUsd": {
-    "value": 150000000000,
-    "unit": "USD per quarter",
-    "description": "Projects blocked or delayed per quarter at which the local-opposition warning is at full strength (above the record $130B quarter).",
-    "source": "assumption (builder's call, restraint design \u00a75.3\u20135.4)",
-    "min": 1000000000,
-    "max": 1000000000000
-  },
   "idleFullShare": {
     "value": 0.3,
     "unit": "share of rentable capacity",

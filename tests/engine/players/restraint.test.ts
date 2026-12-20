@@ -130,3 +130,42 @@ describe('contestedness', () => {
     expect(c.gap).toBe(0); // equal among the three left
   });
 });
+
+// Politics Task 7 (design 2026-12-19 §7): the opposition warning sign is the firm's exposure to politics.
+import { initPolitics } from '../../../src/engine/politics/state';
+import { exposure } from '../../../src/engine/politics/effects';
+import { initPower } from '../../../src/engine/power/sites';
+import { CLOUDS } from '../../../src/engine/layers/clouds';
+
+describe('opposition signal from the politics step', () => {
+  const games = () => {
+    const s = fresh();
+    seedCloudVintages(s, CLOUDS);
+    s.power = initPower(data, s, params, CLOUDS);
+    s.politics = initPolitics(data, '2026Q3');
+    return s;
+  };
+  const req = (owner: string, state: string, region: string) => ({ id: `${owner}:req:t:${state}`, owner, region, state, connection: 'firm' as const,
+    mw: 500, energisedQuarter: '2028Q1' as never, derate: 1, aggregate: true });
+
+  it('the opposition signal is the firm\'s exposure', () => {
+    const s = games();
+    s.power!.sites.push(req('meta', 'TX', 'ERCOT'));
+    s.politics!.states.TX.policy = 'pause';
+    const v = signalValues(s, cond, params, 'meta', 1e10);
+    expect(v.raw.opposition).toBeCloseTo(exposure(s, 'meta', params), 12);
+    expect(v.scaled.opposition).toBeCloseTo(v.raw.opposition, 12);
+    expect(v.raw.opposition).toBeGreaterThan(0);
+    expect(v.unmeasured).not.toContain('opposition');
+    expect(signalValues(fresh(), cond, params, 'meta', 1e10).unmeasured).toContain('opposition'); // no politics: not measured
+  });
+
+  it('a Texas pause raises the exposure of firms building in Texas only', () => {
+    const s = games();
+    s.power!.sites.push(req('meta', 'TX', 'ERCOT'), req('alphabet', 'VA', 'PJM'));
+    const m0 = exposure(s, 'meta', params), a0 = exposure(s, 'alphabet', params);
+    s.politics!.states.TX.policy = 'pause';
+    expect(exposure(s, 'meta', params)).toBeGreaterThan(m0);
+    expect(exposure(s, 'alphabet', params)).toBeCloseTo(a0, 12);
+  });
+});

@@ -194,7 +194,7 @@
     "rangeSourceLabel": "Wood Mackenzie survey of US power transformer lead times (2024 average via the NIAC report; Q2 2025 via its executive summary; secondary). Larger generator step-up units wait longer (143 weeks in Q2 2025; up to about 210 weeks for the largest in 2024)"
   },
   "dcOppositionUsd": {
-    "name": "Data-centre projects blocked or delayed",
+    "name": "Data-centre projects blocked or delayed (used to set the local chance, not a decision input)",
     "unit": "USD per quarter",
     "historyKind": "series",
     "historySeries": ["dc-opposition-usd-dcw"],
