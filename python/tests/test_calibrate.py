@@ -105,3 +105,11 @@ def test_refit_on_kept_theories_starts_from_the_better_start(engine):
     other = {**good, "theoriesOn": ["peckingOrder"]}  # calibrated on other theories: ignored
     assert refit_on_kept(engine, params, th, keys, points=3, sweeps=1, origins=origins, posterior=other)["start"] == "current"
     assert refit_on_kept(engine, params, th, keys, points=3, sweeps=1, origins=origins, posterior=None)["start"] == "current"
+
+
+def test_caution_theories_always_kept():
+    # Owner decision 2026-12-20: caution stays on even when switching it off improves validation.
+    for name in ("realOptions", "caughtOut"):
+        assert keep_theory(name, with_all=15.19, without=12.0)
+        assert keep_theory(name, with_all=10.0, without=10.0)
+    assert not keep_theory("regulatoryCapture", with_all=10.0, without=10.0)

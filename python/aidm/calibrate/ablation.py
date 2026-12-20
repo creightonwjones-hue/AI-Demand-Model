@@ -10,8 +10,9 @@ from ..engine import Engine
 from .search import score
 
 ABLATION_MIN_GAIN = 0.5  # percentage points of validation MAPE
-# Restraint design §6: 2023–25 cannot show what caution is worth, so these stay on unless switching them off *improves*
-# validation by at least ABLATION_MIN_GAIN (the reverse of the usual test).
+# Restraint design §6: 2023–25 cannot show what caution is worth. The design's reversed test (drop only if switching off
+# improves validation by ABLATION_MIN_GAIN) dropped both, leaving Microsoft and Meta at +30% in 72–83% of quarters; the
+# owner decided 2026-12-20 that these are always kept (the owner can switch them off).
 CAUTION_THEORIES = {"realOptions", "caughtOut"}
 # Politics design 2026-12-19 §6: state and federal data-centre politics barely existed before 2025, so validation cannot
 # test these; they are reported "not testable on history" and kept on (the owner can switch them off).
@@ -25,14 +26,16 @@ def bust_check_applies(theories: dict) -> bool:
 
 
 def history_note(name: str) -> str | None:
-    return "not testable on history" if name in POLITICS_THEORIES else None
+    if name in POLITICS_THEORIES:
+        return "not testable on history"
+    if name in CAUTION_THEORIES:
+        return "kept by owner decision (2026-12-20)"
+    return None
 
 
 def keep_theory(name: str, with_all: float, without: float) -> bool:
-    if name in POLITICS_THEORIES:
+    if name in POLITICS_THEORIES or name in CAUTION_THEORIES:
         return True
-    if name in CAUTION_THEORIES:
-        return with_all - without < ABLATION_MIN_GAIN
     return without - with_all >= ABLATION_MIN_GAIN
 GATE_TARGETS = ["nvidiaRevenue", "nvidiaDataCenter", "hyperscalerCapex"]
 
