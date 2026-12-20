@@ -87,3 +87,21 @@ def test_a_start_failing_the_bust_check_is_not_kept(monkeypatch):
     res = calibrate_decisions(None, p, ["behindPenalty"], {}, 3, 1, ["2025Q2"], accept=lambda q: q["behindPenalty"]["value"] != v0)
     assert res["best"]["behindPenalty"]["value"] != v0
     assert res["startRejected"] is True
+
+
+def test_politics_theories_are_kept_and_reported_not_testable():
+    from aidm.calibrate.ablation import POLITICS_THEORIES, keep_theory, history_note
+    assert POLITICS_THEORIES == {"voterPressure", "interestGroups", "stateCompetition", "policyDiffusion", "vetoPlayers"}
+    for name in POLITICS_THEORIES:
+        assert keep_theory(name, 10.0, 5.0)  # even when switching it off would help validation
+        assert history_note(name) == "not testable on history"
+    assert history_note("peckingOrder") is None
+
+
+def test_abc_reports_the_politics_weights():
+    from aidm.calibrate.abc_run import abc_keys
+    from aidm.calibrate.run import DECISION_KEYS
+    keys = abc_keys()
+    assert set(DECISION_KEYS) <= set(keys)
+    assert {"politicsPartyLean", "politicsVoterWeight", "lambdaPolitics"} <= set(keys)
+    assert "politicsPartyLean" not in DECISION_KEYS  # not calibrated against the backtest

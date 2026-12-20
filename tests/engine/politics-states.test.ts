@@ -6,7 +6,7 @@ import { makeGrid } from '../../src/engine/grid';
 import { initState, seedCloudVintages } from '../../src/engine/init';
 import { CLOUDS } from '../../src/engine/layers/clouds';
 import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
-import { decideStates, stateOptions } from '../../src/engine/politics/states';
+import { decideStates, partyScore, stateOptions } from '../../src/engine/politics/states';
 import { initPolitics } from '../../src/engine/politics/state';
 import { initPower } from '../../src/engine/power/sites';
 import { quantal } from '../../src/engine/games';
@@ -48,11 +48,11 @@ describe('state players', () => {
     const p = pOf(s, 'TX');
     expect(p['Pause new permits'] ?? 0).toBeLessThan(0.9);
     expect((p['Do nothing'] ?? 0) + (p.Loosen ?? 0)).toBeLessThan(0.5);
-    // before the new governor is seated, the same state leans less to restricting
+    // before the new governor is seated, the same state leans less to restricting (the outgoing government offers no
+    // change then, so compare the party score itself)
     const before = at('2026Q4');
-    before.politics!.states.TX = { policy: 'nothing', since: '2026Q4' };
-    const u0 = prob(before, 'TX').u, u1 = prob(s, 'TX').u;
-    expect(u1['Pause new permits'].parts.lean).toBeGreaterThan(u0['Pause new permits'].parts.lean);
+    expect(partyScore(s.politics!, 'TX', '2027Q2')).toBeGreaterThan(partyScore(before.politics!, 'TX', '2026Q4'));
+    expect(stateOptions(before, {} as never, params, shipped, 'TX').map(o => o.label)).toEqual(['Set conditions']);
   });
 
   it('split control favours keeping the current policy', () => {

@@ -36,6 +36,15 @@ export function controlAt(pol: PoliticsState, st: string, q: QuarterKey): { seat
   return { seats, split: parties.size > 1 };
 }
 
+/** A governor of another party already elected (a control row known at as-of, dated after q): the quarter they are
+ *  seated. The outgoing government does not change data-centre policy before then. */
+export function incomingGovernment(pol: PoliticsState, st: string, q: QuarterKey): QuarterKey | undefined {
+  const now = controlAt(pol, st, q).seats.governor;
+  const next = pol.rows.filter(r => r.jurisdiction === st && r.kind === 'control' && r.detail.split(' ')[0] === 'governor' && dateQuarter(r.date) > q)
+    .sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+  return now && next && next.value !== now.value ? dateQuarter(next.date) : undefined;
+}
+
 /** −1 (pro) … +1 (restrict): mean party score of governor and both chambers, blended 50/50 with the seated governor's
  *  pledge (a pledge counts once the governor who made it is seated). */
 export function partyScore(pol: PoliticsState, st: string, q: QuarterKey): number {
@@ -81,7 +90,7 @@ export function stateOptions(s: EngineState, _c: Conditions, p: EngineParams, th
   const score = partyScore(pol, st, q);
   const voters = (pol.pollOppose ?? 0.5) - 0.5 + localShare(s, st, p);
   const near = peers(pol, st);
-  const locked = lockedUntil(pol.states[st], q, p);
+  const locked = lockedUntil(pol.states[st], q, p) ?? incomingGovernment(pol, st, q);
   return STATE_OPTIONS.filter(o => (locked ? o.policy === current : known || o.policy === 'nothing')).map(o => {
     const parts: Record<string, number> = {
       lean: param(p, 'politicsPartyLean') * score * o.restrict,
@@ -113,6 +122,7 @@ export function decideStates(s: EngineState, c: Conditions, p: EngineParams, th:
     const rec = makeRecord({ quarter: q, playerId: `state-${st}`, game: 'policy', question: 'Data-centre policy this quarter?',
       lambda: param(p, 'lambdaPolitics'), scale: 1, options: opts.map(({ label, utility, parts }) => ({ label, utility, parts })),
       reason: o => lockedUntil(pol.states[st], q, p) ? `${o.label}: ${st} changed its policy in ${pol.states[st].changed}; the next change can come from ${lockedUntil(pol.states[st], q, p)}.`
+        : incomingGovernment(pol, st, q) ? `${o.label}: a new government of another party is elected in ${st} and is seated in ${incomingGovernment(pol, st, q)}, so the outgoing one keeps the policy.`
         : opts.length === 1 ? `${o.label}: no poll or party record known yet, so ${st} keeps its policy.`
         : `${o.label}: ${top2(o.parts).join(' and ') || 'no part favours a change'} weigh most for ${st}.` });
     const choice = opts[rec.chosen].policy;

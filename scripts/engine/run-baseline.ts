@@ -15,6 +15,7 @@ import { loadParams, loadTheories } from '../../src/engine/node-io';
 import type { BaselineComparisons, EngineBaseline } from '../../src/engine/types';
 import { runOnePath } from '../../src/engine/run';
 import { baselineWarnings } from '../../src/engine/players/hyperscalers';
+import { politicsWarnings } from '../../src/engine/politics/checks';
 import { writeJson } from './json';
 
 const build = loadBuild();
@@ -49,7 +50,7 @@ const comparisons: BaselineComparisons = {
     return growth === undefined ? [] : [{ year, growth }];
   }),
 };
-const warnings = baselineWarnings(run.events);
+const warnings = [...baselineWarnings(run.events), ...politicsWarnings(run, (build.politics?.rows ?? []).filter(r => r.asKnownAt <= asOf))];
 const baseline: EngineBaseline = { ...run, overfitWarning, comparisons, warnings };
 writeJson('data/build/engine-baseline.json', baseline);
 writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons });

@@ -13,9 +13,18 @@ ABLATION_MIN_GAIN = 0.5  # percentage points of validation MAPE
 # Restraint design §6: 2023–25 cannot show what caution is worth, so these stay on unless switching them off *improves*
 # validation by at least ABLATION_MIN_GAIN (the reverse of the usual test).
 CAUTION_THEORIES = {"realOptions", "caughtOut"}
+# Politics design 2026-12-19 §6: state and federal data-centre politics barely existed before 2025, so validation cannot
+# test these; they are reported "not testable on history" and kept on (the owner can switch them off).
+POLITICS_THEORIES = {"voterPressure", "interestGroups", "stateCompetition", "policyDiffusion", "vetoPlayers"}
+
+
+def history_note(name: str) -> str | None:
+    return "not testable on history" if name in POLITICS_THEORIES else None
 
 
 def keep_theory(name: str, with_all: float, without: float) -> bool:
+    if name in POLITICS_THEORIES:
+        return True
     if name in CAUTION_THEORIES:
         return with_all - without < ABLATION_MIN_GAIN
     return without - with_all >= ABLATION_MIN_GAIN
@@ -29,8 +38,10 @@ def ablate(engine: Engine, params: dict, theories: dict, origins: list[str] | No
     rows = []
     for name, t in theories["theories"].items():
         without = run({**theories, "theories": {**theories["theories"], name: {**t, "enabled": False}}})
-        rows.append({"theory": name, "validationWith": with_all, "validationWithout": without,
-                     "kept": keep_theory(name, with_all, without)})
+        row = {"theory": name, "validationWith": with_all, "validationWithout": without, "kept": keep_theory(name, with_all, without)}
+        if history_note(name):
+            row["note"] = history_note(name)
+        rows.append(row)
     return rows
 
 

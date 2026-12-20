@@ -34,10 +34,20 @@ def _scores(rows: list[dict], params: dict | None = None) -> dict:
     return out
 
 
+# Politics design 2026-12-19 §6: the politics weights are not calibrated against the backtest, but the ABC run takes them
+# within their assumption ranges; on history (before any poll) they are inert and reported so.
+POLITICS_KEYS = ["politicsPartyLean", "politicsVoterWeight", "politicsJobsWeight", "politicsCompetitionWeight",
+                 "politicsDiffusionWeight", "politicsStatusQuoWeight", "lambdaPolitics"]
+
+
+def abc_keys() -> list[str]:
+    return [*DECISION_KEYS, *POLITICS_KEYS]
+
+
 def run_abc(engines: list[Engine], n: int = 200, generations: int = 6, max_runs: int = 8000,
             origins: list[str] | None = None, keys: list[str] | None = None, path: Path = POSTERIOR) -> dict:
     origins = origins or ALL_ORIGINS
-    keys = keys or DECISION_KEYS
+    keys = keys or abc_keys()
     params = load_params()
     theories = json.loads((ROOT / "config" / "theories.json").read_text())
     prior = make_prior(params, keys)

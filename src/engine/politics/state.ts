@@ -19,7 +19,7 @@ export interface PoliticsState {
   /** `changed`: the quarter the current policy was enacted (recorded or chosen); absent when none has been. */
   states: Record<string, { policy: Policy; since: QuarterKey; pending?: Policy; pendingFrom?: QuarterKey; changed?: QuarterKey }>;
   /** `alsoEnacted`: other policies enacted in the same law as the current one (still law, not offered again). */
-  federal: { policy: FederalPolicy; since: QuarterKey; pending?: FederalPolicy; pendingFrom?: QuarterKey; alsoEnacted?: FederalPolicy[]; changed?: QuarterKey };
+  federal: { policy: FederalPolicy; since: QuarterKey; pending?: FederalPolicy; pendingFrom?: QuarterKey; alsoEnacted?: FederalPolicy[]; pendingAlso?: FederalPolicy[]; changed?: QuarterKey };
   /** Each jurisdiction's choice in its latest decision (players fill it). */
   lastDecision: Record<string, Policy | FederalPolicy | 'vetoed'>;
   /** Each power region's data-centre load split over its model states, known at the as-of date (Python estimate). */
@@ -54,7 +54,8 @@ export function initPolitics(view: AsOfData, start: QuarterKey): PoliticsState {
       .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : rank(a.value as P) - rank(b.value as P)));
     for (const r of mine) {
       const q = dateQuarter(r.date);
-      if (q <= start) { policy = r.value as P; since = q; changed = q; } else if (pending === undefined) { pending = r.value as P; pendingFrom = q; }
+      if (q <= start) { policy = r.value as P; since = q; changed = q; }
+      else if (pending === undefined || (q === pendingFrom && rank(r.value as P) > rank(pending))) { pending = r.value as P; pendingFrom = q; }
     }
     return { policy, since, ...(changed !== undefined ? { changed } : {}), ...(pending !== undefined ? { pending, pendingFrom } : {}) };
   };
@@ -69,6 +70,11 @@ export function initPolitics(view: AsOfData, start: QuarterKey): PoliticsState {
   const sameLaw = rows.filter(r => r.jurisdiction === 'us' && dateQuarter(r.date) === federal.since && (FEDERAL_POLICIES as readonly string[]).includes(r.value)
     && r.value !== federal.policy && dateQuarter(r.date) <= start).map(r => r.value as FederalPolicy);
   if (federal.policy !== 'nothing' && sameLaw.length) federal.alsoEnacted = sameLaw;
+  if (federal.pending !== undefined) {
+    const also = rows.filter(r => r.jurisdiction === 'us' && dateQuarter(r.date) === federal.pendingFrom && r.value !== federal.pending
+      && (FEDERAL_POLICIES as readonly string[]).includes(r.value)).map(r => r.value as FederalPolicy);
+    if (also.length) federal.pendingAlso = also;
+  }
   return { states, federal, lastDecision: {},
     stateShares: est?.stateShares ?? {}, rows: view.politics.rows, ...(poll !== undefined ? { pollOppose: poll } : {}), loadShare,
     localRisk: est?.localRisk ?? { blockPerQuarter: 0, delayPerQuarter: 0, delayQuarters: 0 }, priceRise, blockedMw: {} };
@@ -76,10 +82,11 @@ export function initPolitics(view: AsOfData, start: QuarterKey): PoliticsState {
 
 /** Put every pending policy whose quarter has come into effect (start of each forecast quarter). */
 export function applyPending(pol: PoliticsState, q: QuarterKey): void {
-  for (const j of [...Object.values(pol.states), pol.federal] as { policy: string; since: QuarterKey; pending?: string; pendingFrom?: QuarterKey; changed?: QuarterKey }[]) {
+  for (const j of [...Object.values(pol.states), pol.federal] as { policy: string; since: QuarterKey; pending?: string; pendingFrom?: QuarterKey; changed?: QuarterKey; alsoEnacted?: string[]; pendingAlso?: string[] }[]) {
     if (j.pending === undefined || (j.pendingFrom ?? q) > q) continue;
-    if (j.pending !== j.policy) { j.policy = j.pending; j.since = q; j.changed = q; delete (j as { alsoEnacted?: unknown }).alsoEnacted; }
-    delete j.pending; delete j.pendingFrom;
+    if (j.pending !== j.policy) { j.policy = j.pending; j.since = q; j.changed = q; delete j.alsoEnacted; }
+    if (j.pendingAlso) j.alsoEnacted = j.pendingAlso;
+    delete j.pending; delete j.pendingFrom; delete j.pendingAlso;
   }
 }
 /** Laws are not revisited within politicsMinGapQuarters of their enactment (legislatures sit in sessions; the same

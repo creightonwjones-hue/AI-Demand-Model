@@ -68,7 +68,8 @@ def run_ablate(engine: Engine) -> dict:
     kept = {"decisionsMode": "games", "theories": {k: {**v, "enabled": next(r for r in rows if r["theory"] == k)["kept"]}
                                                    for k, v in all_on["theories"].items()}}
     for r in rows:
-        print(f"{r['theory']:<26} with {r['validationWith']:.2f} without {r['validationWithout']:.2f} {'KEPT' if r['kept'] else 'off'}")
+        print(f"{r['theory']:<26} with {r['validationWith']:.2f} without {r['validationWithout']:.2f} {'KEPT' if r['kept'] else 'off'}"
+              + (f" ({r['note']})" if r.get("note") else ""))
 
     post_file = ROOT / "config" / "engine-param-posterior.json"
     posterior = json.loads(post_file.read_text()) if post_file.exists() else None
