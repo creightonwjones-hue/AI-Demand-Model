@@ -1431,5 +1431,21 @@
     "source": "assumption (politics design \u00a76, path dependence)",
     "min": 1,
     "max": 8
+  },
+  "politicsLocalDensity": {
+    "value": 0.5,
+    "unit": "per unit of density ratio above 1",
+    "description": "How much more often local opposition blocks or delays sites in a state holding more than its usual share of data-centre MW (state share of model MW / its load share, minus 1).",
+    "source": "assumption (politics design \u00a75.3)",
+    "min": 0,
+    "max": 3
+  },
+  "politicsLocalPrice": {
+    "value": 2,
+    "unit": "per unit of price rise above the US rise",
+    "description": "How much more often local opposition blocks or delays sites where electricity prices rose faster than the US average over the last year (EIA).",
+    "source": "assumption (politics design \u00a75.3)",
+    "min": 0,
+    "max": 10
   }
 }

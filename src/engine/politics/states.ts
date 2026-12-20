@@ -8,6 +8,7 @@ import { theoryOn, makeRecord, compactRecord } from '../decisions';
 import type { EngineState } from '../init';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
+import { localRate } from './effects';
 import { applyPending, lockedUntil, nextQuarter, splitRequest, type PoliticsState, type Policy } from './state';
 
 export const STATE_OPTIONS: readonly { policy: Policy; label: string; restrict: number }[] = [
@@ -46,8 +47,8 @@ export function partyScore(pol: PoliticsState, st: string, q: QuarterKey): numbe
   return pledge ? 0.5 * mean + 0.5 * Number(pledge.value) : mean;
 }
 
-/** Share of US data-centre projects hit by local blocks or delays in a year (national rate until Task 6's per-state one). */
-const localShare = (pol: PoliticsState) => (pol.localRisk.blockPerQuarter + pol.localRisk.delayPerQuarter) * QUARTERS_PER_YEAR;
+/** Share of the state's planned data-centre projects hit by local blocks or delays in a year. */
+const localShare = (s: EngineState, st: string, p: EngineParams) => localRate(s, st, p) * QUARTERS_PER_YEAR;
 
 /** Share of the state's new request MW lost to other states (or regions) under `policy`, against doing nothing. */
 function lostShare(s: EngineState, st: string, policy: Policy, p: EngineParams): number {
@@ -78,7 +79,7 @@ export function stateOptions(s: EngineState, _c: Conditions, p: EngineParams, th
   const known = pol.pollOppose !== undefined && Object.keys(seats).length > 0;
   const current = pol.states[st].policy;
   const score = partyScore(pol, st, q);
-  const voters = (pol.pollOppose ?? 0.5) - 0.5 + localShare(pol);
+  const voters = (pol.pollOppose ?? 0.5) - 0.5 + localShare(s, st, p);
   const near = peers(pol, st);
   const locked = lockedUntil(pol.states[st], q, p);
   return STATE_OPTIONS.filter(o => (locked ? o.policy === current : known || o.policy === 'nothing')).map(o => {

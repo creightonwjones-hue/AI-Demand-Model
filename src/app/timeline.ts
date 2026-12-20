@@ -4,7 +4,7 @@ import type { QuarterKey } from '../data/schema';
 import type { EngineEvent, Grid } from '../engine/types';
 
 export interface Tick { quarter: QuarterKey; history: boolean; markers: number }
-const MARKED = new Set<EngineEvent['kind']>(['default', 'minsky-change', 'capex-turn', 'capex-reaccelerate']);
+const MARKED = new Set<EngineEvent['kind']>(['default', 'minsky-change', 'capex-turn', 'capex-reaccelerate', 'policy-change', 'local-block']);
 export const PLAY_MS = 900;
 
 export function timelineTicks(grid: Grid, start: QuarterKey, events: readonly EngineEvent[]): Tick[] {

@@ -10,6 +10,7 @@ import { realisationFactors } from './players/deals';
 import { param } from './params';
 import { energisedMw, initPower, pipelineMw, powerStep } from './power/sites';
 import { initPolitics } from './politics/state';
+import { applyPolicyChanges, holdPaused, localStep } from './politics/effects';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
 import { stepChips } from './layers/chips';
@@ -153,10 +154,12 @@ export function runOnePath(input: EngineInput): RunResult {
     const next = [quarterEnd(q), knownUntil].sort()[0];
     if (next > knownDate) { knownDate = next; refreshObligations(s, build, params, knownDate, i); }
 
+    if (s.politics) for (const e of applyPolicyChanges(s)) events.push(e);
     if (s.power) powerStep(s, data, params, CLOUDS);
     for (const d of decide(s, conditions, params, theories)) decisions.push(d);
     for (const e of s.decisionEvents ?? []) events.push(e);
     s.decisionEvents = [];
+    if (s.politics) { holdPaused(s); for (const e of localStep(s, params)) events.push(e); }
     applyCommitments(s, params); // before the clouds layer counts this quarter's contracted rent
     const demand = stepDemand(s, conditions, params);
     const surprise = s.scenario?.demandScale;

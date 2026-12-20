@@ -32,6 +32,10 @@ export interface PoliticsState {
   loadShare: Record<string, number>;
   /** Local block and delay rates per quarter known at as-of (Python estimate; zeros when none). */
   localRisk: { blockPerQuarter: number; delayPerQuarter: number; delayQuarters: number };
+  /** Each state's (and `us`) latest year-on-year rise in the average retail electricity price (EIA), as a share. */
+  priceRise: Record<string, number>;
+  /** MW of each owner's planned sites removed by local blocks so far (effects.ts). */
+  blockedMw: Record<string, number>;
 }
 
 const qn = (q: QuarterKey) => Number(q.slice(0, 4)) * 4 + Number(q[5]) - 1;
@@ -57,6 +61,9 @@ export function initPolitics(view: AsOfData, start: QuarterKey): PoliticsState {
   const states = Object.fromEntries(view.politics.states.map(st => [st, pick<Policy>(st, STATE_POLICIES, () => 0)]));
   const est = view.politics.states.length ? politicsEstimate(view.estimates, view.asOf) : undefined;
   const poll = view.series('dc-poll-oppose-us').at(-1)?.value;
+  const rise = (id: string) => { const pts = view.series(id); const a = pts.at(-1), b = pts.at(-2);
+    return a && b && b.value > 0 ? a.value / b.value - 1 : 0; };
+  const priceRise = Object.fromEntries([...view.politics.states, 'US'].map(st => [st === 'US' ? 'us' : st, rise(`elec-price-${st.toLowerCase()}`)]));
   const loadShare = Object.fromEntries(view.politics.states.map(st => [st, view.series(`dc-load-share-${st.toLowerCase()}`).at(-1)?.value ?? 0]));
   const federal: PoliticsState['federal'] = pick<FederalPolicy>('us', FEDERAL_POLICIES, p => FEDERAL_RANK[p]);
   const sameLaw = rows.filter(r => r.jurisdiction === 'us' && dateQuarter(r.date) === federal.since && (FEDERAL_POLICIES as readonly string[]).includes(r.value)
@@ -64,7 +71,7 @@ export function initPolitics(view: AsOfData, start: QuarterKey): PoliticsState {
   if (federal.policy !== 'nothing' && sameLaw.length) federal.alsoEnacted = sameLaw;
   return { states, federal, lastDecision: {},
     stateShares: est?.stateShares ?? {}, rows: view.politics.rows, ...(poll !== undefined ? { pollOppose: poll } : {}), loadShare,
-    localRisk: est?.localRisk ?? { blockPerQuarter: 0, delayPerQuarter: 0, delayQuarters: 0 } };
+    localRisk: est?.localRisk ?? { blockPerQuarter: 0, delayPerQuarter: 0, delayQuarters: 0 }, priceRise, blockedMw: {} };
 }
 
 /** Put every pending policy whose quarter has come into effect (start of each forecast quarter). */

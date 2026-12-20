@@ -3,6 +3,7 @@
 // 6-option menu), and Alphabet and Amazon move the share of chip spend on their own designs by at most 2 points.
 // All utility parts are in units of the firm's last-quarter AI capex (chip parts: of its chip budget), so one lambda
 // works for every firm.
+import { firmCostShare } from '../politics/effects';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, dampedBestResponse, quantal } from '../games';
 import type { EngineState } from '../init';
@@ -21,6 +22,9 @@ const QUARTERS_PER_YEAR = 4;
 
 export interface HyperscalerContext {
   id: string;
+  /** Extra cost share of the firm's new data-centre building from state and federal policy where it now builds
+   *  (politics design 2026-12-19 §7); absent or 0 when politics is not modelled. */
+  politicsCost?: number;
   /** Last quarter's AI capex (opening: last reported capex × hyperscalerAiCapexShare). */
   lastCapex: number;
   /** The firm's own forecast of the capex its expected demand needs (the phase 2 momentum rule). */
@@ -123,7 +127,7 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
     fill: m['chips:fill'] ?? 1,
     contest: contest.value, contestParts: { swing: contest.swing, uncontracted: contest.uncontracted, gap: contest.gap },
     premium, ...(d ? {} : { demandMissing: `demand|${s.restraint?.asOf ?? '?'}|${id}` }),
-    signals, ocfRoom, signalFloor: signalFloor(s),
+    signals, ocfRoom, signalFloor: signalFloor(s), politicsCost: firmCostShare(s, id, p),
     ocfUsual: signals.unmeasured.includes('capexOcf') ? NaN : m[`capexocf:usual:${id}`] ?? NaN,
   };
 }
@@ -162,7 +166,9 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
     const fromDebt = Math.min(gap, debtRoom), fromEquity = gap - fromDebt;
     const financing = H * (flat ? capex * ctx.debtRatePerQuarter
       : fromDebt * ctx.debtRatePerQuarter + fromEquity * ctx.equityRatePerQuarter);
-    const profit = (earned - depreciation * capex - financing) / scale;
+    // Politics: conditions, grid-cost rules or tax breaks change the cost of the building (non-chip) part of capex.
+    const policy = (ctx.politicsCost ?? 0) * capex * (1 - param(p, 'chipShareOfAiCapex'));
+    const profit = (earned - depreciation * capex - financing - policy) / scale;
     // Value of waiting: the rent of capacity added beyond holding, times (1 − 1/premium).
     const waiting = nz(-ro * Math.max(0, earned - earnedHold) / scale * (1 - 1 / eff));
     const behind = nz(-param(p, 'behindPenalty') * ctx.contest * Math.max(0, rivalsAvg - g));
