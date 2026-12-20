@@ -594,10 +594,10 @@
     "max": 200
   },
   "lambdaHyperscaler": {
-    "value": 20,
+    "value": 7.5,
     "unit": "choice sharpness",
     "description": "How reliably hyperscalers pick their best capex option (0 = at random, large = always the best); quantal choice.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 40; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 20; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)))",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 20; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 40; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 20; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15))))",
     "min": 0,
     "max": 100
   },
@@ -618,18 +618,18 @@
     "max": 10
   },
   "qWeight": {
-    "value": 0.02,
+    "value": 0.04,
     "unit": "per unit of q",
     "description": "How much a market value above book value (Tobin's q above 1) pushes a firm to invest more.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.01; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 0.02; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.01; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 1
   },
   "empireWeight": {
-    "value": 0.15000000000000002,
+    "value": 0.45000000000000007,
     "unit": "per unit of free-cash margin",
     "description": "How much free cash flow relative to revenue pushes managers to invest more (Jensen 1986 free-cash-flow theory).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.07500000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15))",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 0.15000000000000002; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.07500000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)))",
     "min": 0,
     "max": 2
   },
@@ -674,34 +674,34 @@
     "max": 0.01
   },
   "lambdaDebtCloud": {
-    "value": 2.5,
+    "value": 0.625,
     "unit": "choice sharpness",
     "description": "How reliably debt-funded clouds pick their best option (0 = at random, large = always the best); quantal choice.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15))",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 2.5; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)))",
     "min": 0,
     "max": 100
   },
   "collateralHaircut": {
-    "value": 0.28125,
+    "value": 0.84375,
     "unit": "fraction of resale value",
     "description": "Share of the resale value of a cloud's GPUs that lenders will lend against (the financial accelerator's collateral term).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.375; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption; calibrated in phase 4 Task 15)))",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 0.28125; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.375; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption; calibrated in phase 4 Task 15))))",
     "min": 0,
     "max": 1
   },
   "ocfMultiple": {
-    "value": 1.5,
+    "value": 3,
     "unit": "quarters of operating cash flow",
     "description": "New credit lenders extend per dollar of a cloud's quarterly operating cash flow (the financial accelerator's cash-flow term).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 2; prior: assumption; calibrated in phase 4 Task 15))",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 1.5; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 2; prior: assumption; calibrated in phase 4 Task 15)))",
     "min": 0,
     "max": 20
   },
   "demandGrowthSpread": {
-    "value": 0.675,
+    "value": 1,
     "unit": "growth rate per quarter",
     "description": "How far a cloud thinks next quarter's demand growth could land above or below its expectation when weighing expansion.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.6000000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.4; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15)))",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 0.675; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.6000000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.4; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.1; prior: assumption; calibrated in phase 4 Task 15))))",
     "min": 0,
     "max": 1
   },
@@ -970,18 +970,18 @@
     "max": 100
   },
   "kalmanQ": {
-    "value": 0.00030000000000000003,
+    "value": 0.00007500000000000001,
     "unit": "growth rate squared per quarter",
     "description": "How much firms think the underlying growth of demand can shift from one quarter to the next (learning filter).",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.0006000000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.0004; prior: assumption; calibrated in phase 4 Task 15))",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 0.00030000000000000003; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.0006000000000000001; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 0.0004; prior: assumption; calibrated in phase 4 Task 15)))",
     "min": 0,
     "max": 1
   },
   "kalmanR": {
-    "value": 0.00375,
+    "value": 0.0075,
     "unit": "growth rate squared",
     "description": "How noisy firms think one quarter's observed demand growth is (learning filter); larger means they react more slowly.",
-    "source": "calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.0025; prior: assumption; calibrated in phase 4 Task 15)",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 0.00375; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 0.0025; prior: assumption; calibrated in phase 4 Task 15))",
     "min": 0,
     "max": 1
   },
@@ -1209,10 +1209,10 @@
     "max": 10
   },
   "caughtOutWeight": {
-    "value": 1,
+    "value": 0.5,
     "unit": "capex-quarters per unit of growth at full warning",
     "description": "Cost a hyperscaler attaches to growing capex while warning signs are lit: per unit of growth above holding, times the weighted 0-1 warning signs, in units of its last quarter's AI capex.",
-    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 1; prior: assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9)",
     "min": 0,
     "max": 10
   },
@@ -1281,26 +1281,26 @@
     "max": 4
   },
   "cautionScaleAlphabet": {
-    "value": 1,
+    "value": 0.75,
     "unit": "multiple",
     "description": "Alphabet's own scaling of the caught-out penalty, pulled toward 1 in tuning.",
-    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 1; prior: assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9)",
     "min": 0.25,
     "max": 4
   },
   "cautionScaleAmazon": {
-    "value": 1,
+    "value": 0.75,
     "unit": "multiple",
     "description": "Amazon's own scaling of the caught-out penalty, pulled toward 1 in tuning.",
-    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 1; prior: assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9)",
     "min": 0.25,
     "max": 4
   },
   "cautionScaleMeta": {
-    "value": 1,
+    "value": 0.75,
     "unit": "multiple",
     "description": "Meta's own scaling of the caught-out penalty, pulled toward 1 in tuning.",
-    "source": "assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9",
+    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 1; prior: assumption (builder's call, restraint design \u00a75.4); calibrated in Task 9)",
     "min": 0.25,
     "max": 4
   },
