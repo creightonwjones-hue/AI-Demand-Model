@@ -132,3 +132,40 @@ describe('Step A: power on cloud cards', () => {
     expect(sc.blocks.flatMap(b => b.members).every(m => m.note === undefined)).toBe(true)
   })
 })
+
+// Politics Task 8: a cloud's hover names the policy of the states it builds in and the local chance this quarter.
+describe('politics on the canvas', () => {
+  const member = (s: ReturnType<typeof buildScene>, id: string) => s.blocks.flatMap(b => b.members).find(m => m.id === id)
+  const politicsRow = (quarter: string) => ({ quarter, federal: { policy: 'grid-cost', since: '2026Q4' },
+    states: { TX: { policy: 'pause', since: '2027Q3', localChance: 0 }, VA: { policy: 'conditions', since: '2027Q1', localChance: 0.031 } },
+    firms: { microsoft: [{ state: 'TX', mw: 900 }, { state: 'VA', mw: 400 }] } }) as never
+  const withPolitics: RunResult = { ...run, politics: [politicsRow('2027Q4')],
+    decisions: [...run.decisions, { quarter: '2027Q2', playerId: 'state-TX', game: 'policy', question: 'Data-centre policy this quarter?', chosen: 0,
+      reason: 'Pause new permits: party lean (+0.67) and voter pressure (+0.40) weigh most for TX.', options: [{ label: 'Pause new permits', utility: 1, prob: 0.6, parts: {} }] }] }
+  it('site hover names the state policy', () => {
+    const note = member(buildScene(withPolitics, entities, '2027Q4', layout), 'microsoft')?.note ?? ''
+    expect(note).toContain('Texas pause on new permits since 2027Q3: party lean (+0.67) and voter pressure (+0.40) weigh most')
+    expect(note).toContain('Virginia conditions on new data centres since 2027Q1')
+    expect(note).toMatch(/local block or delay chance this quarter 3(\.1)?%/)
+  })
+  it('Congress and the states appear as players', () => {
+    const s = buildScene(withPolitics, entities, '2027Q4', layout)
+    const gov = s.blocks.find(b => b.id === 'governments')!
+    expect(gov.members.map(m => m.name)).toEqual(expect.arrayContaining(['Congress', 'Texas', 'Virginia']))
+    expect(member(s, 'state-TX')?.note).toBe('Texas: a pause on new data-centre permits since 2027Q3')
+  })
+})
+
+describe('held party control', () => {
+  it('the conditions panel says party control is held at today\'s, with sources', async () => {
+    const { heldControl } = await import('../../src/engine/browser-input')
+    const { heldControlHtml } = await import('../../src/app/conditions/panel')
+    const rows = heldControl(build, latestBuildDate(build))
+    expect(rows.find(r => r.jurisdiction === 'TX' && r.seat === 'governor')?.value).toBe('D')
+    expect(rows[0].jurisdiction).toBe('us')
+    const html = heldControlHtml(rows)
+    expect(html).toContain("Party control after future elections: held at today's")
+    expect(html).toContain('Texas governor: D')
+    expect(html).toContain('href="https://')
+  })
+})

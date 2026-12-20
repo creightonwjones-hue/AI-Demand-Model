@@ -7,13 +7,11 @@ import type { QuarterKey } from '../../data/schema';
 import type { EngineState } from '../init';
 import { param } from '../params';
 import type { EngineEvent, EngineParams } from '../types';
+import { POLICY_WORDS, STATE_NAMES } from './names';
 import { applyPending, policyCost, splitRequest } from './state';
 
-export const STATE_NAMES: Record<string, string> = { AZ: 'Arizona', CA: 'California', GA: 'Georgia', IA: 'Iowa', IL: 'Illinois',
-  NE: 'Nebraska', OH: 'Ohio', OR: 'Oregon', PA: 'Pennsylvania', TN: 'Tennessee', TX: 'Texas', VA: 'Virginia', WA: 'Washington', WI: 'Wisconsin' };
-const POLICY_WORDS: Record<string, string> = { nothing: 'no special data-centre rules', conditions: 'conditions on new data centres',
-  pause: 'a pause on new data-centre permits', loosen: 'looser rules and tax breaks for data centres', 'grid-cost': 'data centres paying their grid costs',
-  permitting: 'faster permits', preempt: 'federal override of state limits' };
+export { STATE_NAMES };
+
 const CONDITIONS_LOCAL_FACTOR = 0.7, QUARTERS_PER_YEAR = 4, MIN_EVENT_MW = 1;
 const FLEET = ':fleet';
 const isUs = (region: string) => region !== 'rest-of-world';
@@ -116,6 +114,21 @@ export function localStep(s: EngineState, p: EngineParams): EngineEvent[] {
     if (h.delay >= MIN_EVENT_MW) out.push({ quarter: q, entityId: owner, kind: 'local-delay', reason: `Local opposition delays about ${Math.round(h.delay)} MW of planned data centres by ${Math.round(delayQuarters)} quarters (${where}).` });
   }
   return out;
+}
+
+/** The quarter's politics for the canvas (RunResult.politics). */
+export function politicsQuarter(s: EngineState, p: EngineParams): import('../types').PoliticsQuarter {
+  const pol = s.politics!, q = s.grid.quarters[s.q];
+  const shares = stateMwShares(s);
+  const firms: Record<string, { state: string; mw: number }[]> = {};
+  for (const x of s.power?.sites ?? []) {
+    if (!x.state || x.energisedQuarter <= q || x.mw <= 0) continue;
+    const list = (firms[x.owner] ??= []), row = list.find(r => r.state === x.state);
+    if (row) row.mw += x.mw; else list.push({ state: x.state, mw: x.mw });
+  }
+  for (const list of Object.values(firms)) list.sort((a, b) => b.mw - a.mw);
+  return { quarter: q, federal: { policy: pol.federal.policy, since: pol.federal.since },
+    states: Object.fromEntries(Object.entries(pol.states).map(([st, v]) => [st, { policy: v.policy, since: v.since, localChance: localRate(s, st, p, shares) }])), firms };
 }
 
 /** Share (0–1) of a firm's planned MW facing a pause, conditions (counted half) or local blocks and delays (a year's rate). */

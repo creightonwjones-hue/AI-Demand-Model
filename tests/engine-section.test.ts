@@ -88,3 +88,9 @@ describe('consensus capex growth check', () => {
     expect(engineSection(quiet)).toContain('No hyperscaler turns cautious in the baseline run.')
   })
 })
+
+describe('politics caveat', () => {
+  it('engine check carries the politics caveat', () => {
+    expect(engineSection(engineSummary(baselineFixture, backtestFixture))).toContain('State and federal data-centre politics barely existed before 2025; the backtest cannot test this part.')
+  });
+});

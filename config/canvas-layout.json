@@ -1,5 +1,5 @@
 {
-  "description": "Canvas blocks: each is a single company card or a group of companies drawn as one container with pills. Money lines join blocks. Order within a row is left to right. Entities in no block get their own card when they have a visible line. 'aliases' route a flow kind from an entity to a block (the model's core-business-cash comes from rest-of-economy; the canvas shows it as Big Tech profits). 'labels' merges flow labels on the canvas (interest and repayments between the same blocks become one Debt service line). Lines under minUsdPerYear are left off the overview.",
+  "description": "Canvas blocks: each is a single company card or a group of companies drawn as one container with pills. Money lines join blocks. Order within a row is left to right. Entities in no block get their own card when they have a visible line. 'aliases' route a flow kind from an entity to a block (the model's core-business-cash comes from rest-of-economy; the canvas shows it as Big Tech profits). 'labels' merges flow labels on the canvas (interest and repayments between the same blocks become one Debt service line). Lines under minUsdPerYear are left off the overview. The 'governments' group (Congress and the data-centre states) shows only in runs that model politics.",
   "rows": [
     "money",
     "labs",
@@ -286,6 +286,27 @@
       "members": [
         "construction-and-power"
       ]
+    },
+    {
+      "id": "governments",
+      "label": "Data-centre governments",
+      "layer": "cloud",
+      "group": true,
+      "members": [
+        "us-congress",
+        "state-AZ",
+        "state-CA",
+        "state-GA",
+        "state-IA",
+        "state-IL",
+        "state-NE",
+        "state-OH",
+        "state-OR",
+        "state-PA",
+        "state-TX",
+        "state-VA",
+        "state-WA"
+      ]
     }
   ],
   "aliases": [
@@ -302,7 +323,20 @@
     "nvidia",
     "tsmc",
     "sk-hynix",
-    "cash-clouds"
+    "cash-clouds",
+    "us-congress",
+    "state-AZ",
+    "state-CA",
+    "state-GA",
+    "state-IA",
+    "state-IL",
+    "state-NE",
+    "state-OH",
+    "state-OR",
+    "state-PA",
+    "state-TX",
+    "state-VA",
+    "state-WA"
   ],
   "minUsdPerYear": 3000000000,
   "labels": {

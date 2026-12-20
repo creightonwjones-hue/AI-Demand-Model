@@ -1,3 +1,4 @@
+import { STATE_NAMES } from '../engine/politics/names';
 import './style.css';
 import meta from 'virtual:engine-meta';
 import layoutJson from '../../config/canvas-layout.json';
@@ -89,6 +90,7 @@ const panel = mountConditions(app, {
   onName(name) { setState({ name: name.trim() || undefined }); app.querySelector<HTMLElement>('.setup-name')!.textContent = state.name ?? 'Baseline'; },
   onClose() { panel.toggle(false); condBtn.setAttribute('aria-expanded', 'false'); },
   current: () => state.overrides,
+  heldControl: meta.heldControl ?? [],
 });
 condBtn.onclick = () => { panel.toggle(); condBtn.setAttribute('aria-expanded', String(!panel.el.hidden)); render(); };
 
@@ -165,6 +167,8 @@ function toast(text: string): void {
 }
 const entityNames: Record<string, string> = Object.fromEntries(meta.entities.map((e: { id: string; name: string }) => [e.id, e.name]));
 entityNames['us-government'] = 'US government';
+entityNames['us-congress'] = 'Congress';
+for (const [st, name] of Object.entries(STATE_NAMES)) entityNames[`state-${st}`] = name;
 entityNames.china = 'China';
 entityNames.lender = 'Lender';
 function closeDecision(): void { app.querySelector('.dv')?.remove(); }

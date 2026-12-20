@@ -134,6 +134,7 @@ export function engineSection(s: EngineSummary): string {
   const sgn = (x: number) => `${x >= 0 ? '+' : '−'}${Math.round(Math.abs(x) * 100)}%`;
   const growthRows = s.capexGrowth.map(r => `<tr><td>${r.year}</td><td class="num" data-label="Model">${Number.isFinite(r.model) ? sgn(r.model) : '—'}</td>
     <td class="num" data-label="Consensus">${r.consensus !== undefined ? sgn(r.consensus) : '<span class="muted">none published</span>'}</td></tr>`).join('');
+  const POLITICS_CAVEAT = 'State and federal data-centre politics barely existed before 2025; the backtest cannot test this part.';
   const turnLine = s.turns.length
     ? `Turns in the baseline run: ${s.turns.map(t => `${t.entityId} ${t.quarter}${t.kind === 'capex-reaccelerate' ? ' (speeds back up)' : ''}`).join('; ')}.`
     : 'No hyperscaler turns cautious in the baseline run.';
@@ -173,7 +174,7 @@ export function engineSection(s: EngineSummary): string {
       <div><h3>Hyperscaler capex growth, model against consensus</h3>
         <div class="scroll"><table class="t stack"><thead><tr><th>Year</th><th class="num">Model</th><th class="num">Consensus</th></tr></thead><tbody>${growthRows}</tbody></table></div>
         <p class="foot">Growth of the four firms' combined capex on the year before. Consensus is shown as a check; the model is never
-        fitted to it. ${esc(turnLine)}</p></div>
+        fitted to it. ${esc(turnLine)} ${esc(POLITICS_CAVEAT)}</p></div>
     </div>
 
     <h3>Backtest</h3>

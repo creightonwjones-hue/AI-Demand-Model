@@ -10,7 +10,7 @@ import { realisationFactors } from './players/deals';
 import { param } from './params';
 import { energisedMw, initPower, pipelineMw, powerStep } from './power/sites';
 import { initPolitics } from './politics/state';
-import { applyPolicyChanges, holdPaused, localStep } from './politics/effects';
+import { applyPolicyChanges, holdPaused, localStep, politicsQuarter } from './politics/effects';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
 import { stepChips } from './layers/chips';
@@ -125,6 +125,7 @@ export function runOnePath(input: EngineInput): RunResult {
   const theories = input.theories ?? RULES_MODE;
   const invariantErrors: string[] = [];
   let power: Record<string, PowerQuarter[]> | undefined;
+  const politicsLog: import('./types').PoliticsQuarter[] = [];
   if (theories.decisionsMode === 'games') {
     seedCloudVintages(s, CLOUDS);
     s.theories = theories;
@@ -159,7 +160,7 @@ export function runOnePath(input: EngineInput): RunResult {
     for (const d of decide(s, conditions, params, theories)) decisions.push(d);
     for (const e of s.decisionEvents ?? []) events.push(e);
     s.decisionEvents = [];
-    if (s.politics) { holdPaused(s); for (const e of localStep(s, params)) events.push(e); }
+    if (s.politics) { holdPaused(s); for (const e of localStep(s, params)) events.push(e); politicsLog.push(politicsQuarter(s, params)); }
     applyCommitments(s, params); // before the clouds layer counts this quarter's contracted rent
     const demand = stepDemand(s, conditions, params);
     const surprise = s.scenario?.demandScale;
@@ -182,5 +183,5 @@ export function runOnePath(input: EngineInput): RunResult {
     for (const e of fin.invariantErrors) invariantErrors.push(e);
   }
 
-  return { grid, flows, entities, nvidia, events, decisions, invariantErrors, asOf, start, ...(power ? { power } : {}) };
+  return { grid, flows, entities, nvidia, events, decisions, invariantErrors, asOf, start, ...(power ? { power } : {}), ...(politicsLog.length ? { politics: politicsLog } : {}) };
 }

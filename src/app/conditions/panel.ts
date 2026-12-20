@@ -2,6 +2,8 @@
 // Dragging a handle moves that quarter and eases its neighbours; letting go re-runs the engine once.
 import type { QuarterKey } from '../../data/schema';
 import { escapeHtml as esc } from '../../explorer/format';
+import type { HeldControl } from '../../engine/browser-input';
+import { STATE_NAMES } from '../../engine/politics/names';
 import { CONDITION_IDS } from '../../engine/conditions';
 import type { ConditionId, Conditions, Grid } from '../../engine/types';
 import type { Overrides } from '../url-state';
@@ -19,6 +21,16 @@ export interface PanelCallbacks {
   onChange(o: Overrides): void; onName(name: string): void; onClose(): void;
   /** The live overrides (they change before the engine replies), so quick edits build on each other. */
   current(): Overrides;
+  /** Party control held after future elections (shown so the user sees the assumption). */
+  heldControl?: readonly HeldControl[];
+}
+
+/** The held-control note (politics design §9): one line, then each seat with its source. */
+export function heldControlHtml(rows: readonly HeldControl[]): string {
+  if (!rows.length) return '';
+  const who = (r: HeldControl) => `${r.jurisdiction === 'us' ? 'US' : STATE_NAMES[r.jurisdiction] ?? r.jurisdiction} ${r.seat}`;
+  return `<details class="cp-held"><summary>Party control after future elections: held at today's</summary><ul>${rows.map(r =>
+    `<li>${esc(who(r))}: ${esc(r.value)} (${esc(r.detail)}) · <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.sourceTitle)}</a></li>`).join('')}</ul></details>`;
 }
 
 /** Conditions the user moved, and how many of those sit outside the forecast range somewhere. */
@@ -177,6 +189,7 @@ export function mountConditions(host: HTMLElement, cb: PanelCallbacks) {
         <div class="cp-bar"><label>Name this setup <input class="cp-name" maxlength="80" placeholder="e.g. Credit squeeze" value="${esc(p.name ?? '')}"></label>
         <button type="button" class="cp-reset-all"${Object.keys(p.overrides).length ? '' : ' disabled'}>Reset all</button></div>
         <div class="cp-grid">${CONDITION_IDS.map(id => chartCard(id, p)).join('')}</div>
+        ${heldControlHtml(cb.heldControl ?? [])}
         <div class="cp-foot">${Object.keys(p.overrides).length} edited${p.result ? ` · ${esc(p.result)}` : ''}</div>`;
       const nameInput = el.querySelector<HTMLInputElement>('.cp-name')!;
       nameInput.addEventListener('input', () => cb.onName(nameInput.value));

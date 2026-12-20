@@ -163,6 +163,17 @@ export interface RunResult {
   start: QuarterKey;
   /** Games mode only (Step A): each cloud's power by forecast quarter. */
   power?: Record<string, PowerQuarter[]>;
+  /** Games mode only: data-centre politics by forecast quarter. */
+  politics?: PoliticsQuarter[];
+}
+
+/** Data-centre politics in a forecast quarter (politics design 2026-12-19 §9): each state's and the federal policy, the
+ *  state's local block-or-delay chance this quarter, and each firm's planned MW by state (largest first). */
+export interface PoliticsQuarter {
+  quarter: QuarterKey;
+  federal: { policy: string; since: QuarterKey };
+  states: Record<string, { policy: string; since: QuarterKey; localChance: number }>;
+  firms: Record<string, { state: string; mw: number }[]>;
 }
 
 /** A cloud's power in a forecast quarter (Step A). */

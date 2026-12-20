@@ -1,6 +1,7 @@
 // Decision view (spec §8.4): the small game a company solved in a quarter, drawn in the locked style — a payoff table
 // for the capex race, a game tree for sequential moves, bars for bargaining, the honour-vs-contest comparison for a
 // guarantee, and options with each theory's share for a policy. Pure: a record in, HTML out.
+import { POLITICS_PARTS, politicsName } from '../engine/politics/names';
 import { escapeHtml as esc } from '../explorer/format';
 import type { GameNode } from '../engine/games';
 import type { QuarterKey } from '../data/schema';
@@ -105,9 +106,17 @@ function bargaining(d: DecisionRecord): string {
   return bars(items) + (terms ? `<p class="dv-terms">Terms: ${esc(terms)}</p>` : '');
 }
 
+/** Congress and the data-centre states (politics design §9): the chosen option's parts, every weight an assumption. */
+function politicsBars(d: DecisionRecord): string {
+  if (politicsName(d.playerId) === undefined) return '';
+  const parts = d.options[d.chosen]?.parts ?? {};
+  const items = POLITICS_PARTS.filter(([k]) => k in parts).map(([k, label]) => ({ label: `${label} (assumption)`, value: parts[k] }));
+  return items.length ? `<h4>Why this option</h4>${bars(items)}<p class="dv-assume">Assumption: each weight is a judgment prior in the engine settings (politics design §6); state and federal data-centre politics have too little history to fit them.</p>` : '';
+}
+
 function policy(d: DecisionRecord, names: Record<string, string>): string {
   const th = d.theories ? `<h4>What drove it</h4>${bars(Object.entries(d.theories).map(([k, v]) => ({ label: THEORY_NAMES[k] ?? k, value: v, extra: pct(v) })))}` : '';
-  return (d.tree?.children?.length ? treeSvg(d.tree, names) : '') + optionBars(d) + th;
+  return (d.tree?.children?.length ? treeSvg(d.tree, names) : '') + optionBars(d) + th + politicsBars(d);
 }
 
 export function decisionHtml(d: DecisionRecord, names: Record<string, string>): string {

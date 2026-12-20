@@ -3,6 +3,7 @@
 import { addQuarters } from '../data/quarters';
 import type { Entity, Layer, QuarterKey } from '../data/schema';
 import type { EngineEvent, FlowKind, RunResult } from '../engine/types';
+import { POLICY_SHORT, POLICY_WORDS, STATE_NAMES, politicsName } from '../engine/politics/names';
 
 export type Status = 'ok' | 'stressed' | 'default';
 export interface CanvasLayout {
@@ -74,6 +75,33 @@ function powerNote(run: RunResult, id: string, quarter: QuarterKey): string | un
   return `Power: ${fmtPower(x.energisedMw)} on of ${fmtPower(x.contractedMw)} contracted${idle}`;
 }
 
+/** Politics on a cloud's hover (politics design §9): the policy in each of the two states holding most of its planned
+ *  MW, why the state chose it, and the local block-or-delay chance this quarter. */
+function politicsNote(run: RunResult, id: string, quarter: QuarterKey): string | undefined {
+  const row = run.politics?.find(r => r.quarter === quarter);
+  const where = row?.firms[id]?.slice(0, 2) ?? [];
+  if (!row || !where.length) return undefined;
+  return where.map(({ state }) => {
+    const x = row.states[state];
+    if (!x) return '';
+    let why = '';
+    if (x.policy !== 'nothing') {
+      const d = run.decisions.filter(r => r.playerId === `state-${state}` && r.quarter <= quarter).at(-1);
+      const tail = d?.reason.replace(/^[^:]*:\s*/, '').replace(new RegExp(`\\s*for ${state}\\.?$`), '').replace(/\.$/, '');
+      if (tail) why = `: ${tail}`;
+    }
+    const pc = x.localChance * 100;
+    return `${STATE_NAMES[state] ?? state} ${POLICY_SHORT[x.policy] ?? x.policy} since ${x.since}${why}; local block or delay chance this quarter ${pc < 10 ? pc.toFixed(1) : Math.round(pc)}%`;
+  }).filter(Boolean).join('. ');
+}
+/** A government player's hover: its policy and since when. */
+function governmentNote(run: RunResult, id: string, quarter: QuarterKey): string | undefined {
+  const row = run.politics?.find(r => r.quarter === quarter);
+  if (!row) return undefined;
+  const x = id === 'us-congress' ? row.federal : row.states[id.slice('state-'.length)];
+  return x ? `${politicsName(id)}: ${POLICY_WORDS[x.policy] ?? x.policy} since ${x.since}` : undefined;
+}
+
 export function buildScene(run: RunResult, entities: readonly EntityLite[], quarter: QuarterKey, layout: CanvasLayout): Scene {
   const qi = run.grid.idx(quarter);
   const byId = new Map(entities.map(e => [e.id, e]));
@@ -130,13 +158,16 @@ export function buildScene(run: RunResult, entities: readonly EntityLite[], quar
   ];
   const blocks: SceneBlock[] = defs.map(def => {
     let d = def;
-    const memberIds = d.group ? d.members.filter(m => active.has(m) || layout.alwaysShown.includes(m) || defaulted.includes(m)) : d.members;
+    // Government players show only in runs that model politics.
+    const memberIds = (d.group ? d.members.filter(m => active.has(m) || layout.alwaysShown.includes(m) || defaulted.includes(m)) : d.members)
+      .filter(m => run.politics || politicsName(m) === undefined);
     // A group with a single company shown is drawn as that company's card, not an almost-empty container.
     const group = !!d.group && memberIds.length > 1;
-    if (d.group && memberIds.length === 1) d = { ...d, label: byId.get(memberIds[0])?.name ?? d.label };
+    if (d.group && memberIds.length === 1) d = { ...d, label: byId.get(memberIds[0])?.name ?? politicsName(memberIds[0]) ?? d.label };
     const members: SceneMember[] = memberIds.map(id => {
-      const note = powerNote(run, id, quarter);
-      return { id, name: byId.get(id)?.name ?? id, status: memberStatus(run, id, qi), x: 0, w: 0, ...(note ? { note } : {}) };
+      const note = politicsName(id) !== undefined ? governmentNote(run, id, quarter)
+        : [powerNote(run, id, quarter), politicsNote(run, id, quarter)].filter(Boolean).join('. ') || undefined;
+      return { id, name: byId.get(id)?.name ?? politicsName(id) ?? id, status: memberStatus(run, id, qi), x: 0, w: 0, ...(note ? { note } : {}) };
     });
     const status = members.reduce<Status>((w, m) => (RANK[m.status] > RANK[w] ? m.status : w), 'ok');
     let w: number;

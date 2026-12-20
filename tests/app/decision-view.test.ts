@@ -72,3 +72,23 @@ describe('capex decision parts', () => {
     expect(html).not.toContain('idle capacity'); // zero parts are left out
   });
 });
+
+// Politics Task 8 (design 2026-12-19 §9): state and Congress decisions show their parts, each tagged an assumption.
+describe('politics decisions', () => {
+  it('state decision shows its parts and assumption tags', () => {
+    const parts = { lean: 0.4, voters: 0.14, jobs: -0.06, competition: 0, diffusion: 0.18, statusQuo: 0.5 };
+    const d: DecisionRecord = { quarter: '2027Q2', playerId: 'state-TX', game: 'policy', question: 'Data-centre policy this quarter?', chosen: 1,
+      reason: 'Set conditions: keeping the current policy (+0.50) and party lean (+0.40) weigh most for TX.',
+      options: [{ label: 'Do nothing', utility: 0.2, prob: 0.1, parts }, { label: 'Set conditions', utility: 1.1, prob: 0.8, parts }] };
+    const html = decisionHtml(d, { 'state-TX': 'Texas' });
+    expect(html).toContain('Texas');
+    for (const label of ['Party lean', 'Voter pressure', 'Jobs and tax revenue', 'Neighbours’ policies', 'Keeping the current policy']) expect(html).toContain(label);
+    expect(html).toMatch(/assumption/i);
+    expect(html).toContain('80%');
+  });
+  it('Congress shows the veto risk part', () => {
+    const d: DecisionRecord = { quarter: '2027Q4', playerId: 'us-congress', game: 'policy', question: 'Federal data-centre law this quarter?', chosen: 0,
+      reason: 'x', options: [{ label: 'National pause on new permits', utility: 0.1, prob: 0.6, parts: { lean: 1, voters: 0.3, jobs: -0.6, statusQuo: 0, vetoRisk: -0.6 } }] };
+    expect(decisionHtml(d, { 'us-congress': 'Congress' })).toContain('Chance of a veto');
+  });
+});
