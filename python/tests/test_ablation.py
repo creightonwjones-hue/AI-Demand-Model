@@ -36,10 +36,11 @@ def test_shrink_penalty_is_0_at_scale_1_and_symmetric_in_log():
     assert math.isclose(shrink_penalty(at(Microsoft=2.0)), p["shrinkWeight"]["value"] * math.log(2) ** 2, rel_tol=1e-12)
 
 
-def test_caution_theories_are_kept_unless_dropping_them_gains_half_a_point():
+def test_caution_theories_are_always_kept():
+    # Owner decision 2026-12-20 replaces the reversed rule (off if dropping gains 0.5): caution stays on.
     assert CAUTION_THEORIES == {"realOptions", "caughtOut"}
-    assert keep_theory("realOptions", 10.0, 9.6)        # dropping it gains 0.4: kept
-    assert not keep_theory("realOptions", 10.0, 9.4)    # dropping it gains 0.6: off
+    assert keep_theory("realOptions", 10.0, 9.6)
+    assert keep_theory("realOptions", 10.0, 9.4)
     assert keep_theory("caughtOut", 10.0, 12.0)
     assert not keep_theory("tobinsQ", 10.0, 10.4)       # the usual rule: kept only if dropping it costs 0.5
     assert keep_theory("tobinsQ", 10.0, 10.6)

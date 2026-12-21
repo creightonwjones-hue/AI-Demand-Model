@@ -16,6 +16,12 @@
   | NVIDIA rev / DC / capex | 10.5 / 11.3 / 9.0 | 10.4 / 12.1 / 9.6 | 11.4 / 10.6 / 9.8 |
   | Vitest failures | 5 | 2 (Microsoft +30% 72%; Oracle sells GPUs 7 quarters, limit < 6) | not run |
 
+- **2026-12-21: To-do 1 and 2 done.** Caution always kept (owner decision); ablation gate passed (kept: peckingOrder,
+  financialAccelerator, tobinsQ, empireBuilding, extrapolativeExpectations, transactionCosts + caution + politics);
+  refit fit 10.1% / held-out 11.9%; baseline 11.7% / 11.9%. The last Vitest failure (Oracle sells GPUs 7 quarters with
+  every theory on) traced to the lender's coin-flip in the shortfall game; owner asked for an equity option too. Built
+  per `2026-12-21-cloud-equity-raises.md` (spec `2026-12-20-cloud-equity-raises-design.md`); see "Equity raises" below.
+  Full `npm test` green (522 Vitest, 162 pytest). **Next: To-do 3 (ABC).**
 - **To do, in order:**
   1. Make caution survive ablation by the owner's decision: always keep `realOptions` and `caughtOut`
      (`keep_theory` in `python/aidm/calibrate/ablation.py`), with a test. Then `npm run engine:ablate` once, then
@@ -172,3 +178,25 @@ Task 9: Ruling (probe fix): a federal law dated after the start quarter is pendi
 Task 9: Ruling (probe fix): a state whose next governor (a control row known at as-of, dated after the quarter) is of another party keeps its policy until that governor is seated ("a new government of another party is elected in TX and is seated in 2027Q1, so the outgoing one keeps the policy"). Before, GA and TX loosened in 2026Q4 under outgoing Republican governors. The politics-states lean test now compares party scores before and after seating. Cost if wrong: a real lame-duck act (they do happen) is ruled out.
 Task 9: shipped run (start 2026Q3) after the fixes: 2026Q4 federal grid costs; CA, WA conditions; IL pause; 2027Q1 VA conditions; 2027Q2 AZ conditions, PA pause; 2027Q3 NE loosen; GA, OH, TX keep conditions to 2030; Congress keeps grid costs; 18 local-block events; no warnings. Finding for Task 10: Illinois (D trifecta, no pledge) pauses at once — check its parts.
 Task 9: complete with the 5 known restraint failures still red (Vitest 506/511); pytest 152 passed, 2 skipped; tsc clean (commits b6e36c9..6a67e1d)
+
+## Equity raises (2026-12-21)
+
+- Data: 6 raises (SEC 424B5/424B2): Oracle 2026-02-02 ($25B: $5B mandatory convertible preferred + $20B at-the-market
+  program), 2026-11-02 ($10B); CoreWeave 2026-09-17 (ATM 35M shares ≈ $2.9B), 2026-12-07 ($3B shares + pre-funded
+  warrants); Nebius 2025-09-10 ($1B), 2025-11-12 (ATM 25M shares ≈ $2.6B). Oracle 2026-06-23 excluded (only added sales
+  agents). Lambda private: none.
+- Estimate at 2026-12-19: drop = −3.26% − 0.512 × (amount ÷ market value); se 3.26% / 0.447; slope just clears its se.
+  Before 2025-09-10: assumed −3% (Asquith & Mullins 1986).
+- Lender now best-responds (rolls whenever rolling pays it). `equityIssueFeeRate` 0.02 (assumption).
+- Recalibrated: same kept theories, gate passed, refit 10.1% / 11.9%, baseline 11.7% / 11.9%.
+- Outcome: shipped model — no equity raises, no GPU sales, no defaults (Oracle 8, CoreWeave 14, Nebius 14 loan draws);
+  every theory on — one raise (2030Q4 Oracle, $57.3B, shares −11.7%), no GPU sales. Oracle check passes.
+- Finding for the owner: with the lender fixed, borrowing always beats an announcement drop of ≥3% on the whole market
+  value; the model has no rising cost of borrowing as leverage grows (credit ratings), which is why real firms like
+  Oracle issue stock. A leverage-dependent borrowing cost would be the follow-up.
+- Rulings: Oracle June filing excluded; CoreWeave Dec counted ($3B cash); event date = filing date; Class A + Class B
+  share counts; Nebius Sep converts (unregistered) excluded; ATM size = share cap × prior close; hyperscaler price files
+  not refreshed (dividend re-adjustment would move investor estimates); lender best response; firms with no reported
+  value (Nebius, Lambda) raise against the value the game priced; two tests restated for owner decisions/new option:
+  test_ablation caution rule (owner decision 2026-12-20) and debt-clouds "never refinances" (Issue stock added to the
+  allowed set; never-refinance assertion kept).

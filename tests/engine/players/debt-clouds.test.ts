@@ -69,8 +69,9 @@ describe('covering a shortfall', () => {
   it('with credit shut and no collateral value it never refinances', () => {
     const ctx = { ...debtCloudContext(fresh(), cond, params, 'coreweave'), creditOpen: false, gpuResale: 0 };
     const g = shortfallGame(ctx, 5e9, params, games);
-    expect(['sell-gpus', 'default']).toContain(g.choice);
-    expect(g.tree.children!.map(c => c.label)).toEqual(['Refinance', 'Sell GPUs', 'Default']);
+    expect(g.choice).not.toBe('refinance');
+    expect(['sell-gpus', 'issue-stock', 'default']).toContain(g.choice); // issue-stock: equity-raise design 2026-12-20
+    expect(g.tree.children!.map(c => c.label)).toEqual(['Refinance', 'Sell GPUs', 'Issue stock', 'Default']);
     expect(g.tree.children![0].children!.map(c => c.label)).toEqual(['Roll over', 'Refuse']);
   });
   it('with credit open and a small shortfall it refinances', () => {

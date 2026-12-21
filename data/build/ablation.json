@@ -1,5 +1,5 @@
 {
-  "computed": "2026-12-20",
+  "computed": "2026-12-21",
   "calibration": {
     "keys": [
       "lambdaHyperscaler",
@@ -32,56 +32,20 @@
     ],
     "changed": {
       "lambdaHyperscaler": [
-        20,
+        7.5,
         10
       ],
-      "qWeight": [
-        0.02,
-        0.04
-      ],
       "empireWeight": [
-        0.15000000000000002,
+        0.45000000000000007,
         0.30000000000000004
       ],
       "lambdaDebtCloud": [
-        2.5,
-        0.625
-      ],
-      "collateralHaircut": [
-        0.28125,
-        0.84375
-      ],
-      "ocfMultiple": [
-        1.5,
-        3
-      ],
-      "demandGrowthSpread": [
-        0.675,
-        1
-      ],
-      "kalmanQ": [
-        0.00030000000000000003,
-        0.00007500000000000001
-      ],
-      "kalmanR": [
-        0.00375,
-        0.0075
-      ],
-      "caughtOutWeight": [
-        1,
-        0.5
+        0.625,
+        2.5
       ],
       "cautionScaleAlphabet": [
-        1,
+        0.75,
         0.5
-      ],
-      "cautionScaleAmazon": [
-        1,
-        0.75
-      ],
-      "cautionScaleMeta": [
-        1,
-        0.75
       ]
     },
     "tried": 270,
@@ -89,188 +53,188 @@
     "objective": "recency-weighted fit (half-life 4 quarters) + per-firm shrinkage",
     "start": "config/engine-params-reference.json",
     "fitMape": 11.760086299291558,
-    "holdoutMape": 16.12984556260456,
+    "holdoutMape": 16.129495295742753,
     "split": "fit \u22642025Q2, validation 2025Q3\u2013Q4, test 2026"
   },
   "ablation": [
     {
       "theory": "peckingOrder",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 29.010871705453834,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 28.988296570146854,
       "kept": true
     },
     {
       "theory": "tradeOff",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "financialAccelerator",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 17.304753526637324,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 17.30499519489975,
       "kept": true
     },
     {
       "theory": "tobinsQ",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 40.74442258303259,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 40.721852871805744,
       "kept": true
     },
     {
       "theory": "empireBuilding",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 25.019301938070797,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 24.9967254541239,
       "kept": true
     },
     {
       "theory": "extrapolativeExpectations",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 33.51139841017471,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 33.488833515055994,
       "kept": true
     },
     {
       "theory": "kalmanLearning",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 12.74646800260718,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 12.723883968340525,
       "kept": false
     },
     {
       "theory": "transactionCosts",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 17.073497980509895,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 17.050913418411398,
       "kept": true
     },
     {
       "theory": "cournotPricing",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.158331901121862,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.135747339023368,
       "kept": false
     },
     {
       "theory": "referenceClass",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "signalling",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "herding",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 14.414005570355554,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 14.39142100825706,
       "kept": false
     },
     {
       "theory": "timeToBuild",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "prospectTheory",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "labCompetition",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "openSubstitution",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "publicInterest",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "regulatoryCapture",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "publicChoice",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "baptistsBootleggers",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "pathDependence",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.299114717130381,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.276544249635698,
       "kept": false
     },
     {
       "theory": "bottleneck",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": false
     },
     {
       "theory": "realOptions",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 12.412236110468553,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 12.389651418228675,
       "kept": true,
       "note": "kept by owner decision (2026-12-20)"
     },
     {
       "theory": "caughtOut",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 12.63701261784586,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 12.647652536737562,
       "kept": true,
       "note": "kept by owner decision (2026-12-20)"
     },
     {
       "theory": "voterPressure",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": true,
       "note": "not testable on history"
     },
     {
       "theory": "interestGroups",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": true,
       "note": "not testable on history"
     },
     {
       "theory": "stateCompetition",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": true,
       "note": "not testable on history"
     },
     {
       "theory": "policyDiffusion",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": true,
       "note": "not testable on history"
     },
     {
       "theory": "vetoPlayers",
-      "validationWith": 15.194341634807733,
-      "validationWithout": 15.194341634807733,
+      "validationWith": 15.171757072709235,
+      "validationWithout": 15.171757072709235,
       "kept": true,
       "note": "not testable on history"
     }
@@ -297,7 +261,7 @@
     "tried": 271,
     "bustCheck": true,
     "fitMape": 10.114180427941767,
-    "holdoutMape": 11.897649373302116
+    "holdoutMape": 11.89759648957822
   },
   "gate": {
     "pass": true,
@@ -305,7 +269,7 @@
     "decisionsMode": "games",
     "games": {
       "nvidiaRevenue": {
-        "modelMape": 11.929028364071648,
+        "modelMape": 11.922240654307533,
         "naiveMape": 54.03895972704259,
         "driftMape": 36.7442668864742,
         "etsMape": 28.590628519349,
@@ -315,7 +279,7 @@
         "n": 76
       },
       "nvidiaDataCenter": {
-        "modelMape": 12.523262627212567,
+        "modelMape": 12.516487006133001,
         "naiveMape": 57.54408476939206,
         "driftMape": 37.91151845870272,
         "etsMape": 32.909980660656466,
@@ -325,7 +289,7 @@
         "n": 84
       },
       "hyperscalerCapex": {
-        "modelMape": 10.856195016444243,
+        "modelMape": 10.856168952386184,
         "naiveMape": 37.45735036627786,
         "driftMape": 27.772941800392303,
         "etsMape": 31.563764532023725,
@@ -387,7 +351,7 @@
         "n": 0
       }
     },
-    "gamesHoldoutMape": 11.897649373302116,
+    "gamesHoldoutMape": 11.89759648957822,
     "rulesHoldoutMape": 17.01184815757036
   }
 }

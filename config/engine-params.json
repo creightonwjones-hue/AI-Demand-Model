@@ -674,10 +674,10 @@
     "max": 0.01
   },
   "lambdaDebtCloud": {
-    "value": 0.625,
+    "value": 2.5,
     "unit": "choice sharpness",
     "description": "How reliably debt-funded clouds pick their best option (0 = at random, large = always the best); quantal choice.",
-    "source": "calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 2.5; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15)))",
+    "source": "calibrated 2026-12-21, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 0.625; prior: calibrated 2026-12-20, games-mode fit 2023Q1\u20132025Q2, refitted on the kept theories (was 2.5; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q2 (was 1.25; prior: calibrated 2026-12-01, games-mode fit 2023Q1\u20132025Q4 (was 5; prior: assumption; calibrated in phase 4 Task 15))))",
     "min": 0,
     "max": 100
   },
