@@ -38,6 +38,11 @@ export const EstimatesSchema = z.object({
   investor: z.record(z.string(), z.record(z.string(), z.object({
     beta: z.number(), se: z.number().nullable(), events: z.number(), method: z.string(),
   }))),
+  /** Cloud equity-raise design 2026-12-20: asOf → share-price drop on an equity raise, a + b × (amount ÷ market value),
+   *  pooled over the borrowing-funded clouds' raises known then, with standard errors and the method in words. */
+  equity: z.record(z.string(), z.object({
+    a: z.number(), b: z.number(), aSe: z.number().nullable(), bSe: z.number().nullable(), events: z.number(), method: z.string(),
+  })).optional(),
   /** Politics design 2026-12-19 §5.3, §8: asOf → each power region's data-centre load split over its model states, and the
    *  quarterly chance a planned project is blocked or delayed locally (Data Center Watch), with the method in words. */
   politics: z.record(z.string(), z.object({
@@ -85,6 +90,10 @@ export function demandEstimate(e: Estimates | undefined, asOf: string, firm: str
   if (!d) throw missing(`demand|${asOf}|${firm}`);
   return d;
 }
+
+export type EquityEstimate = NonNullable<Estimates['equity']>[string];
+/** Before enough raises are known: the average announcement drop of seasoned equity offerings (Asquith & Mullins 1986). */
+export const ASSUMED_EQUITY_DROP: EquityEstimate = { a: -0.03, b: 0, aSe: null, bSe: null, events: 0, method: 'assumption: −3% (Asquith & Mullins 1986)' };
 
 /** A hyperscaler's investor reaction to capex news known at `asOf` (restraint design §5.4). */
 export function investorEstimate(e: Estimates | undefined, asOf: string, firm: string): Estimates['investor'][string][string] {

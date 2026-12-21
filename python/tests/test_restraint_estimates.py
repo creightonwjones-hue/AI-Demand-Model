@@ -84,3 +84,46 @@ def test_real_busts_in_plausible_range():
     assert 0.3 < b["shale"]["peakToTrough"] < 0.9
     lo, hi = b["range"]["peakToTrough"]
     assert lo <= min(b["telecom"]["peakToTrough"], b["shale"]["peakToTrough"]) and hi >= max(b["telecom"]["peakToTrough"], b["shale"]["peakToTrough"])
+
+
+# ---- Cloud equity-raise design 2026-12-20: drop = a + b × relative size, pooled over raises known at the as-of date.
+from aidm.estimates import equity  # noqa: E402
+
+
+def _ev(date, size, ar):
+    return {"date": date, "firm": "x", "size": size, "ar": ar}
+
+
+def test_estimate_before_any_raise_is_assumed():
+    e = equity.estimate([_ev("2025-09-10", 0.05, -0.03)] * 5, "2024-12-31")
+    assert e["a"] == -0.03 and e["b"] == 0 and e["events"] == 0 and "assumption" in e["method"]
+    assert e["aSe"] is None and e["bSe"] is None
+
+
+def test_estimate_flat_when_slope_unmeasured():
+    evs = [_ev(f"2026-0{i}-01", 0.05, ar) for i, ar in enumerate([-0.02, -0.04, -0.06, -0.08], start=1)]
+    e = equity.estimate(evs, "2026-12-31")
+    assert math.isclose(e["a"], -0.05) and e["b"] == 0 and e["method"].startswith("flat") and e["events"] == 4
+
+
+def test_estimate_scaled():
+    evs = [_ev(f"2026-0{i}-01", s, -0.02 - 0.5 * s) for i, s in enumerate([0.01, 0.03, 0.05, 0.08, 0.12], start=1)]
+    e = equity.estimate(evs, "2026-12-31")
+    assert math.isclose(e["a"], -0.02, abs_tol=1e-9) and math.isclose(e["b"], -0.5, abs_tol=1e-9)
+    assert e["bSe"] is not None and e["events"] == 5
+
+
+def test_events_for_window():
+    raises = [{"entity_id": "x", "date": "2026-01-07", "usd": "1e9", "shares_outstanding": "1e8"}]
+    closes = {"x": {"2026-01-05": 100.0, "2026-01-06": 100.0, "2026-01-07": 50.0, "2026-01-08": 101.0}}
+    index = {"2026-01-05": 10.0, "2026-01-06": 10.0, "2026-01-07": 99.0, "2026-01-08": 10.3}
+    [e] = equity.events_for(raises, closes, index)
+    assert e["date"] == "2026-01-07" and e["firm"] == "x"
+    assert math.isclose(e["ar"], math.log(1.01) - math.log(1.03))
+    assert math.isclose(e["size"], 1e9 / (1e8 * 100.0))
+
+
+def test_committed_equity_estimate():
+    latest = max(EST["equity"])
+    e = EST["equity"][latest]
+    assert e["events"] >= 6 and e["a"] <= 0

@@ -3,7 +3,7 @@
 // config/engine-params.json); a sign whose inputs are missing is 0 and listed as unmeasured, never NaN.
 import { exposure } from '../politics/effects';
 import type { AsOfData } from '../asof';
-import type { Estimates } from '../estimates';
+import type { EquityEstimate, Estimates } from '../estimates';
 import { addQuarters } from '../../data/quarters';
 import type { Metric, QuarterKey } from '../../data/schema';
 import type { EngineState } from '../init';
@@ -33,6 +33,7 @@ export interface RestraintInputs {
   asOf: string;
   demand?: Estimates['demand'][string];
   investor?: Estimates['investor'][string];
+  equity?: EquityEstimate;
 }
 
 const USUAL_QUARTERS = 8;

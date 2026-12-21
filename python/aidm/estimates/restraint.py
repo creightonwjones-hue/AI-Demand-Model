@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import busts, demand, investor
+import csv
+
+from . import busts, demand, equity, investor
 
 FIRMS = ["microsoft", "alphabet", "amazon", "meta"]
 SEGMENT = "AI demand proxy"
@@ -55,6 +57,10 @@ def restraint_estimates(build_dir: Path, dates: list[str], lab_points: dict[str,
     for f in FIRMS:
         rel = json.loads((raw / f"{f}-earnings.json").read_text())["dates"] if (raw / f"{f}-earnings.json").exists() else []
         events[f] = investor.events_for(closes(f), index, rel, capex_first_reported(facts, f)) if index else []
+    # Cloud equity-raise design 2026-12-20: share-price drop on equity raises, pooled over the listed borrowing-funded clouds.
+    raises_csv = build_dir.parent / "manual" / "equity-raises.csv"
+    raises = list(csv.DictReader(raises_csv.open())) if raises_csv.exists() else []
+    eq_events = equity.events_for(raises, {f: closes(f) for f in {r["entity_id"] for r in raises}}, index) if index else []
     out_d, out_i = {}, {}
     for d in dates:
         out_d[d], out_i[d] = {}, {}
@@ -63,4 +69,5 @@ def restraint_estimates(build_dir: Path, dates: list[str], lab_points: dict[str,
             last_q = pts[-1][0] if pts else qnum(f"{d[:4]}Q{(int(d[5:7]) - 1) // 3 + 1}") - 1
             out_d[d][f] = demand.estimate(pts, lab_points.get(d, []), last_q)
             out_i[d][f] = investor.estimate(events[f], d)
-    return {"demand": out_d, "investor": out_i, "busts": busts.bust_shapes(series)}
+    return {"demand": out_d, "investor": out_i, "equity": {d: equity.estimate(eq_events, d) for d in dates},
+            "busts": busts.bust_shapes(series)}

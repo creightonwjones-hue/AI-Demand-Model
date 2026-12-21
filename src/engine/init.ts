@@ -330,7 +330,8 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
     commitmentLog: [],
     government: initGovernment(data, grid, start),
-    restraint: { asOf: data.asOf, demand: data.estimates?.demand?.[data.asOf], investor: data.estimates?.investor?.[data.asOf] },
+    restraint: { asOf: data.asOf, demand: data.estimates?.demand?.[data.asOf], investor: data.estimates?.investor?.[data.asOf],
+      equity: data.estimates?.equity?.[data.asOf] },
     modelDeals: [],
   };
 }

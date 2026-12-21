@@ -2,13 +2,19 @@
 import { describe, expect, it } from 'vitest';
 import { asOfView } from '../../src/engine/asof';
 import { latestBuildDate } from '../../src/engine/backtest';
-import { bustRanges, conditionEstimate, demandEstimate, governmentFit, investorEstimate, politicsEstimate, realisationRates } from '../../src/engine/estimates';
+import { ASSUMED_EQUITY_DROP, bustRanges, conditionEstimate, demandEstimate, governmentFit, investorEstimate, politicsEstimate, realisationRates } from '../../src/engine/estimates';
 import { loadBuild } from '../../src/engine/node-io';
 
 const build = loadBuild();
 const latest = latestBuildDate(build);
 
 describe('precomputed estimates', () => {
+  it('the equity-raise drop is estimated at the latest date and assumed before any raise (equity-raise design 2026-12-20)', () => {
+    const e = build.estimates!.equity![latest];
+    expect(e.events).toBeGreaterThanOrEqual(6);
+    expect(e.a).toBeLessThanOrEqual(0);
+    expect(ASSUMED_EQUITY_DROP.a).toBe(-0.03);
+  });
   it('a missing key stops the run with a message naming it', () => {
     expect(() => governmentFit(build.estimates, '2020-01-01', '2020Q2', '111')).toThrow('estimate missing: government|2020-01-01|2020Q2|111 — run npm run data:build');
     expect(() => conditionEstimate(asOfView(build, '2020-01-02'), 'creditSpread')).toThrow('estimate missing: conditions|2020-01-02|creditSpread');
