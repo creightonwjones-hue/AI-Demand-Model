@@ -62,7 +62,7 @@ function actual(d: AsOfData, t: BacktestTarget, q: QuarterKey): number | undefin
 }
 
 /** The model's value for a target. Hyperscaler capex: modelled AI capex grossed up to total by hyperscalerAiCapexShare. */
-function modelled(r: RunResult, t: BacktestTarget, i: number, p: EngineParams): number {
+export function modelled(r: RunResult, t: BacktestTarget, i: number, p: EngineParams): number {
   switch (t) {
     case 'nvidiaRevenue': return r.nvidia[i].revenue;
     case 'nvidiaDataCenter': return r.nvidia[i].dataCenter;
