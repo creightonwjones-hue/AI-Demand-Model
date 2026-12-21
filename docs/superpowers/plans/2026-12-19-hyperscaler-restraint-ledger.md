@@ -213,3 +213,8 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
   count from the filing, price from Yahoo) — if wrong, Nebius's value is slightly overstated versus the others. Fit
   unchanged (11.7% / 11.9%), backtest unchanged, shipped Nebius events unchanged (14 loan draws); full tests green.
   Lambda (private) still uses backlog after costs.
+- 2026-12-21 To-do 3 done: `npm run engine:abc` — 5381 runs in 18 min; weighted mean fit 11.42% / validation 10.93% /
+  held out 14.01% (one path 12.05 / 10.50 / 11.90). Theories kept on 20 particles (weighted draw, seed 0, all theories
+  on; report only): peckingOrder, financialAccelerator, tobinsQ, empireBuilding, extrapolativeExpectations 20/20;
+  transactionCosts 13/20; herding 1/20; every other tested theory 0/20; caution and politics 20/20 by rule. Matches the
+  shipped set; transactionCosts is the one borderline theory. Counted before the leverage borrowing cost (next).
