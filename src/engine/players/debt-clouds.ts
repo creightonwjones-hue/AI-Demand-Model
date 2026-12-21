@@ -2,7 +2,7 @@
 // capacity by prospect theory against their own recent growth (below the reference point, riskier options gain weight),
 // raise new credit against GPU collateral and cash flow (financial accelerator), and choose in advance how they would
 // cover a cash shortfall: refinance, sell GPUs, issue stock or default — a two-level game with the lender's response.
-import { ASSUMED_EQUITY_DROP, type EquityEstimate } from '../estimates';
+import { equityDrop, type EquityEstimate } from '../estimates';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, prospectValue, solveTree, type GameNode } from '../games';
 import type { EngineState } from '../init';
@@ -16,7 +16,6 @@ export const DEBT_CLOUDS: readonly string[] = DEBT_FUNDED;
 const ACTIONS = ['expand', 'hold', 'shrink'] as const;
 type Action = typeof ACTIONS[number];
 const SHORTFALL = ['refinance', 'sell-gpus', 'issue-stock', 'default'] as const;
-const MAX_EQUITY_DROP = -0.5;
 const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
 const LOOKBACK = 4;
@@ -98,12 +97,7 @@ export function creditCapacity(ctx: DebtCloudContext, p: EngineParams, th: Theor
   return param(p, 'collateralHaircut') * Math.max(0, ctx.gpuResale) * ctx.chipBook + param(p, 'ocfMultiple') * Math.max(0, ctx.ocf);
 }
 
-/** Announcement share-price drop for a raise of `size` × market value (cloud equity-raise design 2026-12-20): a + b × size
- *  from the measured estimate (absent: the assumption), never a gain and never below −50%. */
-export function equityDrop(est: EquityEstimate | undefined, size: number): number {
-  const e = est ?? ASSUMED_EQUITY_DROP;
-  return Math.max(MAX_EQUITY_DROP, Math.min(0, e.a + e.b * size));
-}
+export { equityDrop }; // cloud equity-raise design 2026-12-20 (lives in estimates.ts so finance can use it)
 
 /** The firm's move (refinance / sell GPUs / issue stock / default) and, after a refinancing request, the lender's (roll over / refuse).
  *  Payoffs in USD over the decision horizon. A failed attempt (refused, or a sale that cannot cover the gap) ends in

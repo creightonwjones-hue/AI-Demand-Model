@@ -3,7 +3,12 @@
 import { describe, expect, it } from 'vitest';
 import { allTheoriesOn } from './games-config';
 import type { EquityEstimate } from '../../src/engine/estimates';
-import { loadParams } from '../../src/engine/node-io';
+import { asOfView } from '../../src/engine/asof';
+import { latestBuildDate } from '../../src/engine/backtest';
+import { makeGrid } from '../../src/engine/grid';
+import { initState } from '../../src/engine/init';
+import { afterRaise, stepFinance } from '../../src/engine/layers/finance';
+import { loadBuild, loadParams } from '../../src/engine/node-io';
 import { param } from '../../src/engine/params';
 import { equityDrop, shortfallGame, type DebtCloudContext } from '../../src/engine/players/debt-clouds';
 import type { GameNode } from '../../src/engine/games';
@@ -62,5 +67,32 @@ describe('equity raises: the shortfall game', () => {
     expect(child(refi, 'roll').infeasible).toBe(true);
     expect(child(refi, 'refuse').prob).toBe(1);
     expect(refi.payoffs!.oracle).toBeCloseTo(child(refi, 'refuse').payoffs!.oracle, 0);
+  });
+});
+
+describe('equity raises: carrying one out', () => {
+  it('market value after two raises', () => {
+    expect(afterRaise(afterRaise(100e9, -0.05, 5e9), -0.06, 5e9)).toBeCloseTo((100e9 * 0.95 + 5e9) * 0.94 + 5e9, 0);
+    expect(afterRaise(1e9, -0.5, 0)).toBe(0.5e9);
+    expect(afterRaise(1e9, -2, 0)).toBe(0);
+  });
+  it('issue-stock covers the shortfall without a sale or loan', () => {
+    const build = loadBuild();
+    const s = initState(asOfView(build, latestBuildDate(build)), params, makeGrid(), '2026Q3');
+    s.theories = on;
+    s.ledger.sheets.oracle.cash = 0;
+    s.plan.shortfall.oracle = 'issue-stock';
+    const value0 = s.memory['float:oracle'] ?? s.memory['equity:oracle'];
+    const r = stepFinance(s, [], params, { creditSpread: 1, riskFree: 4, gpuResale: 0.5 });
+    const mine = r.events.filter(e => e.entityId === 'oracle');
+    const raise = mine.filter(e => e.kind === 'equity-raise');
+    expect(raise).toHaveLength(1);
+    expect(raise[0].reason).toMatch(/Issued \$[\d.]+B of stock to meet payments due; shares fell [\d.]+%/);
+    expect(mine.filter(e => e.kind === 'asset-sale' || e.kind === 'loan-draw')).toEqual([]);
+    const eq = r.flows.filter(f => f.kind === 'equity' && f.to === 'oracle');
+    expect(eq).toHaveLength(1);
+    expect(eq[0].from).toBe('equity-market');
+    expect(r.invariantErrors).toEqual([]);
+    expect(s.memory['float:oracle'] ?? s.memory['equity:oracle']).not.toBe(value0);
   });
 });

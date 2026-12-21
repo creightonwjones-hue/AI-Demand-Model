@@ -5,6 +5,8 @@
 import type { EngineState } from '../init';
 import { rescheduleCommitment } from '../contracts';
 import { checkInvariant, drawLoan, netFinancialAssets, post, repayLoan } from '../ledger';
+import { theoryOn } from '../decisions';
+import { equityDrop } from '../estimates';
 import { param } from '../params';
 import type { EngineEvent, EngineParams, EntityQuarter, Flow, FlowKind, Minsky } from '../types';
 import type { NewLoan } from './clouds';
@@ -111,6 +113,13 @@ const LABS = new Set(['openai', 'anthropic', 'spacex', 'ai-startups', 'cerebras'
 const COST_SINK = 'rest-of-economy';
 const EMERGENCY_LENDER = 'private-credit-other';
 const VC = 'venture-capital';
+const EQUITY_MARKET = 'equity-market';
+
+/** Market value after an equity raise (cloud equity-raise design 2026-12-20): the old value falls by the drop, the cash
+ *  raised is added; never below zero. */
+export function afterRaise(value: number, drop: number, amount: number): number {
+  return Math.max(0, value * (1 + drop) + amount);
+}
 const NVIDIA_ID = 'nvidia';
 const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
@@ -206,6 +215,22 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     if (short <= 0) continue;
     // Games mode: the firm's chosen way to cover a shortfall (players/debt-clouds.ts); absent = the phase 2 rule.
     const action = s.plan.shortfall[payerId];
+    if (action === 'issue-stock') {
+      const key = s.memory[`float:${payerId}`] !== undefined ? `float:${payerId}` : s.memory[`equity:${payerId}`] !== undefined ? `equity:${payerId}` : undefined;
+      const value = key ? s.memory[key] : NaN;
+      if (Number.isFinite(value) && value > short) {
+        const est = s.restraint?.equity;
+        const drop = s.theories && theoryOn(s.theories, 'peckingOrder') ? equityDrop(est, short / value) : 0;
+        const f: Flow = { quarter, from: EQUITY_MARKET, to: payerId, amountUsd: short, kind: 'equity', label: 'Issues stock' };
+        post(l, f);
+        record(f);
+        s.memory[key!] = afterRaise(value, drop, short);
+        const basis = est && !est.method.startsWith('assumption') ? `measured on ${est.events} raises` : 'assumed';
+        events.push({ quarter, entityId: payerId, kind: 'equity-raise',
+          reason: `Issued ${fmt(short)} of stock to meet payments due; shares fell ${(-drop * 100).toFixed(1)}% (${basis})` });
+        continue;
+      }
+    }
     if (action === 'sell-gpus') {
       const sale = sellGpus(s, payerId, short, ctx.gpuResale ?? 0, p);
       if (sale.proceeds > 0) {

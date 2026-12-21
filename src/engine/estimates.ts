@@ -94,6 +94,14 @@ export function demandEstimate(e: Estimates | undefined, asOf: string, firm: str
 export type EquityEstimate = NonNullable<Estimates['equity']>[string];
 /** Before enough raises are known: the average announcement drop of seasoned equity offerings (Asquith & Mullins 1986). */
 export const ASSUMED_EQUITY_DROP: EquityEstimate = { a: -0.03, b: 0, aSe: null, bSe: null, events: 0, method: 'assumption: −3% (Asquith & Mullins 1986)' };
+const MAX_EQUITY_DROP = -0.5;
+
+/** Announcement share-price drop for a raise of `size` × market value: a + b × size from the measured estimate (absent:
+ *  the assumption), never a gain and never below −50%. */
+export function equityDrop(est: EquityEstimate | undefined, size: number): number {
+  const e = est ?? ASSUMED_EQUITY_DROP;
+  return Math.max(MAX_EQUITY_DROP, Math.min(0, e.a + e.b * size));
+}
 
 /** A hyperscaler's investor reaction to capex news known at `asOf` (restraint design §5.4). */
 export function investorEstimate(e: Estimates | undefined, asOf: string, firm: string): Estimates['investor'][string][string] {
