@@ -121,3 +121,23 @@ def test_segment_facts_use_only_each_filings_own_current_period():
            {"start": "2024-07-01", "end": "2025-06-30", "val": 106e9, "accn": "k25", "form": "10-K", "filed": "2025-07-30", "member": m}]
     q2 = [f["value"] for f in segment_facts(raw, entity) if f["quarter"] == "2023Q2"]
     assert q2 == [24e9]
+
+
+def test_equity_raises_file():
+    # Cloud equity-raise design 2026-12-20: real raises by the borrowing-funded clouds (SEC 424B5) and their prices.
+    import csv
+    rows = list(csv.DictReader((ROOT / "data" / "manual" / "equity-raises.csv").open()))
+    assert len(rows) >= 6
+    for r in rows:
+        assert r["entity_id"] in {"oracle", "coreweave", "nebius"}
+        assert float(r["usd"]) > 0 and float(r["shares_outstanding"]) > 0
+        assert r["as_known_at"] == r["date"] and r["source_url"].startswith("https://www.sec.gov/")
+    oracle = {r["date"] for r in rows if r["entity_id"] == "oracle"}
+    assert {"2026-02-02", "2026-11-02"} <= oracle
+    assert "2026-06-23" not in oracle  # that filing only added sales agents to the February program (ledger ruling)
+    assert not any(r["entity_id"] == "nebius" and r["date"] == "2025-07-03" for r in rows)
+    for firm in {"oracle", "coreweave", "nebius"}:
+        closes = [c["date"] for c in json.loads((ROOT / "data" / "raw" / "prices" / f"{firm}.json").read_text())["closes"]]
+        for r in rows:
+            if r["entity_id"] == firm:
+                assert closes[0] < r["date"] < closes[-1]

@@ -11,6 +11,8 @@ from .fetch import fetch_with_policy
 from .loaders import load_entities
 
 FIRMS = ["microsoft", "alphabet", "amazon", "meta"]
+# Cloud equity-raise design 2026-12-20: the listed borrowing-funded clouds, for the equity-raise event study (no earnings).
+DEBT_FIRMS = ["oracle", "coreweave", "nebius"]
 INDEX = "^GSPC"
 START = 1609459200  # 2021-01-01
 
@@ -40,7 +42,7 @@ def fetch_prices(root: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     retrieved = dt.date.today().isoformat()
     ents = {e["id"]: e for e in load_entities(root / "config" / "entities.json")}
-    for sym, name in [*((ents[f]["ticker"], f) for f in FIRMS), (INDEX, "sp500")]:
+    for sym, name in [*((ents[f]["ticker"], f) for f in [*FIRMS, *DEBT_FIRMS]), (INDEX, "sp500")]:
         rows = _closes(sym)
         (out / f"{name}.json").write_text(json.dumps({"symbol": sym, "retrieved": retrieved, "source": "Yahoo Finance chart API",
                                                        "closes": rows}) + "\n")
