@@ -22,6 +22,8 @@
   every theory on) traced to the lender's coin-flip in the shortfall game; owner asked for an equity option too. Built
   per `2026-12-21-cloud-equity-raises.md` (spec `2026-12-20-cloud-equity-raises-design.md`); see "Equity raises" below.
   Full `npm test` green (522 Vitest, 162 pytest). **Next: To-do 3 (ABC).**
+- **Owner 2026-12-21:** ABC (To-do 3) started; **after ABC, add a borrowing cost that rises with leverage** (design and
+  plan first), then re-ablate + baseline, then To-do 4 checks on the final model, then To-do 5.
 - **To do, in order:**
   1. Make caution survive ablation by the owner's decision: always keep `realOptions` and `caughtOut`
      (`keep_theory` in `python/aidm/calibrate/ablation.py`), with a test. Then `npm run engine:ablate` once, then
