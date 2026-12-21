@@ -22,6 +22,14 @@
   every theory on) traced to the lender's coin-flip in the shortfall game; owner asked for an equity option too. Built
   per `2026-12-21-cloud-equity-raises.md` (spec `2026-12-20-cloud-equity-raises-design.md`); see "Equity raises" below.
   Full `npm test` green (522 Vitest, 162 pytest). **Next: To-do 3 (ABC).**
+- **2026-12-21 resume here (fresh session).** Done: ABC + theory count; research report
+  `reports/Validating bubble and boom models.md`; sealed forecast `forecasts/2026-12-21-sealed.json` (commit 843e0bd,
+  sha256 264d87e0…, test `tests/engine/sealed-forecast.test.ts` fails on any edit; script `scripts/engine/seal-forecast.ts`).
+  Next, in order: (1) leverage borrowing cost — owner to pick rating ladder / smooth curve / assumed slope; show design in
+  a few lines, then build test-first; any new version is scored against the sealed file. (2) re-ablate + baseline.
+  (3) To-do 4 checks. (4) To-do 5. Report recommendations 2–7 (stop gating on seen 2026 quarters, score ranges, bust
+  priors from past busts, switches inside ABC, window averaging) not yet scheduled — owner to choose. Working rules from
+  the owner: no subagents, no process-skill ceremony, short replies.
 - **Owner 2026-12-21:** ABC (To-do 3) started; **after ABC, add a borrowing cost that rises with leverage** (design and
   plan first), then re-ablate + baseline, then To-do 4 checks on the final model, then To-do 5.
 - **To do, in order:**
