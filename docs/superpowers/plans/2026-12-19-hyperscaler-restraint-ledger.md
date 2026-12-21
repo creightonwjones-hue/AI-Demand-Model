@@ -30,6 +30,22 @@
   (3) To-do 4 checks. (4) To-do 5. Report recommendations 2–7 (stop gating on seen 2026 quarters, score ranges, bust
   priors from past busts, switches inside ABC, window averaging) not yet scheduled — owner to choose. Working rules from
   the owner: no subagents, no process-skill ceremony, short replies.
+- **Owner decisions 2026-12-21 (later), these change the order above:**
+  - *Starting point from reported sales.* NVIDIA 10-Q (quarter to 2026-10-25): Hyperscale $60.1B (52%), AI Clouds,
+    Industrial & Enterprise $47.5B (41%, +195% y/y), Edge $8.2B (7%). The model's 2027 buyer mix is big tech ~67%, AI
+    clouds ~25%, others ~8%, so it under-weights ACIE. Reported (audited) sales may set *today's* buyer mix; they must not
+    set growth. NVIDIA guidance and consensus stay display-only. Check whether NVIDIA counts Oracle as Hyperscale (one
+    company was moved ACIE → Hyperscale in FY27 Q2).
+    Measured: baseline 2026Q3 (NVIDIA's Oct quarter) Hyperscale $86.2B vs actual $60.1B; ACIE $17.6B (16%) vs $47.5B
+    (41%). Data Center total about right (103.8 vs 107.6); the mix is wrong. In `layers/chips.ts` only the four
+    CASH_FUNDED clouds count as Hyperscale; everything else (incl. Oracle) is ACIE. History quarters show 0 for both
+    (run.ts looks up 'Hyperscale', the CSV says 'Data Center - Hyperscale').
+  - *Tuning on past bubbles.* Tuning on 2023–26 teaches "boom continues". Owner agrees to calibrate player behaviour on
+    past boom-busts (first candidate: telecom 1999–2002, with Cisco/Lucent vendor financing as the analogue of NVIDIA's
+    $32B neocloud commitments) and to test that the same rules produce both boom and bust. Needs design first.
+  - *Fed as a player.* Fed raised to 4.00–4.25% on 2026-12-09 (FRED DFEDTARU: 3.75 → 4.00 Sep 17, → 4.25 Dec 10). Dec
+    dot plot median end-2027 4.6% (two more hikes; 9 see 4.6, 8 see 4.9, 1 lower), 2028 4.1% — from secondary sites, to
+    confirm on federalreserve.gov. Today rates are only DGS10 held flat. Pair with the leverage borrowing cost.
 - **Owner 2026-12-21:** ABC (To-do 3) started; **after ABC, add a borrowing cost that rises with leverage** (design and
   plan first), then re-ablate + baseline, then To-do 4 checks on the final model, then To-do 5.
 - **To do, in order:**
