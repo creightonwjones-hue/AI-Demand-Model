@@ -95,4 +95,17 @@ describe('equity raises: carrying one out', () => {
     expect(r.invariantErrors).toEqual([]);
     expect(s.memory['float:oracle'] ?? s.memory['equity:oracle']).not.toBe(value0);
   });
+  it('a firm with no reported market value raises against the value the game priced (Nebius, Lambda)', () => {
+    const build = loadBuild();
+    const s = initState(asOfView(build, latestBuildDate(build)), params, makeGrid(), '2026Q3');
+    s.theories = on;
+    s.ledger.sheets.nebius.cash = 0;
+    s.plan.shortfall.nebius = 'issue-stock';
+    s.plan.issueValue.nebius = 50e9;
+    const r = stepFinance(s, [], params, { creditSpread: 1, riskFree: 4, gpuResale: 0.5 });
+    const mine = r.events.filter(e => e.entityId === 'nebius');
+    expect(mine.filter(e => e.kind === 'equity-raise')).toHaveLength(1);
+    expect(mine.filter(e => e.kind === 'loan-draw')).toEqual([]);
+    expect(s.memory['float:nebius']).toBeLessThan(50e9 + r.flows.find(f => f.kind === 'equity' && f.to === 'nebius')!.amountUsd);
+  });
 });

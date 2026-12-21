@@ -216,15 +216,16 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     // Games mode: the firm's chosen way to cover a shortfall (players/debt-clouds.ts); absent = the phase 2 rule.
     const action = s.plan.shortfall[payerId];
     if (action === 'issue-stock') {
-      const key = s.memory[`float:${payerId}`] !== undefined ? `float:${payerId}` : s.memory[`equity:${payerId}`] !== undefined ? `equity:${payerId}` : undefined;
-      const value = key ? s.memory[key] : NaN;
+      // Reported float, else book equity, else the value the firm priced the raise at (firms with neither reported).
+      const key = s.memory[`equity:${payerId}`] !== undefined && s.memory[`float:${payerId}`] === undefined ? `equity:${payerId}` : `float:${payerId}`;
+      const value = s.memory[key] ?? s.plan.issueValue[payerId] ?? NaN;
       if (Number.isFinite(value) && value > short) {
         const est = s.restraint?.equity;
         const drop = s.theories && theoryOn(s.theories, 'peckingOrder') ? equityDrop(est, short / value) : 0;
         const f: Flow = { quarter, from: EQUITY_MARKET, to: payerId, amountUsd: short, kind: 'equity', label: 'Issues stock' };
         post(l, f);
         record(f);
-        s.memory[key!] = afterRaise(value, drop, short);
+        s.memory[key] = afterRaise(value, drop, short);
         const basis = est && !est.method.startsWith('assumption') ? `measured on ${est.events} raises` : 'assumed';
         events.push({ quarter, entityId: payerId, kind: 'equity-raise',
           reason: `Issued ${fmt(short)} of stock to meet payments due; shares fell ${(-drop * 100).toFixed(1)}% (${basis})` });

@@ -64,6 +64,8 @@ export interface Plan {
   customShare: Record<string, number>;
   cloudAction: Record<string, 'expand' | 'hold' | 'shrink'>;
   shortfall: Record<string, 'refinance' | 'sell-gpus' | 'issue-stock' | 'default'>;
+  /** Market value the firm priced an equity raise at (players/debt-clouds.ts), for firms with no reported value. */
+  issueValue: Record<string, number>;
   /** Keyed by obligationKey (contracts.ts); consumed when applied (applyCommitments). */
   commitment: Record<string, 'pay' | 'delay' | 'renegotiate' | 'walk'>;
   /** Agreed share of the remaining schedule for a renegotiated commitment. */
@@ -90,7 +92,7 @@ export interface Plan {
 }
 
 export const initialPlan = (): Plan => ({
-  capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, commitment: {}, commitmentShare: {}, equityRaised: {},
+  capexGrowth: {}, customShare: {}, cloudAction: {}, shortfall: {}, issueValue: {}, commitment: {}, commitmentShare: {}, equityRaised: {},
   nvidia: { priceIndex: 1, allocation: {}, guarantees: {}, investments: [], guaranteePayments: [] },
   supplierCapacityAdds: {}, creditCapacity: {}, exportRegime: NaN, newDeals: [], labCompetition: false, trainingSpendGrowth: {},
 });

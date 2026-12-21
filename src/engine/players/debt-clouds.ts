@@ -172,9 +172,11 @@ export function decideDebtClouds(s: EngineState, c: Conditions, p: EngineParams,
     // credit is open, else default).
     const expectedShort = ctx.dues - ctx.cash - Math.max(0, ctx.ocf);
     delete s.plan.shortfall[id];
+    delete s.plan.issueValue[id];
     if (expectedShort > 0) {
       const g = shortfallGame(ctx, expectedShort, p, th);
       s.plan.shortfall[id] = g.choice;
+      if (g.choice === 'issue-stock') s.plan.issueValue[id] = ctx.equityValue;
       out.push({ quarter, playerId: id, game: 'game-tree', question: 'How to cover a cash shortfall?',
         options: g.tree.children!.map(k => ({ label: k.label, utility: k.payoffs?.[id] ?? 0, parts: { lender: k.payoffs?.lender ?? 0 }, prob: k.prob ?? 0 })),
         chosen: SHORTFALL.indexOf(g.choice), tree: g.tree,
