@@ -204,3 +204,10 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
   backlog value; estimate sizes raises against total market value while the engine uses the static public float; a
   missing equity key falls back to the assumption silently; as-of filter uses `date` not `as_known_at` (equal today);
   event text with pecking order off says "fell 0.0% (measured…)"; small test gaps; cosmetic text differences.
+- 2026-12-21 (owner asked): Nebius market value added. Nebius files 20-F (no tagged float), so the model had no market
+  value and priced its raises against contracted backlog. Two `publicFloat` rows in `data/manual/financials.csv`, one
+  per 20-F: cover share count (Class A + B) × close the day before filing — $5.6B (known 2025-04-30), $35.7B (known
+  2026-04-30). Ruling: total market value, not non-affiliate float as for 10-K filers; status primary-filing (share
+  count from the filing, price from Yahoo) — if wrong, Nebius's value is slightly overstated versus the others. Fit
+  unchanged (11.7% / 11.9%), backtest unchanged, shipped Nebius events unchanged (14 loan draws); full tests green.
+  Lambda (private) still uses backlog after costs.

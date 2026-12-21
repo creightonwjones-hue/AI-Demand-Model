@@ -108,4 +108,11 @@ describe('equity raises: carrying one out', () => {
     expect(mine.filter(e => e.kind === 'loan-draw')).toEqual([]);
     expect(s.memory['float:nebius']).toBeLessThan(50e9 + r.flows.find(f => f.kind === 'equity' && f.to === 'nebius')!.amountUsd);
   });
+  it('Nebius has a market value from its 20-F share count × price, known only once filed', () => {
+    const build = loadBuild();
+    const latest = initState(asOfView(build, latestBuildDate(build)), params, makeGrid(), '2026Q3');
+    expect(latest.memory['float:nebius']).toBeCloseTo(253016971 * 141.19, -8);
+    const early = initState(asOfView(build, '2025-03-31'), params, makeGrid(), '2025Q2');
+    expect(early.memory['float:nebius']).toBeUndefined();
+  });
 });
