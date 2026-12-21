@@ -1,7 +1,8 @@
 // Debt-funded clouds (spec §8.4): each quarter Oracle, CoreWeave, Nebius and Lambda choose to expand, hold or shrink
 // capacity by prospect theory against their own recent growth (below the reference point, riskier options gain weight),
 // raise new credit against GPU collateral and cash flow (financial accelerator), and choose in advance how they would
-// cover a cash shortfall: refinance, sell GPUs or default — a two-level game with the lender's response.
+// cover a cash shortfall: refinance, sell GPUs, issue stock or default — a two-level game with the lender's response.
+import { ASSUMED_EQUITY_DROP, type EquityEstimate } from '../estimates';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, prospectValue, solveTree, type GameNode } from '../games';
 import type { EngineState } from '../init';
@@ -14,7 +15,8 @@ import type { Option } from './hyperscalers';
 export const DEBT_CLOUDS: readonly string[] = DEBT_FUNDED;
 const ACTIONS = ['expand', 'hold', 'shrink'] as const;
 type Action = typeof ACTIONS[number];
-const SHORTFALL = ['refinance', 'sell-gpus', 'default'] as const;
+const SHORTFALL = ['refinance', 'sell-gpus', 'issue-stock', 'default'] as const;
+const MAX_EQUITY_DROP = -0.5;
 const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
 const LOOKBACK = 4;
@@ -38,6 +40,8 @@ export interface DebtCloudContext {
   gpuResale: number;
   creditOpen: boolean;
   loanRatePerQuarter: number;
+  /** Share-price drop on an equity raise known at the run's as-of date (absent: the assumption). */
+  equityEstimate?: EquityEstimate;
 }
 
 export function debtCloudContext(s: EngineState, c: Conditions, p: EngineParams, id: string): DebtCloudContext {
@@ -65,7 +69,7 @@ export function debtCloudContext(s: EngineState, c: Conditions, p: EngineParams,
     // What owners lose in a default: market value where reported, else book equity, else contracted backlog after costs.
     equityValue: m[`float:${id}`] ?? m[`equity:${id}`]
       ?? s.obligations.filter(o => o.payee === id && o.quarter >= quarter).reduce((t, o) => t + o.amountUsd, 0) * (1 - param(p, 'cloudOperatingCostRatio')),
-    creditOpen: spread <= param(p, 'maxLendingCreditSpread'), loanRatePerQuarter: loanRate,
+    creditOpen: spread <= param(p, 'maxLendingCreditSpread'), loanRatePerQuarter: loanRate, equityEstimate: s.restraint?.equity,
   };
 }
 
@@ -94,7 +98,14 @@ export function creditCapacity(ctx: DebtCloudContext, p: EngineParams, th: Theor
   return param(p, 'collateralHaircut') * Math.max(0, ctx.gpuResale) * ctx.chipBook + param(p, 'ocfMultiple') * Math.max(0, ctx.ocf);
 }
 
-/** The firm's move (refinance / sell GPUs / default) and, after a refinancing request, the lender's (roll over / refuse).
+/** Announcement share-price drop for a raise of `size` × market value (cloud equity-raise design 2026-12-20): a + b × size
+ *  from the measured estimate (absent: the assumption), never a gain and never below −50%. */
+export function equityDrop(est: EquityEstimate | undefined, size: number): number {
+  const e = est ?? ASSUMED_EQUITY_DROP;
+  return Math.max(MAX_EQUITY_DROP, Math.min(0, e.a + e.b * size));
+}
+
+/** The firm's move (refinance / sell GPUs / issue stock / default) and, after a refinancing request, the lender's (roll over / refuse).
  *  Payoffs in USD over the decision horizon. A failed attempt (refused, or a sale that cannot cover the gap) ends in
  *  default after a lost quarter, costing one quarter of interest on the shortfall. */
 export function shortfallGame(ctx: DebtCloudContext, short: number, p: EngineParams, th: Theories): { tree: GameNode; choice: typeof SHORTFALL[number] } {
@@ -114,6 +125,13 @@ export function shortfallGame(ctx: DebtCloudContext, short: number, p: EnginePar
   const soldShare = canSell ? short / worth : 1;
   const sellPayoff = canSell ? -(soldShare * franchise) - (short / ctx.gpuResale - short) : failed;
   const note = ctx.chipBook > 0 ? undefined : 'No GPUs on the books to sell (assumed none owned outright)';
+  // Issue stock: existing owners lose the announcement drop on the whole market value plus the fee; with the pecking
+  // order off the drop (Myers & Majluf's adverse-selection cost) is not charged.
+  const canIssue = Number.isFinite(ctx.equityValue) && ctx.equityValue > short;
+  const drop = canIssue && theoryOn(th, 'peckingOrder') ? equityDrop(ctx.equityEstimate, short / ctx.equityValue) : 0;
+  const issuePayoff = canIssue ? drop * ctx.equityValue - param(p, 'equityIssueFeeRate') * short : failed;
+  // The lender best-responds: it rolls whenever rolling pays it more than refusing (and credit is open).
+  const lenderRolls = ctx.creditOpen && lenderRoll > 0;
   const tree: GameNode = {
     id: 'firm', mover: ctx.id, label: 'Cash short', children: [
       { id: 'refinance', mover: 'lender', label: 'Refinance', children: [
@@ -122,11 +140,18 @@ export function shortfallGame(ctx: DebtCloudContext, short: number, p: EnginePar
         { id: 'refuse', label: 'Refuse', payoffs: { [ctx.id]: failed, lender: 0 } },
       ] },
       { id: 'sell', label: 'Sell GPUs', payoffs: { [ctx.id]: sellPayoff, lender: 0 }, ...(note ? { note } : {}) },
+      { id: 'issue-stock', label: 'Issue stock', payoffs: { [ctx.id]: issuePayoff, lender: 0 },
+        ...(canIssue ? {} : { infeasible: true as const, note: "Raise would exceed the firm's market value" }) },
       { id: 'default', label: 'Default', payoffs: { [ctx.id]: defaultPayoff, lender: -(ctx.debt * (1 - recovery)) } },
     ],
   };
   // Scaled by the shortfall itself, so a few million dollars between options stays a close call.
-  const solved = solveTree(tree, param(p, 'lambdaDebtCloud'), Math.max(short, 1));
+  const [roll, refuse] = tree.children![0].children!;
+  const solved = solveTree({ ...tree, children: [{ ...tree.children![0], children: [lenderRolls ? roll : refuse] }, ...tree.children!.slice(1)] },
+    param(p, 'lambdaDebtCloud'), Math.max(short, 1));
+  // Put the lender's other option back in the record, never chosen.
+  const refi = solved.children![0];
+  refi.children = [{ ...roll, prob: lenderRolls ? 1 : 0, chosen: lenderRolls && refi.chosen }, { ...refuse, prob: lenderRolls ? 0 : 1, chosen: !lenderRolls && refi.chosen }];
   const i = argmaxIndex(solved.children!.map(k => k.prob ?? 0));
   return { tree: solved, choice: SHORTFALL[i] };
 }
@@ -160,6 +185,8 @@ export function decideDebtClouds(s: EngineState, c: Conditions, p: EngineParams,
         options: g.tree.children!.map(k => ({ label: k.label, utility: k.payoffs?.[id] ?? 0, parts: { lender: k.payoffs?.lender ?? 0 }, prob: k.prob ?? 0 })),
         chosen: SHORTFALL.indexOf(g.choice), tree: g.tree,
         reason: `${g.tree.children![SHORTFALL.indexOf(g.choice)].label} to cover an expected ${fmtB(expectedShort)} shortfall`
+          + (g.choice === 'issue-stock' ? ` (shares expected to fall ${(-PCT * (theoryOn(th, 'peckingOrder')
+            ? equityDrop(ctx.equityEstimate, expectedShort / ctx.equityValue) : 0)).toFixed(1)}%)` : '')
           + (ctx.creditOpen ? '' : '; lenders are not lending at this credit spread') });
     }
   }

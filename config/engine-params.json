@@ -681,6 +681,14 @@
     "min": 0,
     "max": 100
   },
+  "equityIssueFeeRate": {
+    "value": 0.02,
+    "unit": "fraction of amount raised",
+    "description": "Fee a borrowing-funded cloud pays to issue stock (underwriting spread), on top of the announcement share-price drop.",
+    "source": "assumption (typical follow-on underwriting spread), cloud equity-raise design 2026-12-20",
+    "min": 0,
+    "max": 0.1
+  },
   "collateralHaircut": {
     "value": 0.84375,
     "unit": "fraction of resale value",

@@ -63,7 +63,7 @@ export interface Plan {
   capexGrowth: Record<string, number>;
   customShare: Record<string, number>;
   cloudAction: Record<string, 'expand' | 'hold' | 'shrink'>;
-  shortfall: Record<string, 'refinance' | 'sell-gpus' | 'default'>;
+  shortfall: Record<string, 'refinance' | 'sell-gpus' | 'issue-stock' | 'default'>;
   /** Keyed by obligationKey (contracts.ts); consumed when applied (applyCommitments). */
   commitment: Record<string, 'pay' | 'delay' | 'renegotiate' | 'walk'>;
   /** Agreed share of the remaining schedule for a renegotiated commitment. */
