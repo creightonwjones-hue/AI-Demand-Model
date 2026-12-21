@@ -200,3 +200,7 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
   value (Nebius, Lambda) raise against the value the game priced; two tests restated for owner decisions/new option:
   test_ablation caution rule (owner decision 2026-12-20) and debt-clouds "never refinances" (Issue stock added to the
   allowed set; never-refinance assertion kept).
+- Final review (fresh reviewer): no critical or important findings. Deferred minors: Lambda/Nebius raise against
+  backlog value; estimate sizes raises against total market value while the engine uses the static public float; a
+  missing equity key falls back to the assumption silently; as-of filter uses `date` not `as_known_at` (equal today);
+  event text with pecking order off says "fell 0.0% (measured…)"; small test gaps; cosmetic text differences.
