@@ -6,6 +6,7 @@ import { equityDrop, type EquityEstimate } from '../estimates';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, prospectValue, solveTree, type GameNode } from '../games';
 import type { EngineState } from '../init';
+import { ladderOn, lendable, newLoanPct, openingLoanPct, otherBusinessCash } from '../credit-rating';
 import { ACTION_GROWTH, DEBT_FUNDED } from '../layers/clouds';
 import { chipBookValue } from '../layers/finance';
 import { param } from '../params';
@@ -31,6 +32,8 @@ export interface DebtCloudContext {
   ocf: number;
   cash: number;
   debt: number;
+  /** Cash the model will actually collect this quarter before payments due (AI rent after costs, plus other business). */
+  cashIn: number;
   /** Payments due this quarter (scheduled obligations plus interest on debt without a schedule). */
   dues: number;
   chipBook: number;
@@ -52,38 +55,42 @@ export function debtCloudContext(s: EngineState, c: Conditions, p: EngineParams,
   const reference = past && rent > 0 ? (rent / past) ** (1 / LOOKBACK) - 1
     : yoy !== undefined && yoy > -1 ? (1 + yoy) ** (1 / LOOKBACK) - 1 : (s.expectations[id] ?? 0);
   const rf = c.riskFree.values[s.q], spread = c.creditSpread.values[s.q];
-  const loanRate = (rf + spread + param(p, 'newLoanRateSpreadOverRiskFree')) / PCT / QUARTERS_PER_YEAR;
+  const loanRate = newLoanPct(s, id, rf, spread, param(p, 'newLoanRateSpreadOverRiskFree'), p) / PCT / QUARTERS_PER_YEAR;
+  const unstatedRate = ladderOn(s) ? openingLoanPct(s, id, rf, spread, p) / PCT / QUARTERS_PER_YEAR : loanRate;
   const sheet = s.ledger.sheets[id];
   const debt = sheet?.debt.reduce((t, d) => t + d.principal, 0) ?? 0;
   const scheduled = s.obligations.filter(o => o.quarter === quarter && o.payer === id && o.kind !== 'loan-draw').reduce((t, o) => t + o.amountUsd, 0);
   const scheduledDebt = new Set(s.obligations.filter(o => o.kind === 'interest' && o.debtId).map(o => o.debtId));
   const unscheduledInterest = (sheet?.debt ?? []).filter(d => !scheduledDebt.has(d.id))
-    .reduce((t, d) => t + d.principal * (Number.isFinite(d.ratePerQuarter) ? d.ratePerQuarter! : loanRate), 0);
+    .reduce((t, d) => t + d.principal * (Number.isFinite(d.ratePerQuarter) ? d.ratePerQuarter! : unstatedRate), 0);
   return {
     id, expectedGrowth: s.expectations[id] ?? 0, reference, rent,
     // Whole-company cash flow: the reported opening figure carries the non-AI business, the modelled one the AI rent.
     ocf: Math.max(m[`ocf0:${id}`] ?? -Infinity, m[`ocf:${id}`] ?? rent * (1 - param(p, 'cloudOperatingCostRatio'))),
+    cashIn: rent * (1 - param(p, 'cloudOperatingCostRatio')) + otherBusinessCash(s, id, p),
     cash: Math.max(0, sheet?.cash ?? 0), debt, dues: scheduled + unscheduledInterest,
     chipBook: chipBookValue(s, id, p), gpuResale: c.gpuResale.values[s.q],
     // What owners lose in a default: market value where reported, else book equity, else contracted backlog after costs.
     equityValue: m[`float:${id}`] ?? m[`equity:${id}`]
       ?? s.obligations.filter(o => o.payee === id && o.quarter >= quarter).reduce((t, o) => t + o.amountUsd, 0) * (1 - param(p, 'cloudOperatingCostRatio')),
-    creditOpen: spread <= param(p, 'maxLendingCreditSpread'), loanRatePerQuarter: loanRate, equityEstimate: s.restraint?.equity,
+    creditOpen: spread <= param(p, 'maxLendingCreditSpread') && lendable(s, id, p), loanRatePerQuarter: loanRate, equityEstimate: s.restraint?.equity,
   };
 }
 
 /**
  * Expand / hold / shrink as lotteries over demand growth (expected ± demandGrowthSpread, equal odds). Revenue growth
- * is capped by capacity growth, and capacity built beyond demand is written down over the horizon. With prospect
+ * is capped by capacity growth, and capacity built beyond demand is written down over the horizon. With the rating ladder,
+ * capacity added is paid for with loans, so it also costs interest over the horizon. With prospect
  * theory each outcome is valued against the reference point (Tversky & Kahneman 1992); without it, by its expected value.
  */
 export function actionOptions(ctx: DebtCloudContext, p: EngineParams, th: Theories): Option[] {
   const spread = param(p, 'demandGrowthSpread');
   const idle = param(p, 'decisionHorizonQuarters') / param(p, 'gpuAccountingLifeQuarters');
+  const interest = theoryOn(th, 'ratingLadder') * param(p, 'decisionHorizonQuarters') * ctx.loanRatePerQuarter;
   const pt = theoryOn(th, 'prospectTheory') === 1;
   return ACTIONS.map(a => {
     const x = ACTION_GROWTH[a];
-    const outcome = (d: number) => Math.min(d, x) - idle * Math.max(0, x - d);
+    const outcome = (d: number) => Math.min(d, x) - idle * Math.max(0, x - d) - interest * x;
     const high = outcome(ctx.expectedGrowth + spread), low = outcome(ctx.expectedGrowth - spread);
     const value = pt ? (prospectValue(high - ctx.reference) + prospectValue(low - ctx.reference)) / 2 : (high + low) / 2;
     return { label: a[0].toUpperCase() + a.slice(1), utility: value, parts: { outcomeIfDemandHigh: high, outcomeIfDemandLow: low, value } };
@@ -130,7 +137,7 @@ export function shortfallGame(ctx: DebtCloudContext, short: number, p: EnginePar
     id: 'firm', mover: ctx.id, label: 'Cash short', children: [
       { id: 'refinance', mover: 'lender', label: 'Refinance', children: [
         { id: 'roll', label: 'Roll over', payoffs: { [ctx.id]: -short * ctx.loanRatePerQuarter * H, lender: lenderRoll },
-          ...(ctx.creditOpen ? {} : { infeasible: true as const, note: 'Lenders are not lending at this credit spread' }) },
+          ...(ctx.creditOpen ? {} : { infeasible: true as const, note: 'Lenders will not lend: the credit spread or its debt is too high' }) },
         { id: 'refuse', label: 'Refuse', payoffs: { [ctx.id]: failed, lender: 0 } },
       ] },
       { id: 'sell', label: 'Sell GPUs', payoffs: { [ctx.id]: sellPayoff, lender: 0 }, ...(note ? { note } : {}) },
@@ -166,11 +173,16 @@ export function decideDebtClouds(s: EngineState, c: Conditions, p: EngineParams,
         + (theoryOn(th, 'prospectTheory') ? (ctx.expectedGrowth < ctx.reference ? ' (behind its reference point, so more willing to gamble)' : '') : '') });
     s.plan.cloudAction[id] = ACTIONS[rec.chosen] as Action;
     out.push(compactRecord(rec, false));
-    if (theoryOn(th, 'financialAccelerator')) s.plan.creditCapacity[id] = creditCapacity(ctx, p, th);
+    if (theoryOn(th, 'financialAccelerator')) s.plan.creditCapacity[id] = lendable(s, id, p) ? creditCapacity(ctx, p, th) : 0;
 
     // Plan only for a shortfall the firm expects this quarter; an unexpected one follows the phase 2 rule (borrow while
     // credit is open, else default).
-    const expectedShort = ctx.dues - ctx.cash - Math.max(0, ctx.ocf);
+    // Shut out by lenders (rating ladder), it counts only cash the model will collect, and pays its bills before building
+    // (layers/clouds.ts keeps `reserve:<id>` back).
+    const shut = !lendable(s, id, p);
+    s.memory[`shut:${id}`] = shut ? 1 : 0;
+    s.memory[`reserve:${id}`] = shut ? Math.max(0, ctx.dues - ctx.cashIn) : 0;
+    const expectedShort = ctx.dues - ctx.cash - Math.max(0, shut ? ctx.cashIn : ctx.ocf);
     delete s.plan.shortfall[id];
     delete s.plan.issueValue[id];
     if (expectedShort > 0) {
@@ -183,7 +195,7 @@ export function decideDebtClouds(s: EngineState, c: Conditions, p: EngineParams,
         reason: `${g.tree.children![SHORTFALL.indexOf(g.choice)].label} to cover an expected ${fmtB(expectedShort)} shortfall`
           + (g.choice === 'issue-stock' ? ` (shares expected to fall ${(-PCT * (theoryOn(th, 'peckingOrder')
             ? equityDrop(ctx.equityEstimate, expectedShort / ctx.equityValue) : 0)).toFixed(1)}%)` : '')
-          + (ctx.creditOpen ? '' : '; lenders are not lending at this credit spread') });
+          + (ctx.creditOpen ? '' : '; lenders will not lend to it now') });
     }
   }
   return out;

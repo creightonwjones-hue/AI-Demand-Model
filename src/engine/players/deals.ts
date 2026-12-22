@@ -9,6 +9,7 @@
 //   its type over the public cases known at asOf (types with fewer than 3 cases use the pooled median), capped at 1 so
 //   expansions — announced as their own deals — are not counted twice (Kahneman & Lovallo reference class). With
 //   signalling on, a further signalDiscount applies when the announcer raised capital within 2 quarters (Spence).
+import { lendable, newLoanPct } from '../credit-rating';
 import type { AsOfData, DealView } from '../asof';
 import { addQuarters } from '../../data/quarters';
 import type { QuarterKey } from '../../data/schema';
@@ -143,7 +144,7 @@ export function decideDeals(s: EngineState, c: Conditions, p: EngineParams, _th:
   const n = Math.round(clamp(param(p, 'defaultContractQuarters'), leaseLengths));
   const value = (1 - param(p, 'labOperatingCostRatio')) / param(p, 'computeCostShare');
   const reservation = (cloud: string) => param(p, 'cloudOperatingCostRatio') + param(p, 'capexPerQuarterlyRentUsd') / param(p, 'gpuAccountingLifeQuarters')
-    + ((DEBT_FUNDED as readonly string[]).includes(cloud) ? ((rf + spread + param(p, 'newLoanRateSpreadOverRiskFree')) / PCT / QUARTERS_PER_YEAR) * param(p, 'capexPerQuarterlyRentUsd') : 0);
+    + ((DEBT_FUNDED as readonly string[]).includes(cloud) ? (newLoanPct(s, cloud, rf, spread, param(p, 'newLoanRateSpreadOverRiskFree'), p) / PCT / QUARTERS_PER_YEAR) * param(p, 'capexPerQuarterlyRentUsd') : 0);
   const ahead = new Set(Array.from({ length: LOOKAHEAD }, (_, k) => addQuarters(q, k)));
   // Spare capacity: rent already contracted to the cloud over the look-ahead relative to its last AI capex. Clouds at
   // the same reservation price are tied; the one with the most spare capacity offers first (not the first in the list).
@@ -183,10 +184,10 @@ export function decideDeals(s: EngineState, c: Conditions, p: EngineParams, _th:
   const loanLength = Math.round(clamp(param(p, 'defaultLoanTermQuarters'), realLengths(known, 'loan')));
   for (const cloud of DEBT_FUNDED) {
     const short = s.memory[`unfunded:${cloud}`] ?? 0;
-    if (!operating(cloud) || !operating(lender) || !s.ledger.sheets[lender] || !creditOpen || short <= 0) continue;
+    if (!operating(cloud) || !operating(lender) || !s.ledger.sheets[lender] || !creditOpen || short <= 0 || !lendable(s, cloud, p)) continue;
     if (s.plan.creditCapacity[cloud] !== undefined) continue;
     const principal = short * QUARTERS_PER_YEAR;
-    const t = bargainLoan({ maxSpread: spread + param(p, 'newLoanRateSpreadOverRiskFree'), reservations: [spread],
+    const t = bargainLoan({ maxSpread: newLoanPct(s, cloud, rf, spread, param(p, 'newLoanRateSpreadOverRiskFree'), p) - rf, reservations: [spread],
       borrowerCash: cash(cloud), lenderCash: cash(lender), range });
     if (!t.agree) continue;
     const d = modelDeal(`model:loan:${cloud}:${lender}:${q}`, `${cloud} GPU-backed loan from ${lender} (model)`, 'loan', lender, cloud, q, loanLength,

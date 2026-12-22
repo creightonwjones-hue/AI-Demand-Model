@@ -55,6 +55,22 @@
       share 2027 74% → 52%, 2028 58% → 46%. Big-four AI capex 2027 660 → 668, 2028 626 → 634, 2029 490 → 582,
       2030 446 → 604. Fit / held-out unchanged (11.7% / 11.9%): the split was not public at any backtest origin.
     - Not done: re-ablation and ABC on the new mix. Sealed forecast untouched (it was made with the old mix).
+  - **Leverage borrowing cost: built 2026-12-22 as a rating ladder** (owner's pick; `src/engine/credit-rating.ts`, theory
+    `ratingLadder`, tests `tests/engine/rating-ladder.test.ts`). Debt ÷ yearly operating cash flow → A ≤2, BBB ≤4, BB ≤5,
+    B ≤6, CCC above; no new loans above 8. Rate = risk-free + Baa spread × grade ratio (0.67 / 1 / 1.71 / 2.88 / 8.49, measured
+    from FRED ICE BofA spreads, 2023-12 to 2026-12). Interest now counts against expanding.
+    - Ruling: the steps are assumptions around the regulators' 6× debt/EBITDA line (SR 13-3). AI-only clouds sit 2 grades
+      lower (assumption; puts CoreWeave's opening rate inside its real 2026 loans).
+    - Ruling: Oracle's non-AI cash (reported cash flow less opening AI rent and non-AI capex) now reaches its books; it was
+      missing, and easy credit hid that. Reported debt with no stated rate stays at the opening grade (fixed-rate bonds).
+    - Ruling: lenders answer once a quarter; a firm they shut out pays its bills before building and can sell shares.
+    - Ladder off → on, US$B: NVIDIA revenue 2027 551 → 535, 2028 656 → 520, 2029 742 → 516, 2030 813 → 572. Big-four AI
+      capex 668 → 670, 634 → 699, 582 → 759, 604 → 826. Debt end-2029: Oracle 966 → 291, CoreWeave 347 → 54, Nebius
+      299 → 82. No defaults; Oracle, Nebius and CoreWeave sell shares. Fit 11.7 → 11.8%, held-out 11.9 → 12.4%, no refit;
+      still beats every benchmark.
+    - **Open, owner's call:** debt-funded clouds earn too little rent. Only firm contract minimums count, so OpenAI–Oracle
+      ($300B, press estimate) brings Oracle nothing. The ladder's cuts from 2028 are probably too deep until this is settled.
+    - Not done: re-ablation and refit with the ladder; ABC.
   - *Tuning on past bubbles.* Tuning on 2023–26 teaches "boom continues". Owner agrees to calibrate player behaviour on
     past boom-busts (first candidate: telecom 1999–2002, with Cisco/Lucent vendor financing as the analogue of NVIDIA's
     $32B neocloud commitments) and to test that the same rules produce both boom and bust. Needs design first.

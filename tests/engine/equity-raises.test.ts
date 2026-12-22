@@ -20,7 +20,7 @@ const off: Theories = { ...on, theories: { ...on.theories, peckingOrder: { ...on
 const est: EquityEstimate = { a: -0.02, b: -0.5, aSe: 0.01, bSe: 0.1, events: 6, method: 'test' };
 const SHORT = 5e9;
 const ctx = (over: Partial<DebtCloudContext> = {}): DebtCloudContext => ({
-  id: 'oracle', expectedGrowth: 0.02, reference: 0.02, rent: 5e9, ocf: 2e9, cash: 0, debt: 30e9, dues: 7e9,
+  id: 'oracle', expectedGrowth: 0.02, reference: 0.02, rent: 5e9, ocf: 2e9, cash: 0, debt: 30e9, cashIn: 2e9, dues: 7e9,
   chipBook: 50e9, equityValue: 100e9, gpuResale: 0.5, creditOpen: true, loanRatePerQuarter: 0.02, equityEstimate: est, ...over,
 });
 const child = (t: GameNode, id: string) => t.children!.find(k => k.id === id)!;

@@ -3,6 +3,7 @@
 // 6-option menu), and Alphabet and Amazon move the share of chip spend on their own designs by at most 2 points.
 // All utility parts are in units of the firm's last-quarter AI capex (chip parts: of its chip budget), so one lambda
 // works for every firm.
+import { newLoanPct } from '../credit-rating';
 import { firmCostShare } from '../politics/effects';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, dampedBestResponse, quantal } from '../games';
@@ -100,7 +101,7 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
   const core = m[`corecash:${id}`] ?? 0;
   const sheet = s.ledger.sheets[id];
   const rf = c.riskFree.values[s.q], spread = c.creditSpread.values[s.q];
-  const debtRate = (rf + spread) / PCT / QUARTERS_PER_YEAR;
+  const debtRate = newLoanPct(s, id, rf, spread, 0, p) / PCT / QUARTERS_PER_YEAR;
   const hasPartner = Object.hasOwn(CUSTOM_PARTNER, id);
   const equityRatePerQuarter = (rf + param(p, 'equityCostOverRiskFree')) / PCT / QUARTERS_PER_YEAR;
   const firms = HYPERSCALERS.filter(f => s.active[f] !== false && !s.defaulted[f]);

@@ -22,6 +22,7 @@
 // - Market prices start at the conditions' no-data placeholders (params); the first step overwrites them from conditions.
 //   Expectations start at the long-run AI spend growth for every cloud. Nothing is in the pipeline and backlog is zero.
 import { NVIDIA_HYPERSCALE, OTHER_ACIE_BUYER, REPORTED_ACIE, REPORTED_HYPERSCALE } from './layers/chips';
+import { yearlyCashFlowAtStart } from './credit-rating';
 import { aspAt } from './supply-path';
 import { addQuarters } from '../data/quarters';
 import type { PowerState } from './power/sites';
@@ -308,7 +309,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     // reported capex (memory key `corecash:<id>`), held flat. Only the cash-funded clouds get it (clouds layer).
     const ocf = opening(e.id, 'operatingCashFlow');
     if (ocf) memory[`corecash:${e.id}`] = Math.max(0, ocf.value - (f?.value ?? 0) * (1 - param(params, 'hyperscalerAiCapexShare')));
-    Object.assign(memory, financialProfile(data, e.id, prev));
+    Object.assign(memory, financialProfile(data, e.id, prev), yearlyCashFlowAtStart(data, e.id, prev));
     if (CASH_FUNDED_IDS.includes(e.id)) {
       Object.assign(memory, restraintProfile(data, e.id, prev, param(params, 'hyperscalerAiCapexShare')));
       Object.assign(memory, chipSpendHistory(data, e.id, prev,

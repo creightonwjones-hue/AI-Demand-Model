@@ -1311,5 +1311,93 @@
     "source": "assumption (builder's call, restraint design \u00a76)",
     "min": 0,
     "max": 10
+  },
+  "gradeSpreadRatioA": {
+    "value": 0.67,
+    "unit": "multiple of the Baa spread",
+    "description": "Credit spread of a A-grade borrower relative to a BBB one; scales the market's Baa spread in the rating ladder.",
+    "source": "FRED ICE BofA A (BAMLC0A3CA) option-adjusted spread \u00f7 BBB's (BAMLC0A4CBBB), means of the same 784 days 2023-12-22 to 2026-12-18 (three calm years; the history FRED serves)",
+    "min": 0.1,
+    "max": 20
+  },
+  "gradeSpreadRatioBBB": {
+    "value": 1,
+    "unit": "multiple of the Baa spread",
+    "description": "Credit spread of a BBB-grade borrower relative to a BBB one; scales the market's Baa spread in the rating ladder.",
+    "source": "FRED ICE BofA BBB (BAMLC0A4CBBB) option-adjusted spread \u00f7 BBB's (BAMLC0A4CBBB), means of the same 784 days 2023-12-22 to 2026-12-18 (three calm years; the history FRED serves)",
+    "min": 0.1,
+    "max": 20
+  },
+  "gradeSpreadRatioBB": {
+    "value": 1.71,
+    "unit": "multiple of the Baa spread",
+    "description": "Credit spread of a BB-grade borrower relative to a BBB one; scales the market's Baa spread in the rating ladder.",
+    "source": "FRED ICE BofA BB (BAMLH0A1HYBB) option-adjusted spread \u00f7 BBB's (BAMLC0A4CBBB), means of the same 784 days 2023-12-22 to 2026-12-18 (three calm years; the history FRED serves)",
+    "min": 0.1,
+    "max": 20
+  },
+  "gradeSpreadRatioB": {
+    "value": 2.88,
+    "unit": "multiple of the Baa spread",
+    "description": "Credit spread of a B-grade borrower relative to a BBB one; scales the market's Baa spread in the rating ladder.",
+    "source": "FRED ICE BofA B (BAMLH0A2HYB) option-adjusted spread \u00f7 BBB's (BAMLC0A4CBBB), means of the same 784 days 2023-12-22 to 2026-12-18 (three calm years; the history FRED serves)",
+    "min": 0.1,
+    "max": 20
+  },
+  "gradeSpreadRatioCCC": {
+    "value": 8.49,
+    "unit": "multiple of the Baa spread",
+    "description": "Credit spread of a CCC-grade borrower relative to a BBB one; scales the market's Baa spread in the rating ladder.",
+    "source": "FRED ICE BofA CCC (BAMLH0A3HYC) option-adjusted spread \u00f7 BBB's (BAMLC0A4CBBB), means of the same 784 days 2023-12-22 to 2026-12-18 (three calm years; the history FRED serves)",
+    "min": 0.1,
+    "max": 20
+  },
+  "gradeMaxLeverageA": {
+    "value": 2,
+    "unit": "debt \u00f7 yearly operating cash flow",
+    "description": "Highest debt load at which a firm still counts as A grade in the rating ladder.",
+    "source": "assumption, stepped around the US regulators' warning line of 6\u00d7 total debt/EBITDA (Federal Reserve SR 13-3 leveraged lending guidance); operating cash flow stands in for EBITDA",
+    "min": 0.5,
+    "max": 20
+  },
+  "gradeMaxLeverageBBB": {
+    "value": 4,
+    "unit": "debt \u00f7 yearly operating cash flow",
+    "description": "Highest debt load at which a firm still counts as BBB grade in the rating ladder.",
+    "source": "assumption, stepped around the US regulators' warning line of 6\u00d7 total debt/EBITDA (Federal Reserve SR 13-3 leveraged lending guidance); operating cash flow stands in for EBITDA",
+    "min": 0.5,
+    "max": 20
+  },
+  "gradeMaxLeverageBB": {
+    "value": 5,
+    "unit": "debt \u00f7 yearly operating cash flow",
+    "description": "Highest debt load at which a firm still counts as BB grade in the rating ladder.",
+    "source": "assumption, stepped around the US regulators' warning line of 6\u00d7 total debt/EBITDA (Federal Reserve SR 13-3 leveraged lending guidance); operating cash flow stands in for EBITDA",
+    "min": 0.5,
+    "max": 20
+  },
+  "gradeMaxLeverageB": {
+    "value": 6,
+    "unit": "debt \u00f7 yearly operating cash flow",
+    "description": "Highest debt load at which a firm still counts as B grade in the rating ladder.",
+    "source": "assumption, stepped around the US regulators' warning line of 6\u00d7 total debt/EBITDA (Federal Reserve SR 13-3 leveraged lending guidance); operating cash flow stands in for EBITDA",
+    "min": 0.5,
+    "max": 20
+  },
+  "maxLendingLeverage": {
+    "value": 8,
+    "unit": "debt \u00f7 yearly operating cash flow",
+    "description": "Debt load above which lenders make a firm no new loans at all, whatever the rate (the last step of the rating ladder).",
+    "source": "assumption: two turns above the 6\u00d7 warning line of Federal Reserve SR 13-3",
+    "min": 1,
+    "max": 50
+  },
+  "aiOnlyCloudGradeSteps": {
+    "value": 2,
+    "unit": "grades",
+    "description": "How many grades below a diversified firm with the same debt load an AI-only cloud (CoreWeave, Nebius, Lambda) is rated.",
+    "source": "assumption, checked against CoreWeave's 2026 GPU loans at SOFR + 2.25% to + 5.50% (data/build/deals.json)",
+    "min": 0,
+    "max": 4
   }
 }

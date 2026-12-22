@@ -2,6 +2,7 @@
 // scheduled obligations and interest on unscheduled debt, borrows to cover shortfalls while credit is open, defaults
 // firms that cannot pay (unpaid amounts are written down, never created as cash), depreciates chips and labels each
 // firm hedge / speculative / Ponzi. Mutates s.ledger, s.defaulted and s.memory.
+import { creditGrade, ladderOn, loanRatePct, openingLoanPct, shutOut } from '../credit-rating';
 import type { EngineState } from '../init';
 import { rescheduleCommitment } from '../contracts';
 import { checkInvariant, drawLoan, netFinancialAssets, post, repayLoan } from '../ledger';
@@ -136,6 +137,17 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
   const creditOpen = (ctx.creditSpread ?? 0) <= param(p, 'maxLendingCreditSpread');
   const emergencyRate = ((ctx.riskFree ?? 0) + (ctx.creditSpread ?? 0) + param(p, 'newLoanRateSpreadOverRiskFree')) / PCT / QUARTERS_PER_YEAR;
 
+  // Clouds borrow at their grade (rating ladder). Reported debt with no stated rate is mostly fixed-rate bonds, so it stays
+  // at the grade the firm opened with; everyone else pays the flat emergency rate.
+  const graded = ladderOn(s) ? CLOUDS : [];
+  const rf = ctx.riskFree ?? 0, baa = ctx.creditSpread ?? 0;
+  const borrowRate: Record<string, number> = {}, openRate: Record<string, number> = {};
+  for (const id of graded) {
+    const g = creditGrade(s, id, p);
+    borrowRate[id] = loanRatePct(g.grade, rf, baa, p) / PCT / QUARTERS_PER_YEAR;
+    openRate[id] = openingLoanPct(s, id, rf, baa, p) / PCT / QUARTERS_PER_YEAR;
+  }
+
   const per: Record<string, { revenue: number; core: number; purchased: number; capex: number; interest: number; principal: number; equity: number }> = {};
   const acc = (id: string) => (per[id] ??= { revenue: 0, core: 0, purchased: 0, capex: 0, interest: 0, principal: 0, equity: 0 });
   const record = (f: Flow) => {
@@ -188,7 +200,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     for (const d of sheet.debt) {
       if (scheduledInterest.has(d.id)) continue;
       // An unstated (floating) rate is priced at risk-free + credit spread + the new-loan premium.
-      const rate: number = Number.isFinite(d.ratePerQuarter) ? (d.ratePerQuarter as number) : emergencyRate;
+      const rate: number = Number.isFinite(d.ratePerQuarter) ? (d.ratePerQuarter as number) : openRate[id] ?? emergencyRate;
       if (rate <= 0 || d.principal <= 0) continue;
       due.push({ payer: id, flow: { quarter, from: id, to: d.lenderId, amountUsd: d.principal * rate, kind: 'interest', label: 'Interest' } });
     }
@@ -241,16 +253,18 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
       short -= sale.proceeds;
       if (short <= 1) continue;
     }
-    if (creditOpen && action !== 'default' && action !== 'sell-gpus') {
+    if (creditOpen && !shutOut(s, payerId) && action !== 'default' && action !== 'sell-gpus') {
       const f: Flow = { quarter, from: EMERGENCY_LENDER, to: payerId, amountUsd: short, kind: 'loan-draw', label: 'Borrows' };
-      drawLoan(l, f, { id: `rescue:${payerId}:${quarter}`, ratePerQuarter: emergencyRate, maturity: s.grid.quarters[s.grid.quarters.length - 1], recourse: 'recourse' });
+      drawLoan(l, f, { id: `rescue:${payerId}:${quarter}`, ratePerQuarter: borrowRate[payerId] ?? emergencyRate, maturity: s.grid.quarters[s.grid.quarters.length - 1], recourse: 'recourse' });
       record(f);
       events.push({ quarter, entityId: payerId, kind: 'loan-draw', reason: `Borrowed ${fmt(short)} to meet payments due` });
     } else {
       s.defaulted[payerId] = true;
       const o = owed[payerId] ?? { interest: 0, principal: 0 };
       events.push({ quarter, entityId: payerId, kind: 'default',
-        reason: creditOpen
+        reason: creditOpen && shutOut(s, payerId)
+          ? `Could not cover ${fmt(o.interest + o.principal)} of debt service due; lenders had stopped lending to it because its debt is too high for its cash flow`
+          : creditOpen
           ? `Chose to default with ${fmt(o.interest + o.principal)} of debt service due rather than ${action === 'sell-gpus' ? 'sell more GPUs' : 'borrow'}; credit was open at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread`
           : `Cash ran out with ${fmt(o.interest + o.principal)} of debt service due; credit at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread was unavailable` });
     }

@@ -145,6 +145,11 @@
       "enabled": true,
       "where": "politics-states",
       "note": "Split control favours the status quo: a bonus for keeping the current policy, doubled under split control (Tsebelis 2002)."
+    },
+    "ratingLadder": {
+      "enabled": true,
+      "where": "hyperscalers, debt-funded clouds",
+      "note": "The more a firm owes against its cash flow, the lower its credit grade and the dearer its loans; past the last step lenders stop (credit ratings; Merton 1974)."
     }
   }
 }

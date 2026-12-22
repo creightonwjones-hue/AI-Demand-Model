@@ -1,6 +1,7 @@
 // Clouds layer (spec §8.3): labs rent compute (contracts first), clouds set AI capex by extrapolating rent growth
 // (Sterman overshoot), bounded by funds; debt-funded clouds borrow while credit is open.
 import type { EngineState } from '../init';
+import { newLoanPct, otherBusinessCash, shutOut } from '../credit-rating';
 import { theoryOn } from '../decisions';
 import { kalmanStep } from '../games';
 import { param } from '../params';
@@ -100,7 +101,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
 
   // 2. Capex: expected rent growth updates toward observed growth; capacity is built for expected rent × overshoot.
   const creditOpen = c.creditSpread.values[qi] <= param(p, 'maxLendingCreditSpread');
-  const loanRate = (c.riskFree.values[qi] + c.creditSpread.values[qi] + param(p, 'newLoanRateSpreadOverRiskFree')) / PCT / QUARTERS_PER_YEAR;
+  const loanRate = (id: string) => newLoanPct(s, id, c.riskFree.values[qi], c.creditSpread.values[qi], param(p, 'newLoanRateSpreadOverRiskFree'), p) / PCT / QUARTERS_PER_YEAR;
   const aiCapexByCloud: Record<string, number> = {};
   const chipBudgetByCloud: Record<string, number> = {};
   const buildingsCapexByCloud: Record<string, number> = {};
@@ -131,15 +132,18 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     // plus new credit only (spec §8.3).
     const isDebtFunded = (DEBT_FUNDED as readonly string[]).includes(cloud);
     const cash = Math.max(0, s.ledger.sheets[cloud]?.cash ?? 0);
-    const core = isDebtFunded ? 0 : s.memory[`corecash:${cloud}`] ?? 0;
+    const core = isDebtFunded ? otherBusinessCash(s, cloud, p) : s.memory[`corecash:${cloud}`] ?? 0;
     if (core > 0) flows.push({ quarter, from: CORE_CASH_PAYER, to: cloud, amountUsd: core, kind: 'core-business-cash', label: 'Core business cash' });
     let funds = cash + core + (isDebtFunded ? 0 : rent);
     let loan = 0;
-    if (isDebtFunded && creditOpen && wanted > funds) {
+    if (isDebtFunded && creditOpen && wanted > funds && !shutOut(s, cloud)) {
       loan = Math.min(wanted - funds, s.plan.creditCapacity[cloud] ?? rent * param(p, 'creditCapacityMultipleOfRent'));
-      if (loan > 0) newLoans.push({ borrower: cloud, lender: DEFAULT_LENDER, amountUsd: loan, ratePerQuarter: loanRate });
+      if (loan > 0) newLoans.push({ borrower: cloud, lender: DEFAULT_LENDER, amountUsd: loan, ratePerQuarter: loanRate(cloud) });
       funds += loan;
     }
+    // A debt-funded cloud shut out by lenders keeps back what its bills need beyond this quarter's income. Its other
+    // business's cash is in funds already and in that income, so it is kept back too.
+    if (isDebtFunded && shutOut(s, cloud)) funds = Math.max(0, cash - (s.memory[`reserve:${cloud}`] ?? 0));
     const capex = Math.min(wanted, funds);
     s.memory[`aicapex:${cloud}`] = capex;
     s.memory[`unfunded:${cloud}`] = Math.max(0, wanted - capex); // capex the cloud wanted but could not fund (players read it)
