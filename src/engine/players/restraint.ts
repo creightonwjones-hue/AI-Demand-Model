@@ -1,6 +1,7 @@
 // Hyperscaler restraint (design 2026-12-19 §5.3, §5.4): the warning signs of getting caught out and how contested the
 // market still is, per firm and quarter. Each sign is scaled to 0–1 (the full-scale values are labelled assumptions in
 // config/engine-params.json); a sign whose inputs are missing is 0 and listed as unmeasured, never NaN.
+import { chipShareOfCapex } from '../layers/chips';
 import { exposure } from '../politics/effects';
 import type { AsOfData } from '../asof';
 import type { EquityEstimate, Estimates } from '../estimates';
@@ -160,7 +161,7 @@ export function signalValues(s: EngineState, c: Conditions, p: EngineParams, id:
   const life = param(p, 'gpuAccountingLifeQuarters');
   const from = addQuarters(s.grid.quarters[s.q], -life);
   const chips = (s.ledger.sheets[id]?.chipVintages ?? []).reduce((t, v) => (v.quarter >= from ? t + v.costUsd : t), 0);
-  const capacityRent = chips / param(p, 'chipShareOfAiCapex') / param(p, 'capexPerQuarterlyRentUsd');
+  const capacityRent = chips / chipShareOfCapex(s, id, p) / param(p, 'capexPerQuarterlyRentUsd');
   const idle = capacityRent > 0 ? Math.max(0, 1 - rent / capacityRent) : 0;
   set('idle', idle, idle / param(p, 'idleFullShare'), capacityRent > 0 && m[`rent:${id}`] !== undefined);
 
@@ -182,7 +183,9 @@ function capacityShare(s: EngineState, firms: readonly string[], qi: number, p: 
   // only for a firm with no reported history.
   const cap = Object.fromEntries(firms.map(f => {
     const hist = (s.memory[`aicaphist:n:${f}`] ?? 0) > 0;
-    let t = (s.ledger.sheets[f]?.chipVintages ?? [])
+    // Reported history counts chips at chipShareOfAiCapex, so chips bought in the run are put on the same spend basis.
+    const basis = p ? param(p, 'chipShareOfAiCapex') / chipShareOfCapex(s, f, p) : 1;
+    let t = basis * (s.ledger.sheets[f]?.chipVintages ?? [])
       .reduce((a, v) => (v.quarter <= q && v.quarter >= from && !(hist && v.modelled) ? a + v.costUsd : a), 0);
     if (hist) for (let k = 0; k <= span; k++) t += s.memory[`aicaphist:${f}:${addQuarters(q, -k)}`] ?? 0;
     return [f, t];

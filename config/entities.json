@@ -741,6 +741,14 @@
     "currency": "USD"
   },
   {
+    "id": "other-ai-buyers",
+    "name": "Other AI clouds, industry & governments",
+    "layer": "cloud",
+    "kind": "aggregate",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
     "id": "non-ai-customers",
     "name": "Non-AI customers (PCs, gaming)",
     "layer": "money",

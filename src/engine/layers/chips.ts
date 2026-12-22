@@ -23,6 +23,33 @@ export interface ChipsOut {
   flows: Flow[];
 }
 
+/** NVIDIA's reported Data Center split (segment names in data/build/financials.json). */
+export const REPORTED_HYPERSCALE = 'Data Center - Hyperscale';
+export const REPORTED_ACIE = 'Data Center - AI Clouds, Industrial & Enterprise';
+/**
+ * Clouds NVIDIA reports as Hyperscale: "the public clouds and the world's largest consumer internet companies" (Q1 FY27
+ * CFO commentary). NVIDIA names no one; Oracle is placed here as a public cloud (inference).
+ */
+export const NVIDIA_HYPERSCALE: readonly string[] = [...CASH_FUNDED, 'oracle'];
+/** The AI Clouds, Industrial & Enterprise buyers the model has no company for. */
+export const OTHER_ACIE_BUYER = 'other-ai-buyers';
+const BUILDINGS_PAYEE = 'construction-and-power';
+
+/**
+ * Starting buyer mix from NVIDIA's reported Hyperscale share of Data Center sales: how far to scale the modelled
+ * hyperscalers' NVIDIA orders, and what the buyers missing from the model order, so that the share matches and the total
+ * is unchanged. No change when the modelled hyperscale share is already at or below the reported one.
+ */
+export function openingBuyerMix(share: number, hyperscaleUsd: number, acieUsd: number): { hyperscaleScale: number; otherUsd: number } {
+  const total = hyperscaleUsd + acieUsd;
+  if (!(hyperscaleUsd > share * total)) return { hyperscaleScale: 1, otherUsd: 0 };
+  return { hyperscaleScale: (share * total) / hyperscaleUsd, otherUsd: (1 - share) * total - acieUsd };
+}
+
+/** Share of a cloud's AI capex that buys chips: chipShareOfAiCapex, less what the starting buyer mix took out. */
+export const chipShareOfCapex = (s: EngineState, cloud: string, p: EngineParams): number =>
+  s.memory[`mix:chipShare:${cloud}`] ?? param(p, 'chipShareOfAiCapex');
+
 /** Own-design chip programmes: the cloud that funds them and the partner paid for them. */
 const CUSTOM: Record<string, string> = { alphabet: 'broadcom', amazon: 'marvell' };
 const WEEKS_PER_QUARTER = 13;
@@ -97,6 +124,31 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     addWant('nvidia', cloud, (budget - custom) * nvShare);
     addWant('amd', cloud, (budget - custom) * (1 - nvShare));
   }
+  // Games mode: today's buyer mix from reported sales, set once in the first simulated quarter. After that the scale is
+  // fixed and the added buyers' orders stay a fixed ratio of the modelled buyers' orders, so they add no growth view of
+  // their own. What hyperscalers no longer spend on NVIDIA chips stays in their capex as other equipment and buildings.
+  const notChips: Record<string, number> = {};
+  const nvWant = wantUsd.nvidia;
+  if (s.theories && nvWant && s.memory['nv:hyperscaleShare'] !== undefined) {
+    if (s.memory['mix:hyperscaleScale'] === undefined) {
+      const usd = (hyper: boolean) => Object.entries(nvWant).reduce((t, [c, x]) => (NVIDIA_HYPERSCALE.includes(c) === hyper ? t + x : t), 0);
+      const h = usd(true), a = usd(false), mix = openingBuyerMix(s.memory['nv:hyperscaleShare'], h, a);
+      const modelled = h * mix.hyperscaleScale + a;
+      s.memory['mix:hyperscaleScale'] = mix.hyperscaleScale;
+      s.memory['mix:otherRatio'] = modelled > 0 ? mix.otherUsd / modelled : 0;
+    }
+    const scale = s.memory['mix:hyperscaleScale'];
+    if (scale < 1) for (const cloud of NVIDIA_HYPERSCALE) {
+      if (!nvWant[cloud]) continue;
+      notChips[cloud] = nvWant[cloud] * (1 - scale);
+      nvWant[cloud] -= notChips[cloud];
+      const capex = cl.aiCapexByCloud[cloud] ?? 0;
+      if (capex > 0) s.memory[`mix:chipShare:${cloud}`] = (cl.chipBudgetByCloud[cloud] - notChips[cloud]) / capex;
+      flows.push({ quarter, from: cloud, to: BUILDINGS_PAYEE, amountUsd: notChips[cloud], kind: 'buildings-capex', label: 'Other equipment & buildings' });
+    }
+    const other = s.memory['mix:otherRatio'] * Object.values(nvWant).reduce((t, x) => t + x, 0);
+    if (other > 0) addWant('nvidia', OTHER_ACIE_BUYER, other);
+  }
   const demandUnits = Object.values(wantUsd).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0) / asp;
 
   // 3. Bullwhip ordering against a target backlog of expected shipments.
@@ -140,7 +192,7 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
       revenueByMaker[maker] = (revenueByMaker[maker] ?? 0) + paid;
       flows.push({ quarter, from: cloud, to: maker, amountUsd: paid, kind: 'chip-purchase', label });
       if (maker === 'nvidia') {
-        if ((CASH_FUNDED as readonly string[]).includes(cloud)) hyperscale += paid; else aiCloudsEnterprise += paid;
+        if (NVIDIA_HYPERSCALE.includes(cloud)) hyperscale += paid; else aiCloudsEnterprise += paid;
         if (s.nvidiaLinked.includes(cloud)) linked += paid;
       }
     }
@@ -169,10 +221,14 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     s.pipeline.push({ owner: 'clouds', kind: 'gpus', units: shippedUnits, costUsd: shippedUnits * asp, arrives });
     for (const [cloud, budget] of Object.entries(cl.chipBudgetByCloud)) {
       if (budget <= 0 || !s.ledger.sheets[cloud]) continue;
-      const spent = allocating ? paidByCloud[cloud] ?? 0 : budget * fill;
+      const spent = allocating ? paidByCloud[cloud] ?? 0 : (budget - (notChips[cloud] ?? 0)) * fill;
       s.ledger.sheets[cloud].chipVintages.push({ quarter, units: spent / asp, costUsd: spent });
     }
   }
+
+  // The added buyers' chips go on their own book too: they need grid power like everyone else's (power/sites.ts).
+  const otherPaid = paidByCloud[OTHER_ACIE_BUYER] ?? 0;
+  if (otherPaid > 0) s.ledger.sheets[OTHER_ACIE_BUYER]?.chipVintages.push({ quarter, units: otherPaid / asp, costUsd: otherPaid });
 
   const edge = param(p, 'edgeNonAiQuarterlyUsd');
   if (edge > 0) flows.push({ quarter, from: 'non-ai-customers', to: 'nvidia', amountUsd: edge, kind: 'customer-spend', label: 'PCs & gaming' });

@@ -21,6 +21,7 @@
 //   `nvidiaAspUsd`, one modelled Vintage per quarter with a known fact.
 // - Market prices start at the conditions' no-data placeholders (params); the first step overwrites them from conditions.
 //   Expectations start at the long-run AI spend growth for every cloud. Nothing is in the pipeline and backlog is zero.
+import { NVIDIA_HYPERSCALE, OTHER_ACIE_BUYER, REPORTED_ACIE, REPORTED_HYPERSCALE } from './layers/chips';
 import { aspAt } from './supply-path';
 import { addQuarters } from '../data/quarters';
 import type { PowerState } from './power/sites';
@@ -327,7 +328,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     expectations, pipeline: [], active, defaulted, modelled, notes,
     nvidiaLinked: nvidiaLinkedEntities(data),
     kinds: Object.fromEntries(data.entities.map(e => [e.id, e.kind])),
-    memory: { ...memory, ...openingLabRevenue, ...nvidiaMarginHistory(data, grid, start) },
+    memory: { ...memory, ...openingLabRevenue, ...nvidiaMarginHistory(data, grid, start), ...reportedBuyerMix(data, start, maxStale) },
     plan: initialPlan(),
     deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
     commitmentLog: [],
@@ -406,11 +407,31 @@ export function seedCloudVintages(s: EngineState, clouds: readonly string[]): vo
     .map(c => [c, Math.max(0, s.memory[`capex:${c}`] ?? 0)]));
   const total = Object.values(weight).reduce((a, b) => a + b, 0);
   if (total <= 0) return;
-  for (const [c, w] of Object.entries(weight)) {
+  // With a reported NVIDIA buyer mix, the hyperscalers together hold at most their reported share of the fleet; the rest
+  // belongs to the added buyers. Today's share stands in for the older quarters (assumption).
+  const hyper = Object.entries(weight).reduce((t, [c, w]) => (NVIDIA_HYPERSCALE.includes(c) ? t + w : t), 0) / total;
+  const scale = hyper > 0 ? Math.min(1, (s.memory['nv:hyperscaleShare'] ?? 1) / hyper) : 1;
+  const held = Object.entries(weight).map(([c, w]) => [c, NVIDIA_HYPERSCALE.includes(c) ? w * scale : w] as const);
+  const rest = total - held.reduce((t, [, w]) => t + w, 0);
+  if (scale < 1 && s.ledger.sheets[OTHER_ACIE_BUYER]) held.push([OTHER_ACIE_BUYER, rest]);
+  for (const [c, w] of held) {
     if (w <= 0) continue;
     for (const v of s.market.installedGpus)
       s.ledger.sheets[c].chipVintages.push({ quarter: v.quarter, units: (v.units * w) / total, costUsd: (v.costUsd * w) / total, modelled: true });
   }
+}
+
+/**
+ * `nv:hyperscaleShare`: Hyperscale's share of NVIDIA's reported Data Center sales, from the latest quarter up to the
+ * start whose split was public at asOf. A share only: it sets today's buyer mix (layers/chips.ts), never size or growth.
+ */
+function reportedBuyerMix(data: AsOfData, start: QuarterKey, maxStale: number): Record<string, number> {
+  for (let k = 0; k <= maxStale + 1; k++) {
+    const q = addQuarters(start, -k);
+    const h = data.fact(NVIDIA, 'segmentRevenue', q, REPORTED_HYPERSCALE), a = data.fact(NVIDIA, 'segmentRevenue', q, REPORTED_ACIE);
+    if (h && a && h.value + a.value > 0) return { 'nv:hyperscaleShare': h.value / (h.value + a.value) };
+  }
+  return {};
 }
 
 const MARGIN_FROM = '2023Q1';

@@ -40,6 +40,21 @@
     (41%). Data Center total about right (103.8 vs 107.6); the mix is wrong. In `layers/chips.ts` only the four
     CASH_FUNDED clouds count as Hyperscale; everything else (incl. Oracle) is ACIE. History quarters show 0 for both
     (run.ts looks up 'Hyperscale', the CSV says 'Data Center - Hyperscale').
+    **Done 2026-12-22** (games mode only; tests `tests/engine/buyer-mix.test.ts`). The first simulated quarter takes
+    NVIDIA's reported Hyperscale *share* (55.9%), never the dollar level. New aggregate buyer `other-ai-buyers` (other AI
+    clouds, industry, governments) holds the missing ACIE orders ($38.4B in 2026Q3); hyperscalers' NVIDIA orders are scaled
+    ×0.60, and that money stays in their capex as other equipment and buildings. Their opening chip fleet is cut to the
+    same share, and the added buyers use grid power. History quarters now show the reported split.
+    - Ruling: Oracle counts as Hyperscale (inference; NVIDIA names no one). Its definition is "public clouds and the
+      world's largest consumer internet companies". The company moved in FY27 Q2 was probably not Oracle: it bought about
+      $4.7B in FY26 Q1 and $5.2B in FY27 Q1, while Oracle's capex rose several-fold. Constant `NVIDIA_HYPERSCALE`.
+    - Ruling: the added buyers' orders stay a fixed ratio of the modelled buyers' orders, so they add no growth view.
+      Tying them to the model's AI-spend path instead took them to $116B by 2027Q4 (3×), which would have set growth.
+    - Ruling: today's share also stands in for older chip vintages; the added buyers sit in region `us-other`.
+    - Before → after, US$B: NVIDIA revenue 2027 539 → 551, 2028 658 → 656, 2029 734 → 742, 2030 800 → 813. Hyperscale
+      share 2027 74% → 52%, 2028 58% → 46%. Big-four AI capex 2027 660 → 668, 2028 626 → 634, 2029 490 → 582,
+      2030 446 → 604. Fit / held-out unchanged (11.7% / 11.9%): the split was not public at any backtest origin.
+    - Not done: re-ablation and ABC on the new mix. Sealed forecast untouched (it was made with the old mix).
   - *Tuning on past bubbles.* Tuning on 2023–26 teaches "boom continues". Owner agrees to calibrate player behaviour on
     past boom-busts (first candidate: telecom 1999–2002, with Cisco/Lucent vendor financing as the analogue of NVIDIA's
     $32B neocloud commitments) and to test that the same rules produce both boom and bust. Needs design first.

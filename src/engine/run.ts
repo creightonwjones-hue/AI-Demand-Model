@@ -13,7 +13,7 @@ import { initPolitics } from './politics/state';
 import { applyPolicyChanges, holdPaused, localStep, politicsQuarter } from './politics/effects';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
-import { stepChips } from './layers/chips';
+import { OTHER_ACIE_BUYER, REPORTED_ACIE, REPORTED_HYPERSCALE, stepChips } from './layers/chips';
 import { CLOUDS, stepClouds } from './layers/clouds';
 import { stepDemand } from './layers/demand';
 import { applyCommitments, stepFinance } from './layers/finance';
@@ -43,6 +43,8 @@ export interface Scenario {
 }
 
 const NVIDIA = 'nvidia';
+/** Everyone whose GPUs draw on the grid: the clouds, plus the NVIDIA buyers the model has no company for. */
+const POWER_USERS: readonly string[] = [...CLOUDS, OTHER_ACIE_BUYER];
 
 /** Last calendar day of a quarter, e.g. 2026Q1 → 2026-03-31. */
 function quarterEnd(q: QuarterKey): string {
@@ -68,7 +70,7 @@ function actualEntityQuarter(data: AsOfData, id: string, quarter: QuarterKey): E
 function actualNvidiaQuarter(data: AsOfData, quarter: QuarterKey): NvidiaQuarter {
   const f = (m: Parameters<AsOfData['fact']>[1], seg?: string) => data.fact(NVIDIA, m, quarter, seg)?.value ?? 0;
   return { quarter, revenue: f('revenue'), dataCenter: f('segmentRevenue', 'Data Center'),
-    hyperscale: f('segmentRevenue', 'Hyperscale'), aiCloudsEnterprise: f('segmentRevenue', 'AI Clouds, Industrial & Enterprise'),
+    hyperscale: f('segmentRevenue', REPORTED_HYPERSCALE), aiCloudsEnterprise: f('segmentRevenue', REPORTED_ACIE),
     edge: 0, physicalAi: 0, grossMargin: 0, netIncome: f('netIncome'), eps: f('epsDiluted'), unitsShipped: 0,
     supplyShortfallUnits: 0, customerFinancedShare: 0 };
 }
@@ -129,7 +131,7 @@ export function runOnePath(input: EngineInput): RunResult {
   if (theories.decisionsMode === 'games') {
     seedCloudVintages(s, CLOUDS);
     s.theories = theories;
-    s.power = initPower(data, s, params, CLOUDS);
+    s.power = initPower(data, s, params, POWER_USERS);
     s.politics = initPolitics(data, start);
     power = Object.fromEntries(CLOUDS.map(c => [c, [] as PowerQuarter[]]));
     const { factors } = realisationFactors(data, theories, params);
@@ -156,7 +158,7 @@ export function runOnePath(input: EngineInput): RunResult {
     if (next > knownDate) { knownDate = next; refreshObligations(s, build, params, knownDate, i); }
 
     if (s.politics) for (const e of applyPolicyChanges(s)) events.push(e);
-    if (s.power) powerStep(s, data, params, CLOUDS);
+    if (s.power) powerStep(s, data, params, POWER_USERS);
     for (const d of decide(s, conditions, params, theories)) decisions.push(d);
     for (const e of s.decisionEvents ?? []) events.push(e);
     s.decisionEvents = [];
