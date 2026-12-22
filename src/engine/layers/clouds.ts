@@ -3,6 +3,7 @@
 import type { EngineState } from '../init';
 import { newLoanPct, otherBusinessCash, shutOut } from '../credit-rating';
 import { theoryOn } from '../decisions';
+import { noteDemand } from '../demand-pull';
 import { kalmanStep } from '../games';
 import { param } from '../params';
 import { acceleratorsFor, cloudUnits, energisedMw, mwFor, pipelineMw } from '../power/sites';
@@ -98,6 +99,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
 
   // Share of the labs' compute need not under contract this quarter (hyperscaler restraint: contestedness).
   if (needAll > 0) s.memory.uncontracted = leftAll / needAll;
+  noteDemand(s, c, needAll, p);
 
   // 2. Capex: expected rent growth updates toward observed growth; capacity is built for expected rent × overshoot.
   const creditOpen = c.creditSpread.values[qi] <= param(p, 'maxLendingCreditSpread');

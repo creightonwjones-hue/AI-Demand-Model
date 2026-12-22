@@ -273,3 +273,32 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
   on; report only): peckingOrder, financialAccelerator, tobinsQ, empireBuilding, extrapolativeExpectations 20/20;
   transactionCosts 13/20; herding 1/20; every other tested theory 0/20; caution and politics 20/20 by rule. Matches the
   shipped set; transactionCosts is the one borderline theory. Counted before the leverage borrowing cost (next).
+
+## Done 2026-12-22: guidance removed, demand anchor (owner decision after reading BIS WP 1367)
+
+- Owner worry: the model sat close to NVIDIA's projections. Found: partly built in. Several settings were tuned to
+  NVIDIA's own guidance, and a test required the baseline to land within 10% of it.
+- Step 1, guidance is display only:
+  - `init.ts` no longer starts capex from company guidance; it uses the last reported quarter.
+  - `cowosUnitsPerQuarter` 4.0M → 3.97M, now derived from NVIDIA's reported 2026Q3 Data Center sales. Nearly the same
+    number, so the old ceiling was right for the wrong reason.
+  - `nvidiaGrossMargin` 0.715 (guidance midpoint) → 0.75 (last 10-Q).
+  - `chipShareOfAiCapex` stays 0.8, now because past data prefers it (fit 11.6% vs 12.5% at 0.75, 14.4% at 0.7). The old
+    note that 0.7 fits better came from an earlier rules-mode test. 0.8 is the top of the allowed range.
+  - `nvidiaAspUsd` 45000 unchanged: an assumption, not tuned to guidance any more.
+  - The "within 10% of guidance" test is replaced by one that removes every guidance series and requires the same run.
+- Step 2, theory `demandAnchor` (`src/engine/demand-pull.ts`): a hyperscaler's need was its own last spending grown
+  forward, so any past spending justified itself. Now: spending in the base quarter × (compute demand × (growth +
+  1/life), against the base quarter). No new parameters.
+- NVIDIA revenue, calendar years, $B. Before: 2026Q3 113, Q4 117, 2027 535, 2028 520, 2029 516, 2030 572. After: 104, 109,
+  525, 525, 509, 560. Reported 2026Q3: 115.8.
+- Labs' compute need −75% from 2027Q3: 2028 revenue −10% before, −37% after. −50%: −16%. −25%: −8%. +50%: +14%.
+- Backtest: fit 11.8% → 11.6%, held out 12.4% → 11.6%.
+- Rulings: demand counts only from the first quarter with reported lab revenue (2025Q1; before it the condition is a flat
+  placeholder). Companies do not publish demand for their own AI products, so it is assumed to move with the labs'
+  compute demand. Cost if wrong: a fall limited to the labs would hit hyperscalers less than modelled.
+- Limits: the backtest contains no fall in AI demand, so it cannot test the size of the reaction. After a collapse,
+  spending settles at a lower level and recovers slowly even while demand grows again. The display limit on canvas
+  lines went from 24 to 25.
+- Still open: re-ablate and refit with the new mix, ladder and anchor; ABC rerun; bust effects (chip prices falling when
+  many are sold, a lab's failure hitting its backers); telecom 1999–2002 test; outcome ranges; OpenAI–Oracle contract.

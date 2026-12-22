@@ -7,7 +7,7 @@ import { initState } from '../../src/engine/init'
 import { supplyCapacity } from '../../src/engine/layers/chips'
 import { aspAt, capacityFactorAt, SUPPLY_ANCHOR } from '../../src/engine/supply-path'
 import { param } from '../../src/engine/params'
-import { loadParams } from '../../src/engine/node-io'
+import { loadParams, loadTheories } from '../../src/engine/node-io'
 import { runOnePath } from '../../src/engine/run'
 
 const params = loadParams()
@@ -52,22 +52,24 @@ describe('ASP and supply capacity over time', () => {
   })
 })
 
-describe('next-quarter guidance as a starting fact', () => {
-  it('lets the baseline reach NVIDIA\'s own 2026Q4 revenue guidance (within 10%)', () => {
+// Owner decision 2026-12-22: guidance is shown for comparison and never sets a level the model runs on.
+describe('guidance is display only', () => {
+  it('the run does not change when every guidance series is removed', () => {
     const b = loadBuild()
-    const guide = asOfView(b, '2026-11-27').series('guidance-nvda-rev-q4fy2027').at(-1)!.value
-    const r = runOnePath({ build: b, params, asOf: '2026-11-27', start: '2026Q3' })
-    expect(r.nvidia[grid.idx('2026Q4')].revenue / guide).toBeGreaterThan(0.9)
-    expect(r.nvidia[grid.idx('2026Q4')].revenue / guide).toBeLessThan(1.1)
+    const without = { ...b, series: b.series.filter(s => !s.id.startsWith('guidance-')) }
+    const rev = (build: typeof b) => runOnePath({ build, params, asOf: '2026-12-19', start: '2026Q3', theories: loadTheories() }).nvidia.map(x => x.revenue)
+    expect(rev(without)).toEqual(rev(b))
   })
-})
-
-describe('capex guidance as a starting fact', () => {
-  it('seeds a cloud\'s capex momentum from its guidance for the start year (range midpoint), else reported capex', () => {
+  it("a cloud's capex starts from its last reported quarter", () => {
     const s = initState(view, params, grid, '2026Q4')
-    expect(s.memory['capex:microsoft']).toBeCloseTo(170e9 / 4, -6)
-    expect(s.memory['capex:alphabet']).toBeCloseTo(200e9 / 4, -6)
-    const old = initState(asOfView(loadBuild(), '2025-06-30'), params, grid, '2025Q3')
-    expect(old.memory['capex:microsoft']).toBeLessThan(40e9) // no 2025 guidance in the data: reported quarter
+    expect(s.memory['capex:microsoft']).toBe(view.fact('microsoft', 'capex', '2026Q3')!.value)
+  })
+  it("the packaging ceiling admits NVIDIA's reported 2026Q3 Data Center sales alongside every other maker's chips", () => {
+    const r = runOnePath({ build: loadBuild(), params, asOf: '2026-12-19', start: '2026Q3', theories: loadTheories() })
+    const all = r.flows.filter(f => f.quarter === '2026Q3' && f.kind === 'chip-purchase').reduce((t, f) => t + f.amountUsd, 0)
+    const share = r.nvidia[grid.idx('2026Q3')].dataCenter / all
+    const sold = view.fact('nvidia', 'segmentRevenue', '2026Q3', 'Data Center')!.value
+    const ceilingUsd = param(params, 'cowosUnitsPerQuarter') * capacityFactorAt(params, '2026Q3') * aspAt(params, '2026Q3')
+    expect((ceilingUsd * share) / sold).toBeCloseTo(1, 2)
   })
 })

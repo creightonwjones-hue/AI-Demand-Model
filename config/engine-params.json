@@ -51,7 +51,7 @@
     "value": 0.8,
     "unit": "share of AI capex",
     "description": "Share of AI infrastructure capital spending that buys accelerator chips (the rest is buildings, power and networking).",
-    "source": "set 2026-11-27 so the baseline reaches NVIDIA\u2019s own 2026Q4 guidance with 2026 capex guidance as input; the 2023-2025 backtest prefers 0.7 (fit 17.0% vs 17.7%) \u2014 guidance chosen over fit. calibrated 2026-11-27, fit 2023Q1\u20132025Q4 (was 0.8; prior: calibrated 2026-11-27, fit 2023Q1\u20132025Q4 (was 0.8; prior: calibrated 2026-11-27, fit 2023Q1\u20132025Q4 (was 0.7; prior: calibrated 2026-11-27, fit 2023Q1\u20132025Q4 (was 0.5; prior: assumption \u2014 calibrated in Task 12))))",
+    "source": "set from past data 2026-12-22: games-mode backtest 2023Q1-2025Q4 fits best at 0.8 of 0.5-0.8 tried (fit 11.6% at 0.8, 12.5% at 0.75, 14.4% at 0.7); 0.8 is the top of the allowed range, so the true best may be higher. NVIDIA guidance no longer used (owner decision 2026-12-22)",
     "min": 0.2,
     "max": 0.8
   },
@@ -67,7 +67,7 @@
     "value": 45000,
     "unit": "USD per accelerator",
     "description": "Average selling price of one Nvidia accelerator-equivalent unit in 2026Q4 (the anchor quarter), used to turn dollars into units. Other quarters move by nvidiaAspQuarterlyGrowth.",
-    "source": "assumption \u2014 2026Q4 level set with the CoWoS ceiling so NVIDIA\u2019s own 2026Q4 guidance (~$130B) is reachable; not calibrated (the 2023-2025 backtest cannot pin the 2026 level)",
+    "source": "assumption; not calibrated (the 2023-2025 backtest cannot pin the 2026 level). It only turns dollars into units: the packaging ceiling is now derived from reported sales at this price, so guidance no longer sets the dollar ceiling (owner decision 2026-12-22)",
     "min": 10000,
     "max": 150000
   },
@@ -80,10 +80,10 @@
     "max": 0.15
   },
   "nvidiaGrossMargin": {
-    "value": 0.715,
+    "value": 0.75,
     "unit": "fraction of revenue",
-    "description": "Nvidia's gross margin on sales. Starting value is the midpoint of management's 71.0%\u201372.0% guidance for Q4 FY27 in the 8-K of 2026-11-17.",
-    "source": "NVIDIA 8-K 2026-11-17 Ex 99.1 (Q3 FY27 press release) outlook, midpoint; calibrated in Task 12",
+    "description": "Nvidia's gross margin on sales: the last margin it reported in a 10-Q, for 2026Q2.",
+    "source": "NVIDIA 10-Q filed 2026-08-26: gross profit $72.142B / revenue $96.221B = 0.750. Was 0.715, the midpoint of management guidance (owner decision 2026-12-22: guidance is display only)",
     "min": 0.5,
     "max": 0.85
   },
@@ -160,10 +160,10 @@
     "max": 20000000000000
   },
   "cowosUnitsPerQuarter": {
-    "value": 4000000,
+    "value": 3970000,
     "unit": "accelerators per quarter",
-    "description": "Most accelerators that advanced chip packaging (CoWoS) can produce in a quarter at end-2026: about 120k wafers a month x 3 months x ~14 packages per wafer x ~0.8 yield and mix. Cross-check: NVIDIA guided ~$130B for 2026Q4, about 2.7M of its own units at the model ASP, about 3.6M across all makers.",
-    "source": "secondary \u2014 research_notes existing_ai_models_data.md section 2 (JPM, TrendForce, EffectStory CoWoS estimates 105k\u2013140k wpm); analyst estimates, conversion is a heuristic not verified; packages-per-wafer and yield raised from 12 / 0.7 so the ceiling admits NVIDIA\u2019s own 2026Q4 guidance (2026-11-17)",
+    "description": "Most accelerators that advanced chip packaging (CoWoS) can produce in a quarter at end-2026. Set from what was actually sold: NVIDIA's reported Data Center sales for 2026Q3 ($107.6B), divided by its 0.687 share of all accelerators bought that quarter in the model (AMD and the clouds' own chips are the rest) and the model price, is 3.71M accelerators across all makers, moved on one quarter at the capacity growth rate.",
+    "source": "derived from reported sales: NVIDIA Data Center revenue 2026Q3 (known 2026-11-17) / NVIDIA's 0.687 share of the model's 2026Q3 chip purchases / model ASP x (1 + supplyCapacityQuarterlyGrowth); assumes packaging was sold out that quarter. Inside the range of the analyst estimates in research_notes existing_ai_models_data.md section 2 (105k-140k wafers a month, 10-16 packages a wafer). Was 4000000, raised on 2026-11-17 to admit NVIDIA guidance; guidance no longer used (owner decision 2026-12-22)",
     "min": 500000,
     "max": 20000000
   },

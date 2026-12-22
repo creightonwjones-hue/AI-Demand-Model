@@ -36,7 +36,7 @@ describe('buildScene', () => {
     expect(sc.edges.some(e => e.kind === 'operating-cost')).toBe(false)
     expect(sc.edges.find(e => e.from === 'big-tech-profits')!.label).toBe('Reinvested profits')
     expect(sc.edges.some(e => e.label === 'Interest' || e.label === 'Repays loan')).toBe(false)
-    expect(sc.edges.length).toBeLessThanOrEqual(24)
+    expect(sc.edges.length).toBeLessThanOrEqual(25) // readability limit; 25 since debt-funded clouds' borrowing (about $30B a year) is drawn
     expect(sc.edges.some(e => e.from === e.to)).toBe(false)
   })
 

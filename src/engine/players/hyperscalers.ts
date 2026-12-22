@@ -7,6 +7,7 @@ import { newLoanPct } from '../credit-rating';
 import { firmCostShare } from '../politics/effects';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, dampedBestResponse, quantal } from '../games';
+import { justifiedCapex } from '../demand-pull';
 import type { EngineState } from '../init';
 import { CASH_FUNDED, overExtrapolationFor } from '../layers/clouds';
 import { param } from '../params';
@@ -28,7 +29,7 @@ export interface HyperscalerContext {
   politicsCost?: number;
   /** Last quarter's AI capex (opening: last reported capex × hyperscalerAiCapexShare). */
   lastCapex: number;
-  /** The firm's own forecast of the capex its expected demand needs (the phase 2 momentum rule). */
+  /** AI capex its expected demand justifies (demand-pull.ts); without the demand anchor, the phase 2 momentum rule. */
   need: number;
   cash: number;
   /** Non-AI operating cash this quarter. */
@@ -96,7 +97,7 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
   const m = s.memory;
   const lastCapex = m[`aicapex:${id}`] ?? (m[`capex:${id}`] ?? 0) * param(p, 'hyperscalerAiCapexShare');
   const growth = s.expectations[id] ?? 0;
-  const need = lastCapex * (1 + growth) * overExtrapolationFor(s, id, p);
+  const need = (justifiedCapex(s, id, lastCapex) ?? lastCapex) * (1 + growth) * overExtrapolationFor(s, id, p);
   const rent = m[`rent:${id}`] ?? 0;
   const core = m[`corecash:${id}`] ?? 0;
   const sheet = s.ledger.sheets[id];
