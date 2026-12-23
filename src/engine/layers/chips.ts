@@ -1,6 +1,7 @@
 // Chips layer (spec §8.2–8.3): GPU retirement and replacement, bullwhip ordering, weakest-link supply cap
 // (CoWoS, HBM, power), chip-maker revenue and supplier payments. Units are accelerator-equivalents priced at the
 // NVIDIA average selling price. Mutates s.market (installed base, backlog), s.pipeline and s.memory.
+import { sellUsedChips } from '../bust';
 import { aspAt, capacityFactorAt, SUPPLY_ANCHOR } from '../supply-path';
 import type { EngineState } from '../init';
 import { theoryOn } from '../decisions';
@@ -149,6 +150,10 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     const other = s.memory['mix:otherRatio'] * Object.values(nvWant).reduce((t, x) => t + x, 0);
     if (other > 0) addWant('nvidia', OTHER_ACIE_BUYER, other);
   }
+  // Seized chips on sale compete with new ones for the same budgets (bust.ts).
+  const used = sellUsedChips(s, [wantUsd.nvidia ?? {}, wantUsd.amd ?? {}], c.gpuResale.values[qi], p);
+  flows.push(...used.flows);
+  if (used.event) events.push(used.event);
   const demandUnits = Object.values(wantUsd).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0) / asp;
 
   // 3. Bullwhip ordering against a target backlog of expected shipments.
@@ -221,7 +226,7 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     s.pipeline.push({ owner: 'clouds', kind: 'gpus', units: shippedUnits, costUsd: shippedUnits * asp, arrives });
     for (const [cloud, budget] of Object.entries(cl.chipBudgetByCloud)) {
       if (budget <= 0 || !s.ledger.sheets[cloud]) continue;
-      const spent = allocating ? paidByCloud[cloud] ?? 0 : (budget - (notChips[cloud] ?? 0)) * fill;
+      const spent = allocating ? paidByCloud[cloud] ?? 0 : (budget - (notChips[cloud] ?? 0) - (used.spent[cloud] ?? 0)) * fill;
       s.ledger.sheets[cloud].chipVintages.push({ quarter, units: spent / asp, costUsd: spent });
     }
   }

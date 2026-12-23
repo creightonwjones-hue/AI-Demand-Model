@@ -2,6 +2,7 @@
 // capacity by prospect theory against their own recent growth (below the reference point, riskier options gain weight),
 // raise new credit against GPU collateral and cash flow (financial accelerator), and choose in advance how they would
 // cover a cash shortfall: refinance, sell GPUs, issue stock or default — a two-level game with the lender's response.
+import { usedPriceFactor } from '../bust';
 import { equityDrop, type EquityEstimate } from '../estimates';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, prospectValue, solveTree, type GameNode } from '../games';
@@ -69,7 +70,7 @@ export function debtCloudContext(s: EngineState, c: Conditions, p: EngineParams,
     ocf: Math.max(m[`ocf0:${id}`] ?? -Infinity, m[`ocf:${id}`] ?? rent * (1 - param(p, 'cloudOperatingCostRatio'))),
     cashIn: rent * (1 - param(p, 'cloudOperatingCostRatio')) + otherBusinessCash(s, id, p),
     cash: Math.max(0, sheet?.cash ?? 0), debt, dues: scheduled + unscheduledInterest,
-    chipBook: chipBookValue(s, id, p), gpuResale: c.gpuResale.values[s.q],
+    chipBook: chipBookValue(s, id, p), gpuResale: c.gpuResale.values[s.q] * usedPriceFactor(s),
     // What owners lose in a default: market value where reported, else book equity, else contracted backlog after costs.
     equityValue: m[`float:${id}`] ?? m[`equity:${id}`]
       ?? s.obligations.filter(o => o.payee === id && o.quarter >= quarter).reduce((t, o) => t + o.amountUsd, 0) * (1 - param(p, 'cloudOperatingCostRatio')),

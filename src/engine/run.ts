@@ -6,6 +6,7 @@ import { buildConditions } from './conditions';
 import { decide } from './decide';
 import { RULES_MODE } from './decisions';
 import { rescheduleCommitment, scheduleObligations } from './contracts';
+import { closedLab } from './bust';
 import { realisationFactors } from './players/deals';
 import { param } from './params';
 import { energisedMw, initPower, pipelineMw, powerStep } from './power/sites';
@@ -36,10 +37,14 @@ export interface EngineInput {
  * Test and calibration hooks (restraint design 2026-12-19 §6). Never set by the canvas or any shipped run.
  * signalFloor: every warning sign reads at least `value` (0–1) up to and including quarter `until` (always, if absent).
  * demandScale: the labs' compute need is multiplied by `factor` from quarter `from` on (a demand surprise).
+ * spendScale: what customers spend on AI is multiplied by `factor` from quarter `from` on (labs lose the revenue too).
+ * labFailure: the lab fails in that quarter whatever its finances (bust.ts).
  */
 export interface Scenario {
   signalFloor?: { value: number; until?: QuarterKey };
   demandScale?: { from: QuarterKey; factor: number };
+  spendScale?: { from: QuarterKey; factor: number };
+  labFailure?: { lab: string; quarter: QuarterKey };
 }
 
 const NVIDIA = 'nvidia';
@@ -101,7 +106,8 @@ export function refreshObligations(s: EngineState, build: BuildData, params: Eng
   for (const c of s.commitmentLog) all = rescheduleCommitment(all, c.key, c.quarter, c.outcome, c.share, param(params, 'delayPenaltyRate'), s.grid);
   const pastDraw = new Set(all.filter(o => o.kind === 'loan-draw' && o.quarter < now).map(o => o.dealId));
   const opening = new Set(s.obligations.map(o => o.dealId));
-  s.obligations = all.filter(o => o.quarter >= now && !(pastDraw.has(o.dealId) && !opening.has(o.dealId)));
+  s.obligations = all.filter(o => o.quarter >= now && !(pastDraw.has(o.dealId) && !opening.has(o.dealId))
+    && !closedLab(s, o.payer) && !closedLab(s, o.payee));
   s.deals = Object.fromEntries(deals.map(d => [d.id, d]));
   activateDealParties(s);
 }
@@ -112,7 +118,10 @@ export function runOnePath(input: EngineInput): RunResult {
   const endIdx = grid.idx(input.end ?? grid.quarters[grid.quarters.length - 1]);
   const startIdx = grid.idx(start);
   const data = asOfView(build, asOf);
-  const conditions = input.conditions ?? buildConditions(data, grid, asOf);
+  let conditions = input.conditions ?? buildConditions(data, grid, asOf);
+  const slump = input.scenario?.spendScale;
+  if (slump) conditions = { ...conditions, aiSpend: { ...conditions.aiSpend,
+    values: conditions.aiSpend.values.map((v, i) => (grid.quarters[i] >= slump.from ? v * slump.factor : v)) } };
   const knownUntil = input.dealsKnownUntil ?? asOf;
   const s = initState(data, params, grid, start);
   if (input.scenario) s.scenario = input.scenario;

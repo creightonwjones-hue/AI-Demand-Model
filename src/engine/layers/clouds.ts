@@ -112,7 +112,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const rent = rentByCloud[cloud];
     const lastKey = `rent:${cloud}`;
     const last = s.memory[lastKey];
-    if (last !== undefined && last > 0) updateExpectation(s, cloud, rent / last - 1, p);
+    if (last !== undefined && last > 0) updateExpectation(s, cloud, seenGrowth(s, cloud, rent, last, p), p);
     s.memory[lastKey] = rent;
     const expectedRent = rent * (1 + (s.expectations[cloud] ?? 0));
     // Capex momentum: last quarter's AI capex (opening: last reported capex × hyperscalerAiCapexShare) extrapolated with
@@ -182,6 +182,14 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
 }
 
 const fmtMw = (mw: number) => (mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${Math.round(mw)} MW`);
+
+/** Growth a firm learns from one quarter. Games mode: while rent is still below its earlier peak the growth is a rebound,
+ *  and it is capped so a bounce from almost nothing is not read as a trend. Growth onto new ground counts in full. */
+function seenGrowth(s: EngineState, cloud: string, rent: number, last: number, p: EngineParams): number {
+  const key = `rentpeak:${cloud}`, peak = Math.max(s.memory[key] ?? 0, last), g = rent / last - 1;
+  s.memory[key] = Math.max(peak, rent);
+  return s.theories && rent < peak ? Math.min(g, param(p, 'maxReboundLearned')) : g;
+}
 
 /**
  * Updates a buyer's expected quarterly demand growth with this quarter's observed growth. Games mode with

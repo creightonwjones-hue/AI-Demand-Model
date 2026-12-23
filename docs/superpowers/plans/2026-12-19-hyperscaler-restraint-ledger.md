@@ -302,3 +302,35 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
   lines went from 24 to 25.
 - Still open: re-ablate and refit with the new mix, ladder and anchor; ABC rerun; bust effects (chip prices falling when
   many are sold, a lab's failure hitting its backers); telecom 1999–2002 test; outcome ranges; OpenAI–Oracle contract.
+
+## Done 2026-12-23: bust effects (step 3 of the plan after BIS WP 1367)
+
+- Found first: a failed cloud's GPUs vanished, and labs could borrow without limit, so no lab could ever fail.
+- Theory `fireSale` (`src/engine/bust.ts`): lenders seize a failed cloud's GPUs (and the power already connected) and sell
+  a quarter of what is left each quarter. Buyers pay out of their normal chip budgets: with V on sale and M of planned
+  GPU orders the price is M/(M+V) of the usual used price, and that money is not spent on new GPUs. The lower price also cuts
+  other debt-funded clouds' collateral and sale proceeds for that quarter. GPUs sold by a distressed cloud go to the
+  same pool. The BIS paper's slope ($1tn market depth) was not used; the depth here is the model's own chip orders.
+- Theory `labFailure`: lenders cover a lab's shortfall only up to 1× its yearly revenue. When a lab fails its contracts
+  end, its customers move to the other labs, backers write off their stakes (a loss, no cash), the write-off counts
+  against what hyperscalers can borrow, and nobody funds a lab round for 4 quarters.
+- Stakes: firm amounts in public equity deals, plus Microsoft's disclosed ~$135B OpenAI stake. "Up to" amounts and press
+  estimates are left out, so Alphabet's Anthropic stake (not in the deals file) and NVIDIA's xAI stake are missing.
+- New assumptions, no data behind them: `usedChipSaleQuarters` 4, `labMaxDebtToRevenue` 1, `labFundingFreezeQuarters` 4,
+  `maxReboundLearned` 1.
+- Older bug fixed: after a collapse, Amazon's AI rent bounced from $0.05B to $0.7B and the model expected rent to more than
+  triple every quarter, which kept its spending up. Growth learned from one quarter is now capped at a doubling while
+  rent is below its earlier peak. A cap on all growth was tried and dropped: it also cut real 2025 growth
+  (held out 12.0%).
+- New what-if hooks (tests only): `spendScale` (customers' AI spending, so labs lose the revenue) and `labFailure`.
+- NVIDIA revenue 2028 / 2029 / 2030, $B, effects off → on: baseline 525/509/560 → 525/509/559. AI spending −75% from
+  2027Q3: 310/291/293 → 305/287/292. −90%: 256/159/160 → 248/151/150, OpenAI and CoreWeave fail. OpenAI fails 2027Q3:
+  514/502/563 → 507/505/545, CoreWeave follows. Anthropic fails 2027Q3: 525/534/593 → 503/478/514.
+- Not always lower: OpenAI failing gives 2029 +$3B, and Anthropic failing on top of −75% spending gives 2028 +$2B.
+- Backtest: fit 11.6% (same), held out 11.6% → 11.7%. No bust in the history, so it cannot test any of this.
+- Limits: customers of a failed lab move at once and spend as much as before, which softens the hit. SpaceX/xAI, Mistral,
+  Cerebras and AI start-ups have no revenue in the model, so lenders' limit does not apply to them. Hyperscalers rarely
+  need debt, so a write-off mostly hits profit, not spending. Fire sales are small (5–6% off, ~20% if sold in one
+  quarter) because only CoreWeave fails.
+- Still open: telecom 1999–2002 test; outcome ranges; re-ablate, refit and ABC rerun with the new theories; OpenAI–Oracle
+  contract as income.

@@ -101,7 +101,7 @@ export interface EngineEvent {
   quarter: QuarterKey;
   entityId: string;
   kind: 'default' | 'minsky-change' | 'supply-bound' | 'contract-missed' | 'equity-raise' | 'loan-draw' | 'asset-sale' | 'stranded'
-    | 'capex-turn' | 'capex-reaccelerate' | 'policy-change' | 'local-block' | 'local-delay';
+    | 'capex-turn' | 'capex-reaccelerate' | 'policy-change' | 'local-block' | 'local-delay' | 'fire-sale' | 'write-down';
   reason: string; // one plain-language line
 }
 

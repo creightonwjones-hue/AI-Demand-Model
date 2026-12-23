@@ -2684,7 +2684,7 @@
       "target": "nvidiaRevenue",
       "quarter": "2026Q1",
       "actual": 81615000000,
-      "model": 75760731964.80002,
+      "model": 75170235569.58679,
       "naive": 44062000000,
       "drift": 57575500000,
       "ets": 58044495982.377335,
@@ -2697,7 +2697,7 @@
       "target": "nvidiaRevenue",
       "quarter": "2026Q2",
       "actual": 96221000000,
-      "model": 93097673425.28001,
+      "model": 92678506587.65088,
       "naive": 44062000000,
       "drift": 62080000000,
       "ets": 62710899606.5105,
@@ -2736,7 +2736,7 @@
       "target": "nvidiaDataCenter",
       "quarter": "2026Q1",
       "actual": 75246000000,
-      "model": 67024181964.80001,
+      "model": 66433685569.58679,
       "naive": 39112000000,
       "drift": 51523750000,
       "ets": 50529906995.27724,
@@ -2749,7 +2749,7 @@
       "target": "nvidiaDataCenter",
       "quarter": "2026Q2",
       "actual": 89023000000,
-      "model": 84319923425.28001,
+      "model": 83900756587.65088,
       "naive": 39112000000,
       "drift": 55661000000,
       "ets": 54316024639.99251,
@@ -2762,7 +2762,7 @@
       "target": "nvidiaDataCenter",
       "quarter": "2026Q3",
       "actual": 107610000000,
-      "model": 96558709530.62401,
+      "model": 96262834035.19536,
       "naive": 39112000000,
       "drift": 59798250000,
       "ets": 58102142284.707794,
@@ -3175,7 +3175,7 @@
   ],
   "summary": {
     "nvidiaRevenue": {
-      "modelMape": 11.895052042997198,
+      "modelMape": 11.910303935257856,
       "naiveMape": 54.03895972704259,
       "driftMape": 36.7442668864742,
       "etsMape": 28.590628519349,
@@ -3185,7 +3185,7 @@
       "n": 76
     },
     "nvidiaDataCenter": {
-      "modelMape": 12.51711818471045,
+      "modelMape": 12.535339119223842,
       "naiveMape": 57.54408476939206,
       "driftMape": 37.91151845870272,
       "etsMape": 32.909980660656466,
@@ -3977,7 +3977,7 @@
   "decisionsMode": "games",
   "calibration": {
     "fitMape": 11.575700027791449,
-    "holdoutMape": 11.613159302439945,
+    "holdoutMape": 11.65856588878495,
     "overfitWarning": false
   }
 }

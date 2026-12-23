@@ -1,6 +1,7 @@
 // Venture capital (spec §8.4, owner decision 2026-11-28): a lab whose cash runway falls below the target raises a
 // round; VCs fund or pass by quantal choice on the lab's revenue growth (expected-return proxy), herding on the share
 // of recent rounds funded (information cascades) and market fear (VIX). A funded round is paid venture-capital → lab.
+import { fundingFrozen } from '../bust';
 import { makeRecord, theoryOn } from '../decisions';
 import type { EngineState } from '../init';
 import { param } from '../params';
@@ -36,7 +37,7 @@ export function decideVCs(s: EngineState, c: Conditions, p: EngineParams, th: Th
     const dues = s.obligations.filter(o => o.payer === lab && o.quarter === quarter && o.kind !== 'loan-draw').reduce((t, o) => t + o.amountUsd, 0);
     const burn = Math.max(0, Math.max(dues, rev * param(p, 'computeCostShare')) + rev * param(p, 'labOperatingCostRatio') - rev);
     const cash = Math.max(0, s.ledger.sheets[lab]?.cash ?? 0);
-    if (burn <= 0 || cash / burn >= target) continue;
+    if (burn <= 0 || cash / burn >= target || fundingFrozen(s)) continue;
     const ask = burn * target - cash;
     const x: VcInput = { revenueGrowth: prev && prev > 0 ? rev / prev - 1 : 0, fundedShare: s.memory[SHARE_KEY] ?? NEUTRAL_SHARE, vix: c.equitySentiment.values[s.q] };
     // Utilities are growth rates (fixed unit 1), so a bigger edge means a likelier round.

@@ -155,6 +155,16 @@
       "enabled": true,
       "where": "hyperscalers",
       "note": "Spending is justified by customers' demand for computing, not by the firm's own last spending: what demand growth adds plus what wears out (accelerator principle, Clark 1917)."
+    },
+    "fireSale": {
+      "enabled": true,
+      "where": "chip market, debt-funded clouds",
+      "note": "A failed cloud's GPUs are seized and resold: the more on sale and the fewer buyers, the lower the price, and what buyers spend on used chips they do not spend on new ones (Shleifer & Vishny 1992)."
+    },
+    "labFailure": {
+      "enabled": true,
+      "where": "AI labs, their backers and clouds",
+      "note": "A lab whose debt grows too large for its revenue can no longer borrow and fails: contracts end, customers move to other labs, backers write off their stakes and lab funding pauses (BIS WP 1367, 2026)."
     }
   }
 }

@@ -6,6 +6,7 @@ import { creditGrade, ladderOn, loanRatePct, openingLoanPct, shutOut } from '../
 import type { EngineState } from '../init';
 import { rescheduleCommitment } from '../contracts';
 import { checkInvariant, drawLoan, netFinancialAssets, post, repayLoan } from '../ledger';
+import { closeLab, labCanBorrow, seizeFleet, usedPriceFactor } from '../bust';
 import { theoryOn } from '../decisions';
 import { equityDrop } from '../estimates';
 import { param } from '../params';
@@ -154,7 +155,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     out.push(f);
     if (REVENUE_KINDS.has(f.kind)) acc(f.to).revenue += f.amountUsd;
     if (PURCHASED_COST_KINDS.has(f.kind)) acc(f.from).purchased += f.amountUsd;
-    if (CAPEX_KINDS.has(f.kind)) acc(f.from).capex += f.amountUsd;
+    if (CAPEX_KINDS.has(f.kind) || (f.kind === 'gpu-sale' && f.from !== EMERGENCY_LENDER)) acc(f.from).capex += f.amountUsd;
     if (f.kind === 'interest') acc(f.from).interest += f.amountUsd;
     if (f.kind === 'principal') acc(f.from).principal += f.amountUsd;
     if (f.kind === 'equity') acc(f.to).equity += f.amountUsd;
@@ -219,8 +220,20 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     drawLoan(l, x.flow, { id: x.debtId ?? `deal:${x.flow.dealId}:${x.flow.to}`, ...x.terms! });
     record(x.flow);
   }
+  const losses: Record<string, number> = {};
+  const failed = s.scenario?.labFailure;
   const totalDue: Record<string, number> = {};
   for (const x of due) if (x.flow.kind !== 'loan-draw' && x.flow.amountUsd > 0) totalDue[x.payer] = (totalDue[x.payer] ?? 0) + x.flow.amountUsd;
+  const fail = (id: string) => {
+    s.defaulted[id] = true;
+    if (CLOUDS.includes(id)) seizeFleet(s, id);
+    if (!LABS.has(id)) return;
+    const c = closeLab(s, id, p);
+    for (const [b, usd] of Object.entries(c.losses)) losses[b] = (losses[b] ?? 0) + usd;
+    return c.events;
+  };
+  if (failed && failed.quarter === quarter && !s.defaulted[failed.lab])
+    events.push({ quarter, entityId: failed.lab, kind: 'default', reason: 'Fails in this what-if run' }, ...(fail(failed.lab) ?? []));
   for (const [payerId, amount] of Object.entries(totalDue)) {
     if (s.defaulted[payerId] || !canDefault(payerId)) continue;
     let short = amount - l.sheets[payerId].cash;
@@ -245,7 +258,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
       }
     }
     if (action === 'sell-gpus') {
-      const sale = sellGpus(s, payerId, short, ctx.gpuResale ?? 0, p);
+      const sale = sellGpus(s, payerId, short, (ctx.gpuResale ?? 0) * usedPriceFactor(s), p);
       if (sale.proceeds > 0) {
         record(sale.flow);
         events.push({ quarter, entityId: payerId, kind: 'asset-sale', reason: `Sold GPUs for ${fmt(sale.proceeds)} to meet payments due` });
@@ -253,20 +266,23 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
       short -= sale.proceeds;
       if (short <= 1) continue;
     }
-    if (creditOpen && !shutOut(s, payerId) && action !== 'default' && action !== 'sell-gpus') {
+    const labStopped = LABS.has(payerId) && !labCanBorrow(s, payerId, short, per[payerId]?.revenue ?? 0, p);
+    if (creditOpen && !labStopped && !shutOut(s, payerId) && action !== 'default' && action !== 'sell-gpus') {
       const f: Flow = { quarter, from: EMERGENCY_LENDER, to: payerId, amountUsd: short, kind: 'loan-draw', label: 'Borrows' };
       drawLoan(l, f, { id: `rescue:${payerId}:${quarter}`, ratePerQuarter: borrowRate[payerId] ?? emergencyRate, maturity: s.grid.quarters[s.grid.quarters.length - 1], recourse: 'recourse' });
       record(f);
       events.push({ quarter, entityId: payerId, kind: 'loan-draw', reason: `Borrowed ${fmt(short)} to meet payments due` });
     } else {
-      s.defaulted[payerId] = true;
+      const after = fail(payerId) ?? [];
       const o = owed[payerId] ?? { interest: 0, principal: 0 };
       events.push({ quarter, entityId: payerId, kind: 'default',
-        reason: creditOpen && shutOut(s, payerId)
+        reason: labStopped
+          ? `Was ${fmt(short)} short of the payments due and lenders would not cover it: its debt would be too high for its revenue`
+          : creditOpen && shutOut(s, payerId)
           ? `Could not cover ${fmt(o.interest + o.principal)} of debt service due; lenders had stopped lending to it because its debt is too high for its cash flow`
           : creditOpen
           ? `Chose to default with ${fmt(o.interest + o.principal)} of debt service due rather than ${action === 'sell-gpus' ? 'sell more GPUs' : 'borrow'}; credit was open at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread`
-          : `Cash ran out with ${fmt(o.interest + o.principal)} of debt service due; credit at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread was unavailable` });
+          : `Cash ran out with ${fmt(o.interest + o.principal)} of debt service due; credit at ${(ctx.creditSpread ?? 0).toFixed(1)} points of spread was unavailable` }, ...after);
     }
   }
   for (const x of due) {
@@ -287,7 +303,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
       return t + (v.quarter <= quarter && age < param(p, 'gpuAccountingLifeQuarters') ? v.costUsd / param(p, 'gpuAccountingLifeQuarters') : 0);
     }, 0);
     const ocf = a.revenue + a.core - opex - a.purchased;
-    const netIncome = ocf - a.interest - depreciation;
+    const netIncome = ocf - a.interest - depreciation - (losses[id] ?? 0);
     sheet.retainedEarnings += netIncome;
     s.memory[`ocf:${id}`] = ocf; // read by players next quarter
     if (s.memory[`rev:${id}`] !== undefined) s.memory[`rev-1:${id}`] = s.memory[`rev:${id}`];

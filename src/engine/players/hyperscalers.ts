@@ -7,6 +7,7 @@ import { newLoanPct } from '../credit-rating';
 import { firmCostShare } from '../politics/effects';
 import { compactRecord, makeRecord, theoryOn } from '../decisions';
 import { argmaxIndex, dampedBestResponse, quantal } from '../games';
+import { stakeLoss } from '../bust';
 import { justifiedCapex } from '../demand-pull';
 import type { EngineState } from '../init';
 import { CASH_FUNDED, overExtrapolationFor } from '../layers/clouds';
@@ -37,6 +38,8 @@ export interface HyperscalerContext {
   /** Last quarter's AI rent. */
   rent: number;
   debt: number;
+  /** Written-off stakes in failed labs: they count against what the firm can borrow. */
+  stakeLoss?: number;
   /** Yearly EBITDA proxy: 4 × (core cash + rent after operating costs). */
   ebitda: number;
   /** Debt / EBITDA the firm usually holds (its last 8 reported quarters); NaN when unknown. */
@@ -116,6 +119,7 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
     id, lastCapex, need, rent, core,
     cash: Math.max(0, sheet?.cash ?? 0),
     debt: sheet?.debt.reduce((t, d) => t + d.principal, 0) ?? 0,
+    stakeLoss: stakeLoss(s, id),
     ebitda: QUARTERS_PER_YEAR * (core + rent * (1 - param(p, 'cloudOperatingCostRatio'))),
     leverageTarget: m[`levtarget:${id}`] ?? NaN,
     q: m[`q:${id}`] ?? NaN,
@@ -164,7 +168,7 @@ export function capexOptions(ctx: HyperscalerContext, rivalsAvg: number, p: Engi
     const earned = earnedAt(capex);
     // Pecking order: cash first (no cost), then debt, then equity; switched off, every dollar costs the debt rate.
     const gap = Math.max(0, capex - funds);
-    const debtRoom = Math.max(0, ctx.ebitda * param(p, 'maxDebtToEbitda') - ctx.debt);
+    const debtRoom = Math.max(0, ctx.ebitda * param(p, 'maxDebtToEbitda') - ctx.debt - (ctx.stakeLoss ?? 0));
     const fromDebt = Math.min(gap, debtRoom), fromEquity = gap - fromDebt;
     const financing = H * (flat ? capex * ctx.debtRatePerQuarter
       : fromDebt * ctx.debtRatePerQuarter + fromEquity * ctx.equityRatePerQuarter);

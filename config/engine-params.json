@@ -1535,5 +1535,45 @@
     "source": "assumption, checked against CoreWeave's 2026 GPU loans at SOFR + 2.25% to + 5.50% (data/build/deals.json)",
     "min": 0,
     "max": 4
+  },
+  "usedChipSaleQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "How long lenders take to sell seized GPUs: each quarter they sell one part in this many of what is left.",
+    "source": "assumption: no record of a large GPU liquidation is in the data",
+    "min": 1,
+    "max": 12
+  },
+  "labMaxDebtToRevenue": {
+    "value": 1,
+    "unit": "multiple of yearly revenue",
+    "description": "Most debt lenders allow an AI lab, as a multiple of its yearly revenue. A shortfall beyond it means the lab fails.",
+    "source": "assumption: labs have little or no operating cash flow, so the limit is set on revenue",
+    "min": 0,
+    "max": 5
+  },
+  "labFundingFreezeQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "How long backers fund no new lab rounds after a lab fails.",
+    "source": "assumption",
+    "min": 0,
+    "max": 12
+  },
+  "microsoftOpenAiStakeUsd": {
+    "value": 135000000000,
+    "unit": "USD",
+    "description": "Value of Microsoft's stake in OpenAI, written off if OpenAI fails.",
+    "source": "data/build/deals.json microsoft-openai-recap-2025 (about 27%, valued at about $135B, 2025-10-28); a disclosed value, not money paid in",
+    "min": 0,
+    "max": 500000000000
+  },
+  "maxReboundLearned": {
+    "value": 1,
+    "unit": "fraction per quarter",
+    "description": "While a cloud's AI rent is below its earlier peak, the most growth it takes into its expectations from one quarter (1 = a doubling), so a rebound from almost nothing is not read as a trend.",
+    "source": "assumption: a rebound from near zero gave expected growth above 200% a quarter (stress test 2026-12-23)",
+    "min": 0.2,
+    "max": 5
   }
 }
