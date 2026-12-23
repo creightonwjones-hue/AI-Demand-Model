@@ -334,3 +334,34 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
   quarter) because only CoreWeave fails.
 - Still open: telecom 1999–2002 test; outcome ranges; re-ablate, refit and ABC rerun with the new theories; OpenAI–Oracle
   contract as income.
+
+## Done 2026-12-23: telecom bust test (step 4)
+
+- `npm run engine:telecom` → `data/build/telecom-test.json`; code `src/engine/telecom-test.ts`, data `data/manual/telecom-bust.csv`
+  (Census revenue for all US telecom, FRED equipment shipments and orders). A report only: nothing feeds the forecast.
+  No parameter was changed.
+- Caution theories are off in part 1: their size was fitted to the telecom and shale busts (restraint design §6), so
+  leaving them on would be circular.
+- Part 1, the hyperscaler spending rule on real telecom revenue (growth 11.7%, 9.8%, 3.3%, −3.3% in 1999–2002):
+
+  | | rise from 1998Q1 | peak | fall after 1 year | after 2 years | deepest |
+  |---|---|---|---|---|---|
+  | Real shipments | 33% | 2000Q3 | 29% | 37% | 45% |
+  | Rule | 46% | 2000Q2 | 0% | 10% | 27% |
+  | Rule, wired carriers' revenue only | 33% | 2000Q2 | 10% | 34% | 52% |
+  | Rule, household spending only | 33% | 2000Q3 | 0% | 10% | 19% |
+  | Rule, 10-year equipment life | 46% | 2000Q1 | 0% | 10% | 34% |
+  | Rule before step 2 (no demand anchor) | 318% | never falls | | | 0% |
+
+- Main case chosen for matching the model's meaning (all customers' demand), not for fit; wired only fits better.
+- Part 2, whole AI model when AI spending stops growing from 2027Q3 on telecom's path: NVIDIA revenue −15% after a year,
+  −32% after two, −50% by 2030Q4 (still falling); CoreWeave then OpenAI fail. Caution off: −21%, −33%, −51%. Similar
+  depth to telecom, but from a much bigger shock (AI growth stops from a far higher rate), so not evidence that the size is right.
+- Verdict: direction and timing pass; speed and depth fail (too slow, too mild). Likely reasons, not proven: the rule has
+  no memory of capacity already overbuilt, choices move in steps of at most −20% a quarter, and the test leaves out lenders
+  and failures.
+- Limits: one bust. Revenue is annual and smoothed, so timing is good to about half a year. Orders and shipments include
+  buyers other than US carriers. Company accounts were not reachable (SEC's archive wants a contact address from automated
+  clients), so the rating ladder, lab failure and fire-sale settings are still untested.
+- Still open: decide on an overbuilt-capacity memory; carrier-level failure test; outcome ranges (step 5); re-ablate, refit
+  and ABC rerun; OpenAI–Oracle contract.
