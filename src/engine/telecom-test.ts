@@ -70,15 +70,19 @@ export function withoutTheories(th: Theories, ...keys: string[]): Theories {
 const FIRM = 'amazon'; // any hyperscaler id: only names the caution scale, which is off
 const no = NaN;
 
-/** The hyperscaler spending rule run on telecom demand from `first` equipment spending; the most likely choice each quarter. */
-export function carrierSpending(demand: number[], first: number, params: EngineParams, th: Theories): number[] {
+/** The hyperscaler spending rule run on a demand path (one quarter longer than `quarters`, starting a quarter early); the most
+ *  likely choice each quarter. `known`: spending already reported, at least the first quarter; the rule takes over after it. */
+export function carrierSpending(demand: number[], known: number | number[], params: EngineParams, th: Theories,
+  quarters: readonly string[] = TELECOM_QUARTERS): number[] {
+  const reported = typeof known === 'number' ? [known] : known;
   const rules = withoutTheories(th, 'realOptions', 'caughtOut');
-  const s = { q: 0, grid: { quarters: TELECOM_QUARTERS }, memory: { 'pull:level': demand[0] }, expectations: { [FIRM]: demand[1] / demand[0] - 1 }, theories: rules } as unknown as EngineState;
-  const c = { aiSpend: { firstHistory: TELECOM_QUARTERS[0] } } as unknown as Conditions;
+  const s = { q: 0, grid: { quarters }, memory: { 'pull:level': demand[0] }, expectations: { [FIRM]: demand[1] / demand[0] - 1 }, theories: rules } as unknown as EngineState;
+  const c = { aiSpend: { firstHistory: quarters[0] } } as unknown as Conditions;
   const out: number[] = [];
-  let capex = first;
-  for (let i = 0; i < TELECOM_QUARTERS.length; i++) {
+  let capex = reported[0];
+  for (let i = 0; i < quarters.length; i++) {
     s.q = i;
+    if (i < reported.length) capex = reported[i];
     if (i > 0) s.memory[`aicapex:${FIRM}`] = out[i - 1];
     noteDemand(s, c, demand[i + 1], params);
     if (i > 0) updateExpectation(s, FIRM, demand[i + 1] / demand[i] - 1, params);

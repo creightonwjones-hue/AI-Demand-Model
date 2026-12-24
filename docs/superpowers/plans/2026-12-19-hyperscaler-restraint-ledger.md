@@ -400,3 +400,35 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
 - Not built: lenders themselves still never fail; share prices and customers' AI budgets do not react to failures.
 - Still open: true forecast from early 2000; false-alarm test on booms that did not burst; more busts; outcome ranges (step
   5); re-ablate, refit and ABC rerun; OpenAI–Oracle contract.
+
+## Done 2026-12-24 (later): true-forecast and false-alarm tests — the crash signal has no proven skill
+
+`npm run engine:booms` → `data/build/boom-tests.json` (`src/engine/boom-tests.ts`, data `data/manual/boom-tests.csv`). Tests only; the
+model and forecast are unchanged. Fixed before any result: a crash is spending 20% or more below its highest point since the start
+date, within 12 quarters; model settings as they are; caution theories off.
+
+- **True forecast, telecom.** Knowing figures only to the end of 1999 / 2000 / 2001, the central forecast shows no fall (0% / 0% /
+  0%); the real falls were 41% / 42% / 21%. Crash chance with the model's own uncertainty about demand: 30% / 35% / 25%. The
+  bust test that looked good (41% deep) was given real demand; the model cannot foresee demand turning. Figures are as
+  revised in 2004, not as first published, which if anything helps the model.
+- **False alarms**, model's own demand forecast, compared with four quarters before the start (as the AI forecast does):
+
+  | Boom | False alarms, calm starts | Same, without overbuild memory | Crash starts caught |
+  |---|---|---|---|
+  | Cloud: three giants against US hosting sales, 2010–2022 | 15 of 39 | 13 of 39 | none happened |
+  | Amazon against AWS sales, 2015–2022 | 2 of 18 | 0 of 18 | none happened |
+  | Online shopping, warehouses, 2003–2026 | 5 of 55 | 3 of 55 | 8 of 25 |
+  | Mobile, communication building, 2005–2024 | 3 of 48 | 0 of 48 | 0 of 16 |
+
+- **Average crash chance on calm starts: 59% / 37% / 36% / 40%, against 30% for telecom at the end of 1999.** So the chance does not
+  separate busts from booms, and must not be published as "the chance of a bust" as it stands.
+- Changed after the first results, and why: the comparison base (measured from each boom's beginning, cloud gave 27 of 39 and
+  the others 0); the AWS case (US hosting sales include payroll processing and miss the giants' gain in share); and cuts of exactly
+  20%, first lost to rounding, which raised the counts.
+- With demand known, overbuild memory catches more warehouse crashes (18 of 25 against 10) but gives more false alarms (cloud 15
+  against 13, AWS 2 against 0, warehouses 15 against 4, mobile 8 against 0).
+- Limits: starts overlap, so the counts stand for a handful of separate events; most missed crash starts are the 2008 recession,
+  which is not overbuilding; spending is whole-company or whole-sector; AWS sales are yearly, interpolated, so its starts see
+  up to half a year ahead.
+- Meaning for step 5: ranges can be given, but a bust chance needs a demand uncertainty measured from past booms (now an assumed band),
+  and has to beat these tests first. The deep falls in the slump scenarios are "what if", not forecasts.

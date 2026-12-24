@@ -1,0 +1,1463 @@
+{
+  "crash": 0.2,
+  "within": 12,
+  "trueForecast": [
+    {
+      "knownTo": "1999Q4",
+      "real": 0.4061,
+      "predicted": {
+        "model": 0,
+        "pace-continues": 0,
+        "slows-to-economy": 0
+      },
+      "crashChance": {
+        "model": 0.3,
+        "pace-continues": 0.3,
+        "slows-to-economy": 0.4
+      }
+    },
+    {
+      "knownTo": "2000Q4",
+      "real": 0.4181,
+      "predicted": {
+        "model": 0,
+        "pace-continues": 0,
+        "slows-to-economy": 0.1
+      },
+      "crashChance": {
+        "model": 0.35,
+        "pace-continues": 0.35,
+        "slows-to-economy": 0.45
+      }
+    },
+    {
+      "knownTo": "2001Q4",
+      "real": 0.2125,
+      "predicted": {
+        "model": 0,
+        "pace-continues": 0.1,
+        "slows-to-economy": 0.1
+      },
+      "crashChance": {
+        "model": 0.25,
+        "pace-continues": 0.4,
+        "slows-to-economy": 0.4
+      }
+    }
+  ],
+  "falseAlarms": {
+    "cloud": {
+      "from": "2009Q2",
+      "to": "2022Q4",
+      "demandGrowth": 4.325,
+      "buyingGrowth": 25.63,
+      "scores": {
+        "known": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 27
+        },
+        "model": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 27
+        },
+        "pace-continues": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 27
+        },
+        "slows-to-economy": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 27
+        }
+      },
+      "recentBase": {
+        "known": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 15
+        },
+        "model": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 15
+        },
+        "pace-continues": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 15
+        },
+        "slows-to-economy": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 15
+        }
+      },
+      "recentBaseNoMemory": {
+        "known": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 13
+        },
+        "model": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 13
+        },
+        "pace-continues": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 13
+        },
+        "slows-to-economy": {
+          "starts": 39,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 39,
+          "falseAlarms": 13
+        }
+      },
+      "crashChance": {
+        "calm": 0.5885,
+        "beforeCrash": null
+      },
+      "calls": [
+        {
+          "from": "2010Q2",
+          "predicted": 0,
+          "real": 0.166
+        },
+        {
+          "from": "2010Q3",
+          "predicted": 0,
+          "real": 0.166
+        },
+        {
+          "from": "2010Q4",
+          "predicted": 0.2,
+          "real": 0.166
+        },
+        {
+          "from": "2011Q1",
+          "predicted": 0.36,
+          "real": 0.166
+        },
+        {
+          "from": "2011Q2",
+          "predicted": 0.488,
+          "real": 0.166
+        },
+        {
+          "from": "2011Q3",
+          "predicted": 0.488,
+          "real": 0.166
+        },
+        {
+          "from": "2011Q4",
+          "predicted": 0,
+          "real": 0.0139
+        },
+        {
+          "from": "2012Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2012Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2012Q3",
+          "predicted": 0,
+          "real": 0.006495
+        },
+        {
+          "from": "2012Q4",
+          "predicted": 0,
+          "real": 0.04311
+        },
+        {
+          "from": "2013Q1",
+          "predicted": 0.2,
+          "real": 0.04311
+        },
+        {
+          "from": "2013Q2",
+          "predicted": 0.424,
+          "real": 0.04311
+        },
+        {
+          "from": "2013Q3",
+          "predicted": 0.5904,
+          "real": 0.04311
+        },
+        {
+          "from": "2013Q4",
+          "predicted": 0.488,
+          "real": 0.04311
+        },
+        {
+          "from": "2014Q1",
+          "predicted": 0.488,
+          "real": 0.04311
+        },
+        {
+          "from": "2014Q2",
+          "predicted": 0.36,
+          "real": 0.04311
+        },
+        {
+          "from": "2014Q3",
+          "predicted": 0.2,
+          "real": 0.04311
+        },
+        {
+          "from": "2014Q4",
+          "predicted": 0.2,
+          "real": 0.04311
+        },
+        {
+          "from": "2015Q1",
+          "predicted": 0,
+          "real": 0.04311
+        },
+        {
+          "from": "2015Q2",
+          "predicted": 0,
+          "real": 0.04311
+        },
+        {
+          "from": "2015Q3",
+          "predicted": 0,
+          "real": 0.03685
+        },
+        {
+          "from": "2015Q4",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2016Q1",
+          "predicted": 0,
+          "real": 0.05376
+        },
+        {
+          "from": "2016Q2",
+          "predicted": 0,
+          "real": 0.05376
+        },
+        {
+          "from": "2016Q3",
+          "predicted": 0,
+          "real": 0.05376
+        },
+        {
+          "from": "2016Q4",
+          "predicted": 0.2,
+          "real": 0.05376
+        },
+        {
+          "from": "2017Q1",
+          "predicted": 0.1,
+          "real": 0.05376
+        },
+        {
+          "from": "2017Q2",
+          "predicted": 0.1,
+          "real": 0.05376
+        },
+        {
+          "from": "2017Q3",
+          "predicted": 0,
+          "real": 0.05376
+        },
+        {
+          "from": "2017Q4",
+          "predicted": 0,
+          "real": 0.05376
+        },
+        {
+          "from": "2018Q1",
+          "predicted": 0,
+          "real": 0.05376
+        },
+        {
+          "from": "2018Q2",
+          "predicted": 0.1,
+          "real": 0.05376
+        },
+        {
+          "from": "2018Q3",
+          "predicted": 0.2,
+          "real": 0.05376
+        },
+        {
+          "from": "2018Q4",
+          "predicted": 0.28,
+          "real": 0.05376
+        },
+        {
+          "from": "2019Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q2",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2019Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q4",
+          "predicted": 0,
+          "real": 0.005986
+        }
+      ]
+    },
+    "aws": {
+      "from": "2014Q3",
+      "to": "2022Q4",
+      "demandGrowth": 20.65,
+      "buyingGrowth": 13.76,
+      "scores": {
+        "known": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 0
+        },
+        "model": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 0
+        },
+        "pace-continues": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 0
+        },
+        "slows-to-economy": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 18
+        }
+      },
+      "recentBase": {
+        "known": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 2
+        },
+        "model": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 2
+        },
+        "pace-continues": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 2
+        },
+        "slows-to-economy": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 11
+        }
+      },
+      "recentBaseNoMemory": {
+        "known": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 0
+        },
+        "model": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 0
+        },
+        "pace-continues": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 0
+        },
+        "slows-to-economy": {
+          "starts": 18,
+          "crashes": 0,
+          "caught": 0,
+          "calm": 18,
+          "falseAlarms": 0
+        }
+      },
+      "crashChance": {
+        "calm": 0.3722,
+        "beforeCrash": null
+      },
+      "calls": [
+        {
+          "from": "2015Q3",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2015Q4",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2016Q1",
+          "predicted": 0.1,
+          "real": 0.01198
+        },
+        {
+          "from": "2016Q2",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2016Q3",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2016Q4",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2017Q1",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2017Q2",
+          "predicted": 0.2,
+          "real": 0.01198
+        },
+        {
+          "from": "2017Q3",
+          "predicted": 0.2,
+          "real": 0.01198
+        },
+        {
+          "from": "2017Q4",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2018Q1",
+          "predicted": 0,
+          "real": 0.01198
+        },
+        {
+          "from": "2018Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2018Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2018Q4",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q4",
+          "predicted": 0,
+          "real": 0.03551
+        }
+      ]
+    },
+    "online-shopping": {
+      "from": "2002Q4",
+      "to": "2026Q3",
+      "demandGrowth": 33.07,
+      "buyingGrowth": 4.486,
+      "scores": {
+        "known": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 15,
+          "calm": 55,
+          "falseAlarms": 2
+        },
+        "model": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 0,
+          "calm": 55,
+          "falseAlarms": 0
+        },
+        "pace-continues": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 11,
+          "calm": 55,
+          "falseAlarms": 1
+        },
+        "slows-to-economy": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 22,
+          "calm": 55,
+          "falseAlarms": 28
+        }
+      },
+      "recentBase": {
+        "known": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 18,
+          "calm": 55,
+          "falseAlarms": 15
+        },
+        "model": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 8,
+          "calm": 55,
+          "falseAlarms": 5
+        },
+        "pace-continues": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 10,
+          "calm": 55,
+          "falseAlarms": 6
+        },
+        "slows-to-economy": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 10,
+          "calm": 55,
+          "falseAlarms": 6
+        }
+      },
+      "recentBaseNoMemory": {
+        "known": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 10,
+          "calm": 55,
+          "falseAlarms": 4
+        },
+        "model": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 5,
+          "calm": 55,
+          "falseAlarms": 3
+        },
+        "pace-continues": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 8,
+          "calm": 55,
+          "falseAlarms": 3
+        },
+        "slows-to-economy": {
+          "starts": 80,
+          "crashes": 25,
+          "caught": 7,
+          "calm": 55,
+          "falseAlarms": 5
+        }
+      },
+      "crashChance": {
+        "calm": 0.3564,
+        "beforeCrash": 0.504
+      },
+      "calls": [
+        {
+          "from": "2003Q4",
+          "predicted": 0,
+          "real": 0.02068
+        },
+        {
+          "from": "2004Q1",
+          "predicted": 0,
+          "real": 0.01265
+        },
+        {
+          "from": "2004Q2",
+          "predicted": 0,
+          "real": 0.003696
+        },
+        {
+          "from": "2004Q3",
+          "predicted": 0,
+          "real": 0.002955
+        },
+        {
+          "from": "2004Q4",
+          "predicted": 0,
+          "real": 0.0002804
+        },
+        {
+          "from": "2005Q1",
+          "predicted": 0,
+          "real": 0.0002804
+        },
+        {
+          "from": "2005Q2",
+          "predicted": 0,
+          "real": 0.004999
+        },
+        {
+          "from": "2005Q3",
+          "predicted": 0,
+          "real": 0.005522
+        },
+        {
+          "from": "2005Q4",
+          "predicted": 0,
+          "real": 0.02701
+        },
+        {
+          "from": "2006Q1",
+          "predicted": 0,
+          "real": 0.09726
+        },
+        {
+          "from": "2006Q2",
+          "predicted": 0,
+          "real": 0.2033
+        },
+        {
+          "from": "2006Q3",
+          "predicted": 0,
+          "real": 0.3146
+        },
+        {
+          "from": "2006Q4",
+          "predicted": 0,
+          "real": 0.4286
+        },
+        {
+          "from": "2007Q1",
+          "predicted": 0,
+          "real": 0.5165
+        },
+        {
+          "from": "2007Q2",
+          "predicted": 0,
+          "real": 0.5737
+        },
+        {
+          "from": "2007Q3",
+          "predicted": 0,
+          "real": 0.6348
+        },
+        {
+          "from": "2007Q4",
+          "predicted": 0,
+          "real": 0.669
+        },
+        {
+          "from": "2008Q1",
+          "predicted": 0,
+          "real": 0.6772
+        },
+        {
+          "from": "2008Q2",
+          "predicted": 0.1,
+          "real": 0.6756
+        },
+        {
+          "from": "2008Q3",
+          "predicted": 0.1,
+          "real": 0.6754
+        },
+        {
+          "from": "2008Q4",
+          "predicted": 0.352,
+          "real": 0.6682
+        },
+        {
+          "from": "2009Q1",
+          "predicted": 0.28,
+          "real": 0.6424
+        },
+        {
+          "from": "2009Q2",
+          "predicted": 0.1,
+          "real": 0.5948
+        },
+        {
+          "from": "2009Q3",
+          "predicted": 0,
+          "real": 0.529
+        },
+        {
+          "from": "2009Q4",
+          "predicted": 0,
+          "real": 0.4351
+        },
+        {
+          "from": "2010Q1",
+          "predicted": 0,
+          "real": 0.3324
+        },
+        {
+          "from": "2010Q2",
+          "predicted": 0,
+          "real": 0.2428
+        },
+        {
+          "from": "2010Q3",
+          "predicted": 0,
+          "real": 0.116
+        },
+        {
+          "from": "2010Q4",
+          "predicted": 0,
+          "real": 0.02476
+        },
+        {
+          "from": "2011Q1",
+          "predicted": 0,
+          "real": 0.005131
+        },
+        {
+          "from": "2011Q2",
+          "predicted": 0,
+          "real": 0.005131
+        },
+        {
+          "from": "2011Q3",
+          "predicted": 0,
+          "real": 0.005131
+        },
+        {
+          "from": "2011Q4",
+          "predicted": 0,
+          "real": 0.005131
+        },
+        {
+          "from": "2012Q1",
+          "predicted": 0,
+          "real": 0.005131
+        },
+        {
+          "from": "2012Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2012Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2012Q4",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2013Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2013Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2013Q3",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2013Q4",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2014Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2014Q2",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2014Q3",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2014Q4",
+          "predicted": 0.2,
+          "real": 0
+        },
+        {
+          "from": "2015Q1",
+          "predicted": 0.2,
+          "real": 0
+        },
+        {
+          "from": "2015Q2",
+          "predicted": 0.2,
+          "real": 0
+        },
+        {
+          "from": "2015Q3",
+          "predicted": 0.2,
+          "real": 0
+        },
+        {
+          "from": "2015Q4",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2016Q1",
+          "predicted": 0,
+          "real": 0.01105
+        },
+        {
+          "from": "2016Q2",
+          "predicted": 0,
+          "real": 0.01569
+        },
+        {
+          "from": "2016Q3",
+          "predicted": 0.1,
+          "real": 0.01569
+        },
+        {
+          "from": "2016Q4",
+          "predicted": 0.1,
+          "real": 0.01569
+        },
+        {
+          "from": "2017Q1",
+          "predicted": 0.1,
+          "real": 0.01569
+        },
+        {
+          "from": "2017Q2",
+          "predicted": 0.1,
+          "real": 0.01569
+        },
+        {
+          "from": "2017Q3",
+          "predicted": 0,
+          "real": 0.01569
+        },
+        {
+          "from": "2017Q4",
+          "predicted": 0,
+          "real": 0.01569
+        },
+        {
+          "from": "2018Q1",
+          "predicted": 0,
+          "real": 0.01569
+        },
+        {
+          "from": "2018Q2",
+          "predicted": 0,
+          "real": 0.01569
+        },
+        {
+          "from": "2018Q3",
+          "predicted": 0,
+          "real": 0.01569
+        },
+        {
+          "from": "2018Q4",
+          "predicted": 0,
+          "real": 0.01569
+        },
+        {
+          "from": "2019Q1",
+          "predicted": 0,
+          "real": 0.004688
+        },
+        {
+          "from": "2019Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2019Q4",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2020Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2020Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2020Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2020Q4",
+          "predicted": 0,
+          "real": 0.006421
+        },
+        {
+          "from": "2021Q1",
+          "predicted": 0,
+          "real": 0.04082
+        },
+        {
+          "from": "2021Q2",
+          "predicted": 0.19,
+          "real": 0.1025
+        },
+        {
+          "from": "2021Q3",
+          "predicted": 0.271,
+          "real": 0.1574
+        },
+        {
+          "from": "2021Q4",
+          "predicted": 0.28,
+          "real": 0.2017
+        },
+        {
+          "from": "2022Q1",
+          "predicted": 0.488,
+          "real": 0.2281
+        },
+        {
+          "from": "2022Q2",
+          "predicted": 0.28,
+          "real": 0.2442
+        },
+        {
+          "from": "2022Q3",
+          "predicted": 0.2,
+          "real": 0.2641
+        },
+        {
+          "from": "2022Q4",
+          "predicted": 0.28,
+          "real": 0.2856
+        },
+        {
+          "from": "2023Q1",
+          "predicted": 0.2,
+          "real": 0.3046
+        },
+        {
+          "from": "2023Q2",
+          "predicted": 0,
+          "real": 0.3221
+        },
+        {
+          "from": "2023Q3",
+          "predicted": 0,
+          "real": 0.3378
+        }
+      ]
+    },
+    "mobile": {
+      "from": "2004Q4",
+      "to": "2024Q3",
+      "demandGrowth": 2.553,
+      "buyingGrowth": 2.108,
+      "scores": {
+        "known": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 23
+        },
+        "model": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 0
+        },
+        "pace-continues": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 21
+        },
+        "slows-to-economy": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 3
+        }
+      },
+      "recentBase": {
+        "known": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 8
+        },
+        "model": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 3
+        },
+        "pace-continues": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 7
+        },
+        "slows-to-economy": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 3
+        }
+      },
+      "recentBaseNoMemory": {
+        "known": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 0
+        },
+        "model": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 0
+        },
+        "pace-continues": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 2
+        },
+        "slows-to-economy": {
+          "starts": 64,
+          "crashes": 16,
+          "caught": 0,
+          "calm": 48,
+          "falseAlarms": 0
+        }
+      },
+      "crashChance": {
+        "calm": 0.3958,
+        "beforeCrash": 0.3281
+      },
+      "calls": [
+        {
+          "from": "2005Q4",
+          "predicted": 0,
+          "real": 0.0565
+        },
+        {
+          "from": "2006Q1",
+          "predicted": 0,
+          "real": 0.1258
+        },
+        {
+          "from": "2006Q2",
+          "predicted": 0,
+          "real": 0.2148
+        },
+        {
+          "from": "2006Q3",
+          "predicted": 0,
+          "real": 0.3116
+        },
+        {
+          "from": "2006Q4",
+          "predicted": 0,
+          "real": 0.3976
+        },
+        {
+          "from": "2007Q1",
+          "predicted": 0,
+          "real": 0.4643
+        },
+        {
+          "from": "2007Q2",
+          "predicted": 0,
+          "real": 0.5126
+        },
+        {
+          "from": "2007Q3",
+          "predicted": 0,
+          "real": 0.5426
+        },
+        {
+          "from": "2007Q4",
+          "predicted": 0,
+          "real": 0.5622
+        },
+        {
+          "from": "2008Q1",
+          "predicted": 0,
+          "real": 0.5726
+        },
+        {
+          "from": "2008Q2",
+          "predicted": 0,
+          "real": 0.5726
+        },
+        {
+          "from": "2008Q3",
+          "predicted": 0,
+          "real": 0.5652
+        },
+        {
+          "from": "2008Q4",
+          "predicted": 0,
+          "real": 0.547
+        },
+        {
+          "from": "2009Q1",
+          "predicted": 0,
+          "real": 0.5111
+        },
+        {
+          "from": "2009Q2",
+          "predicted": 0,
+          "real": 0.4557
+        },
+        {
+          "from": "2009Q3",
+          "predicted": 0,
+          "real": 0.3791
+        },
+        {
+          "from": "2009Q4",
+          "predicted": 0,
+          "real": 0.2905
+        },
+        {
+          "from": "2010Q1",
+          "predicted": 0,
+          "real": 0.2022
+        },
+        {
+          "from": "2010Q2",
+          "predicted": 0,
+          "real": 0.1232
+        },
+        {
+          "from": "2010Q3",
+          "predicted": 0,
+          "real": 0.06566
+        },
+        {
+          "from": "2010Q4",
+          "predicted": 0,
+          "real": 0.02383
+        },
+        {
+          "from": "2011Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2011Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2011Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2011Q4",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2012Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2012Q2",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2012Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2012Q4",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2013Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2013Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2013Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2013Q4",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2014Q1",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2014Q2",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2014Q3",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2014Q4",
+          "predicted": 0,
+          "real": 0
+        },
+        {
+          "from": "2015Q1",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2015Q2",
+          "predicted": 0.1,
+          "real": 0
+        },
+        {
+          "from": "2015Q3",
+          "predicted": 0.1,
+          "real": 0.006242
+        },
+        {
+          "from": "2015Q4",
+          "predicted": 0.28,
+          "real": 0.02768
+        },
+        {
+          "from": "2016Q1",
+          "predicted": 0.1,
+          "real": 0.05838
+        },
+        {
+          "from": "2016Q2",
+          "predicted": 0.1,
+          "real": 0.07958
+        },
+        {
+          "from": "2016Q3",
+          "predicted": 0.1,
+          "real": 0.07958
+        },
+        {
+          "from": "2016Q4",
+          "predicted": 0,
+          "real": 0.07958
+        },
+        {
+          "from": "2017Q1",
+          "predicted": 0.1,
+          "real": 0.07958
+        },
+        {
+          "from": "2017Q2",
+          "predicted": 0.1,
+          "real": 0.07958
+        },
+        {
+          "from": "2017Q3",
+          "predicted": 0.2,
+          "real": 0.07958
+        },
+        {
+          "from": "2017Q4",
+          "predicted": 0.2,
+          "real": 0.07958
+        },
+        {
+          "from": "2018Q1",
+          "predicted": 0,
+          "real": 0.07958
+        },
+        {
+          "from": "2018Q2",
+          "predicted": 0,
+          "real": 0.07958
+        },
+        {
+          "from": "2018Q3",
+          "predicted": 0,
+          "real": 0.0738
+        },
+        {
+          "from": "2018Q4",
+          "predicted": 0,
+          "real": 0.05338
+        },
+        {
+          "from": "2019Q1",
+          "predicted": 0,
+          "real": 0.02251
+        },
+        {
+          "from": "2019Q2",
+          "predicted": 0,
+          "real": 0.006305
+        },
+        {
+          "from": "2019Q3",
+          "predicted": 0.1,
+          "real": 0.006305
+        },
+        {
+          "from": "2019Q4",
+          "predicted": 0,
+          "real": 0.006305
+        },
+        {
+          "from": "2020Q1",
+          "predicted": 0.1,
+          "real": 0.006305
+        },
+        {
+          "from": "2020Q2",
+          "predicted": 0.1,
+          "real": 0.006305
+        },
+        {
+          "from": "2020Q3",
+          "predicted": 0,
+          "real": 0.006305
+        },
+        {
+          "from": "2020Q4",
+          "predicted": 0,
+          "real": 0.004713
+        },
+        {
+          "from": "2021Q1",
+          "predicted": 0,
+          "real": 0.005396
+        },
+        {
+          "from": "2021Q2",
+          "predicted": 0,
+          "real": 0.03418
+        },
+        {
+          "from": "2021Q3",
+          "predicted": 0,
+          "real": 0.06817
+        }
+      ]
+    }
+  }
+}
