@@ -3,11 +3,13 @@
 //
 // Part 1 feeds US telecom revenue to the hyperscaler spending rule (demand-pull.ts and capexOptions). The caution theories
 // are off: their size was fitted to the telecom and shale busts, so leaving them on would test the fit against itself.
-// Cash never binds here (no carrier accounts), so failures and lenders are not tested.
+// Cash never binds in it.
 // Part 2 gives the whole model AI demand that stops growing the way telecom revenue did.
+// Part 3 asks the rating ladder (credit-rating.ts) which carriers lenders would have cut off on their accounts for 2000.
 import type { BuildData } from './asof';
 import { asOfView } from './asof';
 import { buildConditions } from './conditions';
+import { gradeOf, type Grade } from './credit-rating';
 import { justifiedCapex, noteDemand } from './demand-pull';
 import { makeGrid } from './grid';
 import type { EngineState } from './init';
@@ -99,6 +101,18 @@ export function aiWithTelecomDemand(build: BuildData, params: EngineParams, th: 
   const from = grid.idx(start), quarters = grid.quarters.slice(from);
   return { quarters, revenue: run.nvidia.slice(from).map(q => q.revenue),
     fails: run.events.filter(e => e.kind === 'default').map(e => `${e.entityId} ${e.quarter}`), invariantErrors: run.invariantErrors };
+}
+
+export interface CarrierCheck { carrier: string; failed: string; multiple: number | null; grade: Grade; cutOff: boolean; right: boolean }
+
+/** Debt ÷ yearly operating cash flow through the model's ladder. `multiple` is null when cash flow is negative. "Right"
+ *  means a carrier that failed was cut off, or one that survived was not. No quoted fields in the file. */
+export function carrierChecks(csv: string, p: EngineParams): CarrierCheck[] {
+  return csv.trim().split('\n').slice(1).map(l => {
+    const [carrier, failed, , debt, cash] = l.split(',');
+    const m = Number(cash) > 0 ? Number(debt) / Number(cash) : Infinity, g = gradeOf(m, 0, p);
+    return { carrier, failed, multiple: Number.isFinite(m) ? m : null, grade: g.grade, cutOff: !g.lendable, right: (failed !== '') === !g.lendable };
+  });
 }
 
 export function telecomReport(build: BuildData, params: EngineParams, th: Theories, rows: TelecomRow[], asOf: string, start: string) {

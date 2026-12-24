@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
-import { bustShape, carrierSpending, demandLevel, parseTelecom, quarterly, telecomReport, TELECOM_QUARTERS, withoutTheories } from '../../src/engine/telecom-test';
+import { bustShape, carrierChecks, carrierSpending, demandLevel, parseTelecom, quarterly, telecomReport, TELECOM_QUARTERS, withoutTheories } from '../../src/engine/telecom-test';
 
 const rows = parseTelecom(readFileSync('data/manual/telecom-bust.csv', 'utf8'));
 const params = loadParams(), theories = loadTheories();
@@ -29,6 +29,11 @@ describe('telecom bust test', () => {
   it('caution, fitted to past busts, cannot influence the spending rule here', () => {
     const d = demandLevel(rows, 'telecom-revenue');
     expect(carrierSpending(d, 5000, params, withoutTheories(theories, 'realOptions', 'caughtOut'))).toEqual(carrierSpending(d, 5000, params, theories));
+  });
+  it('the rating ladder sorts most carriers right on their 2000 accounts; the misses are known', () => {
+    const cs = carrierChecks(readFileSync('data/manual/telecom-carriers.csv', 'utf8'), params);
+    expect(cs).toHaveLength(12);
+    expect(cs.filter(c => !c.right).map(c => c.carrier).sort()).toEqual(['global-crossing', 'nextel', 'worldcom']);
   });
   it('the saved report is up to date and the whole-model books balance', () => {
     const r = telecomReport(loadBuild(), params, theories, rows, '2026-12-19', '2026Q3');

@@ -262,5 +262,103 @@
         "trough": "2030Q4"
       }
     }
-  }
+  },
+  "carriers": [
+    {
+      "carrier": "worldcom",
+      "failed": "2002-07",
+      "multiple": 3.24811,
+      "grade": "BBB",
+      "cutOff": false,
+      "right": false
+    },
+    {
+      "carrier": "global-crossing",
+      "failed": "2002-01",
+      "multiple": 6.88364,
+      "grade": "CCC",
+      "cutOff": false,
+      "right": false
+    },
+    {
+      "carrier": "xo",
+      "failed": "2002-06",
+      "multiple": null,
+      "grade": "CCC",
+      "cutOff": true,
+      "right": true
+    },
+    {
+      "carrier": "mcleodusa",
+      "failed": "2002-01",
+      "multiple": null,
+      "grade": "CCC",
+      "cutOff": true,
+      "right": true
+    },
+    {
+      "carrier": "williams-communications",
+      "failed": "2002-04",
+      "multiple": null,
+      "grade": "CCC",
+      "cutOff": true,
+      "right": true
+    },
+    {
+      "carrier": "winstar",
+      "failed": "2001-04",
+      "multiple": null,
+      "grade": "CCC",
+      "cutOff": true,
+      "right": true
+    },
+    {
+      "carrier": "level-3",
+      "failed": "",
+      "multiple": 7.318,
+      "grade": "CCC",
+      "cutOff": false,
+      "right": true
+    },
+    {
+      "carrier": "qwest",
+      "failed": "",
+      "multiple": 5.09224,
+      "grade": "B",
+      "cutOff": false,
+      "right": true
+    },
+    {
+      "carrier": "sprint",
+      "failed": "",
+      "multiple": 4.41587,
+      "grade": "BB",
+      "cutOff": false,
+      "right": true
+    },
+    {
+      "carrier": "sbc",
+      "failed": "",
+      "multiple": 1.81565,
+      "grade": "A",
+      "cutOff": false,
+      "right": true
+    },
+    {
+      "carrier": "bellsouth",
+      "failed": "",
+      "multiple": 1.45087,
+      "grade": "A",
+      "cutOff": false,
+      "right": true
+    },
+    {
+      "carrier": "nextel",
+      "failed": "",
+      "multiple": 12.1863,
+      "grade": "CCC",
+      "cutOff": true,
+      "right": false
+    }
+  ]
 }

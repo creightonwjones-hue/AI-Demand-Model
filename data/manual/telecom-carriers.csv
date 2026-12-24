@@ -1,0 +1,13 @@
+carrier,failed,year,debt_usd_m,operating_cash_flow_usd_m,note,source
+worldcom,2002-07,2000,24900,7666,as first reported; restated cash flow is 4227,https://files.klgates.com/files/upload/worldcom_examiner_report_firstinterim.pdf ; https://www.sec.gov/Archives/edgar/data/723527/000119312504039709/d10k.htm
+global-crossing,2002-01,2000,6271,911,long-term debt only; column years inferred,https://media.corporate-ir.net/media_files/nys/gx/reports/2000_AR.pdf
+xo,2002-06,2000,4396.6,-559.4,,https://www.sec.gov/Archives/edgar/data/1111634/000095013301500362/w47115e10-k.htm
+mcleodusa,2002-01,2000,2759.5,-83.2,from the 2001 report; column years inferred for cash flow,https://www.sec.gov/Archives/edgar/data/919943/000091205702014917/a2076630z10-k.htm
+williams-communications,2002-04,2000,,-176.9,debt not found: any debt gives the same answer with negative cash flow,https://icc.illinois.gov/downloads/public/edocket/52378.PDF ; https://www.sec.gov/Archives/edgar/data/0001044583/000095013402004436/d96489ex99.txt
+winstar,2001-04,1999,2140,-275.6,1999 figures: 2000 not found,https://www.researchgate.net/publication/228318647_Winstar_Communications_Inc_Financial_Restructuring_in_the_Telecommunications_Industry
+level-3,,2000,7318,1000,cash flow rounded in the source (about $1 billion); long-term debt only,https://www.sec.gov/Archives/edgar/data/794323/000104746903013081/a2108070z10-ka.htm ; https://www.sec.gov/Archives/edgar/data/0000794323/000095013001001198/0001.txt
+qwest,,2000,19157,3762,as restated in the 2002 report,https://www.sec.gov/Archives/edgar/data/1037949/000104746903033514/a2118925z10-k.htm
+sprint,,2000,18975,4297,includes redeemable preferred stock,https://www.annualreports.com/HostedData/AnnualReportArchive/s/NYSE_S_2001.pdf
+sbc,,2000,25962,14299,,https://www.sec.gov/Archives/edgar/data/732717/000073271701000019/exh13.htm
+bellsouth,,2000,12463,8590,long-term debt only; no plausible short-term debt changes the answer,https://www.sec.gov/Archives/edgar/data/732713/000104746903007358/a2104641z10-k.htm
+nextel,,2000,7019.3,576,a minimum: bank term loans (4500) plus Nextel International debt (2519.3); bonds not found,https://www.sec.gov/Archives/edgar/data/824169/000095013301001175/w47107e10-k.htm ; https://www.sec.gov/Archives/edgar/data/1037016/000095013301000885/w39107a6s-1a.htm ; https://www.sec.gov/Archives/edgar/data/824169/000095013303001018/w84368e10vk.htm

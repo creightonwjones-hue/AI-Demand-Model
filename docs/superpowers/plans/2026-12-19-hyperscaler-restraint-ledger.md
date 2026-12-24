@@ -360,8 +360,16 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
 - Verdict: direction and timing pass; speed and depth fail (too slow, too mild). Likely reasons, not proven: the rule has
   no memory of capacity already overbuilt, choices move in steps of at most −20% a quarter, and the test leaves out lenders
   and failures.
+- Part 3 (added 2026-12-24), which carriers the rating ladder would have cut off on their 2000 accounts
+  (`data/manual/telecom-carriers.csv`): 9 of 12 right. Cut off and failed: XO, McLeodUSA, Williams, Winstar, all with
+  negative cash flow. Lent to and survived: SBC, BellSouth, Sprint, Qwest, Level 3. Wrong: WorldCom (3.2×, accounts were
+  fraudulent; 5.9× restated, still lent to), Global Crossing (6.9×, failed), Nextel (at least 12×, survived).
+- The 8× limit is unchanged: Global Crossing (6.9×, failed) and Level 3 (7.3×, survived) sit in the wrong order, so no limit
+  between Qwest's 5.1× and 8× scores better than 9 of 12. Verizon and AT&T were left out: 2000 figures not found.
+- Part 3 limits: figures come from search extracts of the filings, not the filings themselves; some are partial (see the
+  note column); survivors and failures were picked by name, not sampled; the four caught all had negative cash flow, which any
+  sensible rule would flag. It tests who is cut off, not when they fail.
 - Limits: one bust. Revenue is annual and smoothed, so timing is good to about half a year. Orders and shipments include
-  buyers other than US carriers. Company accounts were not reachable (SEC's archive wants a contact address from automated
-  clients), so the rating ladder, lab failure and fire-sale settings are still untested.
-- Still open: decide on an overbuilt-capacity memory; carrier-level failure test; outcome ranges (step 5); re-ablate, refit
+  buyers other than US carriers. The lab failure and fire-sale settings are still untested.
+- Still open: decide on an overbuilt-capacity memory; outcome ranges (step 5); re-ablate, refit
   and ABC rerun; OpenAI–Oracle contract.
