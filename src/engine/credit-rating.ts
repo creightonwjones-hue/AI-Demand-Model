@@ -7,6 +7,7 @@ import { addQuarters } from '../data/quarters';
 import type { AsOfData } from './asof';
 import { theoryOn } from './decisions';
 import type { EngineState } from './init';
+import { lendersCut } from './panic';
 import { param } from './params';
 import type { EngineParams } from './types';
 
@@ -20,11 +21,12 @@ const AI_ONLY: readonly string[] = ['coreweave', 'nebius', 'lambda'];
 
 export const ladderOn = (s: EngineState): boolean => !!s.theories && theoryOn(s.theories, 'ratingLadder') === 1;
 
-/** Grade for a debt ÷ yearly cash flow multiple, `below` steps lower for business risk. Only leverage stops lending. */
-export function gradeOf(multiple: number, below: number, p: EngineParams): CreditGrade {
+/** Grade for a debt ÷ yearly cash flow multiple, `below` steps lower for business risk. Only leverage stops lending, at a
+ *  limit lowered by `cut` while lenders nurse losses (panic.ts). */
+export function gradeOf(multiple: number, below: number, p: EngineParams, cut = 0): CreditGrade {
   const tops = [param(p, 'gradeMaxLeverageA'), param(p, 'gradeMaxLeverageBBB'), param(p, 'gradeMaxLeverageBB'), param(p, 'gradeMaxLeverageB')];
   const step = tops.filter(t => multiple > t).length;
-  return { grade: GRADES[Math.min(GRADES.length - 1, step + below)], lendable: multiple <= param(p, 'maxLendingLeverage') };
+  return { grade: GRADES[Math.min(GRADES.length - 1, step + below)], lendable: multiple <= param(p, 'maxLendingLeverage') * (1 - cut) };
 }
 
 /** Yearly rate (percent) on a new loan: risk-free plus the market's Baa spread scaled to the grade. */
@@ -64,7 +66,7 @@ export function otherBusinessCash(s: EngineState, id: string, p: EngineParams): 
 export function creditGrade(s: EngineState, id: string, p: EngineParams): CreditGrade {
   const debt = s.ledger.sheets[id]?.debt.reduce((t, d) => t + d.principal, 0) ?? 0;
   const cash = yearlyCashFlow(s, id, p);
-  return gradeOf(debt <= 0 ? 0 : cash > 0 ? debt / cash : Infinity, AI_ONLY.includes(id) ? param(p, 'aiOnlyCloudGradeSteps') : 0, p);
+  return gradeOf(debt <= 0 ? 0 : cash > 0 ? debt / cash : Infinity, AI_ONLY.includes(id) ? param(p, 'aiOnlyCloudGradeSteps') : 0, p, lendersCut(s));
 }
 
 /** Yearly rate (percent) `id` pays on a new loan this quarter; with the ladder off, risk-free + Baa spread + `flatExtra`. */

@@ -10,6 +10,7 @@
 import { theoryOn } from './decisions';
 import { chipBookValue } from './layers/finance';
 import type { EngineState } from './init';
+import { lendersCut } from './panic';
 import { param } from './params';
 import { energisedMw } from './power/sites';
 import type { EngineEvent, EngineParams, Flow } from './types';
@@ -86,7 +87,7 @@ export function sellUsedChips(s: EngineState, orders: Record<string, number>[], 
 export function labCanBorrow(s: EngineState, lab: string, short: number, quarterRevenue: number, p: EngineParams): boolean {
   if (!labFailureOn(s) || !(quarterRevenue > 0)) return true;
   const debt = s.ledger.sheets[lab]?.debt.reduce((t, d) => t + d.principal, 0) ?? 0;
-  return debt + short <= param(p, 'labMaxDebtToRevenue') * QUARTERS_PER_YEAR * quarterRevenue;
+  return debt + short <= param(p, 'labMaxDebtToRevenue') * (1 - lendersCut(s)) * QUARTERS_PER_YEAR * quarterRevenue;
 }
 
 /** Stakes in a lab by backer (USD): money firmly invested in public deals, or the disclosed value of Microsoft's OpenAI stake. */

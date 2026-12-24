@@ -79,6 +79,7 @@ export function carrierSpending(demand: number[], first: number, params: EngineP
   let capex = first;
   for (let i = 0; i < TELECOM_QUARTERS.length; i++) {
     s.q = i;
+    if (i > 0) s.memory[`aicapex:${FIRM}`] = out[i - 1];
     noteDemand(s, c, demand[i + 1], params);
     if (i > 0) updateExpectation(s, FIRM, demand[i + 1] / demand[i] - 1, params);
     out.push(capex);

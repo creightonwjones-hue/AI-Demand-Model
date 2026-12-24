@@ -8,6 +8,7 @@ import { rescheduleCommitment } from '../contracts';
 import { checkInvariant, drawLoan, netFinancialAssets, post, repayLoan } from '../ledger';
 import { closeLab, labCanBorrow, seizeFleet, usedPriceFactor } from '../bust';
 import { theoryOn } from '../decisions';
+import { notePanic } from '../panic';
 import { equityDrop } from '../estimates';
 import { param } from '../params';
 import type { EngineEvent, EngineParams, EntityQuarter, Flow, FlowKind, Minsky } from '../types';
@@ -224,11 +225,16 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
   const failed = s.scenario?.labFailure;
   const totalDue: Record<string, number> = {};
   for (const x of due) if (x.flow.kind !== 'loan-draw' && x.flow.amountUsd > 0) totalDue[x.payer] = (totalDue[x.payer] ?? 0) + x.flow.amountUsd;
+  const failures: Parameters<typeof notePanic>[1] = [];
   const fail = (id: string) => {
+    const lost = { debt: s.ledger.sheets[id]?.debt.reduce((t, d) => t + d.principal, 0) ?? 0,
+      recovered: (ctx.gpuResale ?? 0) * usedPriceFactor(s) * chipBookValue(s, id, p), stakes: 0 };
+    failures.push(lost);
     s.defaulted[id] = true;
     if (CLOUDS.includes(id)) seizeFleet(s, id);
     if (!LABS.has(id)) return;
     const c = closeLab(s, id, p);
+    lost.stakes = Object.values(c.losses).reduce((t, x) => t + x, 0);
     for (const [b, usd] of Object.entries(c.losses)) losses[b] = (losses[b] ?? 0) + usd;
     return c.events;
   };
@@ -291,6 +297,8 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     if (flow.kind === 'principal') repayLoan(l, flow, x.debtId!); else post(l, flow);
     record(flow);
   }
+
+  notePanic(s, failures, p);
 
   // 5. Per-entity quarter results.
   const entityQuarters: Record<string, EntityQuarter> = {};

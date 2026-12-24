@@ -16,6 +16,7 @@ import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
 import { OTHER_ACIE_BUYER, REPORTED_ACIE, REPORTED_HYPERSCALE, stepChips } from './layers/chips';
 import { CLOUDS, stepClouds } from './layers/clouds';
+import { applyPanic, ownConditions, panicOn } from './panic';
 import { stepDemand } from './layers/demand';
 import { applyCommitments, stepFinance } from './layers/finance';
 import type { Conditions, DecisionRecord, EngineEvent, EngineParams, EntityQuarter, Flow, NvidiaQuarter, PowerQuarter, RunResult, Theories } from './types';
@@ -154,6 +155,7 @@ export function runOnePath(input: EngineInput): RunResult {
   }
 
   const shares = latestShares(data, grid, startIdx - 1);
+  if (panicOn(s)) conditions = ownConditions(conditions);
   let knownDate = asOf;
   for (let i = startIdx; i < grid.quarters.length; i++) {
     const q = grid.quarters[i];
@@ -163,6 +165,7 @@ export function runOnePath(input: EngineInput): RunResult {
       continue;
     }
     s.q = i;
+    applyPanic(s, conditions, params);
     const next = [quarterEnd(q), knownUntil].sort()[0];
     if (next > knownDate) { knownDate = next; refreshObligations(s, build, params, knownDate, i); }
 

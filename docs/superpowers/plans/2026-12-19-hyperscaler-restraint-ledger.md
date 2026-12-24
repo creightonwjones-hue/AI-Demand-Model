@@ -373,3 +373,30 @@ Task 9: complete with the 5 known restraint failures still red (Vitest 506/511);
   buyers other than US carriers. The lab failure and fire-sale settings are still untested.
 - Still open: decide on an overbuilt-capacity memory; outcome ranges (step 5); re-ablate, refit
   and ABC rerun; OpenAI–Oracle contract.
+
+## Done 2026-12-24: overbuild memory and panic that spreads
+
+- Theory `overbuildMemory` (`src/engine/demand-pull.ts`): capacity is a stock that spending adds to and wear removes. Firms
+  buy what growth and wear call for, plus or minus the gap between demand and capacity, closed over `buildingLeadQuarters`
+  (10, an existing setting). No new parameters.
+- First version closed the gap in one quarter and overshot the telecom bust (63% against 45%), bouncing back in between; held out
+  12.5%. Replaced by the textbook form. The switch came after seeing the telecom result, so the test is no longer fully
+  blind, but the closing time was taken as it stood, not fitted.
+- Telecom test, rule against real shipments, before → after (real): after 1 year 0% → 0% (29%); after 2 years 10% → 19%
+  (37%); deepest 27% → 41% (45%). Peak 2000Q2 → 2000Q1 (2000Q3). Still too slow at the start. Other demand measures now give 27%
+  (households) to 69% (wired only).
+- Theory `panicSpreads` (`src/engine/panic.ts`): after a failure (1) the Baa spread and VIX rise with debt plus written-off
+  stakes as a share of GDP; (2) lenders to AI firms cut lending, and the debt load they accept, by the share of their AI loans
+  they lost. New settings: `panicSpreadPerGdpPct` 0.5, `panicVixPerGdpPct` 8, `panicFade` 0.4, `usGdpUsd`.
+- Measured on FRED, average of the quarter after against the quarter before, Baa spread / VIX: Lehman +2.0 / +34, WorldCom
+  +0.5 / +12, Enron −0.3 / −8, General Motors −1.9 / −12. So market-wide panic follows only big surprises and rests on one event.
+- NVIDIA revenue 2028 / 2029 / 2030, $B, both off → on: baseline 525/509/559, unchanged. AI spending −50% from 2027Q3:
+  431/419/439 → 384/382/414. −75%: 305/287/292 → 256/149/180. −90%: 248/151/150 → 246/114/68. AI spending stops growing on
+  telecom's path: deepest fall 50% → 84%. Nearly all of it is the memory.
+- Panic adds little (at most a few $B a year), because one mid-size lender loss is small against the economy. In one case it helps:
+  when OpenAI fails, CoreWeave sees the squeeze sooner, sells GPUs and survives. Its debt sits at the 8× limit, so that
+  outcome is a coin flip.
+- Backtest: fit 11.6% (same), held out 11.7% (same).
+- Not built: lenders themselves still never fail; share prices and customers' AI budgets do not react to failures.
+- Still open: true forecast from early 2000; false-alarm test on booms that did not burst; more busts; outcome ranges (step
+  5); re-ablate, refit and ABC rerun; OpenAI–Oracle contract.

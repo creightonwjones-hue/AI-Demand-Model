@@ -2918,7 +2918,7 @@
       "target": "nvidiaDataCenter",
       "quarter": "2026Q3",
       "actual": 107610000000,
-      "model": 82097251518.87361,
+      "model": 80708287183.25761,
       "naive": 41096000000,
       "drift": 55920000000,
       "ets": 49553982087.74823,
@@ -2970,7 +2970,7 @@
       "target": "hyperscalerCapex",
       "quarter": "2026Q3",
       "actual": 201923000000,
-      "model": 161365406400,
+      "model": 157887430800,
       "naive": 97271000000,
       "drift": 135680000000,
       "ets": 139419517518.31964,
@@ -3185,7 +3185,7 @@
       "n": 76
     },
     "nvidiaDataCenter": {
-      "modelMape": 12.535339119223842,
+      "modelMape": 12.550705060781056,
       "naiveMape": 57.54408476939206,
       "driftMape": 37.91151845870272,
       "etsMape": 32.909980660656466,
@@ -3195,7 +3195,7 @@
       "n": 84
     },
     "hyperscalerCapex": {
-      "modelMape": 10.464016778947375,
+      "modelMape": 10.48452185832346,
       "naiveMape": 37.45735036627786,
       "driftMape": 27.772941800392303,
       "etsMape": 31.563764532023725,
@@ -3977,7 +3977,7 @@
   "decisionsMode": "games",
   "calibration": {
     "fitMape": 11.575700027791449,
-    "holdoutMape": 11.65856588878495,
+    "holdoutMape": 11.70041541320713,
     "overfitWarning": false
   }
 }

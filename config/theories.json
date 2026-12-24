@@ -165,6 +165,16 @@
       "enabled": true,
       "where": "AI labs, their backers and clouds",
       "note": "A lab whose debt grows too large for its revenue can no longer borrow and fails: contracts end, customers move to other labs, backers write off their stakes and lab funding pauses (BIS WP 1367, 2026)."
+    },
+    "overbuildMemory": {
+      "enabled": true,
+      "where": "hyperscaler spending",
+      "note": "Firms remember what is already built and close the gap to demand over the time a data centre takes to build, so a glut cuts buying until it wears off (stock adjustment, Chenery 1952). Works only with demandAnchor."
+    },
+    "panicSpreads": {
+      "enabled": true,
+      "where": "lenders, venture investors",
+      "note": "After a failure credit costs and market fear rise with the money lost, and lenders to AI firms cut lending by the share of their AI loans they lost (sized on Lehman 2008; Holmstrom & Tirole 1997)."
     }
   }
 }

@@ -1575,5 +1575,37 @@
     "source": "assumption: a rebound from near zero gave expected growth above 200% a quarter (stress test 2026-12-23)",
     "min": 0.2,
     "max": 5
+  },
+  "panicSpreadPerGdpPct": {
+    "value": 0.5,
+    "unit": "percentage points of Baa spread per 1% of GDP lost",
+    "description": "How much borrowing costs rise across the market after failures, for each 1% of US GDP in unpaid debt and written-off stakes.",
+    "source": "measured 2026-12-24 on Lehman 2008: FRED BAA10Y +2.0 to +2.35 points over two quarters, about $613B of debt (widely reported, not checked at source) = 4.1% of GDP. One event; Enron 2001 and General Motors 2009 show no rise",
+    "min": 0,
+    "max": 3
+  },
+  "panicVixPerGdpPct": {
+    "value": 8,
+    "unit": "VIX points per 1% of GDP lost",
+    "description": "How much market fear (the VIX) rises after failures, for each 1% of US GDP lost.",
+    "source": "measured 2026-12-24 on Lehman 2008: FRED VIXCLS +34 points in the first quarter, 4.1% of GDP. One event",
+    "min": 0,
+    "max": 40
+  },
+  "panicFade": {
+    "value": 0.4,
+    "unit": "share per quarter",
+    "description": "How fast panic after a failure fades.",
+    "source": "assumption, guided by Lehman 2008 and WorldCom 2002: the rise in FRED BAA10Y was gone after three to four quarters",
+    "min": 0,
+    "max": 1
+  },
+  "usGdpUsd": {
+    "value": 33067806000000,
+    "unit": "USD a year",
+    "description": "US GDP, the yardstick for how large a failure is.",
+    "source": "FRED GDP, 2026Q3 (annual rate)",
+    "min": 10000000000000,
+    "max": 60000000000000
   }
 }

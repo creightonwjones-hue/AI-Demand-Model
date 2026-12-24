@@ -10,6 +10,7 @@ import type { EngineState } from '../init';
 import { ladderOn, lendable, newLoanPct, openingLoanPct, otherBusinessCash } from '../credit-rating';
 import { ACTION_GROWTH, DEBT_FUNDED } from '../layers/clouds';
 import { chipBookValue } from '../layers/finance';
+import { lendersCut } from '../panic';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 import type { Option } from './hyperscalers';
@@ -43,6 +44,8 @@ export interface DebtCloudContext {
   gpuResale: number;
   creditOpen: boolean;
   loanRatePerQuarter: number;
+  /** Cut in lending to AI firms after failures, 0–1 (panic.ts). */
+  lendersCut?: number;
   /** Share-price drop on an equity raise known at the run's as-of date (absent: the assumption). */
   equityEstimate?: EquityEstimate;
 }
@@ -74,7 +77,7 @@ export function debtCloudContext(s: EngineState, c: Conditions, p: EngineParams,
     // What owners lose in a default: market value where reported, else book equity, else contracted backlog after costs.
     equityValue: m[`float:${id}`] ?? m[`equity:${id}`]
       ?? s.obligations.filter(o => o.payee === id && o.quarter >= quarter).reduce((t, o) => t + o.amountUsd, 0) * (1 - param(p, 'cloudOperatingCostRatio')),
-    creditOpen: spread <= param(p, 'maxLendingCreditSpread') && lendable(s, id, p), loanRatePerQuarter: loanRate, equityEstimate: s.restraint?.equity,
+    creditOpen: spread <= param(p, 'maxLendingCreditSpread') && lendable(s, id, p), loanRatePerQuarter: loanRate, lendersCut: lendersCut(s), equityEstimate: s.restraint?.equity,
   };
 }
 
@@ -101,8 +104,9 @@ export function actionOptions(ctx: DebtCloudContext, p: EngineParams, th: Theori
 /** New credit available this quarter: with the financial accelerator, a haircut on GPU collateral at resale value
  *  plus a multiple of operating cash flow (Bernanke, Gertler & Gilchrist 1999); without it, the phase 2 multiple of rent. */
 export function creditCapacity(ctx: DebtCloudContext, p: EngineParams, th: Theories): number {
-  if (!theoryOn(th, 'financialAccelerator')) return ctx.rent * param(p, 'creditCapacityMultipleOfRent');
-  return param(p, 'collateralHaircut') * Math.max(0, ctx.gpuResale) * ctx.chipBook + param(p, 'ocfMultiple') * Math.max(0, ctx.ocf);
+  const willing = 1 - (ctx.lendersCut ?? 0);
+  if (!theoryOn(th, 'financialAccelerator')) return willing * ctx.rent * param(p, 'creditCapacityMultipleOfRent');
+  return willing * (param(p, 'collateralHaircut') * Math.max(0, ctx.gpuResale) * ctx.chipBook + param(p, 'ocfMultiple') * Math.max(0, ctx.ocf));
 }
 
 export { equityDrop }; // cloud equity-raise design 2026-12-20 (lives in estimates.ts so finance can use it)
