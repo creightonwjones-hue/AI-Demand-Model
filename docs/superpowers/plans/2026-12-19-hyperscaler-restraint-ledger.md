@@ -464,3 +464,22 @@ forecast (latest growth fading to 4% a quarter, half-life 4 quarters) run on pas
   A first, looser company filter was dropped because it caught Covid rebounds; it showed the same direction. The least-biased
   settings were picked on the same data that shows them. OpenAI is missing from most quarters of AI-lab history.
 - Owner decision needed: which fade the main forecast should use.
+
+## Done 2026-12-26 (later): three demand cases in the forecast
+
+Owner chose to show how fast AI demand growth fades as three cases. Settings: `config/demand-cases.json`, code
+`src/engine/demand-cases.ts`, figures in `engine-baseline.json` under `comparisons.demandCases` (written by `engine:baseline`).
+
+| NVIDIA revenue, $B (fiscal year = calendar year + 1) | FY2027 | FY2028 | FY2029 | FY2030 | FY2031 | Fails |
+|---|---|---|---|---|---|---|
+| Slow: the forecast as it was | 391 | 525 | 525 | 509 | 559 | nobody |
+| Medium: fades twice as fast (a judgement) | 391 | 507 | 474 | 444 | 449 | CoreWeave 2029Q4 |
+| Fast: as at past fast-growing tech companies (measured) | 391 | 496 | 419 | 286 | 224 | CoreWeave 2029Q4 |
+
+- Main page: buttons on the NVIDIA card switch the whole map to a case; the page link keeps the choice. Baseline figures on the buttons
+  are hidden once conditions are changed by hand. Data page: a table with what each case rests on.
+- Slow stays the default, so every other published figure is unchanged. Which case should lead is still the owner's decision.
+- Cases, not odds: no probability is attached. Every case starts from the same 47% growth in one quarter, which is itself shaky (OpenAI
+  is missing from most quarters), so the three do not span everything that could happen.
+- Checks: everything passes except the 200 ms speed limit in `review-fixes.test.ts`, which now fails about 2 runs in 3 by a few
+  milliseconds (201–222 ms). Commit 3efc5cb, from before this work, fails equally often on the same machine. Limit left as it is.

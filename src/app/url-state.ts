@@ -1,6 +1,7 @@
 // The whole user setup lives in the page link (spec §9): `#s=` + base64url(JSON). No database.
 import type { QuarterKey } from '../data/schema';
 import { CONDITION_IDS } from '../engine/conditions';
+import { isDemandCase, type DemandCaseId } from '../engine/demand-cases';
 import { makeGrid } from '../engine/grid';
 import type { ConditionId } from '../engine/types';
 import boundsJson from '../../config/condition-bounds.json';
@@ -15,6 +16,8 @@ export interface AppState {
   overrides: Overrides;
   quarter: QuarterKey;
   focus?: { dealId: string };
+  /** How fast AI demand growth fades; absent: the default case. */
+  demandCase?: DemandCaseId;
 }
 
 const VERSION = 1;
@@ -62,6 +65,8 @@ export function decodeState(hash: string, bundle: { start: QuarterKey }): { stat
   if (typeof raw.name === 'string' && raw.name.trim()) state.name = raw.name.slice(0, 80);
   if (typeof raw.quarter === 'string' && quarters.has(raw.quarter as QuarterKey)) state.quarter = raw.quarter as QuarterKey;
   else if (raw.quarter !== undefined) dropped = true;
+  if (isDemandCase(raw.demandCase)) state.demandCase = raw.demandCase;
+  else if (raw.demandCase !== undefined) dropped = true;
   const focus = raw.focus as { dealId?: unknown } | undefined;
   if (focus && typeof focus.dealId === 'string') state.focus = { dealId: focus.dealId };
   return dropped ? { state, note: PARTIAL } : { state };

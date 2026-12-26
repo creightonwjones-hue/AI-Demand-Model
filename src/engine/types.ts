@@ -115,6 +115,16 @@ export interface BaselineComparisons {
   aiCapexShare: number;
   /** Analysts' expected growth of the four firms' combined capex by calendar year (a check, never fitted). */
   capexConsensusGrowth?: { year: number; growth: number }[];
+  /** The baseline under each demand case (demand-cases.ts). */
+  demandCases?: DemandCaseResult[];
+}
+
+export interface DemandCaseResult {
+  id: 'slow' | 'medium' | 'fast';
+  nvidiaFy: { fy: number; usd: number }[];
+  /** AI-lab revenue, USD a year, in the last quarter. */
+  aiSpendAtEnd: number;
+  defaults: { entityId: string; quarter: QuarterKey }[];
 }
 
 /** data/build/engine-baseline.json */

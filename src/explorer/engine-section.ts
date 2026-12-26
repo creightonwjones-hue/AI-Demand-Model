@@ -2,13 +2,16 @@
 // build time (prepare.ts); `engineSection` renders it in the page. Type-only imports keep Node code out of the bundle.
 import type { QuarterKey } from '../data/schema';
 import type { BacktestReport, BacktestTarget } from '../engine/backtest';
-import type { EngineBaseline, EngineEvent } from '../engine/types';
+import { DEMAND_CASES } from '../engine/demand-cases';
+import type { DemandCaseResult, EngineBaseline, EngineEvent } from '../engine/types';
 import { escapeHtml as esc, formatUsd } from './format';
 
 export interface EngineSummary {
   asOf: string;
   start: QuarterKey;
   nvidiaFy: { fy: number; model: number; consensus?: number }[];
+  /** NVIDIA revenue by fiscal year under each demand case. */
+  demandCases: DemandCaseResult[];
   capex: { year: number; model: number; guidance?: number }[];
   /** Growth of the four firms' combined capex by calendar year, model against analysts' consensus (a check only). */
   capexGrowth: { year: number; model: number; consensus?: number }[];
@@ -77,7 +80,7 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   return {
     mode: backtest.decisionsMode ?? 'rules',
     ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
-    asOf: baseline.asOf, start: baseline.start, nvidiaFy, capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
+    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
     fitMape: backtest.calibration?.fitMape, holdoutMape: backtest.calibration?.holdoutMape,
@@ -177,6 +180,7 @@ export function engineSection(s: EngineSummary): string {
         fitted to it. ${esc(turnLine)} ${esc(POLITICS_CAVEAT)}</p></div>
     </div>
 
+    ${casesBlock(s)}
     <h3>Backtest</h3>
     <p class="foot lead">Average error (MAPE) one to eight quarters ahead, from each quarter 2023Q1–2026Q2, starting from what was public
       45 days after the quarter ended. Later conditions and deals follow what actually happened. Benchmarks: naive (last value),
@@ -192,6 +196,23 @@ export function engineSection(s: EngineSummary): string {
       ? 'Company behaviour here is strategic decisions: each quarter hyperscalers, clouds, labs, venture investors, NVIDIA, suppliers and the US government choose from real options by small solved games, using only the finance and economics theories that improved the error on validation quarters (2025Q3–Q4); 2026 is kept for the backtest gate. Ranges of outcomes arrive in phase 6, and credit contagion between firms in phase 5.'
       : 'Company behaviour here is simple rules: clouds extend their recent spending, labs buy the compute their revenue needs, and firms borrow or default mechanically. The strategic version did not pass the backtest gate. Credit contagion between firms arrives in phase 5.'}</p></div>
   </section>`;
+}
+
+/** NVIDIA revenue under the three demand cases, with what each rests on. */
+function casesBlock(s: EngineSummary): string {
+  if (!s.demandCases.length) return '';
+  const years = s.demandCases[0].nvidiaFy.map(y => y.fy);
+  const rows = s.demandCases.map(r => {
+    const c = DEMAND_CASES.find(x => x.id === r.id)!;
+    return `<tr><td><b>${esc(c.name)}</b></td>${r.nvidiaFy.map(y => `<td class="num" data-label="FY${y.fy}">${formatUsd(y.usd)}</td>`).join('')}
+      <td class="num" data-label="AI lab sales, end of 2030">${formatUsd(r.aiSpendAtEnd)}</td>
+      <td data-label="Defaults">${r.defaults.length ? esc(r.defaults.map(d => `${d.entityId} ${d.quarter}`).join(', ')) : '<span class="muted">none</span>'}</td>
+      <td data-label="Rests on">${esc(c.note)}</td></tr>`;
+  }).join('');
+  return `<h3>NVIDIA revenue if AI demand growth fades slowly or fast</h3>
+    <p class="foot lead">The later years depend mostly on this one assumption. These are cases, not odds: past booms and busts did not support putting
+      a chance on any of them. Everything else on this page uses the slow case.</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Growth fades</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th class="num">AI lab sales a year, end of 2030</th><th>Defaults</th><th>Rests on</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /** Which theories survived ablation: held-out (2026) error with every theory on, and with each one switched off. */

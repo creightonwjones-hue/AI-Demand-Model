@@ -5,7 +5,7 @@ import layoutJson from '../../config/canvas-layout.json';
 import { decisionHtml, latestDecision } from './decision-view';
 import { mountCanvas } from './canvas/canvas';
 import { buildScene, type CanvasLayout } from './scene';
-import { nvidiaCard, nvidiaCardHtml } from './nvidia-card';
+import { demandCasesHtml, nvidiaCard, nvidiaCardHtml } from './nvidia-card';
 import { mountTimeline, timelineTicks } from './timeline';
 import { formatAmount } from './canvas/render';
 import { fit } from './canvas/viewport';
@@ -16,6 +16,7 @@ import { escapeHtml as esc } from '../explorer/format';
 import boundsJson from '../../config/condition-bounds.json';
 import { conditionCounts, mountConditions } from './conditions/panel';
 import type { ConditionBounds } from './conditions/chart';
+import { DEFAULT_CASE, isDemandCase } from '../engine/demand-cases';
 import type { ConditionId } from '../engine/types';
 import type { RunReply } from './run-client';
 import { createRunClient } from './run-client';
@@ -51,7 +52,7 @@ export function setState(next: Partial<AppState>): void {
 
 export async function rerun(): Promise<void> {
   try {
-    latest = await client.request(state.overrides);
+    latest = await client.request(state.overrides, state.demandCase);
   } catch (err) {
     // Keep the previous run on screen; on the very first run, say the model could not run.
     const loading = app.querySelector<HTMLElement>('.loading');
@@ -61,6 +62,13 @@ export async function rerun(): Promise<void> {
   }
   render();
 }
+
+app.addEventListener('click', e => {
+  const id = (e.target as Element).closest<HTMLElement>('.nv [data-case]')?.dataset.case;
+  if (!isDemandCase(id) || id === (state.demandCase ?? DEFAULT_CASE)) return;
+  setState({ demandCase: id === DEFAULT_CASE ? undefined : id });
+  void rerun().then(() => app.querySelector<HTMLElement>(`.nv [data-case="${id}"]`)?.focus());
+});
 
 const layout = layoutJson as unknown as CanvasLayout;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -215,6 +223,7 @@ function render(): void {
   const gap = card.fyConsensus ? ` · ${card.fyModel >= card.fyConsensus ? '+' : '−'}${Math.abs((card.fyModel / card.fyConsensus - 1) * 100).toFixed(0)}%` : '';
   canvas.draw(scene, { motion: !reducedMotion.matches, nvidiaSub: `FY${card.fy} revenue ${formatAmount(card.fyModel)}${gap}` });
   app.querySelector<HTMLElement>('.nv')!.innerHTML = nvidiaCardHtml(card)
+    + demandCasesHtml(meta.comparisons, card.fy, state.demandCase, Object.keys(state.overrides).length > 0)
     + '<button class="ews" type="button" disabled title="The early-warning dashboard arrives in phase 7">Early-warning dashboard · phase 7</button>';
   if (zoom) {
     const still = scene.edges.find(x => x.id === zoom!.edge.id);

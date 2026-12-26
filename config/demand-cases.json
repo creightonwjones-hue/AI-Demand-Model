@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "slow",
+      "name": "Slow",
+      "params": {},
+      "note": "The model's own settings: growth halves its gap to 4% a quarter every 4 quarters. An assumption.",
+      "basis": "assumption"
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "params": { "aiSpendGrowthHalfLifeQuarters": 2 },
+      "note": "Growth fades twice as fast (half-life 2 quarters). A judgement between the other two, not a measurement.",
+      "basis": "judgement"
+    },
+    {
+      "id": "fast",
+      "name": "Fast",
+      "params": { "aiSpendGrowthHalfLifeQuarters": 1.5, "aiSpendLongRunQuarterlyGrowth": 0.02 },
+      "note": "Growth fades the way sales did at past listed tech companies that grew this fast (half-life 1.5 quarters, then 2% a quarter).",
+      "basis": "measured 2026-12-26 on 26 companies, 2009-2026 (data/manual/fast-growers.csv; ledger 2026-12-26)"
+    }
+  ]
+}

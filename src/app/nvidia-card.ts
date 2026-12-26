@@ -1,6 +1,7 @@
 // NVIDIA results card (top right): the selected quarter and its fiscal year against analyst consensus.
 import type { QuarterKey } from '../data/schema';
 import { escapeHtml as esc } from '../explorer/format';
+import { DEFAULT_CASE, DEMAND_CASES, type DemandCaseId } from '../engine/demand-cases';
 import type { BaselineComparisons, RunResult } from '../engine/types';
 import { formatAmount } from './canvas/render';
 
@@ -31,6 +32,16 @@ export function nvidiaCard(run: RunResult, cmp: BaselineComparisons, quarter: Qu
     dataCenter: q.dataCenter, eps: q.eps, supplyBound: !!bound, supplyReason: bound?.reason,
     modelled: quarter >= run.start,
   };
+}
+
+/** Buttons for the demand cases with each one's revenue for the year shown. With the user's own conditions the baseline
+ *  figures would not match, so only the names are shown. */
+export function demandCasesHtml(cmp: BaselineComparisons, fy: number, active: DemandCaseId = DEFAULT_CASE, changed = false): string {
+  const buttons = DEMAND_CASES.map(c => {
+    const usd = changed ? undefined : cmp.demandCases?.find(r => r.id === c.id)?.nvidiaFy.find(y => y.fy === fy)?.usd;
+    return `<button type="button" data-case="${c.id}" aria-pressed="${c.id === active}"${c.id === active ? ' class="on"' : ''} title="${esc(c.note)}">${esc(c.name)}${usd === undefined ? '' : `<b>${formatAmount(usd)}</b>`}</button>`;
+  }).join('');
+  return `<div class="cases" role="group" aria-label="How fast AI demand growth fades"><div class="s">How fast AI demand growth fades</div><div class="cases-b">${buttons}</div></div>`;
 }
 
 export function nvidiaCardHtml(c: NvidiaCardData): string {
