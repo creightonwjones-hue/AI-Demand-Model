@@ -432,3 +432,35 @@ date, within 12 quarters; model settings as they are; caution theories off.
   up to half a year ahead.
 - Meaning for step 5: ranges can be given, but a bust chance needs a demand uncertainty measured from past booms (now an assumed band),
   and has to beat these tests first. The deep falls in the slump scenarios are "what if", not forecasts.
+
+## Done 2026-12-26: how wrong demand forecasts are — the AI demand path is the model's weakest assumption
+
+In `npm run engine:booms` (`src/engine/demand-errors.ts`; data `demand-history.csv`, `fast-growers.csv`). The model's own demand
+forecast (latest growth fading to 4% a quarter, half-life 4 quarters) run on past cases picked by growth alone. **No setting changed.**
+
+| Group | Starts | Real ÷ forecast after 3 years: 10% / middle / 90% |
+|---|---|---|
+| Industries growing 10%+ a year (13 series, 1970–2025) | 197 | 0.74 / 0.90 / 1.25 |
+| Industries growing 50%+ a year | 17 | 0.63 / 1.15 / 1.72 |
+| Listed companies: sales doubled in a year, all of the last four quarters up 10%+ | 381 | 0.11 / 0.38 / 1.04 |
+| Of these, tech with 25%+ in the last quarter | 11 | 0.15 / 0.31 / 0.51 (none beat it) |
+
+- The assumed range (±0.70 in logs at 3 years) is about 3 times too wide for ordinary industries, and too narrow and too high for
+  companies growing the way AI labs do.
+- **Crash chance with the measured industry errors still fails:** telecom 10% / 15% / 15% (known to 1999 / 2000 / 2001); calm starts cloud
+  47%, AWS 31%, warehouses 23%, mobile 21%. No bust chance in step 5. Each boom's own industry was left out of its errors.
+- **Where it matters:** the AI path starts from 47% growth in one quarter ($46B to $68B a year, 2026Q2 to Q3) and reaches $741B by
+  2030Q4, ×7.9 in the first three years. 7 of 192 fast-growing companies with three years of later figures did that.
+- NVIDIA revenue 2027 / 2028 / 2029 / 2030, $B, by how AI demand growth fades (half-life, long-run rate a quarter):
+  - now, 4 quarters, 4%: 525 / 525 / 509 / 559 (demand $741B in 2030Q4)
+  - 2 quarters, 4%: 507 / 474 / 444 / 449 ($303B)
+  - 1.5 quarters, 2%, least biased on past tech companies: 496 / 419 / 286 / 224 ($176B); CoreWeave fails 2029Q4
+  - 1 quarter, 2%, least biased on all fast companies: 484 / 341 / 221 / 191 ($137B); CoreWeave and OpenAI fail
+- **Bug fixed** (`src/engine/run.ts`): runs built their demand and market paths from the default settings, ignoring changed ones, so such
+  what-ifs showed no effect. The main forecast uses the defaults, so it is unchanged. Calibration never varied these settings.
+- Limits: AI labs together are nearer a market than one company, and the two groups disagree. The very fast industries were
+  mostly tiny (under 0.05% of GDP; AI labs are about 0.2%); the starts above 0.08% all fell short, but that is a handful of
+  events, noticed afterwards. Companies include mergers, oil and property funds; those bought or closed drop out. Starts overlap.
+  A first, looser company filter was dropped because it caught Covid rebounds; it showed the same direction. The least-biased
+  settings were picked on the same data that shows them. OpenAI is missing from most quarters of AI-lab history.
+- Owner decision needed: which fade the main forecast should use.

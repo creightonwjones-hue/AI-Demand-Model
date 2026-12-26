@@ -119,7 +119,7 @@ export function runOnePath(input: EngineInput): RunResult {
   const endIdx = grid.idx(input.end ?? grid.quarters[grid.quarters.length - 1]);
   const startIdx = grid.idx(start);
   const data = asOfView(build, asOf);
-  let conditions = input.conditions ?? buildConditions(data, grid, asOf);
+  let conditions = input.conditions ?? buildConditions(data, grid, asOf, { params });
   const slump = input.scenario?.spendScale;
   if (slump) conditions = { ...conditions, aiSpend: { ...conditions.aiSpend,
     values: conditions.aiSpend.values.map((v, i) => (grid.quarters[i] >= slump.from ? v * slump.factor : v)) } };

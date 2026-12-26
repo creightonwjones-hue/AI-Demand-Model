@@ -10,6 +10,7 @@
         "pace-continues": 0,
         "slows-to-economy": 0
       },
+      "crashChanceMeasured": 0.1,
       "crashChance": {
         "model": 0.3,
         "pace-continues": 0.3,
@@ -24,6 +25,7 @@
         "pace-continues": 0,
         "slows-to-economy": 0.1
       },
+      "crashChanceMeasured": 0.15,
       "crashChance": {
         "model": 0.35,
         "pace-continues": 0.35,
@@ -38,6 +40,7 @@
         "pace-continues": 0.1,
         "slows-to-economy": 0.1
       },
+      "crashChanceMeasured": 0.15,
       "crashChance": {
         "model": 0.25,
         "pace-continues": 0.4,
@@ -143,6 +146,10 @@
       },
       "crashChance": {
         "calm": 0.5885,
+        "beforeCrash": null
+      },
+      "crashChanceMeasured": {
+        "calm": 0.4705,
         "beforeCrash": null
       },
       "calls": [
@@ -442,6 +449,10 @@
         "calm": 0.3722,
         "beforeCrash": null
       },
+      "crashChanceMeasured": {
+        "calm": 0.3083,
+        "beforeCrash": null
+      },
       "calls": [
         {
           "from": "2015Q3",
@@ -633,6 +644,10 @@
       "crashChance": {
         "calm": 0.3564,
         "beforeCrash": 0.504
+      },
+      "crashChanceMeasured": {
+        "calm": 0.2309,
+        "beforeCrash": 0.428
       },
       "calls": [
         {
@@ -1136,6 +1151,10 @@
         "calm": 0.3958,
         "beforeCrash": 0.3281
       },
+      "crashChanceMeasured": {
+        "calm": 0.2135,
+        "beforeCrash": 0.1437
+      },
       "calls": [
         {
           "from": "2005Q4",
@@ -1458,6 +1477,141 @@
           "real": 0.06817
         }
       ]
+    }
+  },
+  "demandErrors": {
+    "industries": {
+      "4": {
+        "n": 205,
+        "low": -0.1161,
+        "mid": -0.01854,
+        "high": 0.0816,
+        "above": 0.3463
+      },
+      "8": {
+        "n": 200,
+        "low": -0.2361,
+        "mid": -0.06352,
+        "high": 0.1492,
+        "above": 0.295
+      },
+      "12": {
+        "n": 197,
+        "low": -0.3035,
+        "mid": -0.1071,
+        "high": 0.2167,
+        "above": 0.2741
+      }
+    },
+    "fastIndustries": {
+      "4": {
+        "n": 17,
+        "low": -0.2581,
+        "mid": -0.004483,
+        "high": 0.182,
+        "above": 0.4706
+      },
+      "8": {
+        "n": 17,
+        "low": -0.3126,
+        "mid": -0.06414,
+        "high": 0.3849,
+        "above": 0.4118
+      },
+      "12": {
+        "n": 17,
+        "low": -0.4715,
+        "mid": 0.1401,
+        "high": 0.5434,
+        "above": 0.5882
+      }
+    },
+    "companies": {
+      "4": {
+        "n": 521,
+        "low": -1.279,
+        "mid": -0.3804,
+        "high": 0.172,
+        "above": 0.2169,
+        "real": 1.322,
+        "forecast": 1.883
+      },
+      "8": {
+        "n": 451,
+        "low": -2.147,
+        "mid": -0.7492,
+        "high": 0.07219,
+        "above": 0.1264,
+        "real": 1.37,
+        "forecast": 2.765
+      },
+      "12": {
+        "n": 381,
+        "low": -2.236,
+        "mid": -0.9641,
+        "high": 0.04205,
+        "above": 0.1102,
+        "real": 1.474,
+        "forecast": 3.555
+      }
+    },
+    "techCompanies": {
+      "4": {
+        "n": 56,
+        "low": -0.7643,
+        "mid": -0.199,
+        "high": 0.209,
+        "above": 0.3393,
+        "real": 1.533,
+        "forecast": 1.731
+      },
+      "8": {
+        "n": 46,
+        "low": -1.754,
+        "mid": -0.4421,
+        "high": 0.233,
+        "above": 0.2174,
+        "real": 1.648,
+        "forecast": 2.398
+      },
+      "12": {
+        "n": 40,
+        "low": -1.806,
+        "mid": -0.617,
+        "high": 0.07803,
+        "above": 0.15,
+        "real": 1.77,
+        "forecast": 3.167
+      }
+    },
+    "fastTech": {
+      "4": {
+        "n": 15,
+        "low": -1.159,
+        "mid": -0.4523,
+        "high": -0.2243,
+        "above": 0,
+        "real": 1.461,
+        "forecast": 2.173
+      },
+      "8": {
+        "n": 12,
+        "low": -1.797,
+        "mid": -0.9112,
+        "high": -0.3696,
+        "above": 0,
+        "real": 1.659,
+        "forecast": 3.626
+      },
+      "12": {
+        "n": 11,
+        "low": -1.934,
+        "mid": -1.161,
+        "high": -0.6779,
+        "above": 0,
+        "real": 1.716,
+        "forecast": 4.654
+      }
     }
   }
 }
