@@ -616,3 +616,13 @@ revenue is summed; run-rates are still checks only.
 - **Tests loosened**: "a failure never helps NVIDIA" now allows 0.5% (one of 36 combinations is +0.3%); the slump that sinks OpenAI is 2% of normal spending instead of 5%; the map may show 27 arrows instead of 26.
 - **Limits**: margins do not drift down when growth merely stops; lower prices bring no extra orders; Oracle still borrows close to $500B by 2030 in the slow case.
 - Still open: refit, order cancellations.
+
+### Done 2026-12-27: local bans and cancellations reach chip sales
+
+- **Gap found**: blocked projects never touched chip sales. The power limit followed one world forecast, so making local opposition 15 times stronger left NVIDIA about unchanged.
+- **Theory `localBans`** (`src/engine/politics/capacity.ts`, games only): cancellations, delays, local moratoria, state pauses and a national pause now make US power arrive later. Nothing is lost for good. Page table "NVIDIA if towns and states block data centres" (`ban-cases.ts`).
+- **Data**: BloombergNEF headline figures the owner supplied and cleared for use (14.6% of the US pipeline inside local moratoria, bans by length, Heatmap polls). The spreadsheet itself and its list of 1,026 places are not in the repo, because the repo is public.
+- **Polls**: the state game used whichever poll came last (57%); it now uses the mean of the last half year (63%).
+- **Result**: at today's level 5-6 GW is late, but sales do not change, because the model has spare power. Bans have to spread to several times today's level, or become national, before they bind.
+- **Assumptions**: US is 45% of new power; bans last a year and are replaced when they expire; cancelled projects restart elsewhere and take two more years. The world forecast may already include some opposition. The backtest cannot test any of this.
+- **Open, important**: the power limit is probably too loose. The model lets AI chips use all world data-centre power (94 GW now, 143 GW in 2030), while the IEA expects about half of 2030 use (465 of 945 TWh) to be AI. Swapping in the IEA share does not work either: it gives FY2027 sales of $198B, below what NVIDIA has already reported, because the model's installed chips (46 GW) exceed the IEA's AI total. Needs a better AI power path and power per chip.

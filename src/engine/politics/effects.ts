@@ -127,7 +127,7 @@ export function politicsQuarter(s: EngineState, p: EngineParams): import('../typ
     if (row) row.mw += x.mw; else list.push({ state: x.state, mw: x.mw });
   }
   for (const list of Object.values(firms)) list.sort((a, b) => b.mw - a.mw);
-  return { quarter: q, federal: { policy: pol.federal.policy, since: pol.federal.since },
+  return { quarter: q, ...(pol.held ? { heldGw: pol.held.gw } : {}), federal: { policy: pol.federal.policy, since: pol.federal.since },
     states: Object.fromEntries(Object.entries(pol.states).map(([st, v]) => [st, { policy: v.policy, since: v.since, localChance: localRate(s, st, p, shares) }])), firms };
 }
 

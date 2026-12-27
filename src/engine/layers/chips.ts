@@ -6,6 +6,7 @@ import { aspAt, capacityFactorAt, SUPPLY_ANCHOR } from '../supply-path';
 import type { EngineState } from '../init';
 import { theoryOn } from '../decisions';
 import { param } from '../params';
+import { powerAfterBans } from '../politics/capacity';
 import type { Conditions, EngineEvent, EngineParams, Flow, NvidiaQuarter } from '../types';
 import { CASH_FUNDED, type CloudsOut } from './clouds';
 
@@ -87,7 +88,7 @@ export function supplyCapacity(s: EngineState, c: Conditions, p: EngineParams): 
   // not overshoot the power that exists and then stall for quarters; rules mode keeps the phase 2 reference unchanged.
   const inTransit = s.theories ? s.pipeline.filter(x => x.kind === 'gpus').reduce((a, x) => a + x.units, 0) : 0;
   const installed = s.market.installedGpus.reduce((a, v) => a + v.units, 0) + inTransit;
-  const powerUnits = (c.powerGw.values[s.q] * KW_PER_GW * param(p, 'powerLoadFactor')) / param(p, 'kwPerAccelerator');
+  const powerUnits = (powerAfterBans(s, c.powerGw.values[s.q]) * KW_PER_GW * param(p, 'powerLoadFactor')) / param(p, 'kwPerAccelerator');
   const caps: [Exclude<Binding, 'none'>, number][] = [
     ['cowos', supplierCapacity(s, p, 'tsmc')],
     ['hbm', supplierCapacity(s, p, 'sk-hynix')],

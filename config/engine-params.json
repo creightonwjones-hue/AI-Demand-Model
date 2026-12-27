@@ -1640,6 +1640,30 @@
     "min": 0,
     "max": 2
   },
+  "usShareOfNewPower": {
+    "value": 0.45,
+    "unit": "share",
+    "description": "US share of the growth in world data-centre power; the part US bans and cancellations can hold back.",
+    "source": "IEA Energy and AI (April 2025): US data-centre use grows about 240 TWh of 530 TWh worldwide to 2030. The 240 was not re-read; IEA summaries confirm the US has the largest share and nearly 80% together with China",
+    "min": 0,
+    "max": 1
+  },
+  "moratoriaQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "How long a local moratorium holds up a project.",
+    "source": "derived from BloombergNEF (2026-12-14), pipeline by ban length: up to 6 months 14.2 GW (2 quarters), 6-12 months 11.6 GW (4), over 12 months 4.5 GW (8 assumed), until an event 8.4 GW (4 assumed) = 3.7 on average",
+    "min": 0,
+    "max": 16
+  },
+  "moratoriaSpread": {
+    "value": 1,
+    "unit": "times today's share",
+    "description": "Share of the US pipeline inside local moratoria, against today's share. 1 = expired bans are replaced by new ones, no more and no fewer.",
+    "source": "assumption",
+    "min": 0,
+    "max": 6
+  },
   "panicFade": {
     "value": 0.4,
     "unit": "share per quarter",

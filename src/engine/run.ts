@@ -11,6 +11,7 @@ import { realisationFactors } from './players/deals';
 import { param } from './params';
 import { energisedMw, initPower, pipelineMw, powerStep } from './power/sites';
 import { initPolitics } from './politics/state';
+import { stepHeldPower } from './politics/capacity';
 import { applyPolicyChanges, holdPaused, localStep, politicsQuarter } from './politics/effects';
 import { makeGrid } from './grid';
 import { activateDealParties, initState, seedCloudVintages, type EngineState } from './init';
@@ -39,6 +40,7 @@ export interface EngineInput {
  * signalFloor: every warning sign reads at least `value` (0–1) up to and including quarter `until` (always, if absent).
  * demandScale: the labs' compute need is multiplied by `factor` from quarter `from` on (a demand surprise).
  * spendScale: what customers spend on AI is multiplied by `factor` from quarter `from` on (labs lose the revenue too).
+ * nationalPause: no new US data centre is connected for that many quarters (politics/capacity.ts).
  * labFailure: the lab fails in that quarter whatever its finances (bust.ts) and ends as `ending` (lab-endings.ts; default 'shrinks').
  */
 export interface Scenario {
@@ -46,6 +48,7 @@ export interface Scenario {
   demandScale?: { from: QuarterKey; factor: number };
   spendScale?: { from: QuarterKey; factor: number };
   labFailure?: { lab: string; quarter: QuarterKey; ending?: LabEnding };
+  nationalPause?: { from: QuarterKey; quarters: number };
 }
 
 const NVIDIA = 'nvidia';
@@ -175,7 +178,10 @@ export function runOnePath(input: EngineInput): RunResult {
     for (const d of decide(s, conditions, params, theories)) decisions.push(d);
     for (const e of s.decisionEvents ?? []) events.push(e);
     s.decisionEvents = [];
-    if (s.politics) { holdPaused(s); for (const e of localStep(s, params)) events.push(e); politicsLog.push(politicsQuarter(s, params)); }
+    if (s.politics) { holdPaused(s); for (const e of localStep(s, params)) events.push(e);
+      const np = input.scenario?.nationalPause, at = np ? grid.idx(np.from) : 0;
+      stepHeldPower(s, conditions, params, np !== undefined && s.q >= at && s.q < at + np.quarters);
+      politicsLog.push(politicsQuarter(s, params)); }
     applyCommitments(s, params); // before the clouds layer counts this quarter's contracted rent
     const demand = stepDemand(s, conditions, params);
     const surprise = s.scenario?.demandScale;

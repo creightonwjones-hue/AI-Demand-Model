@@ -171,6 +171,11 @@
       "where": "NVIDIA",
       "note": "Chip prices rise only while sales set records; below the record they fall, margins shrink and unsold stock is written off (NVIDIA 2018 and 2022, Cisco 2001)."
     },
+    "localBans": {
+      "enabled": true,
+      "where": "power limit on chip sales",
+      "note": "Cancelled, delayed and banned US data centres arrive later, which holds back the power new chips can use (BloombergNEF 2026; Data Center Watch 2026)."
+    },
     "tenantLoss": {
       "enabled": true,
       "where": "hyperscalers, debt-funded clouds",

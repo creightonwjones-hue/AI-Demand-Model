@@ -123,7 +123,12 @@ export interface BaselineComparisons {
   labShareCases?: LabShareResult[];
   /** How much rests on NVIDIA's prices (price-cases.ts). */
   priceCases?: PriceCaseResult[];
+  /** How much rests on local bans and cancellations (ban-cases.ts). */
+  banCases?: BanCaseResult[];
 }
+
+export interface BanOutcome { totalUsd: number; mostHeldGw: number }
+export interface BanCaseResult { demand: 'slow' | 'medium' | 'fast'; none: BanOutcome; now: BanOutcome; spread: BanOutcome; pause: BanOutcome }
 
 export interface PriceOutcome { lastFyUsd: number; lowestMargin: number }
 export interface PriceCaseResult { demand: 'slow' | 'medium' | 'fast'; fixed: PriceOutcome; used: PriceOutcome; steep: PriceOutcome }
@@ -202,6 +207,8 @@ export interface RunResult {
 /** Data-centre politics in a forecast quarter (politics design 2026-12-19 §9): each state's and the federal policy, the
  *  state's local block-or-delay chance this quarter, and each firm's planned MW by state (largest first). */
 export interface PoliticsQuarter {
+  /** World data-centre power held back by US opposition, GW (politics/capacity.ts). */
+  heldGw?: number;
   quarter: QuarterKey;
   federal: { policy: string; since: QuarterKey };
   states: Record<string, { policy: string; since: QuarterKey; localChance: number }>;

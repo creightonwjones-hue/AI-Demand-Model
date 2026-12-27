@@ -14,6 +14,7 @@ import { caseParams, caseResult, DEFAULT_CASE, DEMAND_CASES } from '../../src/en
 import { startConditions, type StartCaseId } from '../../src/engine/start-cases';
 import { labEndingCases } from '../../src/engine/lab-ending-cases';
 import { labShareCases } from '../../src/engine/lab-share-cases';
+import { banCases } from '../../src/engine/ban-cases';
 import { priceCases } from '../../src/engine/price-cases';
 import { makeGrid } from '../../src/engine/grid';
 import { param } from '../../src/engine/params';
@@ -50,6 +51,7 @@ const demandCases = DEMAND_CASES.map(c => {
 const labEndings = labEndingCases({ build, params, asOf, start, theories });
 const shareCases = labShareCases({ build, params, asOf, start, theories });
 const prices = priceCases({ build, params, asOf, start, theories });
+const bans = banCases({ build, params, asOf, start, theories });
 const { fitMape, holdoutMape, overfitWarning } = JSON.parse(readFileSync('data/build/backtest.json', 'utf8')).calibration as
   { fitMape: number; holdoutMape: number; overfitWarning: boolean };
 
@@ -73,12 +75,14 @@ const comparisons: BaselineComparisons = {
   labEndings,
   labShareCases: shareCases,
   priceCases: prices,
+  banCases: bans,
 };
 const warnings = [...baselineWarnings(run.events), ...politicsWarnings(run, (build.politics?.rows ?? []).filter(r => r.asKnownAt <= asOf))];
 const baseline: EngineBaseline = { ...run, overfitWarning, comparisons, warnings };
 writeJson('data/build/engine-baseline.json', baseline);
-writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons: { ...comparisons, demandCases: undefined, labEndings: undefined, labShareCases: undefined, priceCases: undefined } });
+writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons: { ...comparisons, demandCases: undefined, labEndings: undefined, labShareCases: undefined, priceCases: undefined, banCases: undefined } });
 for (const c of demandCases) console.log(`demand fades ${c.id.padEnd(6)} NVIDIA $B ${c.nvidiaFy.map(y => `FY${y.fy} ${(y.usd / 1e9).toFixed(0)}`).join('  ')}  ${c.defaults.map(d => `${d.entityId} fails ${d.quarter}`).join(', ')}`);
+for (const e of bans) console.log(`bans, ${e.demand.padEnd(6)} five-year total $B / most GW held back: ${(['none', 'now', 'spread', 'pause'] as const).map(k => `${k} ${(e[k].totalUsd / 1e9).toFixed(0)} / ${e[k].mostHeldGw.toFixed(0)}`).join('  ')}`);
 for (const e of prices) console.log(`prices, ${e.demand.padEnd(6)} last year $B / lowest margin: ${(['fixed', 'used', 'steep'] as const).map(k => `${k} ${(e[k].lastFyUsd / 1e9).toFixed(0)} / ${(e[k].lowestMargin * 100).toFixed(0)}%`).join('  ')}`);
 for (const e of shareCases) console.log(`${e.id.padEnd(20)} NVIDIA $B ${e.nvidiaFy.map(y => `FY${y.fy} ${(y.usd / 1e9).toFixed(0)}`).join('  ')}`);
 for (const e of labEndings) console.log(`${e.lab} ${e.ending.padEnd(7)} NVIDIA $B ${e.nvidiaFy.map(y => `FY${y.fy} ${(y.usd / 1e9).toFixed(0)}`).join('  ')}`);

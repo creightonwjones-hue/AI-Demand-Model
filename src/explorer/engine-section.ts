@@ -3,7 +3,7 @@
 import type { QuarterKey } from '../data/schema';
 import type { BacktestReport, BacktestTarget } from '../engine/backtest';
 import { DEMAND_CASES } from '../engine/demand-cases';
-import type { DemandCaseResult, LabEndingResult, LabShareResult, PriceCaseResult, PriceOutcome, EngineBaseline, EngineEvent } from '../engine/types';
+import type { DemandCaseResult, LabEndingResult, LabShareResult, PriceCaseResult, PriceOutcome, BanCaseResult, BanOutcome, EngineBaseline, EngineEvent } from '../engine/types';
 import { escapeHtml as esc, formatUsd } from './format';
 
 export interface EngineSummary {
@@ -16,6 +16,7 @@ export interface EngineSummary {
   labEndings: LabEndingResult[];
   labShareCases: LabShareResult[];
   priceCases: PriceCaseResult[];
+  banCases: BanCaseResult[];
   capex: { year: number; model: number; guidance?: number }[];
   /** Growth of the four firms' combined capex by calendar year, model against analysts' consensus (a check only). */
   capexGrowth: { year: number; model: number; consensus?: number }[];
@@ -84,7 +85,7 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   return {
     mode: backtest.decisionsMode ?? 'rules',
     ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
-    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], labShareCases: cmp.labShareCases ?? [], priceCases: cmp.priceCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
+    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], labShareCases: cmp.labShareCases ?? [], priceCases: cmp.priceCases ?? [], banCases: cmp.banCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
     fitMape: backtest.calibration?.fitMape, holdoutMape: backtest.calibration?.holdoutMape,
@@ -186,6 +187,7 @@ export function engineSection(s: EngineSummary): string {
 
     ${casesBlock(s)}
     ${pricesBlock(s)}
+    ${bansBlock(s)}
     ${labSharesBlock(s)}
     ${endingsBlock(s)}
     <h3>Backtest</h3>
@@ -255,6 +257,19 @@ function pricesBlock(s: EngineSummary): string {
       slumps of 2018 and 2022, and unsold chips are written off. Each cell shows FY${fy} revenue and the lowest quarterly gross margin on the way (75% today).</p>
     <div class="scroll"><table class="t stack"><thead><tr><th>Demand growth fades</th><th class="num">Prices never fall</th><th class="num">As forecast</th><th class="num">Prices fall 0.8% per 1%, like Micron in 2019</th></tr></thead><tbody>${
       s.priceCases.map(c => `<tr><td><b>${c.demand[0].toUpperCase()}${c.demand.slice(1)}</b></td>${cell('Prices never fall', c.fixed)}${cell('As forecast', c.used)}${cell('Like Micron in 2019', c.steep)}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/** How much of the forecast rests on local bans and cancelled projects. */
+function bansBlock(s: EngineSummary): string {
+  if (!s.banCases.length) return '';
+  const fy = s.demandCases[0]?.nvidiaFy ?? [], cols = [['none', 'No opposition'], ['now', 'As forecast'], ['spread', 'Bans reach 3 times as much'], ['pause', 'Two-year national pause']] as const;
+  const cell = (label: string, o: BanOutcome) => `<td class="num" data-label="${label}">${formatUsd(o.totalUsd)}, ${Math.round(o.mostHeldGw)} GW late</td>`;
+  return `<h3>NVIDIA if towns and states block data centres</h3>
+    <p class="foot lead">Places with a local ban hold 14.6% of the planned US pipeline (BloombergNEF, December 2026). Banned, delayed and cancelled projects arrive late,
+      which leaves less power for new chips. Each cell shows revenue over FY${fy[0]?.fy}–${fy.at(-1)?.fy} and the most power held back at once. What-ifs, not predictions.
+      The backtest cannot check this, because these bans barely existed before 2025.</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Demand growth fades</th>${cols.map(c => `<th class="num">${c[1]}</th>`).join('')}</tr></thead><tbody>${
+      s.banCases.map(c => `<tr><td><b>${c.demand[0].toUpperCase()}${c.demand.slice(1)}</b></td>${cols.map(k => cell(k[1], c[k[0]])).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 const ENDING_TEXT = {
