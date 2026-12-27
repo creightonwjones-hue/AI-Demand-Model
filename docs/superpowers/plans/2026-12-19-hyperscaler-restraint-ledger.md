@@ -663,3 +663,16 @@ revenue is summed; run-rates are still checks only.
 - **Price rule changed**: no price cut while chips are sold out. Before, a cut in a shortage lowered sales, and Anthropic failing raised NVIDIA's total by 1.9%. The "failure never helps" test is back at 0.5% noise.
 - Backtest unchanged (10.8% / 12.7%), but it does **not** test this limit: the forecasts are from October 2026. The limit applies only from the quarter they start in (2025Q4).
 - **Bans entry above superseded**: at today's level bans now cost almost nothing over five years (slow 2612 to 2603); a two-year national pause costs 2321.
+
+### Done 2026-12-27: refit after the power limit — tested, NOT adopted
+
+- `npm run engine:refit`, three starting points (945 runs). The live settings won: the proposal changes only `lambdaHyperscaler` 7.5 to 11.25 (big tech firms pick their best option more firmly) and `cautionScaleMeta` 0.75 to 1.125 (Meta reacts more to warning signs). The two older-search starting points fit the past better (8.0 and 8.5) but do worse on 2025Q3-Q4 (7.6 and 8.9 against 6.6).
+
+| Average error % (all backtest rows) | to 2025Q2 | 2025Q3-Q4 | 2026 (never used to choose) |
+|---|---|---|---|
+| Live | 12.2 | 6.7 | 12.9 |
+| Proposal | 12.3 | 6.6 | 13.7 |
+
+- NVIDIA $B FY2027-31 with the proposal: slow 391/529/596/516/478, medium 391/507/546/480/410, fast 391/495/468/260/139.
+- **Why not**: no real gain, and it breaks a rule: Anthropic failing would raise NVIDIA's total by 1.4% (slow demand). A used-chip test fails too. CoreWeave no longer fails in the medium case, so that 2030 failure hangs on small settings.
+- Tested in a throwaway copy; live settings untouched. `config/refit-candidate.json` holds this proposal. Do not run `--apply` on it.

@@ -1,62 +1,14 @@
 {
   "computed": "2026-12-27",
-  "start": "posterior 1",
+  "start": "current",
   "changed": {
     "lambdaHyperscaler": [
       7.5,
-      11.902000157610699
-    ],
-    "behindPenalty": [
-      0.5,
-      0.08989023649942855
-    ],
-    "qWeight": [
-      0.04,
-      0.011002030687488864
-    ],
-    "empireWeight": [
-      0.45000000000000007,
-      1.5255096992964015
-    ],
-    "customChipCostRatio": [
-      1.4,
-      0.6282438862572686
-    ],
-    "switchingCost": [
-      0.11250000000000002,
-      0.22500000000000003
-    ],
-    "collateralHaircut": [
-      0.84375,
-      0.35450089105144705
-    ],
-    "demandGrowthSpread": [
-      1,
-      0.5087087214577195
-    ],
-    "relationshipWeight": [
-      0.5,
-      0.6643850328471294
-    ],
-    "caughtOutWeight": [
-      0.5,
-      0.34221718128653683
-    ],
-    "cautionScaleMicrosoft": [
-      1,
-      0.7613377047172007
-    ],
-    "cautionScaleAlphabet": [
-      0.75,
-      1.0335298061572846
-    ],
-    "cautionScaleAmazon": [
-      0.75,
-      0.8047993706242828
+      11.25
     ],
     "cautionScaleMeta": [
       0.75,
-      0.7838007388858211
+      1.125
     ]
   },
   "bustCheck": true,
@@ -67,30 +19,30 @@
   "searches": [
     {
       "start": "current",
-      "startFit": 10.092863882962208,
-      "fitMape": 10.044485354342546,
-      "validationMape": 10.177025120953749,
-      "holdoutMape": 14.072093327099587,
+      "startFit": 10.045153229864738,
+      "fitMape": 9.900464299837545,
+      "validationMape": 6.5794821601808415,
+      "holdoutMape": 13.457280698580888,
       "tried": 270,
-      "rejected": 16
+      "rejected": 5
     },
     {
       "start": "posterior 1",
-      "startFit": 8.533140624466142,
-      "fitMape": 8.103841043566124,
-      "validationMape": 8.034979909905688,
-      "holdoutMape": 13.090801657734987,
+      "startFit": 8.554325896981888,
+      "fitMape": 7.998620779154894,
+      "validationMape": 7.607053569211587,
+      "holdoutMape": 14.640090788468049,
       "tried": 405,
-      "rejected": 17
+      "rejected": 0
     },
     {
-      "start": "posterior 2",
-      "startFit": 8.75136322307926,
-      "fitMape": 7.631924662537142,
-      "validationMape": 8.781318493534192,
-      "holdoutMape": 14.50598976781667,
-      "tried": 405,
-      "rejected": 3
+      "start": "posterior 5",
+      "startFit": 9.392837359510542,
+      "fitMape": 8.452629907921246,
+      "validationMape": 8.861211345529624,
+      "holdoutMape": 15.788588554900729,
+      "tried": 270,
+      "rejected": 1
     }
   ]
 }
