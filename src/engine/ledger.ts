@@ -22,7 +22,9 @@ export interface DebtInstrument {
 export interface LoanAsset { debtId: string; borrowerId: string; principal: number }
 
 /** GPUs bought in one quarter. `modelled`: an engine estimate (e.g. the opening installed base), not a reported count. */
-export interface Vintage { quarter: QuarterKey; units: number; costUsd: number; modelled?: true }
+export interface Vintage {
+  /** Quarter the chips were sold, when `quarter` is when they arrived; sets the power each one needs. */
+  soldIn?: QuarterKey; quarter: QuarterKey; units: number; costUsd: number; modelled?: true }
 
 export interface BalanceSheet {
   cash: number;

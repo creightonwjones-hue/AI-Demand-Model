@@ -22,3 +22,7 @@ export function aspAt(p: EngineParams, q: QuarterKey): number {
 export function capacityFactorAt(p: EngineParams, q: QuarterKey): number {
   return (1 + param(p, 'supplyCapacityQuarterlyGrowth')) ** quartersFromAnchor(q);
 }
+
+/** kW one accelerator bought in quarter q needs. It rises with the chip's price: power per dollar of chips has stayed flat
+ *  since late 2024 (Epoch AI chip power over NVIDIA's reported sales), across three chip generations. */
+export const kwAt = (p: EngineParams, q: QuarterKey): number => (param(p, 'kwPerAccelerator') * aspAt(p, q)) / param(p, 'nvidiaAspUsd');

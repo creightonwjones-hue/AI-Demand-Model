@@ -38,7 +38,7 @@ describe('regional headroom', () => {
     const s = gamesState();
     s.power!.sites = s.power!.sites.map(x => (x.owner === 'meta' ? { ...x, region: 'MISO' } : x)); // meta's fleet in MISO
     const head = regionalHeadroomMw(view, 'MISO', START);
-    s.ledger.sheets.meta.chipVintages.push({ quarter: START, units: acceleratorsFor(head + 1000, params), costUsd: 1 });
+    s.ledger.sheets.meta.chipVintages.push({ quarter: START, units: acceleratorsFor(head + 1000, params, START), costUsd: 1 });
     const before = energisedMw(s, 'meta', s.q);
     powerStep(s, view, params, CLOUDS);
     expect(energisedMw(s, 'meta', s.q)).toBeCloseTo(before, 6);
@@ -53,7 +53,7 @@ describe('regional headroom', () => {
     const head = regionalHeadroomMw(view, 'MISO', START);
     s.power!.sites.push({ id: 'oracle:req:old', owner: 'oracle', region: 'MISO', connection: 'firm', mw: head, energisedQuarter: START, derate: 1, aggregate: true });
     s.defaulted.oracle = true;
-    s.ledger.sheets.meta.chipVintages.push({ quarter: START, units: acceleratorsFor(500, params), costUsd: 1 });
+    s.ledger.sheets.meta.chipVintages.push({ quarter: START, units: acceleratorsFor(500, params, START), costUsd: 1 });
     const before = energisedMw(s, 'meta', s.q);
     powerStep(s, view, params, CLOUDS);
     expect(energisedMw(s, 'meta', s.q) - before).toBeCloseTo(500, 3);

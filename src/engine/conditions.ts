@@ -25,6 +25,8 @@ const PublishedPointSchema = z.object({
   quarter: QuarterSchema,
   value: z.number().finite(),
   asKnownAt: IsoDate,
+  /** A forecast of capacity being built, in GW of computer (IT) power, instead of the condition's source unit. */
+  build: z.boolean().optional(),
   label: z.string().min(10),
   source: z.object({ url: z.string().url(), status: z.enum(['primary-filing', 'primary-company', 'secondary', 'unverified']) }),
 });
@@ -57,6 +59,7 @@ const ConditionSpecSchema = z.object({
     rangeA: z.string().optional(),
     rangeB: z.string().optional(),
     loadFactor: z.string().optional(),
+    facilityPerIt: z.string().optional(),
   }).strict(),
   published: z.object({
     sourceUnit: z.string(),
@@ -239,6 +242,7 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
   const notes: string[] = [];
   let rangeSource = spec.rangeSourceLabel;
   let firstHistory: QuarterKey | undefined;
+  let buildForecast: ConditionPath['buildForecast'];
 
   // Distance (quarters, at least 1) from each grid quarter to the nearest anchor quarter.
   const distances = (anchors: number[]) => grid.quarters.map((_, i) => {
@@ -292,7 +296,8 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
 
   if (spec.defaultMethod === 'published') {
     const pub = spec.published!;
-    const known = pub.points.filter(pt => pt.asKnownAt <= asOf);
+    const visible = pub.points.filter(pt => pt.asKnownAt <= asOf), build = visible.some(pt => pt.build);
+    const known = build ? visible.filter(pt => pt.build) : visible;
     if (!known.length) {
       const h = holdPlaceholder('no-data');
       low.fill(Infinity); high.fill(-Infinity);
@@ -303,7 +308,7 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
       const byQ = new Map<number, { v: number; at: string; lo: number; hi: number }>();
       for (const pt of known) {
         const q = qNum(pt.quarter);
-        const v = conv(pt.value);
+        const v = pt.build ? pt.value * p('facilityPerIt') : conv(pt.value);
         const cur = byQ.get(q);
         if (!cur) byQ.set(q, { v, at: pt.asKnownAt, lo: v, hi: v });
         else {
@@ -322,12 +327,14 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
       };
       for (let i = 0; i < n; i++) {
         const q = g0q + i;
-        values[i] = interp(q, e => e.v);
+        // Build forecasts disagree widely, so take the middle; the band shows both.
+        values[i] = interp(q, e => (build ? (e.lo + e.hi) / 2 : e.v));
         low[i] = interp(q, e => e.lo);
         high[i] = interp(q, e => e.hi);
       }
+      if (build) buildForecast = { from: Math.max(0, pts[0][0] - g0q), low: low.slice(), high: high.slice() };
       logBand(distances([asOfIdx]));
-      notes.push(`Published points known at ${asOf}: ${known.map(k => `${k.quarter} ${k.value} ${pub.sourceUnit} (${k.label})`).join('; ')}.`);
+      notes.push(`Published points known at ${asOf}: ${known.map(k => `${k.quarter} ${k.value} ${k.build ? 'GW of computers' : pub.sourceUnit} (${k.label})`).join('; ')}.`);
     }
   } else {
     const hist = spec.historyKind === 'none' ? undefined : readHistory(spec, data, grid, asOf);
@@ -440,7 +447,7 @@ function buildOne(id: ConditionId, spec: ConditionSpec, data: AsOfData, grid: Gr
     rangeSource += `${rangeSource.endsWith('.') ? '' : '.'} Assumption: quarters before ${firstHistory} hold the first observed value.`;
   }
   const allNotes = [spec.notes, ...notes].filter(Boolean).join(' ');
-  return {
+  return { ...(buildForecast ? { buildForecast } : {}),
     id, unit: spec.unit, values, origin, low, high, rangeSource,
     ...(firstHistory !== undefined ? { firstHistory } : {}),
     ...(allNotes ? { notes: allNotes } : {}),

@@ -8,7 +8,7 @@ import { tenantFactor } from '../tenants';
 import { kalmanStep } from '../games';
 import { growthCap, movedToBuyer, splitOpenNeed, upForGrabs } from '../lab-endings';
 import { param } from '../params';
-import { acceleratorsFor, cloudUnits, energisedMw, mwFor, pipelineMw } from '../power/sites';
+import { cloudMw, cloudUnits, energisedMw, pipelineMw } from '../power/sites';
 import type { Conditions, EngineEvent, EngineParams, Flow } from '../types';
 import type { DemandOut } from './demand';
 
@@ -50,9 +50,9 @@ export const operating = (s: EngineState, c: string) => s.active[c] !== false &&
  */
 export function usableShare(s: EngineState, cloud: string, p: EngineParams): number {
   if (!s.power) return 1;
-  const units = cloudUnits(s, cloud, p);
-  if (units <= 0) return 1;
-  return Math.min(1, acceleratorsFor(energisedMw(s, cloud, s.q), p) / units);
+  const need = cloudMw(s, cloud, p);
+  if (need <= 0) return 1;
+  return Math.min(1, energisedMw(s, cloud, s.q) / need);
 }
 
 function capacityShares(s: EngineState, usable: Record<string, number>): Record<string, number> {
@@ -192,7 +192,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const units = cloudUnits(s, cloud, p);
     const idle = units * (1 - usable[cloud]);
     s.memory[`stranded:${cloud}`] = idle;
-    if (mwFor(idle, p) < 1 || !operating(s, cloud)) continue; // under 1 MW idle is rounding, not stranding
+    if (cloudMw(s, cloud, p) * (1 - usable[cloud]) < 1 || !operating(s, cloud)) continue; // under 1 MW idle is rounding, not stranding
     const on = energisedMw(s, cloud, qi);
     const need = on / Math.max(usable[cloud], 1e-12);
     const lost = undelivered[cloud] ? `; $${(undelivered[cloud] / 1e9).toFixed(1)}B of contracted rent not delivered` : '';

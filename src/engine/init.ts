@@ -38,7 +38,7 @@ import { newLedger, type DebtInstrument, type Ledger, type Vintage } from './led
 import { param } from './params';
 import type { EngineEvent, EngineParams, Grid, Theories } from './types';
 
-export interface PipelineItem { owner: string; kind: 'gpus' | 'buildings'; units: number; costUsd: number; arrives: QuarterKey }
+export interface PipelineItem { owner: string; kind: 'gpus' | 'buildings'; units: number; costUsd: number; arrives: QuarterKey; soldIn?: QuarterKey }
 
 /** How a lab's opening share was set: its revenue, an equal split (no lab had data), or none (no data of its own). */
 export type LabShareBasis = 'revenue' | 'equal' | 'no-data';

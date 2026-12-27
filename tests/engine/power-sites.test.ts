@@ -8,7 +8,8 @@ import { initState, seedCloudVintages } from '../../src/engine/init';
 import { CLOUDS } from '../../src/engine/layers/clouds';
 import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
 import { param } from '../../src/engine/params';
-import { acceleratorsFor, connectionDelayQuarters, energisedMw, initPower, mwFor, powerStep } from '../../src/engine/power/sites';
+import { kwAt } from '../../src/engine/supply-path';
+import { acceleratorsFor, cloudMw, connectionDelayQuarters, energisedMw, initPower, mwFor, powerStep } from '../../src/engine/power/sites';
 
 const build = loadBuild();
 const params = loadParams();
@@ -30,12 +31,12 @@ const units = (s: ReturnType<typeof gamesState>['s'], c: string) => s.ledger.she
 
 describe('power sites', () => {
   it('mwFor and acceleratorsFor invert each other with the existing conversion', () => {
-    expect(acceleratorsFor(1000, params)).toBeCloseTo(1000 * 1000 * param(params, 'powerLoadFactor') / param(params, 'kwPerAccelerator'), 6);
-    expect(mwFor(acceleratorsFor(250, params), params)).toBeCloseTo(250, 9);
+    expect(acceleratorsFor(1000, params, START)).toBeCloseTo(1000 * 1000 * param(params, 'powerLoadFactor') / kwAt(params, START), 6);
+    expect(mwFor(acceleratorsFor(250, params, START), params, START)).toBeCloseTo(250, 9);
   });
   it('every cloud starts with power for the GPUs it has; CoreWeave at least its reported 1.7 GW', () => {
     const { s } = gamesState();
-    for (const c of CLOUDS) expect(energisedMw(s, c, s.q)).toBeGreaterThanOrEqual(mwFor(units(s, c), params) - 1e-6);
+    for (const c of CLOUDS) expect(energisedMw(s, c, s.q)).toBeGreaterThanOrEqual(cloudMw(s, c, params) - 1e-6);
     expect(energisedMw(s, 'coreweave', s.q)).toBeGreaterThanOrEqual(1700);
   });
   it("CoreWeave's pending contracted power (4.6 GW − 1.7 GW) comes on over the connection delay, not at once", () => {
@@ -68,7 +69,7 @@ describe('power sites', () => {
     const { s, view } = gamesState();
     const c = 'meta';
     const before = energisedMw(s, c, s.q);
-    s.ledger.sheets[c].chipVintages.push({ quarter: START, units: acceleratorsFor(500, params), costUsd: 1 });
+    s.ledger.sheets[c].chipVintages.push({ quarter: START, units: acceleratorsFor(500, params, START), costUsd: 1 });
     powerStep(s, view, params, CLOUDS);
     expect(energisedMw(s, c, s.q) - before).toBeCloseTo(500, 3);
   });
@@ -88,9 +89,9 @@ describe('requests are made against power energised now, not against announced s
     const { s, view } = gamesState();
     const c = 'microsoft'; // has the 1 GW Anthropic–Azure site ramping in over the connection delay
     const now = energisedMw(s, c, s.q);
-    s.ledger.sheets[c].chipVintages.push({ quarter: START, units: acceleratorsFor(now - mwFor(units(s, c), params) + 300, params), costUsd: 1 });
+    s.ledger.sheets[c].chipVintages.push({ quarter: START, units: acceleratorsFor(now - cloudMw(s, c, params) + 300, params, START), costUsd: 1 });
     powerStep(s, view, params, CLOUDS);
-    expect(energisedMw(s, c, s.q)).toBeGreaterThanOrEqual(mwFor(units(s, c), params) - 1e-6);
+    expect(energisedMw(s, c, s.q)).toBeGreaterThanOrEqual(cloudMw(s, c, params) - 1e-6);
     powerStep(s, view, params, CLOUDS); // a second call in the same quarter does not request again
     expect(s.power!.sites.filter(x => x.owner === c && x.id.includes(':req:')).length).toBe(1);
   });

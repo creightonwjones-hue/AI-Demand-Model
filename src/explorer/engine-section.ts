@@ -3,7 +3,7 @@
 import type { QuarterKey } from '../data/schema';
 import type { BacktestReport, BacktestTarget } from '../engine/backtest';
 import { DEMAND_CASES } from '../engine/demand-cases';
-import type { DemandCaseResult, LabEndingResult, LabShareResult, PriceCaseResult, PriceOutcome, BanCaseResult, BanOutcome, EngineBaseline, EngineEvent } from '../engine/types';
+import type { DemandCaseResult, LabEndingResult, LabShareResult, PriceCaseResult, PriceOutcome, BanCaseResult, PowerCaseResult, BanOutcome, EngineBaseline, EngineEvent } from '../engine/types';
 import { escapeHtml as esc, formatUsd } from './format';
 
 export interface EngineSummary {
@@ -17,6 +17,7 @@ export interface EngineSummary {
   labShareCases: LabShareResult[];
   priceCases: PriceCaseResult[];
   banCases: BanCaseResult[];
+  powerCases: PowerCaseResult[];
   capex: { year: number; model: number; guidance?: number }[];
   /** Growth of the four firms' combined capex by calendar year, model against analysts' consensus (a check only). */
   capexGrowth: { year: number; model: number; consensus?: number }[];
@@ -85,7 +86,7 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   return {
     mode: backtest.decisionsMode ?? 'rules',
     ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
-    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], labShareCases: cmp.labShareCases ?? [], priceCases: cmp.priceCases ?? [], banCases: cmp.banCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
+    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], labShareCases: cmp.labShareCases ?? [], priceCases: cmp.priceCases ?? [], banCases: cmp.banCases ?? [], powerCases: cmp.powerCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
     fitMape: backtest.calibration?.fitMape, holdoutMape: backtest.calibration?.holdoutMape,
@@ -187,6 +188,7 @@ export function engineSection(s: EngineSummary): string {
 
     ${casesBlock(s)}
     ${pricesBlock(s)}
+    ${powerBlock(s)}
     ${bansBlock(s)}
     ${labSharesBlock(s)}
     ${endingsBlock(s)}
@@ -260,13 +262,25 @@ function pricesBlock(s: EngineSummary): string {
 }
 
 /** How much of the forecast rests on local bans and cancelled projects. */
+function powerBlock(s: EngineSummary): string {
+  if (!s.powerCases.length) return '';
+  const fy = s.demandCases[0]?.nvidiaFy ?? [];
+  const names = [['low', 'Slow building (Goldman Sachs)'], ['main', 'Halfway (used here)'], ['high', 'Fast building (SemiAnalysis)'], ['none', 'No limit on building']] as const;
+  return `<h3>NVIDIA by how fast data centres get built</h3>
+    <p class="foot lead">A new chip needs power. Goldman Sachs expects 32 GW of new data centres in 2027, SemiAnalysis 51 GW; the model runs halfway between. SemiAnalysis
+      gives no figure after 2027, so its 2027 pace is held. AI gets 80% of the new power (IEA: over three-quarters). NVIDIA revenue by fiscal year. Waits for a local grid connection still apply in every row. The backtest cannot check this limit.</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Demand growth fades</th><th>New data centres</th>${fy.map(y => `<th class="num">FY${y.fy}</th>`).join('')}</tr></thead><tbody>${
+      s.powerCases.flatMap(c => names.map(([k, label]) => `<tr><td><b>${c.demand[0].toUpperCase()}${c.demand.slice(1)}</b></td><td data-label="New data centres">${label}</td>${
+        c[k].map((usd, i) => `<td class="num" data-label="FY${fy[i]?.fy}">${formatUsd(usd)}</td>`).join('')}</tr>`)).join('')}</tbody></table></div>`;
+}
+
 function bansBlock(s: EngineSummary): string {
   if (!s.banCases.length) return '';
   const fy = s.demandCases[0]?.nvidiaFy ?? [], cols = [['none', 'No opposition'], ['now', 'As forecast'], ['spread', 'Bans reach 3 times as much'], ['pause', 'Two-year national pause']] as const;
   const cell = (label: string, o: BanOutcome) => `<td class="num" data-label="${label}">${formatUsd(o.totalUsd)}, ${Math.round(o.mostHeldGw)} GW missing</td>`;
   return `<h3>NVIDIA if towns and states block data centres</h3>
     <p class="foot lead">Places with a local ban hold 14.6% of the planned US pipeline (BloombergNEF, December 2026). Banned, delayed and cancelled projects arrive late or never,
-      which leaves less power for new chips. Each cell shows revenue over FY${fy[0]?.fy}–${fy.at(-1)?.fy} and the most power missing at once. What-ifs, not predictions.
+      which leaves less power for new chips. Projects already being built are not affected, so the effect starts in 2028. Each cell shows revenue over FY${fy[0]?.fy}–${fy.at(-1)?.fy} and the most power missing at once. What-ifs, not predictions.
       The backtest cannot check this, because these bans barely existed before 2025.</p>
     <div class="scroll"><table class="t stack"><thead><tr><th>Demand growth fades</th>${cols.map(c => `<th class="num">${c[1]}</th>`).join('')}</tr></thead><tbody>${
       s.banCases.map(c => `<tr><td><b>${c.demand[0].toUpperCase()}${c.demand.slice(1)}</b></td>${cols.map(k => cell(k[1], c[k[0]])).join('')}</tr>`).join('')}</tbody></table></div>`;

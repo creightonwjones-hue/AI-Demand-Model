@@ -30018,7 +30018,7 @@
       "quarter": "2030Q3",
       "from": "microsoft",
       "to": "nvidia",
-      "amountUsd": 54952054373.511246,
+      "amountUsd": 58574409875.13643,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30026,7 +30026,7 @@
       "quarter": "2030Q3",
       "from": "alphabet",
       "to": "nvidia",
-      "amountUsd": 28538687568.304077,
+      "amountUsd": 30419914268.575356,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30034,7 +30034,7 @@
       "quarter": "2030Q3",
       "from": "amazon",
       "to": "nvidia",
-      "amountUsd": 26670088625.53579,
+      "amountUsd": 28428140137.22066,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30042,7 +30042,7 @@
       "quarter": "2030Q3",
       "from": "meta",
       "to": "nvidia",
-      "amountUsd": 23115726248.36034,
+      "amountUsd": 24639479620.35751,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30050,7 +30050,7 @@
       "quarter": "2030Q3",
       "from": "oracle",
       "to": "nvidia",
-      "amountUsd": 110870086326.8199,
+      "amountUsd": 118178473096.89131,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30058,7 +30058,7 @@
       "quarter": "2030Q3",
       "from": "coreweave",
       "to": "nvidia",
-      "amountUsd": 8649742207.094328,
+      "amountUsd": 9219920003.515547,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30066,7 +30066,7 @@
       "quarter": "2030Q3",
       "from": "nebius",
       "to": "nvidia",
-      "amountUsd": 5349394382.761603,
+      "amountUsd": 5702018290.887956,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30074,7 +30074,7 @@
       "quarter": "2030Q3",
       "from": "lambda",
       "to": "nvidia",
-      "amountUsd": 35611436.001294814,
+      "amountUsd": 37958887.47678041,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30082,7 +30082,7 @@
       "quarter": "2030Q3",
       "from": "microsoft",
       "to": "amd",
-      "amountUsd": 13738013593.377808,
+      "amountUsd": 14643602468.784103,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30090,7 +30090,7 @@
       "quarter": "2030Q3",
       "from": "alphabet",
       "to": "amd",
-      "amountUsd": 7134671892.076017,
+      "amountUsd": 7604978567.143837,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30098,7 +30098,7 @@
       "quarter": "2030Q3",
       "from": "amazon",
       "to": "amd",
-      "amountUsd": 6667522156.383945,
+      "amountUsd": 7107035034.305163,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30106,7 +30106,7 @@
       "quarter": "2030Q3",
       "from": "meta",
       "to": "amd",
-      "amountUsd": 5778931562.090083,
+      "amountUsd": 6159869905.0893755,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30114,7 +30114,7 @@
       "quarter": "2030Q3",
       "from": "oracle",
       "to": "amd",
-      "amountUsd": 27717521581.704967,
+      "amountUsd": 29544618274.22282,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30122,7 +30122,7 @@
       "quarter": "2030Q3",
       "from": "coreweave",
       "to": "amd",
-      "amountUsd": 2162435551.773581,
+      "amountUsd": 2304980000.8788857,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30130,7 +30130,7 @@
       "quarter": "2030Q3",
       "from": "nebius",
       "to": "amd",
-      "amountUsd": 1337348595.6904004,
+      "amountUsd": 1425504572.7219884,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30138,7 +30138,7 @@
       "quarter": "2030Q3",
       "from": "lambda",
       "to": "amd",
-      "amountUsd": 8902859.000323704,
+      "amountUsd": 9489721.8691951,
       "kind": "chip-purchase",
       "label": "Buys GPUs"
     },
@@ -30146,7 +30146,7 @@
       "quarter": "2030Q3",
       "from": "alphabet",
       "to": "broadcom",
-      "amountUsd": 15288582625.877184,
+      "amountUsd": 16296382643.879654,
       "kind": "chip-purchase",
       "label": "Own chips"
     },
@@ -30154,7 +30154,7 @@
       "quarter": "2030Q3",
       "from": "amazon",
       "to": "marvell",
-      "amountUsd": 14287547477.965601,
+      "amountUsd": 15229360787.796782,
       "kind": "chip-purchase",
       "label": "Own chips"
     },
@@ -30162,7 +30162,7 @@
       "quarter": "2030Q3",
       "from": "nvidia",
       "to": "tsmc",
-      "amountUsd": 64545347792.09713,
+      "amountUsd": 68800078545.0154,
       "kind": "foundry",
       "label": "Manufacturing"
     },
@@ -30170,7 +30170,7 @@
       "quarter": "2030Q3",
       "from": "nvidia",
       "to": "sk-hynix",
-      "amountUsd": 51636278233.67771,
+      "amountUsd": 55040062836.01232,
       "kind": "memory-purchase",
       "label": "Buys memory"
     },
@@ -30178,7 +30178,7 @@
       "quarter": "2030Q3",
       "from": "amd",
       "to": "tsmc",
-      "amountUsd": 16136336948.024282,
+      "amountUsd": 17200019636.253845,
       "kind": "foundry",
       "label": "Manufacturing"
     },
@@ -30186,7 +30186,7 @@
       "quarter": "2030Q3",
       "from": "amd",
       "to": "sk-hynix",
-      "amountUsd": 12909069558.419428,
+      "amountUsd": 13760015709.003077,
       "kind": "memory-purchase",
       "label": "Buys memory"
     },
@@ -30194,7 +30194,7 @@
       "quarter": "2030Q3",
       "from": "broadcom",
       "to": "tsmc",
-      "amountUsd": 3822145656.4692965,
+      "amountUsd": 4074095660.969913,
       "kind": "foundry",
       "label": "Manufacturing"
     },
@@ -30202,7 +30202,7 @@
       "quarter": "2030Q3",
       "from": "broadcom",
       "to": "sk-hynix",
-      "amountUsd": 3057716525.1754375,
+      "amountUsd": 3259276528.775931,
       "kind": "memory-purchase",
       "label": "Buys memory"
     },
@@ -30210,7 +30210,7 @@
       "quarter": "2030Q3",
       "from": "marvell",
       "to": "tsmc",
-      "amountUsd": 3571886869.4914,
+      "amountUsd": 3807340196.9491954,
       "kind": "foundry",
       "label": "Manufacturing"
     },
@@ -30218,7 +30218,7 @@
       "quarter": "2030Q3",
       "from": "marvell",
       "to": "sk-hynix",
-      "amountUsd": 2857509495.59312,
+      "amountUsd": 3045872157.559356,
       "kind": "memory-purchase",
       "label": "Buys memory"
     },
@@ -30226,7 +30226,7 @@
       "quarter": "2030Q3",
       "from": "tsmc",
       "to": "asml",
-      "amountUsd": 22018929316.520527,
+      "amountUsd": 23470383509.797085,
       "kind": "lithography",
       "label": "Lithography"
     },
@@ -30370,7 +30370,7 @@
       "quarter": "2030Q3",
       "from": "tsmc",
       "to": "rest-of-economy",
-      "amountUsd": 52845430359.64926,
+      "amountUsd": 56328920423.513,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -30378,7 +30378,7 @@
       "quarter": "2030Q3",
       "from": "sk-hynix",
       "to": "rest-of-economy",
-      "amountUsd": 42276344287.71941,
+      "amountUsd": 45063136338.8104,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -30386,7 +30386,7 @@
       "quarter": "2030Q3",
       "from": "asml",
       "to": "rest-of-economy",
-      "amountUsd": 13211357589.912315,
+      "amountUsd": 14082230105.87825,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -30402,7 +30402,7 @@
       "quarter": "2030Q3",
       "from": "private-credit-other",
       "to": "meta",
-      "amountUsd": 11319523425.879936,
+      "amountUsd": 13224215140.876398,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -30410,7 +30410,7 @@
       "quarter": "2030Q3",
       "from": "private-credit-other",
       "to": "microsoft",
-      "amountUsd": 12855149850.212154,
+      "amountUsd": 17383094227.243633,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -30442,7 +30442,7 @@
       "quarter": "2030Q3",
       "from": "private-credit-other",
       "to": "alphabet",
-      "amountUsd": 18788024465.24503,
+      "amountUsd": 22147357858.5866,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -30450,7 +30450,7 @@
       "quarter": "2030Q3",
       "from": "private-credit-other",
       "to": "amazon",
-      "amountUsd": 13693374758.031895,
+      "amountUsd": 16832752457.469166,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -30458,7 +30458,7 @@
       "quarter": "2030Q3",
       "from": "private-credit-other",
       "to": "coreweave",
-      "amountUsd": 1166808548.5986876,
+      "amountUsd": 1879530794.1252115,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -30466,7 +30466,7 @@
       "quarter": "2030Q3",
       "from": "private-credit-other",
       "to": "nebius",
-      "amountUsd": 337460393.5427847,
+      "amountUsd": 778240278.7007257,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -30474,7 +30474,7 @@
       "quarter": "2030Q3",
       "from": "private-credit-other",
       "to": "lambda",
-      "amountUsd": 5065507.098663313,
+      "amountUsd": 7999821.443020296,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -32633,7 +32633,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "microsoft",
-      "amountUsd": 8788747339.029503,
+      "amountUsd": 8777404840.04426,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32641,7 +32641,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "alphabet",
-      "amountUsd": 6217789782.664011,
+      "amountUsd": 6211089061.291809,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32649,7 +32649,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "amazon",
-      "amountUsd": 6557401654.332647,
+      "amountUsd": 6546910158.246512,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32657,7 +32657,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "meta",
-      "amountUsd": 3797904581.5723653,
+      "amountUsd": 3792561854.842597,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32665,7 +32665,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "oracle",
-      "amountUsd": 7839891494.404372,
+      "amountUsd": 7873036538.241978,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32673,7 +32673,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "coreweave",
-      "amountUsd": 1006499849.2753693,
+      "amountUsd": 1006849237.1307652,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32681,7 +32681,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "nebius",
-      "amountUsd": 592851401.1664912,
+      "amountUsd": 593235213.5873913,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32689,7 +32689,7 @@
       "quarter": "2030Q4",
       "from": "openai",
       "to": "lambda",
-      "amountUsd": 4539180.010718075,
+      "amountUsd": 4538379.070163845,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32697,7 +32697,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "microsoft",
-      "amountUsd": 25410891383.529858,
+      "amountUsd": 25378096834.020863,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32705,7 +32705,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "alphabet",
-      "amountUsd": 17977485837.05946,
+      "amountUsd": 17958112051.87574,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32713,7 +32713,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "amazon",
-      "amountUsd": 18959405108.444717,
+      "amountUsd": 18929071062.281895,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32721,7 +32721,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "meta",
-      "amountUsd": 10980875554.217796,
+      "amountUsd": 10965428136.811779,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32729,7 +32729,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "oracle",
-      "amountUsd": 22667465969.611977,
+      "amountUsd": 22763298182.823914,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32737,7 +32737,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "coreweave",
-      "amountUsd": 2910091434.0654845,
+      "amountUsd": 2911101618.6232734,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32745,7 +32745,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "nebius",
-      "amountUsd": 1714110325.4515371,
+      "amountUsd": 1715220041.701523,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32753,7 +32753,7 @@
       "quarter": "2030Q4",
       "from": "anthropic",
       "to": "lambda",
-      "amountUsd": 13124124.038748827,
+      "amountUsd": 13121808.280581811,
       "kind": "compute-rent",
       "label": "Rents compute"
     },
@@ -32785,7 +32785,7 @@
       "quarter": "2030Q4",
       "from": "microsoft",
       "to": "construction-and-power",
-      "amountUsd": 16496047744.511871,
+      "amountUsd": 16487220334.813019,
       "kind": "buildings-capex",
       "label": "Builds data centres"
     },
@@ -32801,7 +32801,7 @@
       "quarter": "2030Q4",
       "from": "alphabet",
       "to": "construction-and-power",
-      "amountUsd": 14452734961.59948,
+      "amountUsd": 14447520060.2883,
       "kind": "buildings-capex",
       "label": "Builds data centres"
     },
@@ -32817,7 +32817,7 @@
       "quarter": "2030Q4",
       "from": "amazon",
       "to": "construction-and-power",
-      "amountUsd": 13408869923.98404,
+      "amountUsd": 13400704815.534248,
       "kind": "buildings-capex",
       "label": "Builds data centres"
     },
@@ -32833,7 +32833,7 @@
       "quarter": "2030Q4",
       "from": "meta",
       "to": "construction-and-power",
-      "amountUsd": 8123516027.158031,
+      "amountUsd": 8119357998.330872,
       "kind": "buildings-capex",
       "label": "Builds data centres"
     },
@@ -32841,7 +32841,7 @@
       "quarter": "2030Q4",
       "from": "oracle",
       "to": "construction-and-power",
-      "amountUsd": 45039631256.01422,
+      "amountUsd": 43315716369.13602,
       "kind": "buildings-capex",
       "label": "Builds data centres"
     },
@@ -32849,7 +32849,7 @@
       "quarter": "2030Q4",
       "from": "coreweave",
       "to": "construction-and-power",
-      "amountUsd": 3407161915.561571,
+      "amountUsd": 3408249573.492119,
       "kind": "buildings-capex",
       "label": "Builds data centres"
     },
@@ -32857,7 +32857,7 @@
       "quarter": "2030Q4",
       "from": "nebius",
       "to": "construction-and-power",
-      "amountUsd": 2099415535.1405754,
+      "amountUsd": 2100610358.0772848,
       "kind": "buildings-capex",
       "label": "Builds data centres"
     },
@@ -32865,9 +32865,225 @@
       "quarter": "2030Q4",
       "from": "lambda",
       "to": "construction-and-power",
-      "amountUsd": 14130643.239573516,
+      "amountUsd": 14128149.880596519,
       "kind": "buildings-capex",
       "label": "Builds data centres"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "microsoft",
+      "to": "nvidia",
+      "amountUsd": 52759105071.40169,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "alphabet",
+      "to": "nvidia",
+      "amountUsd": 32362444935.04579,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "amazon",
+      "to": "nvidia",
+      "amountUsd": 30017578786.79673,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "meta",
+      "to": "nvidia",
+      "amountUsd": 25981945594.658802,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "oracle",
+      "to": "nvidia",
+      "amountUsd": 138610292381.2353,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "coreweave",
+      "to": "nvidia",
+      "amountUsd": 10906398635.174786,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "nebius",
+      "to": "nvidia",
+      "amountUsd": 6721953145.847313,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "lambda",
+      "to": "nvidia",
+      "amountUsd": 45210079.61790889,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "microsoft",
+      "to": "amd",
+      "amountUsd": 13189776267.850418,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "alphabet",
+      "to": "amd",
+      "amountUsd": 8090611233.761445,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "amazon",
+      "to": "amd",
+      "amountUsd": 7504394696.699181,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "meta",
+      "to": "amd",
+      "amountUsd": 6495486398.664699,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "oracle",
+      "to": "amd",
+      "amountUsd": 34652573095.308815,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "coreweave",
+      "to": "amd",
+      "amountUsd": 2726599658.7936954,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "nebius",
+      "to": "amd",
+      "amountUsd": 1680488286.4618278,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "lambda",
+      "to": "amd",
+      "amountUsd": 11302519.904477218,
+      "kind": "chip-purchase",
+      "label": "Buys GPUs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "alphabet",
+      "to": "broadcom",
+      "amountUsd": 17337024072.34596,
+      "kind": "chip-purchase",
+      "label": "Own chips"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "amazon",
+      "to": "marvell",
+      "amountUsd": 16080845778.641104,
+      "kind": "chip-purchase",
+      "label": "Own chips"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "nvidia",
+      "to": "tsmc",
+      "amountUsd": 74351232157.44458,
+      "kind": "foundry",
+      "label": "Manufacturing"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "nvidia",
+      "to": "sk-hynix",
+      "amountUsd": 59480985725.955666,
+      "kind": "memory-purchase",
+      "label": "Buys memory"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "amd",
+      "to": "tsmc",
+      "amountUsd": 18587808039.361137,
+      "kind": "foundry",
+      "label": "Manufacturing"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "amd",
+      "to": "sk-hynix",
+      "amountUsd": 14870246431.48891,
+      "kind": "memory-purchase",
+      "label": "Buys memory"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "broadcom",
+      "to": "tsmc",
+      "amountUsd": 4334256018.08649,
+      "kind": "foundry",
+      "label": "Manufacturing"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "broadcom",
+      "to": "sk-hynix",
+      "amountUsd": 3467404814.469192,
+      "kind": "memory-purchase",
+      "label": "Buys memory"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "marvell",
+      "to": "tsmc",
+      "amountUsd": 4020211444.6602764,
+      "kind": "foundry",
+      "label": "Manufacturing"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "marvell",
+      "to": "sk-hynix",
+      "amountUsd": 3216169155.7282214,
+      "kind": "memory-purchase",
+      "label": "Buys memory"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "tsmc",
+      "to": "asml",
+      "amountUsd": 25323376914.888123,
+      "kind": "lithography",
+      "label": "Lithography"
     },
     {
       "quarter": "2030Q4",
@@ -32881,7 +33097,7 @@
       "quarter": "2030Q4",
       "from": "private-credit-other",
       "to": "oracle",
-      "amountUsd": 213458001284.63684,
+      "amountUsd": 213973910312.83502,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -32889,7 +33105,7 @@
       "quarter": "2030Q4",
       "from": "private-credit-other",
       "to": "coreweave",
-      "amountUsd": 15666365133.363415,
+      "amountUsd": 15671803423.016155,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -32897,7 +33113,7 @@
       "quarter": "2030Q4",
       "from": "private-credit-other",
       "to": "nebius",
-      "amountUsd": 9227846906.472113,
+      "amountUsd": 9233821021.155657,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -32905,7 +33121,7 @@
       "quarter": "2030Q4",
       "from": "private-credit-other",
       "to": "lambda",
-      "amountUsd": 70653216.1978676,
+      "amountUsd": 70640749.40298262,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -32943,17 +33159,9 @@
     },
     {
       "quarter": "2030Q4",
-      "from": "nvidia",
-      "to": "rest-of-economy",
-      "amountUsd": 6304374412.192287,
-      "kind": "operating-cost",
-      "label": "Operating costs"
-    },
-    {
-      "quarter": "2030Q4",
       "from": "microsoft",
       "to": "rest-of-economy",
-      "amountUsd": 15389837425.151712,
+      "amountUsd": 15369975753.329306,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -32961,7 +33169,7 @@
       "quarter": "2030Q4",
       "from": "alphabet",
       "to": "rest-of-economy",
-      "amountUsd": 17161263663.598835,
+      "amountUsd": 17149530135.64867,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -32969,7 +33177,7 @@
       "quarter": "2030Q4",
       "from": "amazon",
       "to": "rest-of-economy",
-      "amountUsd": 11482563043.249815,
+      "amountUsd": 11464191549.237783,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -32977,7 +33185,7 @@
       "quarter": "2030Q4",
       "from": "meta",
       "to": "rest-of-economy",
-      "amountUsd": 6650451061.105573,
+      "amountUsd": 6641095496.24447,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -32985,7 +33193,7 @@
       "quarter": "2030Q4",
       "from": "oracle",
       "to": "rest-of-economy",
-      "amountUsd": 13728310858.807358,
+      "amountUsd": 13786350624.47965,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -32993,7 +33201,7 @@
       "quarter": "2030Q4",
       "from": "coreweave",
       "to": "rest-of-economy",
-      "amountUsd": 1762466077.503384,
+      "amountUsd": 1763077885.0893176,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -33001,7 +33209,7 @@
       "quarter": "2030Q4",
       "from": "nebius",
       "to": "rest-of-economy",
-      "amountUsd": 1038132776.9781127,
+      "amountUsd": 1038804864.8800114,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -33009,7 +33217,31 @@
       "quarter": "2030Q4",
       "from": "lambda",
       "to": "rest-of-economy",
-      "amountUsd": 7948486.822260105,
+      "amountUsd": 7947084.307835545,
+      "kind": "operating-cost",
+      "label": "Operating costs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "tsmc",
+      "to": "rest-of-economy",
+      "amountUsd": 60776104595.73149,
+      "kind": "operating-cost",
+      "label": "Operating costs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "sk-hynix",
+      "to": "rest-of-economy",
+      "amountUsd": 48620883676.5852,
+      "kind": "operating-cost",
+      "label": "Operating costs"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "asml",
+      "to": "rest-of-economy",
+      "amountUsd": 15194026148.932873,
       "kind": "operating-cost",
       "label": "Operating costs"
     },
@@ -33018,6 +33250,30 @@
       "from": "private-credit-other",
       "to": "spv-hyperion-beignet",
       "amountUsd": 699063087.9282756,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "meta",
+      "amountUsd": 14517237938.21513,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "microsoft",
+      "amountUsd": 20053098234.049,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "oracle",
+      "amountUsd": 22817860962.177322,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -33042,6 +33298,46 @@
       "from": "private-credit-other",
       "to": "qualcomm",
       "amountUsd": 370057959.37327915,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "alphabet",
+      "amountUsd": 24683220855.565643,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "amazon",
+      "amountUsd": 18873648733.21667,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "coreweave",
+      "amountUsd": 1980532905.9179897,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "nebius",
+      "amountUsd": 823418538.2091913,
+      "kind": "loan-draw",
+      "label": "Borrows"
+    },
+    {
+      "quarter": "2030Q4",
+      "from": "private-credit-other",
+      "to": "lambda",
+      "amountUsd": 8517952.930742525,
       "kind": "loan-draw",
       "label": "Borrows"
     },
@@ -33399,7 +33695,7 @@
       "quarter": "2030Q4",
       "from": "microsoft",
       "to": "private-credit-other",
-      "amountUsd": 339358584.22147894,
+      "amountUsd": 458890196.9313572,
       "kind": "interest",
       "label": "Interest"
     },
@@ -33519,7 +33815,7 @@
       "quarter": "2030Q4",
       "from": "alphabet",
       "to": "private-credit-other",
-      "amountUsd": 495978456.66021836,
+      "amountUsd": 584660318.6047151,
       "kind": "interest",
       "label": "Interest"
     },
@@ -33639,7 +33935,7 @@
       "quarter": "2030Q4",
       "from": "amazon",
       "to": "private-credit-other",
-      "amountUsd": 361486589.05155814,
+      "amountUsd": 444361917.9144056,
       "kind": "interest",
       "label": "Interest"
     },
@@ -33775,7 +34071,7 @@
       "quarter": "2030Q4",
       "from": "meta",
       "to": "private-credit-other",
-      "amountUsd": 298820121.78995204,
+      "amountUsd": 349101409.1581357,
       "kind": "interest",
       "label": "Interest"
     },
@@ -33967,7 +34263,7 @@
       "quarter": "2030Q4",
       "from": "oracle",
       "to": "private-credit-other",
-      "amountUsd": 5635002777.155919,
+      "amountUsd": 5648622078.325989,
       "kind": "interest",
       "label": "Interest"
     },
@@ -34207,7 +34503,7 @@
       "quarter": "2030Q4",
       "from": "coreweave",
       "to": "private-credit-other",
-      "amountUsd": 30802168.914696433,
+      "amountUsd": 49617073.05842703,
       "kind": "interest",
       "label": "Interest"
     },
@@ -34215,7 +34511,7 @@
       "quarter": "2030Q4",
       "from": "coreweave",
       "to": "private-credit-other",
-      "amountUsd": 413570868.75710034,
+      "amountUsd": 413714432.25489265,
       "kind": "interest",
       "label": "Interest"
     },
@@ -34431,7 +34727,7 @@
       "quarter": "2030Q4",
       "from": "nebius",
       "to": "private-credit-other",
-      "amountUsd": 8908498.361970672,
+      "amountUsd": 20544491.681646857,
       "kind": "interest",
       "label": "Interest"
     },
@@ -34439,7 +34735,7 @@
       "quarter": "2030Q4",
       "from": "nebius",
       "to": "private-credit-other",
-      "amountUsd": 243602688.26747662,
+      "amountUsd": 243760396.82199425,
       "kind": "interest",
       "label": "Interest"
     },
@@ -34687,7 +34983,7 @@
       "quarter": "2030Q4",
       "from": "lambda",
       "to": "private-credit-other",
-      "amountUsd": 133722.5421248484,
+      "amountUsd": 211184.47552621822,
       "kind": "interest",
       "label": "Interest"
     },
@@ -34695,7 +34991,7 @@
       "quarter": "2030Q4",
       "from": "lambda",
       "to": "private-credit-other",
-      "amountUsd": 1865149.4303045182,
+      "amountUsd": 1864820.3237665747,
       "kind": "interest",
       "label": "Interest"
     },
@@ -35660,12 +35956,12 @@
       },
       {
         "quarter": "2030Q3",
-        "revenue": 282443539085.91626,
-        "operatingCost": 116181626025.77484,
+        "revenue": 299462462097.58923,
+        "operatingCost": 123840141381.02771,
         "capex": 0,
-        "operatingCashFlow": 166261913060.14142,
-        "netIncome": 165407494397.97925,
-        "cash": 1875210149369.7856,
+        "operatingCashFlow": 175622320716.56152,
+        "netIncome": 174767902054.39935,
+        "cash": 1884570557026.2063,
         "debt": 32366000000,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -35674,12 +35970,12 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 25217497648.76915,
-        "operatingCost": 6304374412.192287,
+        "revenue": 322622426278.5475,
+        "operatingCost": 133832217883.40024,
         "capex": 0,
-        "operatingCashFlow": 18913123236.576862,
-        "netIncome": 18058704574.4147,
-        "cash": 1893268853944.2002,
+        "operatingCashFlow": 188790208395.14725,
+        "netIncome": 187935789732.98508,
+        "cash": 2072506346759.1914,
         "debt": 32366000000,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -36166,12 +36462,12 @@
       },
       {
         "quarter": "2030Q3",
-        "revenue": 64545347792.09713,
-        "operatingCost": 29045406506.44371,
+        "revenue": 68800078545.01538,
+        "operatingCost": 30960035345.25692,
         "capex": 0,
-        "operatingCashFlow": 35499941285.65342,
-        "netIncome": 35437878062.68044,
-        "cash": 403108767988.42395,
+        "operatingCashFlow": 37840043199.75846,
+        "netIncome": 37777979976.785484,
+        "cash": 405448869902.5291,
         "debt": 2351000000,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -36180,15 +36476,15 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 0,
-        "operatingCost": 0,
+        "revenue": 74351232157.44455,
+        "operatingCost": 33458054470.850048,
         "capex": 0,
-        "operatingCashFlow": 0,
-        "netIncome": -62063222.97297297,
-        "cash": 403046704765.451,
+        "operatingCashFlow": 40893177686.5945,
+        "netIncome": 40831114463.62152,
+        "cash": 446279984366.1507,
         "debt": 2351000000,
         "equityRaised": 0,
-        "minsky": "ponzi",
+        "minsky": "hedge",
         "defaulted": false,
         "modelled": true
       }
@@ -36672,12 +36968,12 @@
       },
       {
         "quarter": "2030Q3",
-        "revenue": 15288582625.877184,
-        "operatingCost": 6879862181.644733,
+        "revenue": 16296382643.879654,
+        "operatingCost": 7333372189.745844,
         "capex": 0,
-        "operatingCashFlow": 8408720444.2324505,
-        "netIncome": 6899588896.935154,
-        "cash": 118524577886.27328,
+        "operatingCashFlow": 8963010454.13381,
+        "netIncome": 7453878906.8365135,
+        "cash": 119078867896.17465,
         "debt": 57167000000,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -36686,15 +36982,15 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 0,
-        "operatingCost": 0,
+        "revenue": 17337024072.34596,
+        "operatingCost": 7801660832.555681,
         "capex": 0,
-        "operatingCashFlow": 0,
-        "netIncome": -1509131547.297297,
-        "cash": 117015446338.97598,
+        "operatingCashFlow": 9535363239.790277,
+        "netIncome": 8026231692.492981,
+        "cash": 127105099588.66763,
         "debt": 57167000000,
         "equityRaised": 0,
-        "minsky": "ponzi",
+        "minsky": "hedge",
         "defaulted": false,
         "modelled": true
       }
@@ -37178,12 +37474,12 @@
       },
       {
         "quarter": "2030Q3",
-        "revenue": 14287547477.965601,
-        "operatingCost": 6429396365.08452,
+        "revenue": 15229360787.796782,
+        "operatingCost": 6853212354.508552,
         "capex": 0,
-        "operatingCashFlow": 7858151112.881081,
-        "netIncome": 7727137259.502703,
-        "cash": 128443030242.55423,
+        "operatingCashFlow": 8376148433.28823,
+        "netIncome": 8245134579.909852,
+        "cash": 128961027562.96138,
         "debt": 4962900000,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -37192,15 +37488,15 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 0,
-        "operatingCost": 0,
+        "revenue": 16080845778.641104,
+        "operatingCost": 7236380600.388498,
         "capex": 0,
-        "operatingCashFlow": 0,
-        "netIncome": -131013853.37837836,
-        "cash": 128312016389.17586,
+        "operatingCashFlow": 8844465178.252605,
+        "netIncome": 8713451324.874228,
+        "cash": 137674478887.8356,
         "debt": 4962900000,
         "equityRaised": 0,
-        "minsky": "ponzi",
+        "minsky": "hedge",
         "defaulted": false,
         "modelled": true
       }
@@ -39204,11 +39500,11 @@
         "quarter": "2030Q3",
         "revenue": 43241915429.90066,
         "operatingCost": 13828092712.686066,
-        "capex": 86994571052.86919,
+        "capex": 91522515429.90067,
         "operatingCashFlow": 77694422717.2146,
-        "netIncome": 31245581447.19391,
+        "netIncome": 31056917098.150925,
         "cash": 4.76837158203125e-7,
-        "debt": 147521191353.8006,
+        "debt": 152049135730.8321,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -39216,13 +39512,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 34199638722.55936,
-        "operatingCost": 16059068194.382483,
-        "capex": 16496047744.511871,
-        "operatingCashFlow": 66421170528.17688,
-        "netIncome": 19632970673.934715,
-        "cash": 46030762684.88596,
-        "debt": 147521191353.8006,
+        "revenue": 34155501674.065125,
+        "operatingCost": 16039206522.560076,
+        "capex": 82436101674.06512,
+        "operatingCashFlow": 66396895151.50505,
+        "netIncome": 16552629279.707855,
+        "cash": -1.7881393432617188e-7,
+        "debt": 172102233964.8811,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -39710,11 +40006,11 @@
         "quarter": "2030Q3",
         "revenue": 37817394349.49854,
         "operatingCost": 15198327457.274343,
-        "capex": 64542260956.15698,
+        "capex": 67901594349.49855,
         "operatingCashFlow": 52703266892.2242,
-        "netIncome": 15408059921.88604,
-        "cash": -5.960464477539062e-7,
-        "debt": 282022347320.1755,
+        "netIncome": 15268087697.163475,
+        "cash": 0.0000013113021850585938,
+        "debt": 285381680713.517,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -39722,13 +40018,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 42179474807.99741,
-        "operatingCost": 17161263663.598835,
-        "capex": 14452734961.59948,
-        "operatingCashFlow": 55102411144.398575,
-        "netIncome": 17311225717.400192,
-        "cash": 33204667324.82663,
-        "debt": 282022347320.1755,
+        "revenue": 42153400301.44149,
+        "operatingCost": 17149530135.64867,
+        "capex": 72237600301.4415,
+        "operatingCashFlow": 55088070165.79283,
+        "netIncome": 14660310642.079338,
+        "cash": 8.344650268554688e-7,
+        "debt": 310064901569.08264,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -40216,11 +40512,11 @@
         "quarter": "2030Q3",
         "revenue": 28910269949.153263,
         "operatingCost": 9867657191.404684,
-        "capex": 60316292249.71598,
+        "capex": 63455669949.15326,
         "operatingCashFlow": 53588012757.74857,
-        "netIncome": 14619251335.067429,
+        "netIncome": 14488443930.92421,
         "cash": 0.000003159046173095703,
-        "debt": 277536246367.3341,
+        "debt": 280675624066.77136,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -40228,13 +40524,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 32498949619.920223,
-        "operatingCost": 11482563043.249815,
-        "capex": 13408869923.98404,
-        "operatingCashFlow": 55561786576.67041,
-        "netIncome": 16231538564.937706,
-        "cash": 34826334797.57035,
-        "debt": 277536246367.3341,
+        "revenue": 32458124077.671265,
+        "operatingCost": 11464191549.237783,
+        "capex": 67003524077.671265,
+        "operatingCashFlow": 55539332528.43348,
+        "netIncome": 13761950981.105667,
+        "cash": 0.0000029802322387695312,
+        "debt": 299549272799.98804,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -40722,11 +41018,11 @@
         "quarter": "2030Q3",
         "revenue": 12660386906.808601,
         "operatingCost": 7666618552.508315,
-        "capex": 36594495191.81214,
+        "capex": 38499186906.8086,
         "operatingCashFlow": 30832568354.30029,
-        "netIncome": 6739143593.348377,
+        "netIncome": 6659781438.556854,
         "cash": 5.364418029785156e-7,
-        "debt": 221845322012.6412,
+        "debt": 223750013727.63766,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -40734,13 +41030,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 14778780135.790161,
-        "operatingCost": 8619895505.550016,
-        "capex": 8123516027.158031,
-        "operatingCashFlow": 31997684630.240147,
-        "netIncome": 7605439747.498283,
-        "cash": 18017751892.924076,
-        "debt": 221845322012.6412,
+        "revenue": 14757989991.654377,
+        "operatingCost": 8610539940.688913,
+        "capex": 40596789991.65437,
+        "operatingCashFlow": 31986250050.96546,
+        "netIncome": 6111135393.008747,
+        "cash": -7.152557373046875e-7,
+        "debt": 238267251665.85278,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -41228,10 +41524,10 @@
         "quarter": "2030Q3",
         "revenue": 45160327686.48791,
         "operatingCost": 10679290316.062416,
-        "capex": 175518380751.3034,
+        "capex": 184653864213.89267,
         "operatingCashFlow": 34481037370.42549,
-        "netIncome": -35658238582.66334,
-        "cash": 11740154995.434338,
+        "netIncome": -36038883726.93789,
+        "cash": 2604671532.8450804,
         "debt": 1207499908871.7446,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -41240,13 +41536,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 53364500321.15921,
-        "operatingCost": 13728310858.807358,
-        "capex": 45039631256.01422,
-        "operatingCashFlow": 39636189462.35185,
-        "netIncome": -36138089267.8929,
-        "cash": 157283345871.6724,
-        "debt": 1395957910156.3813,
+        "revenue": 53493477578.208755,
+        "operatingCost": 13786350624.47965,
+        "capex": 216578581845.6801,
+        "operatingCashFlow": 39707126953.7291,
+        "netIncome": -43680702283.48293,
+        "cash": -0.000003814697265625,
+        "debt": 1419291680146.7568,
         "equityRaised": 0,
         "minsky": "speculative",
         "defaulted": false,
@@ -41734,11 +42030,11 @@
         "quarter": "2030Q3",
         "revenue": 4628614584.706593,
         "operatingCost": 1466626563.117967,
-        "capex": 13693402759.966515,
+        "capex": 14406125005.493038,
         "operatingCashFlow": 3161988021.588626,
-        "netIncome": -5422349904.805655,
+        "netIncome": -5452046665.035925,
         "cash": 1369444444.4444454,
-        "debt": 140275606675.67065,
+        "debt": 140988328921.19717,
         "equityRaised": 0,
         "minsky": "ponzi",
         "defaulted": false,
@@ -41746,13 +42042,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 5286035727.785298,
-        "operatingCost": 1762466077.503384,
-        "capex": 3407161915.561571,
-        "operatingCashFlow": 3523569650.281914,
-        "netIncome": -5505141313.7841625,
-        "cash": 13035769903.587019,
-        "debt": 155941971809.03406,
+        "revenue": 5287395300.198483,
+        "operatingCost": 1763077885.0893176,
+        "capex": 17041247867.4606,
+        "operatingCashFlow": 3524317415.109166,
+        "netIncome": -6121090372.410725,
+        "cash": 1369444444.4444454,
+        "debt": 158640665250.13132,
         "equityRaised": 0,
         "minsky": "ponzi",
         "defaulted": false,
@@ -42240,11 +42536,11 @@
         "quarter": "2030Q3",
         "revenue": 3179273971.8011847,
         "operatingCost": 859519441.1566869,
-        "capex": 8468623694.354489,
+        "capex": 8909403579.51243,
         "operatingCashFlow": 2319754530.644498,
-        "netIncome": -2402444946.7942157,
+        "netIncome": -2420810775.342463,
         "cash": 1269230769.2307692,
-        "debt": 69612371562.4548,
+        "debt": 70053151447.61275,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -42252,13 +42548,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 3576192495.8487973,
-        "operatingCost": 1038132776.9781127,
-        "capex": 2099415535.1405754,
-        "operatingCashFlow": 2538059718.8706846,
-        "netIncome": -2436650945.1974764,
-        "cash": 8854446632.689089,
-        "debt": 78840218468.92691,
+        "revenue": 3577686024.5196834,
+        "operatingCost": 1038804864.8800114,
+        "capex": 10503051790.386427,
+        "operatingCashFlow": 2538881159.639672,
+        "netIncome": -2816090761.1971445,
+        "cash": 1269230769.2307687,
+        "debt": 80110391006.9776,
         "equityRaised": 0,
         "minsky": "hedge",
         "defaulted": false,
@@ -42746,11 +43042,11 @@
         "quarter": "2030Q3",
         "revenue": 14827690.420617344,
         "operatingCost": 6672460.689277804,
-        "capex": 56376447.33811239,
+        "capex": 59310761.68246938,
         "operatingCashFlow": 8155229.731339539,
-        "netIncome": -30153474.573574685,
+        "netIncome": -30275737.671256226,
         "cash": 3.4924596548080444e-9,
-        "debt": 618546690.87039,
+        "debt": 621481005.2147471,
         "equityRaised": 0,
         "minsky": "ponzi",
         "defaulted": false,
@@ -42758,13 +43054,13 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 17663304.0494669,
-        "operatingCost": 7948486.822260105,
-        "capex": 14130643.239573516,
-        "operatingCashFlow": 9714817.227206796,
-        "netIncome": -30592759.050136793,
-        "cash": 48083467.038711675,
-        "debt": 689199907.0682577,
+        "revenue": 17660187.350745656,
+        "operatingCost": 7947084.307835545,
+        "capex": 70640749.40298262,
+        "operatingCashFlow": 9713103.04291011,
+        "netIncome": -33148560.805744536,
+        "cash": 5.587935447692871e-9,
+        "debt": 700639707.5484722,
         "equityRaised": 0,
         "minsky": "ponzi",
         "defaulted": false,
@@ -46286,12 +46582,12 @@
       },
       {
         "quarter": "2030Q3",
-        "revenue": 88075717266.0821,
-        "operatingCost": 74864359676.16978,
+        "revenue": 93881534039.18834,
+        "operatingCost": 79799303933.31009,
         "capex": 0,
-        "operatingCashFlow": 13211357589.91232,
-        "netIncome": 13211357589.91232,
-        "cash": 152883246073.29984,
+        "operatingCashFlow": 14082230105.878254,
+        "netIncome": 14082230105.878254,
+        "cash": 153754118589.26575,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -46300,12 +46596,12 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 0,
-        "operatingCost": 0,
+        "revenue": 101293507659.55249,
+        "operatingCost": 86099481510.61961,
         "capex": 0,
-        "operatingCashFlow": 0,
-        "netIncome": 0,
-        "cash": 152883246073.29984,
+        "operatingCashFlow": 15194026148.932877,
+        "netIncome": 15194026148.932877,
+        "cash": 168948144738.1986,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -46792,12 +47088,12 @@
       },
       {
         "quarter": "2030Q3",
-        "revenue": 70460573812.86569,
-        "operatingCost": 42276344287.71941,
+        "revenue": 75105227231.35068,
+        "operatingCost": 45063136338.8104,
         "capex": 0,
-        "operatingCashFlow": 28184229525.14628,
-        "netIncome": 28184229525.14628,
-        "cash": 326150924956.37305,
+        "operatingCashFlow": 30042090892.540276,
+        "netIncome": 30042090892.540276,
+        "cash": 328008786323.76697,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -46806,12 +47102,12 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 0,
-        "operatingCost": 0,
+        "revenue": 81034806127.642,
+        "operatingCost": 48620883676.5852,
         "capex": 0,
-        "operatingCashFlow": 0,
-        "netIncome": 0,
-        "cash": 326150924956.37305,
+        "operatingCashFlow": 32413922451.0568,
+        "netIncome": 32413922451.0568,
+        "cash": 360422708774.8237,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -48310,12 +48606,12 @@
       },
       {
         "quarter": "2030Q3",
-        "revenue": 22018929316.520527,
-        "operatingCost": 13211357589.912315,
+        "revenue": 23470383509.797085,
+        "operatingCost": 14082230105.87825,
         "capex": 0,
-        "operatingCashFlow": 8807571726.608212,
-        "netIncome": 8747836565.613346,
-        "cash": 108515977903.96468,
+        "operatingCashFlow": 9388153403.918835,
+        "netIncome": 9328418242.92397,
+        "cash": 109096559581.27531,
         "debt": 2262811320,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -48324,15 +48620,15 @@
       },
       {
         "quarter": "2030Q4",
-        "revenue": 0,
-        "operatingCost": 0,
+        "revenue": 25323376914.888123,
+        "operatingCost": 15194026148.932873,
         "capex": 0,
-        "operatingCashFlow": 0,
-        "netIncome": -59735160.99486486,
-        "cash": 108456242742.96982,
+        "operatingCashFlow": 10129350765.95525,
+        "netIncome": 10069615604.960384,
+        "cash": 119166175186.2357,
         "debt": 2262811320,
         "equityRaised": 0,
-        "minsky": "ponzi",
+        "minsky": "hedge",
         "defaulted": false,
         "modelled": true
       }
@@ -50855,10 +51151,10 @@
       {
         "quarter": "2030Q4",
         "revenue": 103574851661.23534,
-        "operatingCost": 93217366495.11179,
+        "operatingCost": 93217366495.1118,
         "capex": 0,
-        "operatingCashFlow": 10357485166.12355,
-        "netIncome": 9291204509.165905,
+        "operatingCashFlow": 10357485166.123543,
+        "netIncome": 9291204509.165897,
         "cash": 70699384946.69574,
         "debt": 40649325107.63056,
         "equityRaised": 0,
@@ -71591,7 +71887,7 @@
         "capex": 0,
         "operatingCashFlow": 0,
         "netIncome": 0,
-        "cash": -1703413370778.7266,
+        "cash": -1717501154408.5625,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -71605,7 +71901,7 @@
         "capex": 0,
         "operatingCashFlow": 0,
         "netIncome": 0,
-        "cash": -1887784859453.332,
+        "cash": -2005771669474.7915,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -79195,7 +79491,7 @@
         "capex": 0,
         "operatingCashFlow": 0,
         "netIncome": 0,
-        "cash": 1161836239750.5737,
+        "cash": 1160088239402.9172,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -80699,7 +80995,7 @@
         "capex": 0,
         "operatingCashFlow": 0,
         "netIncome": 0,
-        "cash": 123040743260.23929,
+        "cash": 130181897891.15993,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -80713,7 +81009,7 @@
         "capex": 0,
         "operatingCashFlow": 0,
         "netIncome": 0,
-        "cash": 151243153157.3913,
+        "cash": 276670947797.36914,
         "debt": 0,
         "equityRaised": 0,
         "minsky": "hedge",
@@ -81235,33 +81531,33 @@
     },
     {
       "quarter": "2030Q3",
-      "revenue": 282443539085.9162,
-      "dataCenter": 258181391168.38858,
-      "hyperscale": 244146643142.53134,
-      "aiCloudsEnterprise": 14034748025.857225,
+      "revenue": 299462462097.58923,
+      "dataCenter": 275200314180.0616,
+      "hyperscale": 260240416998.18127,
+      "aiCloudsEnterprise": 14959897181.880283,
       "edge": 8200000000,
       "physicalAi": 16062147917.527643,
       "grossMargin": 0.75,
-      "unitsShipped": 2230839.400081347,
-      "supplyShortfallUnits": 2232740.352866294,
-      "customerFinancedShare": 0.05255298250547317,
-      "netIncome": 165407494397.97925,
-      "eps": 6.8110971545389845
+      "unitsShipped": 2377892.9264008687,
+      "supplyShortfallUnits": 2032077.6366498307,
+      "customerFinancedShare": 0.05265321719058745,
+      "netIncome": 174767902054.39935,
+      "eps": 7.196537041564725
     },
     {
       "quarter": "2030Q4",
-      "revenue": 25217497648.76915,
-      "dataCenter": 0,
-      "hyperscale": 0,
-      "aiCloudsEnterprise": 0,
+      "revenue": 322622426278.5475,
+      "dataCenter": 297404928629.7783,
+      "hyperscale": 279731366769.1383,
+      "aiCloudsEnterprise": 17673561860.640007,
       "edge": 8200000000,
       "physicalAi": 17017497648.76915,
       "grossMargin": 0.75,
-      "unitsShipped": 0,
-      "supplyShortfallUnits": 5473878.206854801,
-      "customerFinancedShare": 0,
-      "netIncome": 18058704574.4147,
-      "eps": 0.7436155888167469
+      "unitsShipped": 2412914.4444674356,
+      "supplyShortfallUnits": 2029549.2331615556,
+      "customerFinancedShare": 0.057683466886680246,
+      "netIncome": 187935789732.98508,
+      "eps": 7.738760129009062
     }
   ],
   "events": [
@@ -82173,12 +82469,6 @@
     },
     {
       "quarter": "2030Q2",
-      "entityId": "nvidia",
-      "kind": "supply-bound",
-      "reason": "Data-centre power limits shipments to 5,016,716 units"
-    },
-    {
-      "quarter": "2030Q2",
       "entityId": "spv-hyperion-beignet",
       "kind": "loan-draw",
       "reason": "Borrowed $0.7B to meet payments due"
@@ -82251,12 +82541,6 @@
     },
     {
       "quarter": "2030Q3",
-      "entityId": "nvidia",
-      "kind": "supply-bound",
-      "reason": "Data-centre power limits shipments to 3,044,104 units"
-    },
-    {
-      "quarter": "2030Q3",
       "entityId": "spv-hyperion-beignet",
       "kind": "loan-draw",
       "reason": "Borrowed $0.7B to meet payments due"
@@ -82265,13 +82549,13 @@
       "quarter": "2030Q3",
       "entityId": "meta",
       "kind": "loan-draw",
-      "reason": "Borrowed $11.3B to meet payments due"
+      "reason": "Borrowed $13.2B to meet payments due"
     },
     {
       "quarter": "2030Q3",
       "entityId": "microsoft",
       "kind": "loan-draw",
-      "reason": "Borrowed $12.9B to meet payments due"
+      "reason": "Borrowed $17.4B to meet payments due"
     },
     {
       "quarter": "2030Q3",
@@ -82295,25 +82579,25 @@
       "quarter": "2030Q3",
       "entityId": "alphabet",
       "kind": "loan-draw",
-      "reason": "Borrowed $18.8B to meet payments due"
+      "reason": "Borrowed $22.1B to meet payments due"
     },
     {
       "quarter": "2030Q3",
       "entityId": "amazon",
       "kind": "loan-draw",
-      "reason": "Borrowed $13.7B to meet payments due"
+      "reason": "Borrowed $16.8B to meet payments due"
     },
     {
       "quarter": "2030Q3",
       "entityId": "coreweave",
       "kind": "loan-draw",
-      "reason": "Borrowed $1.2B to meet payments due"
+      "reason": "Borrowed $1.9B to meet payments due"
     },
     {
       "quarter": "2030Q3",
       "entityId": "nebius",
       "kind": "loan-draw",
-      "reason": "Borrowed $0.3B to meet payments due"
+      "reason": "Borrowed $0.8B to meet payments due"
     },
     {
       "quarter": "2030Q3",
@@ -82329,15 +82613,27 @@
     },
     {
       "quarter": "2030Q4",
-      "entityId": "nvidia",
-      "kind": "supply-bound",
-      "reason": "Data-centre power limits shipments to 0 units"
-    },
-    {
-      "quarter": "2030Q4",
       "entityId": "spv-hyperion-beignet",
       "kind": "loan-draw",
       "reason": "Borrowed $0.7B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
+      "entityId": "meta",
+      "kind": "loan-draw",
+      "reason": "Borrowed $14.5B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
+      "entityId": "microsoft",
+      "kind": "loan-draw",
+      "reason": "Borrowed $20.1B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
+      "entityId": "oracle",
+      "kind": "loan-draw",
+      "reason": "Borrowed $22.8B to meet payments due"
     },
     {
       "quarter": "2030Q4",
@@ -82359,39 +82655,45 @@
     },
     {
       "quarter": "2030Q4",
+      "entityId": "alphabet",
+      "kind": "loan-draw",
+      "reason": "Borrowed $24.7B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
+      "entityId": "amazon",
+      "kind": "loan-draw",
+      "reason": "Borrowed $18.9B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
+      "entityId": "coreweave",
+      "kind": "loan-draw",
+      "reason": "Borrowed $2.0B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
+      "entityId": "nebius",
+      "kind": "loan-draw",
+      "reason": "Borrowed $0.8B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
+      "entityId": "lambda",
+      "kind": "loan-draw",
+      "reason": "Borrowed $0.0B to meet payments due"
+    },
+    {
+      "quarter": "2030Q4",
       "entityId": "softbank",
       "kind": "loan-draw",
       "reason": "Borrowed $1.6B to meet payments due"
     },
     {
       "quarter": "2030Q4",
-      "entityId": "amd",
-      "kind": "minsky-change",
-      "reason": "Now ponzi: operating cash $0.0B vs interest $0.1B and principal $0.0B due"
-    },
-    {
-      "quarter": "2030Q4",
-      "entityId": "broadcom",
-      "kind": "minsky-change",
-      "reason": "Now ponzi: operating cash $0.0B vs interest $1.5B and principal $0.0B due"
-    },
-    {
-      "quarter": "2030Q4",
-      "entityId": "marvell",
-      "kind": "minsky-change",
-      "reason": "Now ponzi: operating cash $0.0B vs interest $0.1B and principal $0.0B due"
-    },
-    {
-      "quarter": "2030Q4",
       "entityId": "oracle",
       "kind": "minsky-change",
-      "reason": "Now speculative: operating cash $39.6B vs interest $37.5B and principal $25.0B due"
-    },
-    {
-      "quarter": "2030Q4",
-      "entityId": "asml",
-      "kind": "minsky-change",
-      "reason": "Now ponzi: operating cash $0.0B vs interest $0.1B and principal $0.0B due"
+      "reason": "Now speculative: operating cash $39.7B vs interest $37.5B and principal $25.0B due"
     }
   ],
   "decisions": [],

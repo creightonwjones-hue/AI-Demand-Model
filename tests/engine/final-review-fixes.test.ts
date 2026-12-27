@@ -125,6 +125,7 @@ describe('10: announced-deal realisation never scales loans', () => {
 describe('6: power headroom counts GPUs shipped but not yet installed (games mode only)', () => {
   it('a huge in-transit shipment uses up the power headroom in games mode and is ignored in rules mode', () => {
     const s = fresh();
+    s.theories = shipped; supplyCapacity(s, cond, params); s.theories = undefined; // the forecast opens before the shipment
     s.pipeline.push({ owner: 'clouds', kind: 'gpus', units: 1e12, costUsd: 0, arrives: '2027Q1' });
     expect(supplyCapacity(s, cond, params).binding).not.toBe('power');
     s.theories = shipped;

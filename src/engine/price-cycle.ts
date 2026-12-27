@@ -4,6 +4,8 @@
 // measured in 2023-2026, when every quarter set a sales record, so here it holds only while sales keep setting records:
 //   - a new record last quarter: the price rises along the measured path;
 //   - below the record: the price stops rising, and falls by `priceFallPerSalesFall` percent for each 1% sales are below it.
+//   - sold out (buyers wanted more than could be shipped): no cut, since a lower price could not add a sale, and new
+//     generations keep to the measured path. Dollars per GW of chips stayed flat through 2024Q4-2026Q3, when chips were sold out.
 // Unit costs do not fall with the price, so the gross margin falls too: margin = 1 - (1 - normal margin) / price level.
 // When sales reach a new low, chips already made for the lost orders are written off (`unsoldStockPerSalesFall`).
 //
@@ -14,7 +16,9 @@ import type { EngineState } from './init';
 import { param } from './params';
 import type { EngineParams } from './types';
 
-const PEAK = 'price:peak', LOW = 'price:low', HELD = 'price:held';
+const PEAK = 'price:peak', LOW = 'price:low', HELD = 'price:held', LEVEL = 'price:level';
+/** Below this share of orders shipped, NVIDIA is sold out; the rest is rounding. */
+const SOLD_OUT = 0.99;
 
 export interface PriceCycle {
   /** Price for the same chip against its boom level, 0-1. */
@@ -32,13 +36,15 @@ export function stepPriceCycle(s: EngineState, p: EngineParams): PriceCycle | un
   if (!s.theories || theoryOn(s.theories, 'priceCycle') !== 1 || !(sales > 0)) return undefined;
   const peak = m[PEAK];
   if (peak === undefined || sales >= peak) {
-    m[PEAK] = m[LOW] = sales;
+    m[PEAK] = m[LOW] = sales; m[LEVEL] = 1;
     return { level: 1, held: (m[HELD] ??= 1), writeOff: 0 };
   }
+  if ((m['chips:fill'] ?? 1) < SOLD_OUT) return { level: m[LEVEL] ?? 1, held: (m[HELD] ??= 1), writeOff: 0 };
   m[HELD] = (m[HELD] ?? 1) / (1 + param(p, 'nvidiaAspQuarterlyGrowth'));
   const writeOff = param(p, 'unsoldStockPerSalesFall') * Math.max(0, m[LOW] - sales);
   m[LOW] = Math.min(m[LOW], sales);
-  return { level: (sales / peak) ** param(p, 'priceFallPerSalesFall'), held: m[HELD], writeOff };
+  m[LEVEL] = (sales / peak) ** param(p, 'priceFallPerSalesFall');
+  return { level: m[LEVEL], held: m[HELD], writeOff };
 }
 
 /** Gross margin at a price level, with the cost of a chip unchanged. */

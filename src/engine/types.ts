@@ -19,6 +19,9 @@ export interface ConditionPath {
   id: ConditionId;
   unit: string;
   values: number[]; // one per grid quarter
+  /** powerGw only: the path forecasts what gets built, so it can limit AI chips (politics/capacity.ts): the grid quarter it starts
+   *  in (nothing is known about building before it) and the lowest and highest forecast. */
+  buildForecast?: { from: number; low: number[]; high: number[] };
   origin: ('history' | 'default' | 'user')[];
   low: number[];
   high: number[];
@@ -125,6 +128,7 @@ export interface BaselineComparisons {
   priceCases?: PriceCaseResult[];
   /** How much rests on local bans and cancellations (ban-cases.ts). */
   banCases?: BanCaseResult[];
+  powerCases?: PowerCaseResult[];
 }
 
 export interface BanOutcome { totalUsd: number; mostHeldGw: number }
@@ -224,3 +228,6 @@ export interface PowerQuarter {
   /** Accelerators without energised power. */
   strandedUnits: number;
 }
+
+/** NVIDIA revenue by fiscal year under one demand case and each forecast of new data-centre power. */
+export interface PowerCaseResult { demand: 'slow' | 'medium' | 'fast'; low: number[]; main: number[]; high: number[]; none: number[] }

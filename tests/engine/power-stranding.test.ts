@@ -8,7 +8,7 @@ import { initState, seedCloudVintages } from '../../src/engine/init';
 import { CLOUDS, stepClouds, usableShare } from '../../src/engine/layers/clouds';
 import { stepDemand } from '../../src/engine/layers/demand';
 import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
-import { cloudUnits, initPower, mwFor } from '../../src/engine/power/sites';
+import { cloudMw, initPower } from '../../src/engine/power/sites';
 import { runOnePath } from '../../src/engine/run';
 
 const build = loadBuild();
@@ -30,7 +30,7 @@ function gamesState() {
 function halvePower(s: ReturnType<typeof gamesState>, cloud: string) {
   s.power!.sites = s.power!.sites.filter(x => x.owner !== cloud);
   s.power!.sites.push({ id: `${cloud}:fleet`, owner: cloud, region: 'us-other', connection: 'firm',
-    mw: mwFor(cloudUnits(s, cloud, params), params) / 2, energisedQuarter: grid.quarters[0], derate: 1, aggregate: true });
+    mw: cloudMw(s, cloud, params) / 2, energisedQuarter: grid.quarters[0], derate: 1, aggregate: true });
 }
 const due = (s: ReturnType<typeof gamesState>, cloud: string) =>
   s.obligations.filter(o => o.quarter === START && o.payee === cloud && o.kind === 'compute-rent').reduce((t, o) => t + o.amountUsd, 0);

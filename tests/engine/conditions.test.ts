@@ -191,19 +191,26 @@ describe('buildConditions (detail)', () => {
     expect(c.gpuResale.values[grid.idx('2026Q3')]).toBeCloseTo((14000 + 25000) / 2 / ((25000 + 34000) / 2), 12)
   })
 
-  it('powerGw interpolates IEA points converted from TWh/yr to GW of capacity', () => {
-    const lf = param(params, 'powerLoadFactor')
-    expect(c.powerGw.unit).toBe('GW')
-    expect(c.powerGw.values[grid.idx('2030Q2')]).toBeCloseTo(1000 * 1000 / 8760 / lf, 9)
-    expect(c.powerGw.values[grid.idx('2024Q2')]).toBeCloseTo(415 * 1000 / 8760 / lf, 9)
-    expect(c.powerGw.rangeSource).toMatch(/IEA/)
-    expect(c.powerGw.rangeSource).toMatch(/LBNL/)
-    // before WEO 2026 (19 Nov 2026) only the 945 TWh base case is known
+  it('powerGw uses IEA electricity points until forecasts of what gets built are public', () => {
+    const use = param(params, 'dataCentreUtilisation')
     const c25 = buildConditions(asOfData('2025-06-30'), grid, '2025-06-30')
-    expect(c25.powerGw.values[grid.idx('2030Q2')]).toBeCloseTo(945 * 1000 / 8760 / lf, 9)
+    expect(c25.powerGw.unit).toBe('GW')
+    expect(c25.powerGw.buildForecast).toBeUndefined()
+    expect(c25.powerGw.values[grid.idx('2030Q2')]).toBeCloseTo(945 * 1000 / 8760 / use, 9)
+    expect(c25.powerGw.values[grid.idx('2024Q2')]).toBeCloseTo(415 * 1000 / 8760 / use, 9)
+    expect(c25.powerGw.rangeSource).toMatch(/IEA/)
+    expect(c25.powerGw.rangeSource).toMatch(/LBNL/)
     expect(c25.powerGw.rangeSource).not.toMatch(/placeholder/)
     expect(c25.powerGw.notes).toMatch(/2030Q2 945 TWh/)
-    expect(c25.powerGw.notes).not.toMatch(/1000 TWh/)
+    expect(c25.powerGw.notes).not.toMatch(/1000 TWh|Goldman|SemiAnalysis/)
+  })
+
+  it('powerGw then runs halfway between the two build forecasts, turned into whole-site power', () => {
+    const c26 = buildConditions(asOfData('2026-12-19'), grid, '2026-12-19', { params }), site = param(params, 'facilityPowerPerItPower'), i = grid.idx('2027Q4')
+    expect(c26.powerGw.values[i]).toBeCloseTo((160 + 179.2) / 2 * site, 6)
+    expect(c26.powerGw.buildForecast!.low[i]).toBeCloseTo(160 * site, 6)
+    expect(c26.powerGw.buildForecast!.high[i]).toBeCloseTo(179.2 * site, 6)
+    expect(c26.powerGw.notes).not.toMatch(/TWh/)
   })
 
   it('assumption-sourced conditions say so plainly', () => {

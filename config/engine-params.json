@@ -184,12 +184,36 @@
     "max": 0.25
   },
   "kwPerAccelerator": {
-    "value": 2,
-    "unit": "kW per accelerator",
-    "description": "All-in facility power per installed accelerator, including cooling and networking. Public builds: xAI Colossus about 150 MW for 100k H100s (1.5 kW); a GB200 NVL72 rack draws about 120-132 kW for 72 GPUs (about 1.8 kW) before cooling. The Epoch figure (9 GW / 2M, 4.5 kW) is planned cluster capacity, not load per installed chip.",
-    "source": "assumption \u2014 rounded from public build figures (xAI Colossus, GB200 NVL72 rack power); Epoch 4.5 kW kept as the upper cross-check",
+    "value": 2.16,
+    "unit": "kW per accelerator at end-2026",
+    "description": "Power an average end-2026 accelerator needs, before the load factor. In games mode it rises with the chip's price, because power per dollar of chips has stayed flat.",
+    "source": "Epoch AI chip sales data (read 2026-12-27, CC BY): rated chip power x 2.5 for the whole site, over NVIDIA's reported Data Center revenue = 0.059-0.064 GW per $1B in every quarter 2024Q4-2026Q3; 0.06 x $45,000 x load factor 0.8",
     "min": 1,
     "max": 15
+  },
+  "dataCentreUtilisation": {
+    "value": 0.48,
+    "unit": "fraction",
+    "description": "Average electricity use of data centres over their capacity; turns the IEA's TWh into GW.",
+    "source": "IEA figures (press reports): 485 TWh on 114 GW in 2025, about 950 TWh on 226 GW in 2030",
+    "min": 0.2,
+    "max": 1
+  },
+  "facilityPowerPerItPower": {
+    "value": 1.3,
+    "unit": "ratio",
+    "description": "Whole-site power over the power of the computers alone.",
+    "source": "Epoch AI data centre database, 2026-12-27: 21.4 GW of site power for 16.5 GW of IT power across 101 AI sites",
+    "min": 1,
+    "max": 2
+  },
+  "aiShareOfNewPower": {
+    "value": 0.8,
+    "unit": "share",
+    "description": "Share of new data-centre power that goes to AI chips.",
+    "source": "IEA, 2026-11-19 (S&P Global report): over three-quarters of new capacity is for AI servers; rounded up",
+    "min": 0.3,
+    "max": 1
   },
   "powerLoadFactor": {
     "value": 0.8,
@@ -1655,6 +1679,14 @@
     "source": "derived: first term 3.7 quarters (BloombergNEF 2026-12-14, pipeline by ban length; AI GridWatch median 12 months) plus extensions: 76% of bans reaching their end date were extended (GridCensus, one tracker, not checked), taken as 2 quarters each time = 2 x 0.76 / 0.24 = 6.3",
     "min": 0,
     "max": 24
+  },
+  "constructionQuarters": {
+    "value": 8,
+    "unit": "quarters",
+    "description": "How long a data centre takes to build. Once building has begun, local bans and cancellations no longer reach it.",
+    "source": "trade guides: 18-30 months of construction (gr1d.us data-center construction timeline); middle taken",
+    "min": 0,
+    "max": 16
   },
   "restartQuarters": {
     "value": 16,

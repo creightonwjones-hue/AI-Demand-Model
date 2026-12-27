@@ -34,6 +34,10 @@ describe('price cycle', () => {
     t.memory['nv:dc'] = 100e9; stepPriceCycle(t, params);
     t.memory['nv:dc'] = 60e9; t.memory['chips:fill'] = 0.6;
     expect(stepPriceCycle(t, params)!.level).toBeCloseTo(1, 9);
+    t.memory['nv:dc'] = 50e9; // orders are now down too (83 against 100), but chips are still sold out
+    expect(stepPriceCycle(t, params)).toEqual({ level: 1, held: 1, writeOff: 0 });
+    t.memory['nv:dc'] = 80e9; t.memory['chips:fill'] = 1;
+    expect(stepPriceCycle(t, params)!.level).toBeLessThan(1);
   });
   it('a new record brings the price level back, but not the rises that were missed', () => {
     const b = step(120e9);

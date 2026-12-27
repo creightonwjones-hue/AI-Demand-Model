@@ -29,7 +29,7 @@ type S = ReturnType<typeof gamesState>['s'];
 /** Give `c` a fleet in `region` and 500 MW of new GPUs, then step power once. */
 function request(s: S, view: ReturnType<typeof gamesState>['view'], c: string, region: string, mw = 500) {
   s.power!.sites.find(x => x.id === `${c}:fleet`)!.region = region;
-  s.ledger.sheets[c].chipVintages.push({ quarter: START, units: acceleratorsFor(mw, params), costUsd: 1 });
+  s.ledger.sheets[c].chipVintages.push({ quarter: START, units: acceleratorsFor(mw, params, START), costUsd: 1 });
   powerStep(s, view, params, CLOUDS);
   return s.power!.sites.filter(x => x.owner === c && x.id.startsWith(`${c}:req:${START}`));
 }
@@ -110,7 +110,7 @@ describe('politics state', () => {
     a.s.politics!.federal = { policy: 'nothing', since: START };
     for (let k = 0; k < 8; k++) {
       for (const x of [a, b]) {
-        for (const c of CLOUDS) x.s.ledger.sheets[c]?.chipVintages.push({ quarter: grid.quarters[x.s.q], units: acceleratorsFor(200 + 50 * k, params), costUsd: 1 });
+        for (const c of CLOUDS) x.s.ledger.sheets[c]?.chipVintages.push({ quarter: grid.quarters[x.s.q], units: acceleratorsFor(200 + 50 * k, params, START), costUsd: 1 });
         powerStep(x.s, x.view, params, CLOUDS);
       }
       for (const c of CLOUDS) for (let h = 0; h < 12; h++) expect(energisedMw(a.s, c, a.s.q + h)).toBeCloseTo(energisedMw(b.s, c, b.s.q + h), 6);

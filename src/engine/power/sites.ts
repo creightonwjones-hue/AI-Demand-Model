@@ -9,6 +9,7 @@ import { addQuarters } from '../../data/quarters';
 import type { AsOfData } from '../asof';
 import type { EngineState } from '../init';
 import { param } from '../params';
+import { kwAt } from '../supply-path';
 import type { EngineParams } from '../types';
 import regionsJson from '../../../config/power-regions.json';
 import { splitRequest } from '../politics/state';
@@ -51,12 +52,12 @@ export interface PowerState {
   curtailShare: number;
 }
 
-/** Accelerators a power capacity can run (the conversion supplyCapacity uses). */
-export const acceleratorsFor = (mw: number, p: EngineParams): number =>
-  (mw * KW_PER_MW * param(p, 'powerLoadFactor')) / param(p, 'kwPerAccelerator');
-/** MW needed to run `units` accelerators. */
-export const mwFor = (units: number, p: EngineParams): number =>
-  (units * param(p, 'kwPerAccelerator')) / (KW_PER_MW * param(p, 'powerLoadFactor'));
+/** Accelerators bought in quarter q that a power capacity can run. */
+export const acceleratorsFor = (mw: number, p: EngineParams, q: QuarterKey): number =>
+  (mw * KW_PER_MW * param(p, 'powerLoadFactor')) / kwAt(p, q);
+/** MW needed to run `units` accelerators bought in quarter q. */
+export const mwFor = (units: number, p: EngineParams, q: QuarterKey): number =>
+  (units * kwAt(p, q)) / (KW_PER_MW * param(p, 'powerLoadFactor'));
 
 const dateQuarter = (iso: string): QuarterKey => `${iso.slice(0, 4)}Q${Math.floor((Number(iso.slice(5, 7)) - 1) / 3) + 1}` as QuarterKey;
 const latest = (view: AsOfData, id: string) => view.series(id).at(-1)?.value;
@@ -111,6 +112,12 @@ export function cloudUnits(s: EngineState, cloud: string, p: EngineParams): numb
   return (s.ledger.sheets[cloud]?.chipVintages ?? []).reduce((t, v) => (v.quarter >= from ? t + v.units : t), 0);
 }
 
+/** MW those accelerators need, each at the power of its own generation. */
+export function cloudMw(s: EngineState, cloud: string, p: EngineParams): number {
+  const from = addQuarters(s.grid.quarters[s.q], -life(p));
+  return (s.ledger.sheets[cloud]?.chipVintages ?? []).reduce((t, v) => (v.quarter >= from ? t + mwFor(v.units, p, v.quarter) : t), 0);
+}
+
 function regionOf(view: AsOfData, owner: string): string {
   let best: { region: string; mw: number } | undefined;
   for (const r of view.sites) if (r.owner === owner && (!best || r.mw > best.mw)) best = { region: r.region, mw: r.mw };
@@ -150,7 +157,7 @@ export function initPower(view: AsOfData, s: EngineState, p: EngineParams, cloud
   for (const c of clouds) {
     if (!s.ledger.sheets[c]) continue;
     const reported = view.sites.filter(r => r.owner === c && r.siteId.endsWith(PORTFOLIO_SUFFIX)).reduce((t, r) => t + r.energisedMw, 0);
-    const mw = Math.max(mwFor(cloudUnits(s, c, p), p), reported);
+    const mw = Math.max(cloudMw(s, c, p), reported);
     if (mw > 0) sites.push({ id: `${c}${FLEET_TAG}`, owner: c, region: regionOf(view, c), connection: 'firm', mw,
       energisedQuarter: s.grid.quarters[0], derate: 1, aggregate: true });
   }
@@ -188,7 +195,7 @@ export function powerStep(s: EngineState, view: AsOfData, p: EngineParams, cloud
   s.power.stressed = stressed;
   for (const c of clouds) {
     if (s.active[c] === false || s.defaulted[c]) continue;
-    const need = mwFor(cloudUnits(s, c, p), p);
+    const need = cloudMw(s, c, p);
     // Shortfall against power energised now plus requests already waiting (announced sites ramping in later do not
     // cover GPUs bought now: firms plan a base delay ahead, so they request what they lack).
     const waiting = s.power.sites.reduce((t, x) => (x.owner === c && x.id.includes(REQUEST_TAG) && x.energisedQuarter > q ? t + x.mw : t), 0);

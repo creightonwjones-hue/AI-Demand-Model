@@ -641,3 +641,25 @@ revenue is summed; run-rates are still checks only.
 - **Correction to the entry above**: the power limit may not be too loose. Goldman expects 273 GW worldwide in 2030, against 143 GW in the model (converted from the IEA's electricity use). AI's share is too high and the total may be too low, so which way the fix moves sales is open.
 - **Bug fixed**: when power ran short, the price rule read the lower sales as weak demand and cut chip prices. It now follows what buyers ordered, not what shipped.
 - **Tests changed**: "a surge raises revenue" checks the whole forecast instead of 2028 alone; "a failure never helps NVIDIA" allows 1% instead of 0.5% (2 of 36 combinations are +0.7% and +0.4%); the stranded-chips test runs without `localBans`.
+
+### Done 2026-12-27: the power limit
+
+**Was**: AI chips could use every data centre in the world, power per chip stayed at 2 kW while prices tripled by 2030, and IEA electricity use was turned into capacity at 80% use.
+**Now** (games mode, `politics/capacity.ts` `aiPowerRoom`): chips already sold have power; after that AI gets 80% of new data-centre power, less what opposition holds back, counted when the chip arrives (3 quarters after sale).
+
+| Input | Value | Evidence |
+|---|---|---|
+| Power per dollar of chips | 0.06 GW per $1B, flat; power per chip rises with price | Epoch AI chip sales (rated power x 2.5) over NVIDIA's reported Data Center revenue: 0.059-0.064 every quarter 2024Q4-2026Q3. **Read at the source** |
+| New data centres | halfway between two forecasts, GW of computers a year | Goldman 25/32/35/38/40 for 2026-30 (press; 38 is the remainder of its 170 total); SemiAnalysis 25 and 51.2 for 2026-27 (press; outside China), 2027 pace held after that (assumption) |
+| Whole site / computers | 1.3 | Epoch AI: 21.4 / 16.5 GW across 101 sites. **Read at the source**. That the two forecasts count computer power is stated for SemiAnalysis, assumed for Goldman |
+| AI share of new power | 80% | IEA: over three-quarters (press), rounded up |
+| Electricity to capacity | 48% use | IEA: 485 TWh on 114 GW in 2025 (press). Only used before October 2026 |
+| Construction time | 8 quarters; bans and cancellations miss projects under way | trade guides: 18-30 months. Without this the ban rule cancelled projects both forecasts already track |
+
+- Cross-checks: AI power in 2030 comes to about 200 GW of whole sites; McKinsey has 156 GW (definition unclear). AI chips sold to 2025Q4 need 32 GW (Epoch's own page: about 30).
+- NVIDIA $B FY2027-31, slow: Goldman 387/481/481/547/619, used 393/533/613/534/531, SemiAnalysis 393/533/613/544/529 (same as no limit on building). Medium: 387/475/462/503/424, 392/520/563/496/409, 392/520/563/497/410. Slow building moves sales later more than it removes them: orders wait, and prices hold while chips are sold out.
+- Most sensitive inputs (slow, FY2029, used = 613): power per dollar +15% gives 492; AI share 75% gives 567; site ratio 1.2 gives 551.
+- Even without a limit on building, the last year is lower than before (slow FY2031 529, was 617 without bans), because dearer chips now need more power at each company's own sites and wait longer for the grid.
+- **Price rule changed**: no price cut while chips are sold out. Before, a cut in a shortage lowered sales, and Anthropic failing raised NVIDIA's total by 1.9%. The "failure never helps" test is back at 0.5% noise.
+- Backtest unchanged (10.8% / 12.7%), but it does **not** test this limit: the forecasts are from October 2026. The limit applies only from the quarter they start in (2025Q4).
+- **Bans entry above superseded**: at today's level bans now cost almost nothing over five years (slow 2612 to 2603); a two-year national pause costs 2321.

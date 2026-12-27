@@ -6,7 +6,7 @@ import { aspAt, capacityFactorAt, SUPPLY_ANCHOR } from '../supply-path';
 import type { EngineState } from '../init';
 import { theoryOn } from '../decisions';
 import { param } from '../params';
-import { powerAfterBans } from '../politics/capacity';
+import { aiPowerRoom, buildKnown, powerAfterBans } from '../politics/capacity';
 import type { Conditions, EngineEvent, EngineParams, Flow, NvidiaQuarter } from '../types';
 import { CASH_FUNDED, type CloudsOut } from './clouds';
 
@@ -92,7 +92,7 @@ export function supplyCapacity(s: EngineState, c: Conditions, p: EngineParams): 
   const caps: [Exclude<Binding, 'none'>, number][] = [
     ['cowos', supplierCapacity(s, p, 'tsmc')],
     ['hbm', supplierCapacity(s, p, 'sk-hynix')],
-    ['power', Math.max(0, powerUnits - installed)],
+    ['power', s.theories && buildKnown(c, s.q) ? aiPowerRoom(s, c, p) : Math.max(0, powerUnits - installed)],
   ];
   const [binding, units] = caps.reduce((a, b) => (b[1] < a[1] ? b : a));
   return { units, binding };
@@ -110,7 +110,7 @@ export function stepChips(s: EngineState, planned: CloudsOut, c: Conditions, p: 
 
   // 1. Arrivals and retirements.
   for (const item of s.pipeline.filter(x => x.kind === 'gpus' && x.arrives === quarter))
-    s.market.installedGpus.push({ quarter, units: item.units, costUsd: item.costUsd });
+    s.market.installedGpus.push({ quarter, units: item.units, costUsd: item.costUsd, soldIn: item.soldIn });
   s.pipeline = s.pipeline.filter(x => x.arrives !== quarter);
   const life = param(p, 'gpuEconomicLifeQuarters');
   const retireBefore = s.grid.quarters[Math.max(0, qi - life)];
@@ -227,7 +227,7 @@ export function stepChips(s: EngineState, planned: CloudsOut, c: Conditions, p: 
   // 6. Shipped units arrive after the GPU lead time; chip vintages land on the buyers' balance sheets.
   if (shippedUnits > 0) {
     const arrives = s.grid.quarters[Math.min(s.grid.quarters.length - 1, qi + param(p, 'gpuLeadQuarters'))];
-    s.pipeline.push({ owner: 'clouds', kind: 'gpus', units: shippedUnits, costUsd: shippedUnits * asp, arrives });
+    s.pipeline.push({ owner: 'clouds', kind: 'gpus', units: shippedUnits, costUsd: shippedUnits * asp, arrives, soldIn: quarter });
     for (const [cloud, budget] of Object.entries(cl.chipBudgetByCloud)) {
       if (budget <= 0 || !s.ledger.sheets[cloud]) continue;
       const spent = allocating ? paidByCloud[cloud] ?? 0 : (budget - (notChips[cloud] ?? 0) - (used.spent[cloud] ?? 0)) * fill;
