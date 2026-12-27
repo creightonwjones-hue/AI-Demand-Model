@@ -24,6 +24,7 @@
 import { NVIDIA_HYPERSCALE, OTHER_ACIE_BUYER, REPORTED_ACIE, REPORTED_HYPERSCALE } from './layers/chips';
 import { yearlyCashFlowAtStart } from './credit-rating';
 import { aspAt } from './supply-path';
+import { tenantShares } from './tenants';
 import { addQuarters } from '../data/quarters';
 import type { PowerState } from './power/sites';
 import type { PoliticsState } from './politics/state';
@@ -78,6 +79,9 @@ export interface Plan {
     investments: { customer: string; usd: number }[];
     /** Gross margin from the pricing rule (absent = the fixed nvidiaGrossMargin). */
     margin?: number;
+    /** Price of the same chip against its boom level, and unsold stock written off this quarter (price-cycle.ts). */
+    priceLevel?: number;
+    writeOff?: number;
     /** Multiplier on NVIDIA's share of accelerator spend (below 1 after a contested guarantee). */
     trust?: number;
     /** Guarantee calls NVIDIA honours this quarter, paid NVIDIA → the guaranteed party's counterparty. */
@@ -328,7 +332,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     expectations, pipeline: [], active, defaulted, modelled, notes,
     nvidiaLinked: nvidiaLinkedEntities(data),
     kinds: Object.fromEntries(data.entities.map(e => [e.id, e.kind])),
-    memory: { ...memory, ...openingLabRevenue, ...nvidiaMarginHistory(data, grid, start), ...reportedBuyerMix(data, start, maxStale) },
+    memory: { ...memory, ...openingLabRevenue, ...nvidiaMarginHistory(data, grid, start), ...reportedBuyerMix(data, start, maxStale), ...tenantShares(data) },
     plan: initialPlan(),
     deals: Object.fromEntries(data.deals.map(d => [d.id, d])),
     commitmentLog: [],

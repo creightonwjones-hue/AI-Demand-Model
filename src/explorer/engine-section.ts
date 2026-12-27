@@ -3,7 +3,7 @@
 import type { QuarterKey } from '../data/schema';
 import type { BacktestReport, BacktestTarget } from '../engine/backtest';
 import { DEMAND_CASES } from '../engine/demand-cases';
-import type { DemandCaseResult, LabEndingResult, LabShareResult, EngineBaseline, EngineEvent } from '../engine/types';
+import type { DemandCaseResult, LabEndingResult, LabShareResult, PriceCaseResult, PriceOutcome, EngineBaseline, EngineEvent } from '../engine/types';
 import { escapeHtml as esc, formatUsd } from './format';
 
 export interface EngineSummary {
@@ -15,6 +15,7 @@ export interface EngineSummary {
   /** What-ifs: an AI lab fails, by how it ends. */
   labEndings: LabEndingResult[];
   labShareCases: LabShareResult[];
+  priceCases: PriceCaseResult[];
   capex: { year: number; model: number; guidance?: number }[];
   /** Growth of the four firms' combined capex by calendar year, model against analysts' consensus (a check only). */
   capexGrowth: { year: number; model: number; consensus?: number }[];
@@ -83,7 +84,7 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   return {
     mode: backtest.decisionsMode ?? 'rules',
     ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
-    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], labShareCases: cmp.labShareCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
+    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], labShareCases: cmp.labShareCases ?? [], priceCases: cmp.priceCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
     fitMape: backtest.calibration?.fitMape, holdoutMape: backtest.calibration?.holdoutMape,
@@ -184,6 +185,7 @@ export function engineSection(s: EngineSummary): string {
     </div>
 
     ${casesBlock(s)}
+    ${pricesBlock(s)}
     ${labSharesBlock(s)}
     ${endingsBlock(s)}
     <h3>Backtest</h3>
@@ -241,6 +243,18 @@ function labSharesBlock(s: EngineSummary): string {
       Each lab is assumed to keep its share.</p>
     <div class="scroll"><table class="t stack"><thead><tr><th>If</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th>What changes</th></tr></thead><tbody>${
       base ? row('As forecast', base, 'The slow case above') : ''}${s.labShareCases.map(r => row(SHARE_TEXT[r.id][0], r.nvidiaFy, SHARE_TEXT[r.id][1])).join('')}</tbody></table></div>`;
+}
+
+/** How much of the forecast rests on NVIDIA keeping its prices. */
+function pricesBlock(s: EngineSummary): string {
+  if (!s.priceCases.length) return '';
+  const fy = s.demandCases[0]?.nvidiaFy.at(-1)?.fy, cell = (label: string, o: PriceOutcome) =>
+    `<td class="num" data-label="${label}">${formatUsd(o.lastFyUsd)} at ${Math.round(o.lowestMargin * 100)}%</td>`;
+  return `<h3>NVIDIA if chip prices fall</h3>
+    <p class="foot lead">Chip prices rise only while NVIDIA’s sales set records. Below the record, prices fall 0.45% for each 1% sales are down, as in NVIDIA’s own
+      slumps of 2018 and 2022, and unsold chips are written off. Each cell shows FY${fy} revenue and the lowest quarterly gross margin on the way (75% today).</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Demand growth fades</th><th class="num">Prices never fall</th><th class="num">As forecast</th><th class="num">Prices fall 0.8% per 1%, like Micron in 2019</th></tr></thead><tbody>${
+      s.priceCases.map(c => `<tr><td><b>${c.demand[0].toUpperCase()}${c.demand.slice(1)}</b></td>${cell('Prices never fall', c.fixed)}${cell('As forecast', c.used)}${cell('Like Micron in 2019', c.steep)}</tr>`).join('')}</tbody></table></div>`;
 }
 
 const ENDING_TEXT = {

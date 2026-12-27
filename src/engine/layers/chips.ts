@@ -97,7 +97,10 @@ export function supplyCapacity(s: EngineState, c: Conditions, p: EngineParams): 
   return { units, binding };
 }
 
-export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: EngineParams): ChipsOut {
+export function stepChips(s: EngineState, planned: CloudsOut, c: Conditions, p: EngineParams): ChipsOut {
+  // Buyers plan capacity at boom prices; when chips are cheaper the same order costs less and the difference stays with them.
+  const level = s.plan.nvidia.priceLevel ?? 1;
+  const cl = level < 1 ? { ...planned, chipBudgetByCloud: Object.fromEntries(Object.entries(planned.chipBudgetByCloud).map(([k, v]) => [k, v * level])) } : planned;
   const qi = s.q;
   const quarter = s.grid.quarters[qi];
   const asp = aspAt(p, quarter) * s.plan.nvidia.priceIndex; // games mode: NVIDIA's pricing decision (1 in rules mode)
@@ -246,7 +249,7 @@ export function stepChips(s: EngineState, cl: CloudsOut, c: Conditions, p: Engin
     revenueByMaker, supplierRevenue,
     nvidia: {
       revenue: nvRevenue, dataCenter, hyperscale, aiCloudsEnterprise, edge, physicalAi: 0,
-      grossMargin: s.plan.nvidia.margin ?? param(p, 'nvidiaGrossMargin'), unitsShipped: (revenueByMaker.nvidia ?? 0) / asp,
+      grossMargin: (s.plan.nvidia.margin ?? param(p, 'nvidiaGrossMargin')) - (nvRevenue > 0 ? (s.plan.nvidia.writeOff ?? 0) / nvRevenue : 0), unitsShipped: (revenueByMaker.nvidia ?? 0) / asp,
       supplyShortfallUnits: s.market.backlogUnits, customerFinancedShare: nvRevenue > 0 ? linked / nvRevenue : 0,
     },
     events, flows,

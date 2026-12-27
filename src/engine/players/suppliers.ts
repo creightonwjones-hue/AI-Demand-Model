@@ -53,7 +53,7 @@ export function supplierContext(s: EngineState, _c: Conditions, p: EngineParams,
     supplier, capacity: supplierCapacity(s, p, supplier), lead,
     pipeline: s.market.capacityAdds.filter(a => a.supplier === supplier && a.arrives > q && a.arrives <= arrival).reduce((t, a) => t + a.units, 0),
     demandUnits: d1 ?? s.market.installedGpus.reduce((t, v) => t + v.units, 0) / param(p, 'gpuEconomicLifeQuarters'),
-    backlogUnits: s.market.backlogUnits, expectedGrowth: growth, revenuePerUnit: aspAt(p, q) * share,
+    backlogUnits: s.market.backlogUnits, expectedGrowth: growth, revenuePerUnit: aspAt(p, q) * s.plan.nvidia.priceIndex * share,
   };
 }
 

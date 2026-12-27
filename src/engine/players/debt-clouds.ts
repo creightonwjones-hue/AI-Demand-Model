@@ -12,6 +12,7 @@ import { ACTION_GROWTH, DEBT_FUNDED } from '../layers/clouds';
 import { chipBookValue } from '../layers/finance';
 import { lendersCut } from '../panic';
 import { param } from '../params';
+import { tenantFactor } from '../tenants';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 import type { Option } from './hyperscalers';
 
@@ -68,7 +69,7 @@ export function debtCloudContext(s: EngineState, c: Conditions, p: EngineParams,
   const unscheduledInterest = (sheet?.debt ?? []).filter(d => !scheduledDebt.has(d.id))
     .reduce((t, d) => t + d.principal * (Number.isFinite(d.ratePerQuarter) ? d.ratePerQuarter! : unstatedRate), 0);
   return {
-    id, expectedGrowth: s.expectations[id] ?? 0, reference, rent,
+    id, expectedGrowth: (1 + (s.expectations[id] ?? 0)) * tenantFactor(s, id, p) - 1, reference, rent,
     // Whole-company cash flow: the reported opening figure carries the non-AI business, the modelled one the AI rent.
     ocf: Math.max(m[`ocf0:${id}`] ?? -Infinity, m[`ocf:${id}`] ?? rent * (1 - param(p, 'cloudOperatingCostRatio'))),
     cashIn: rent * (1 - param(p, 'cloudOperatingCostRatio')) + otherBusinessCash(s, id, p),

@@ -156,6 +156,8 @@ export const DealSchema = z.object({
     hellOrHighWater: triState,
     terminationRights: z.string().optional(),
     exclusivity: z.string().optional(),
+    /** Payments grow by the same amount every quarter over the term instead of being level. */
+    ramp: z.literal('linear').optional(),
     notes: z.string().optional(),
     // When the terms as written became public (date of the source they came from). Absent: the `announced` date.
     asKnownAt: isoDate.optional(),

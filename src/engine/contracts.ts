@@ -2,7 +2,8 @@
 // estimates are never scheduled, and value fields are never added together.
 //
 // Rules (Phase 2):
-// - The deal's kind is its FIRST listed type. compute-lease and chip-purchase are spread straight-line; equity is one
+// - The deal's kind is its FIRST listed type. compute-lease and chip-purchase are spread straight-line (or growing by the
+//   same amount each quarter when `terms.ramp` is 'linear'); equity is one
 //   payment; loan and spv-financing (an SPV's bonds or loans; an SPV equity tranche is typed `equity` first) are a draw,
 //   fixed-rate interest and a bullet principal repayment. Guarantees, buyer-of-last-resort and other types are
 //   contingent or unmodelled here and produce nothing (contingent claims arrive in phase 5).
@@ -185,8 +186,8 @@ export function scheduleObligations(deals: readonly DealView[], grid: Grid, para
     } else if (rule.schedule === 'straight-line') {
       const { first, last } = term(d, param(params, rule.termParam));
       const quarters = quarterRange(first, last);
-      const perQuarter = share / quarters.length;
-      for (const q of quarters) for (const { payer, payee } of pairs) emit(payer, payee, q, perQuarter, rule.kind, rule.label);
+      const n = quarters.length, ramp = !d.termsHidden && d.terms.ramp === 'linear';
+      quarters.forEach((q, i) => { for (const { payer, payee } of pairs) emit(payer, payee, q, share * (ramp ? (2 * (i + 1)) / (n * (n + 1)) : 1 / n), rule.kind, rule.label); });
     } else {
       for (const p of positionsOf(d, rule.termParam, params, cutoff)) {
         const emitLoan = (payer: string, payee: string, q: QuarterKey, amountUsd: number, kind: FlowKind, label: string) => {

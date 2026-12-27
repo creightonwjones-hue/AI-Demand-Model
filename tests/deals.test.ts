@@ -147,7 +147,7 @@ describe('loadDeals', () => {
   it('keeps every source dated and labelled, and primary-filing only for SEC URLs', () => {
     for (const d of deals) for (const s of d.sources) {
       // 2026-11-25: Chrome capture; 2026-11-26: SEC filings read in Task 7; 2026-11-27: phase 2 Task 1.
-      expect(['2026-11-25', '2026-11-26', '2026-11-27']).toContain(s.retrieved);
+      expect(['2026-11-25', '2026-11-26', '2026-11-27', '2026-12-27']).toContain(s.retrieved);
       if (s.status === 'primary-filing') expect(s.url).toMatch(/^https:\/\/www\.sec\.gov\//);
     }
   });

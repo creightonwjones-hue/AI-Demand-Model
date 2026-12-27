@@ -121,7 +121,12 @@ export interface BaselineComparisons {
   labEndings?: LabEndingResult[];
   /** Checks on Gemini's estimated sales and on steady lab shares (lab-share-cases.ts). */
   labShareCases?: LabShareResult[];
+  /** How much rests on NVIDIA's prices (price-cases.ts). */
+  priceCases?: PriceCaseResult[];
 }
+
+export interface PriceOutcome { lastFyUsd: number; lowestMargin: number }
+export interface PriceCaseResult { demand: 'slow' | 'medium' | 'fast'; fixed: PriceOutcome; used: PriceOutcome; steep: PriceOutcome }
 
 export interface LabShareResult { id: 'leader-keeps-winning' | 'gemini-low' | 'gemini-high'; nvidiaFy: { fy: number; usd: number }[] }
 

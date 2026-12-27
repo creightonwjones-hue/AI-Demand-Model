@@ -12,6 +12,7 @@ import { justifiedCapex } from '../demand-pull';
 import type { EngineState } from '../init';
 import { CASH_FUNDED, overExtrapolationFor } from '../layers/clouds';
 import { param } from '../params';
+import { tenantFactor } from '../tenants';
 import { contestedness, noteRestraintStart, scaleCapexOcf, signalFloor, signalLine, signalValues, SIGNALS, type Signal } from './restraint';
 import type { Conditions, DecisionRecord, EngineEvent, EngineParams, Theories } from '../types';
 
@@ -100,7 +101,7 @@ export function hyperscalerContext(s: EngineState, c: Conditions, p: EngineParam
   const m = s.memory;
   const lastCapex = m[`aicapex:${id}`] ?? (m[`capex:${id}`] ?? 0) * param(p, 'hyperscalerAiCapexShare');
   const growth = s.expectations[id] ?? 0;
-  const need = (justifiedCapex(s, id, lastCapex) ?? lastCapex) * (1 + growth) * overExtrapolationFor(s, id, p);
+  const need = (justifiedCapex(s, id, lastCapex) ?? lastCapex) * (1 + growth) * overExtrapolationFor(s, id, p) * tenantFactor(s, id, p);
   const rent = m[`rent:${id}`] ?? 0;
   const core = m[`corecash:${id}`] ?? 0;
   const sheet = s.ledger.sheets[id];

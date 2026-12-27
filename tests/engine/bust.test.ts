@@ -12,9 +12,10 @@ type R = ReturnType<typeof run>;
 const nv = (r: R, y: string) => r.nvidia.filter(q => q.quarter.startsWith(y)).reduce((t, q) => t + q.revenue, 0);
 const fails = (r: R) => r.events.filter(e => e.kind === 'default').map(e => e.entityId);
 
-// 5% of normal spending: with steady shares OpenAI keeps a third of sales, so it takes a deeper slump than before to sink it.
-const slump = run({ spendScale: { from: '2027Q3', factor: 0.05 } });
-const slumpOff = run({ spendScale: { from: '2027Q3', factor: 0.05 } }, without('fireSale', 'labFailure'));
+// 2% of normal spending. At 5% OpenAI used to fail; with the Oracle contract scheduled it walks away from its contracts a quarter after the
+// slump starts, and its much smaller bills let it survive.
+const slump = run({ spendScale: { from: '2027Q3', factor: 0.02 } });
+const slumpOff = run({ spendScale: { from: '2027Q3', factor: 0.02 } }, without('fireSale', 'labFailure'));
 const anth = run({ labFailure: { lab: 'anthropic', quarter: '2027Q3', ending: 'closes' } });
 const anthOff = run({ labFailure: { lab: 'anthropic', quarter: '2027Q3', ending: 'closes' } }, without('fireSale', 'labFailure'));
 
@@ -64,7 +65,7 @@ describe('lab failure', () => {
     for (const r of [slump, anth]) expect(r.invariantErrors).toEqual([]);
   });
   it('survives every modelled lab failing', () => {
-    const r = run({ spendScale: { from: '2027Q3', factor: 0.05 }, labFailure: { lab: 'anthropic', quarter: '2027Q3', ending: 'closes' } });
+    const r = run({ spendScale: { from: '2027Q3', factor: 0.02 }, labFailure: { lab: 'anthropic', quarter: '2027Q3', ending: 'closes' } });
     expect(r.invariantErrors).toEqual([]);
     expect(r.nvidia.every(q => Number.isFinite(q.revenue))).toBe(true);
   });

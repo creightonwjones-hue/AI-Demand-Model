@@ -118,7 +118,7 @@ def deal(d: dict) -> dict:
     out["values"] = _shape(d["values"], [(k, "num", False) for k in ["hardMinimumUsd", "ceilingUsd", "conditionalUsd", "estimateUsd"]], "values", True)
     out["terms"] = _shape(d["terms"], [("rate", "str", False), ("maturity", "str", False), ("recourse", ["recourse", "non-recourse", "unknown"], True),
                                        ("collateral", "str", False), ("takeOrPay", TRI, True), ("hellOrHighWater", TRI, True),
-                                       ("terminationRights", "str", False), ("exclusivity", "str", False), ("notes", "str", False),
+                                       ("terminationRights", "str", False), ("exclusivity", "str", False), ("ramp", ["linear"], False), ("notes", "str", False),
                                        ("asKnownAt", "iso", False)], "terms", True)
     hist = []
     for i, h in enumerate(d["statusHistory"]):

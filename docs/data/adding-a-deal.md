@@ -38,6 +38,7 @@ Copy this, fill it in, and delete the optional lines you have no source for. Nev
     "hellOrHighWater": "unknown",
     "terminationRights": "optional text",
     "exclusivity": "optional text",
+    "ramp": "linear (optional: payments grow by the same amount every quarter; leave out for level payments)",
     "notes": "What the source says, in plain words. Say which figure fills which value field.",
     "asKnownAt": "YYYY-MM-DD (optional: only when the terms came from a later source than the announcement)"
   },

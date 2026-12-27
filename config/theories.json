@@ -166,6 +166,16 @@
       "where": "AI labs, their backers and clouds",
       "note": "A lab whose debt grows too large for its revenue can no longer borrow and fails: contracts end, customers move to other labs, backers write off their stakes and lab funding pauses (BIS WP 1367, 2026)."
     },
+    "priceCycle": {
+      "enabled": true,
+      "where": "NVIDIA",
+      "note": "Chip prices rise only while sales set records; below the record they fall, margins shrink and unsold stock is written off (NVIDIA 2018 and 2022, Cisco 2001)."
+    },
+    "tenantLoss": {
+      "enabled": true,
+      "where": "hyperscalers, debt-funded clouds",
+      "note": "A cloud whose large customer fails needs less new capacity until the idle part is let to others."
+    },
     "overbuildMemory": {
       "enabled": true,
       "where": "hyperscaler spending",

@@ -73,17 +73,19 @@ export function applyLabFates(s: EngineState, d: DemandOut, p: EngineParams): vo
     const f = inForce(s, lab), wouldBe = d.labRevenue[lab];
     if (!f) continue;
     const served = stillServed(f, s.q, wouldBe, p);
-    factor[lab] = wouldBe > 0 ? served / wouldBe : 0;
+    factor[lab] = s.memory[`fate:served:${lab}`] = wouldBe > 0 ? served / wouldBe : 0;
     moving += (wouldBe - served) * (1 - param(p, 'labFailureLostShare')) * Math.min(1, (s.q - f.q) / param(p, 'labSwitchQuarters'));
   }
   if (Object.keys(factor).length === 0) return;
   const healthy = Object.keys(d.labRevenue).filter(l => !(l in factor) && !s.defaulted[l] && d.labRevenue[l] > 0);
   const base = healthy.reduce((t, l) => t + d.labRevenue[l], 0);
+  const before = Object.values(d.labRevenue).reduce((t, x) => t + x, 0);
   for (const l of healthy) factor[l] = 1 + moving / base;
   for (const [lab, k] of Object.entries(factor)) {
     d.labRevenue[lab] *= k;
     if (lab in d.computeNeedUsd) d.computeNeedUsd[lab] *= k;
   }
+  if (before > 0) s.memory['fate:market'] = Object.values(d.labRevenue).reduce((t, x) => t + x, 0) / before; // read by tenants.ts
   d.flows = d.flows.flatMap(x => (!(x.to in factor) ? [x] : factor[x.to] > 0 ? [{ ...x, amountUsd: x.amountUsd * factor[x.to] }] : []));
 }
 

@@ -3,7 +3,8 @@
 import type { EngineState } from '../init';
 import { newLoanPct, otherBusinessCash, shutOut } from '../credit-rating';
 import { theoryOn } from '../decisions';
-import { noteDemand } from '../demand-pull';
+import { anchorOn, demandMeasured, noteDemand } from '../demand-pull';
+import { tenantFactor } from '../tenants';
 import { kalmanStep } from '../games';
 import { growthCap, movedToBuyer, splitOpenNeed, upForGrabs } from '../lab-endings';
 import { param } from '../params';
@@ -129,7 +130,10 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const rent = rentByCloud[cloud];
     const lastKey = `rent:${cloud}`;
     const last = s.memory[lastKey];
-    if (last !== undefined && last > 0) updateExpectation(s, cloud, Math.min(cap, seenGrowth(s, cloud, rent, last, p)), p);
+    // Rent that starts under a real contract was in the firm's plans when it signed, so it is not read as new growth.
+    const signed = signedRent(s, cloud, quarter), planned = Math.max(0, signed - (s.memory[`signed:${cloud}`] ?? signed));
+    s.memory[`signed:${cloud}`] = signed;
+    if (last !== undefined && last > 0) updateExpectation(s, cloud, Math.min(cap, seenGrowth(s, cloud, Math.max(Math.min(rent, last), rent - planned), last, p)), p);
     s.memory[lastKey] = rent;
     const expectedRent = rent * (1 + (s.expectations[cloud] ?? 0));
     // Capex momentum: last quarter's AI capex (opening: last reported capex × hyperscalerAiCapexShare) extrapolated with
@@ -144,7 +148,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const chosen = s.plan.capexGrowth[cloud];
     const action = s.plan.cloudAction[cloud];
     const wanted = chosen !== undefined ? lastCapex * (1 + chosen)
-      : action !== undefined ? lastCapex * (1 + ACTION_GROWTH[action]) // debt-funded clouds (players/debt-clouds.ts)
+      : action !== undefined ? expandUpTo(contractNeed(s, c, cloud, rent, signed, lastCapex, p), lastCapex, 1 + ACTION_GROWTH[action]) // debt-funded clouds (players/debt-clouds.ts)
         : Math.max(momentum, rentDriven);
 
     // Cash-funded clouds spend from cash plus this quarter's rent (operating cash); debt-funded clouds from cash
@@ -199,6 +203,29 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
 }
 
 const fmtMw = (mw: number) => (mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${Math.round(mw)} MW`);
+
+/** Rent due to a cloud this quarter under contracts announced in the real world (not leases the model signs itself). */
+const signedRent = (s: EngineState, cloud: string, quarter: string): number => s.obligations.reduce((t, o) =>
+  t + (o.quarter === quarter && o.kind === 'compute-rent' && o.payee === cloud && !s.deals[o.dealId]?.modelCreated ? o.amountUsd : 0), 0);
+
+const YEAR = 4;
+/**
+ * AI capex a debt-funded cloud's customers call for (theory demandAnchor, as for the hyperscalers in demand-pull.ts): capacity for the
+ * rent its contracts and learned growth add each quarter, plus what wears out. Infinity while demand is not measured.
+ */
+function contractNeed(s: EngineState, c: Conditions, cloud: string, rent: number, signed: number, last: number, p: EngineParams): number {
+  if (!anchorOn(s) || !demandMeasured(s, c)) return Infinity;
+  const later = s.grid.quarters[s.q + YEAR];
+  const added = (later ? Math.max(0, signedRent(s, cloud, later) - signed) / YEAR : 0) + rent * Math.max(0, s.expectations[cloud] ?? 0);
+  const need = param(p, 'capexPerQuarterlyRentUsd') * (added + rent / param(p, 'gpuEconomicLifeQuarters'));
+  // As for the hyperscalers, the first measured quarter's spending is taken as justified by demand then; later ones compare to it.
+  const base = s.memory[`need0:${cloud}`];
+  if (base === undefined) { s.memory[`need0:${cloud}`] = need; return Infinity; }
+  const spent = s.memory[`needcapex0:${cloud}`] ??= last;
+  return Math.max(need, base > 0 ? spent * need / base : Infinity) * tenantFactor(s, cloud, p);
+}
+/** A firm may keep spending above its need, but it only expands as far as the need. */
+const expandUpTo = (need: number, last: number, step: number): number => (step > 1 ? Math.max(last, Math.min(last * step, need)) : last * step);
 
 /** Growth a firm learns from one quarter. Games mode: while rent is still below its earlier peak the growth is a rebound,
  *  and it is capped so a bounce from almost nothing is not read as a trend. Growth onto new ground counts in full. */

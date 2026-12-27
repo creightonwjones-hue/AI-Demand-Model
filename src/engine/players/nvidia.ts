@@ -13,6 +13,7 @@ import { argmaxIndex, quantal } from '../games';
 import type { EngineState } from '../init';
 import { CASH_FUNDED, CLOUDS, DEBT_FUNDED } from '../layers/clouds';
 import { param } from '../params';
+import { marginAt, stepPriceCycle } from '../price-cycle';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 import { CUSTOM_PARTNER, type Option } from './hyperscalers';
 
@@ -89,6 +90,17 @@ export function decideNvidia(s: EngineState, c: Conditions, p: EngineParams, th:
       reason: `Gross margin ${(margin * 100).toFixed(1)}% = ${(share * 100).toFixed(0)}% share of accelerator spend ÷ demand elasticity ${elasticity.toFixed(2)}`
         + (bound ? `; ${(param(p, 'scarcityPremium') * 100).toFixed(0)}% scarcity premium after a supply-bound quarter` : '') });
   } else { delete nv.margin; nv.priceIndex = 1; }
+  const cycle = stepPriceCycle(s, p);
+  nv.priceLevel = cycle?.level ?? 1;
+  nv.writeOff = cycle?.writeOff ?? 0;
+  if (cycle && cycle.level * cycle.held < 1) {
+    nv.priceIndex *= cycle.level * cycle.held;
+    nv.margin = Math.max(MIN_MARGIN, marginAt(nv.margin ?? param(p, 'nvidiaGrossMargin'), cycle.level));
+    out.push({ quarter, playerId: NVIDIA, game: 'policy', question: 'Can prices keep rising?', chosen: 0,
+      options: [{ label: cycle.level < 0.995 ? `Cut ${((1 - cycle.level) * 100).toFixed(0)}%` : 'Hold', utility: nv.margin, prob: 1, parts: { level: cycle.level, writeOff: cycle.writeOff } }],
+      reason: `Sales are below their record, so prices stop rising and sit ${((1 - cycle.level) * 100).toFixed(0)}% under the boom level; gross margin ${(nv.margin * 100).toFixed(0)}%`
+        + (cycle.writeOff > 1e8 ? `, and $${(cycle.writeOff / 1e9).toFixed(1)}B of unsold stock is written off` : '') });
+  }
   const margin = nv.margin ?? param(p, 'nvidiaGrossMargin');
 
   // 2. Allocation of scarce supply.

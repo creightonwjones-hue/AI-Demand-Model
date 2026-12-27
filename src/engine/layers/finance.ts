@@ -221,7 +221,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     drawLoan(l, x.flow, { id: x.debtId ?? `deal:${x.flow.dealId}:${x.flow.to}`, ...x.terms! });
     record(x.flow);
   }
-  const losses: Record<string, number> = {};
+  const losses: Record<string, number> = s.plan.nvidia.writeOff && !s.defaulted.nvidia ? { nvidia: s.plan.nvidia.writeOff } : {};
   const failed = s.scenario?.labFailure;
   const totalDue: Record<string, number> = {};
   for (const x of due) if (x.flow.kind !== 'loan-draw' && x.flow.amountUsd > 0) totalDue[x.payer] = (totalDue[x.payer] ?? 0) + x.flow.amountUsd;

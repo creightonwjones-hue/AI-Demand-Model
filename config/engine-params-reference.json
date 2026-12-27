@@ -1488,6 +1488,22 @@
     "min": 0,
     "max": 40
   },
+  "priceFallPerSalesFall": {
+    "value": 0.45,
+    "unit": "percent per percent",
+    "description": "How much NVIDIA's price for the same chip falls for each 1% its sales are below their record.",
+    "source": "derived from NVIDIA's two past slumps, 10-Q figures (SEC): sales $3.21B to $2.22B and gross margin 64.5% to 58.4% (Apr 2018 to Apr 2019) give 0.43; $8.29B to $5.93B and 65.5% to 59.5% without write-downs (Apr to Oct 2022) give 0.48. Same method, others: Cisco 2001 about 0.3, Nortel 2001 0.6, Micron 2019 0.8 and 2023 0.7. Assumes unit costs did not move",
+    "min": 0,
+    "max": 0.8
+  },
+  "unsoldStockPerSalesFall": {
+    "value": 0.92,
+    "unit": "USD per USD of quarterly sales lost",
+    "description": "Unsold stock NVIDIA writes off for each dollar its quarterly sales fall to a new low. Lowers profit, not sales.",
+    "source": "derived: NVIDIA fiscal 2023 provisions $2.17B (10-K) against quarterly sales falling $2.36B (10-Q, Apr to Oct 2022) = 0.92; Cisco's $2.25B charge in 2001 is of the same size",
+    "min": 0,
+    "max": 2
+  },
   "panicFade": {
     "value": 0.4,
     "unit": "share per quarter",

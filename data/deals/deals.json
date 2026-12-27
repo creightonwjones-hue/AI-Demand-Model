@@ -75,14 +75,15 @@
     "announced": "2025-09-10",
     "start": "2027-01-01",
     "values": {
-      "estimateUsd": 300000000000
+      "hardMinimumUsd": 300000000000
     },
     "terms": {
       "maturity": "~5 years from 2027",
+      "ramp": "linear",
       "recourse": "unknown",
       "takeOrPay": "unknown",
       "hellOrHighWater": "unknown",
-      "notes": "~$300B (approximate, as reported). 4.5 GW. ~5 years from 2027 (start: year only in capture; Jan 1 used for a start date). Rate, take-or-pay and termination unknown."
+      "notes": "OpenAI (2025-09-23): the partnership exceeds $300 billion over the next five years; that figure is the hard minimum. First reported 2025-09-10. 4.5 GW. ~5 years from 2027 (start: year only in capture; Jan 1 used for a start date). Ramp: assumed even, in line with Oracle's own forecast of cloud infrastructure sales rising from $32B in fiscal 2027 to $144B in fiscal 2030. Rate, take-or-pay and termination unknown."
     },
     "statusHistory": [
       {
@@ -98,6 +99,12 @@
       }
     ],
     "sources": [
+      {
+        "url": "https://openai.com/index/five-new-stargate-sites/",
+        "title": "OpenAI: Five new Stargate sites (2025-09-23)",
+        "retrieved": "2026-12-27",
+        "status": "primary-company"
+      },
       {
         "url": "https://siliconangle.com/2025/09/10/openai-oracle-strike-300b-cloud-computing-deal-power-ai/",
         "title": "SiliconANGLE: OpenAI and Oracle strike $300B cloud computing deal",
