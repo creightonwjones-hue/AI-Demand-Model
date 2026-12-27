@@ -16,11 +16,11 @@ const total = (r: ReturnType<typeof run>) => r.nvidia.reduce((t, q) => t + q.rev
 const held = (r: ReturnType<typeof run>) => r.politics!.map(q => q.heldGw ?? 0);
 
 describe('local bans and capacity', () => {
-  it('delays power but never loses it: held power arrives once opposition ends', () => {
+  it('a pause only delays power: it arrives once opposition ends', () => {
     const view = asOfView(build, asOf), s = initState(view, params, grid, '2026Q4'), c = buildConditions(view, grid, asOf, { params });
     s.theories = theories; s.politics = initPolitics(view, '2026Q4');
     for (const pause of [true, true, true]) { stepHeldPower(s, c, params, pause); s.q++; }
-    expect(s.politics.held!.gw).toBeCloseTo(0.45 * (c.powerGw.values[s.q - 1] - c.powerGw.values[s.q - 4]), 6);
+    expect(s.politics.held!.gw).toBeCloseTo(params.usShareOfNewPower.value * (c.powerGw.values[s.q - 1] - c.powerGw.values[s.q - 4]), 6);
     expect(powerAfterBans(s, 100)).toBeCloseTo(100 - s.politics.held!.gw, 9);
     s.politics.localRisk = { blockPerQuarter: 0, delayPerQuarter: 0, delayQuarters: 4 }; s.politics.moratoriaShare = 0;
     for (const st of Object.values(s.politics.states)) st.policy = 'nothing';
@@ -32,6 +32,10 @@ describe('local bans and capacity', () => {
     expect(Math.max(...held(wide))).toBeGreaterThan(Math.max(...held(now)));
     expect(total(wide)).toBeLessThan(total(now));
     expect(wide.invariantErrors).toEqual([]);
+  });
+  it('projects that never come back leave a bigger hole than those that restart', () => {
+    const back = (v: number) => Math.max(...held(run({ params: { ...params, cancelledReturnShare: { ...params.cancelledReturnShare, value: v }, restartQuarters: { ...params.restartQuarters, value: 6 } } })));
+    expect(back(0)).toBeGreaterThan(back(1));
   });
   it('is off with its theory, and uses nothing before it was published', () => {
     const off = { ...theories, theories: { ...theories.theories, localBans: { ...theories.theories.localBans, enabled: false } } };

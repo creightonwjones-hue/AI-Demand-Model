@@ -8,7 +8,7 @@
 // When sales reach a new low, chips already made for the lost orders are written off (`unsoldStockPerSalesFall`).
 //
 // Firms plan capacity, not dollars, so a lower price means a smaller bill for the same chips (layers/chips.ts): cheaper chips do not
-// bring in extra orders. Uses last quarter's Data Center sales, so nothing here sees the future.
+// bring in extra orders. Uses last quarter's Data Center orders, so nothing here sees the future.
 import { theoryOn } from './decisions';
 import type { EngineState } from './init';
 import { param } from './params';
@@ -27,7 +27,8 @@ export interface PriceCycle {
 
 /** Call once a quarter, before chips are sold. */
 export function stepPriceCycle(s: EngineState, p: EngineParams): PriceCycle | undefined {
-  const sales = s.memory['nv:dc'], m = s.memory;
+  // What buyers wanted, not what shipped: in a shortage sales fall because supply runs out, and that is no reason to cut prices.
+  const m = s.memory, sales = m['nv:dc'] / Math.max(m['chips:fill'] ?? 1, 0.01);
   if (!s.theories || theoryOn(s.theories, 'priceCycle') !== 1 || !(sales > 0)) return undefined;
   const peak = m[PEAK];
   if (peak === undefined || sales >= peak) {

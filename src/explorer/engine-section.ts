@@ -263,10 +263,10 @@ function pricesBlock(s: EngineSummary): string {
 function bansBlock(s: EngineSummary): string {
   if (!s.banCases.length) return '';
   const fy = s.demandCases[0]?.nvidiaFy ?? [], cols = [['none', 'No opposition'], ['now', 'As forecast'], ['spread', 'Bans reach 3 times as much'], ['pause', 'Two-year national pause']] as const;
-  const cell = (label: string, o: BanOutcome) => `<td class="num" data-label="${label}">${formatUsd(o.totalUsd)}, ${Math.round(o.mostHeldGw)} GW late</td>`;
+  const cell = (label: string, o: BanOutcome) => `<td class="num" data-label="${label}">${formatUsd(o.totalUsd)}, ${Math.round(o.mostHeldGw)} GW missing</td>`;
   return `<h3>NVIDIA if towns and states block data centres</h3>
-    <p class="foot lead">Places with a local ban hold 14.6% of the planned US pipeline (BloombergNEF, December 2026). Banned, delayed and cancelled projects arrive late,
-      which leaves less power for new chips. Each cell shows revenue over FY${fy[0]?.fy}–${fy.at(-1)?.fy} and the most power held back at once. What-ifs, not predictions.
+    <p class="foot lead">Places with a local ban hold 14.6% of the planned US pipeline (BloombergNEF, December 2026). Banned, delayed and cancelled projects arrive late or never,
+      which leaves less power for new chips. Each cell shows revenue over FY${fy[0]?.fy}–${fy.at(-1)?.fy} and the most power missing at once. What-ifs, not predictions.
       The backtest cannot check this, because these bans barely existed before 2025.</p>
     <div class="scroll"><table class="t stack"><thead><tr><th>Demand growth fades</th>${cols.map(c => `<th class="num">${c[1]}</th>`).join('')}</tr></thead><tbody>${
       s.banCases.map(c => `<tr><td><b>${c.demand[0].toUpperCase()}${c.demand.slice(1)}</b></td>${cols.map(k => cell(k[1], c[k[0]])).join('')}</tr>`).join('')}</tbody></table></div>`;

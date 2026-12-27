@@ -38,8 +38,8 @@ export interface PoliticsState {
   blockedMw: Record<string, number>;
   /** Share of the planned US pipeline inside local moratoria, latest known; undefined before the first figure. */
   moratoriaShare?: number;
-  /** US power held back by opposition: GW by the quarter it arrives, and the total still missing (capacity.ts). */
-  held?: { from: number; late: Record<string, number>; gw: number };
+  /** US power held back by opposition: GW by the quarter it arrives, GW lost for good, and the total missing (capacity.ts). */
+  held?: { from: number; late: Record<string, number>; lost: number; gw: number };
 }
 
 const qn = (q: QuarterKey) => Number(q.slice(0, 4)) * 4 + Number(q[5]) - 1;

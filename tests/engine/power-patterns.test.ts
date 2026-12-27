@@ -34,11 +34,13 @@ describe('power pattern checks', () => {
     const implied = gap / perQuarter; // quarters to energise the contracted backlog at the observed pace
     expect(Math.abs(param(params, 'defaultConnectionDelayQuarters') - implied)).toBeLessThanOrEqual(2);
   });
+  // localBans is off here: it limits how many chips are bought at all, which hides the stranding this test is about.
+  const noBans = { ...noRestraint, theories: { ...noRestraint.theories, localBans: { ...shipped.theories.localBans, enabled: false } } };
   it('without grid-upgrade waits nothing is stranded: stranding comes only from power', () => {
     const noUpgrades = { ...build, series: build.series.filter(s => s.id !== 'interconnection-duration-us') };
-    const r = runOnePath({ build: noUpgrades, params, asOf, start: '2026Q3', conditions: cond, theories: noRestraint });
+    const r = runOnePath({ build: noUpgrades, params, asOf, start: '2026Q3', conditions: cond, theories: noBans });
     expect(Object.values(r.power!).flat().every(x => x.strandedUnits < 1)).toBe(true);
-    const withUpgrades = runOnePath({ build, params, asOf, start: '2026Q3', conditions: cond, theories: noRestraint });
+    const withUpgrades = runOnePath({ build, params, asOf, start: '2026Q3', conditions: cond, theories: noBans });
     expect(Object.values(withUpgrades.power!).flat().some(x => x.strandedUnits > 1000)).toBe(true);
   });
 });

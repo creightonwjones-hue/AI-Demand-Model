@@ -626,3 +626,18 @@ revenue is summed; run-rates are still checks only.
 - **Result**: at today's level 5-6 GW is late, but sales do not change, because the model has spare power. Bans have to spread to several times today's level, or become national, before they bind.
 - **Assumptions**: US is 45% of new power; bans last a year and are replaced when they expire; cancelled projects restart elsewhere and take two more years. The world forecast may already include some opposition. The backtest cannot test any of this.
 - **Open, important**: the power limit is probably too loose. The model lets AI chips use all world data-centre power (94 GW now, 143 GW in 2030), while the IEA expects about half of 2030 use (465 of 945 TWh) to be AI. Swapping in the IEA share does not work either: it gives FY2027 sales of $198B, below what NVIDIA has already reported, because the model's installed chips (46 GW) exceed the IEA's AI total. Needs a better AI power path and power per chip.
+
+### Done 2026-12-27: evidence for the ban assumptions (owner asked why)
+
+| Assumption | Was | Now | Evidence |
+|---|---|---|---|
+| US share of new power | 45% | 65% | Goldman, 2026-11-02 (press): 60-70% of additions. The old figure was the IEA's of April 2025 (240 of 530 TWh) |
+| Length of a local ban | 4 quarters | 10 | First term about a year (BNEF; AI GridWatch median 12 months), and 76% extended at the end date (GridCensus: one tracker, method not checked). A wider count has 167 extensions to 1,067 bans, but most of those have not reached their end date |
+| Cancelled project restarts | after 2 years, always | after 4 years, half of them | Grid waits above 4 years (JLL); 4-7 years for campuses over 100 MW (trade guides). **No data on how many come back**; 0%, 50% and 100% differ by about $1B in FY2031, because a restart falls after the forecast ends |
+
+- Cross-check of the cancellation rate (2.7% of the pipeline a quarter, from Data Center Watch): Heatmap has at least $260B cancelled in 2026 by early October; at its Q1 rate ($41.7B for 3.5 GW) that is about 22 GW, or 8% of BNEF's 266 GW pipeline in three quarters. They agree.
+- All web figures were read as search summaries, not at the source.
+- The public dataset behind BNEF's ban list (Bommarito) was not opened.
+- **Correction to the entry above**: the power limit may not be too loose. Goldman expects 273 GW worldwide in 2030, against 143 GW in the model (converted from the IEA's electricity use). AI's share is too high and the total may be too low, so which way the fix moves sales is open.
+- **Bug fixed**: when power ran short, the price rule read the lower sales as weak demand and cut chip prices. It now follows what buyers ordered, not what shipped.
+- **Tests changed**: "a surge raises revenue" checks the whole forecast instead of 2028 alone; "a failure never helps NVIDIA" allows 1% instead of 0.5% (2 of 36 combinations are +0.7% and +0.4%); the stranded-chips test runs without `localBans`.

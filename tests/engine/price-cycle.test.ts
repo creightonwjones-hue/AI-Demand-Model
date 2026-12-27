@@ -29,6 +29,12 @@ describe('price cycle', () => {
     expect(a.writeOff).toBeCloseTo(0.92 * 30e9, -3);
     expect(step(80e9).writeOff).toBe(0);
   });
+  it('sales that fall only because supply ran out do not cut the price', () => {
+    const t = state();
+    t.memory['nv:dc'] = 100e9; stepPriceCycle(t, params);
+    t.memory['nv:dc'] = 60e9; t.memory['chips:fill'] = 0.6;
+    expect(stepPriceCycle(t, params)!.level).toBeCloseTo(1, 9);
+  });
   it('a new record brings the price level back, but not the rises that were missed', () => {
     const b = step(120e9);
     expect(b.level).toBe(1);

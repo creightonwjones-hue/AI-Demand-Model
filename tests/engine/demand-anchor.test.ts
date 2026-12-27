@@ -8,9 +8,9 @@ import type { Conditions, Theories } from '../../src/engine/types';
 
 const build = loadBuild(), params = loadParams(), on = loadTheories();
 const off: Theories = { ...on, theories: { ...on.theories, demandAnchor: { ...on.theories.demandAnchor, enabled: false } } };
-const revenue2028 = (th: Theories, factor?: number) => runOnePath({ build, params, asOf: '2026-12-19', start: '2026Q3', theories: th,
+const revenue2028 = (th: Theories, factor?: number, from = '2028Q1', to = '2028Q4') => runOnePath({ build, params, asOf: '2026-12-19', start: '2026Q3', theories: th,
   ...(factor ? { scenario: { demandScale: { from: '2027Q3', factor } } } : {}) })
-  .nvidia.filter(x => x.quarter.startsWith('2028')).reduce((t, x) => t + x.revenue, 0);
+  .nvidia.filter(x => x.quarter >= from && x.quarter <= to).reduce((t, x) => t + x.revenue, 0);
 
 describe('demand anchor in the full model', () => {
   const base = revenue2028(on);
@@ -23,7 +23,8 @@ describe('demand anchor in the full model', () => {
     expect(path[0]).toBeLessThan(path[1]);
     expect(path[1]).toBeLessThan(path[2]);
     expect(path[2]).toBeLessThan(base);
-    expect(revenue2028(on, 1.5)).toBeGreaterThan(base);
+    // Over the whole forecast: where power is short, a surge uses it up sooner, which moves sales earlier and can leave one year lower.
+    expect(revenue2028(on, 1.5, '2027Q3', '2030Q4')).toBeGreaterThan(revenue2028(on, undefined, '2027Q3', '2030Q4'));
   });
 });
 
