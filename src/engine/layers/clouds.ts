@@ -19,6 +19,9 @@ const DEFAULT_LENDER = 'private-credit-other';
 /** Capex growth of a debt-funded cloud's expand / hold / shrink choice. */
 export const ACTION_GROWTH = { expand: 0.2, hold: 0, shrink: -0.2 } as const;
 const BUILDINGS_PAYEE = 'construction-and-power';
+/** Labs that belong to a firm with its own data centres: Gemini runs on Google's; Grok on SpaceX's, which are not a cloud in the model. */
+export const IN_HOUSE: Readonly<Record<string, string | undefined>> = { gemini: 'alphabet', spacex: undefined };
+export const runsInHouse = (lab: string): boolean => Object.hasOwn(IN_HOUSE, lab);
 const PCT = 100;
 const QUARTERS_PER_YEAR = 4;
 
@@ -91,6 +94,15 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
       if (o.payee !== moved?.buyer) elsewhere += take;
     }
     const split = splitOpenNeed(moved, left, elsewhere);
+    if (runsInHouse(lab)) { // never up for grabs
+      const home = IN_HOUSE[lab];
+      if (left <= 0) continue;
+      if (home && operating(s, home)) {
+        rentByCloud[home] += left;
+        flows.push({ quarter, from: lab, to: home, amountUsd: left, kind: 'compute-rent', label: 'Uses own data centres' });
+      } else flows.push({ quarter, from: lab, to: BUILDINGS_PAYEE, amountUsd: left, kind: 'operating-cost', label: 'Runs own data centres' });
+      continue;
+    }
     leftAll += upForGrabs(s, lab, need, Math.max(0, split.open), p);
     if (left <= 0) continue;
     for (const cloud of CLOUDS) {

@@ -120,10 +120,10 @@
     "max": 40
   },
   "labShareDrift": {
-    "value": 0.1,
+    "value": 0,
     "unit": "share per quarter",
-    "description": "How quickly spending shifts between AI labs towards the ones with better results each quarter.",
-    "source": "assumption",
+    "description": "Share of the market the leading AI lab takes from the others each quarter. 0 keeps the shares steady.",
+    "source": "assumption: 0, because the lead has changed hands (Anthropic 18% of Anthropic plus OpenAI sales in 2025Q1, 63% in 2026Q3), so nothing supports the leader always winning. 0.1 (the old value) is shown as a what-if",
     "min": 0,
     "max": 0.5
   },

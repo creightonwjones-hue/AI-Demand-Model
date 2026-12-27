@@ -311,6 +311,14 @@
     "currency": "USD"
   },
   {
+    "id": "gemini",
+    "name": "Gemini (Google)",
+    "layer": "labs",
+    "kind": "aggregate",
+    "xbrl": false,
+    "currency": "USD"
+  },
+  {
     "id": "ai-startups",
     "name": "AI Startups",
     "layer": "labs",

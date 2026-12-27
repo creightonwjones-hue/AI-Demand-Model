@@ -28,7 +28,10 @@ export function startConditions(cond: Conditions, id: StartCaseId, view: AsOfDat
   } else {
     const anthropic = latest(RUN_RATE.anthropic);
     if (anthropic === undefined) return undefined;
-    const now = net + anthropic, longRun = Math.log(1 + param(params, 'aiSpendLongRunQuarterlyGrowth'));
+    // The run-rates cover Anthropic and OpenAI; the estimated labs are taken to grow at the same rate.
+    const quarter = grid.quarters[last], openai = view.series(OPENAI_QUARTERLY).at(-1)?.value, ant = view.fact('anthropic', 'revenue', quarter)?.value;
+    if (openai === undefined || ant === undefined) return undefined;
+    const now = values[last] * (net + anthropic) / ((openai + ant) * QUARTERS_PER_YEAR), longRun = Math.log(1 + param(params, 'aiSpendLongRunQuarterlyGrowth'));
     const decay = 0.5 ** (1 / param(params, 'aiSpendGrowthHalfLifeQuarters'));
     let growth = Math.log(now / values[last]);
     values[last + 1] = now;

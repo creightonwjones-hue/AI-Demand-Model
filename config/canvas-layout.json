@@ -121,6 +121,7 @@
       "members": [
         "openai",
         "anthropic",
+        "gemini",
         "spacex",
         "ai-startups",
         "cerebras",

@@ -25,12 +25,12 @@ describe('a lower and a higher start', () => {
   it('low takes this quarter from the labs\' latest run-rates and fades growth from there', () => {
     const low = startConditions(cond, 'low', view, params, grid)!.aiSpend.values;
     expect(low[last]).toBe(a[last]);
-    expect(low[last + 1]).toBe(131e9);
+    expect(low[last + 1]).toBeCloseTo(131e9 * (16.956 + 10 + 2.186 + 0.68) / (16.956 + 10), -3); // the estimated labs grow alike
     for (let i = last + 1; i < low.length; i++) expect(low[i]).toBeLessThan(a[i]);
   });
   it('high counts OpenAI sales through cloud partners in full, at the same growth', () => {
     const high = startConditions(cond, 'high', view, params, grid)!.aiSpend.values;
-    expect(high[last]).toBeCloseTo((16.956e9 + 10e9 * 70 / 50) * 4, -3);
+    expect(high[last]).toBeCloseTo((16.956e9 + 10e9 * 70 / 50 + 2.186e9 + 0.68e9) * 4, -3);
     expect(high.at(-1)! / high[last]).toBeCloseTo(a.at(-1)! / a[last], 9);
   });
   it('is absent before the run-rates were known', () => {

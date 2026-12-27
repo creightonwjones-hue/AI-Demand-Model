@@ -2,6 +2,7 @@
 // round; VCs fund or pass by quantal choice on the lab's revenue growth (expected-return proxy), herding on the share
 // of recent rounds funded (information cascades) and market fear (VIX). A funded round is paid venture-capital → lab.
 import { fundingFrozen } from '../bust';
+import { fateOf } from '../lab-endings';
 import { makeRecord, theoryOn } from '../decisions';
 import type { EngineState } from '../init';
 import { param } from '../params';
@@ -34,7 +35,8 @@ export function decideVCs(s: EngineState, c: Conditions, p: EngineParams, th: Th
   for (const lab of Object.keys(s.market.labShares)) {
     if (s.active[lab] === false || s.defaulted[lab]) continue;
     const rev = s.memory[`rev:${lab}`] ?? 0, prev = s.memory[`rev-1:${lab}`];
-    const dues = s.obligations.filter(o => o.payer === lab && o.quarter === quarter && o.kind !== 'loan-draw').reduce((t, o) => t + o.amountUsd, 0);
+    // After a failure the lab pays only for compute it needs (lab-endings.ts), so its old contracts are not a reason to raise money.
+    const dues = fateOf(s, lab) ? 0 : s.obligations.filter(o => o.payer === lab && o.quarter === quarter && o.kind !== 'loan-draw').reduce((t, o) => t + o.amountUsd, 0);
     const burn = Math.max(0, Math.max(dues, rev * param(p, 'computeCostShare')) + rev * param(p, 'labOperatingCostRatio') - rev);
     const cash = Math.max(0, s.ledger.sheets[lab]?.cash ?? 0);
     if (burn <= 0 || cash / burn >= target || fundingFrozen(s)) continue;

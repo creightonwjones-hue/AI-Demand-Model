@@ -50,7 +50,9 @@ describe('stranded GPUs', () => {
     const out = stepClouds(s, stepDemand(s, cond, params), cond, params);
     expect(due(s, 'alphabet')).toBeCloseTo(contracted / 2, 0);
     // A little over half: Alphabet also rents out uncontracted compute, and wins back some of the rent it could not deliver.
-    expect(out.rentByCloud.alphabet).toBeLessThan(full.rentByCloud.alphabet * 0.6);
+    // Gemini runs in-house and Google serves it first, so its use is left out of the comparison.
+    const outside = (r: typeof full) => r.rentByCloud.alphabet - r.flows.filter(x => x.kind === 'compute-rent' && x.from === 'gemini').reduce((t, x) => t + x.amountUsd, 0);
+    expect(outside(out)).toBeLessThan(outside(full) * 0.6);
     expect(s.memory['stranded:alphabet']).toBeGreaterThan(0);
     expect(out.events.some(e => e.kind === 'stranded' && e.entityId === 'alphabet')).toBe(true);
     const total = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);

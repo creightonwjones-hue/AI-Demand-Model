@@ -86,9 +86,9 @@ export function sellUsedChips(s: EngineState, orders: Record<string, number>[], 
 }
 
 /** Whether lenders cover a lab's shortfall: its debt may not pass a multiple of its yearly revenue. A lab with no
- *  revenue in the model cannot be judged and is lent to as before. */
+ *  revenue in the model cannot be judged and is lent to as before; nor can SpaceX, whose rockets and Starlink are not in it. */
 export function labCanBorrow(s: EngineState, lab: string, short: number, quarterRevenue: number, p: EngineParams): boolean {
-  if (!labFailureOn(s) || !(quarterRevenue > 0)) return true;
+  if (!labFailureOn(s) || !(quarterRevenue > 0) || lab === 'spacex') return true;
   const debt = s.ledger.sheets[lab]?.debt.reduce((t, d) => t + d.principal, 0) ?? 0;
   return debt + short <= param(p, 'labMaxDebtToRevenue') * (1 - lendersCut(s)) * QUARTERS_PER_YEAR * quarterRevenue;
 }

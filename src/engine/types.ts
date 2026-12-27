@@ -119,7 +119,11 @@ export interface BaselineComparisons {
   demandCases?: DemandCaseResult[];
   /** What-ifs: an AI lab fails and shrinks, is bought or closes (lab-ending-cases.ts). */
   labEndings?: LabEndingResult[];
+  /** Checks on Gemini's estimated sales and on steady lab shares (lab-share-cases.ts). */
+  labShareCases?: LabShareResult[];
 }
+
+export interface LabShareResult { id: 'leader-keeps-winning' | 'gemini-low' | 'gemini-high'; nvidiaFy: { fy: number; usd: number }[] }
 
 export interface LabEndingResult {
   lab: string;

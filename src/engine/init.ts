@@ -150,6 +150,8 @@ export interface EngineState {
 /** Press-reported lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
 const LAB_REVENUE_SERIES: Record<string, { id: string; unit: 'USD per month' | 'USD per quarter' | 'USD per year' }> = {
   openai: { id: 'openai-revenue-quarterly-reported', unit: 'USD per quarter' },
+  gemini: { id: 'gemini-revenue-quarterly-estimate', unit: 'USD per quarter' },
+  spacex: { id: 'grok-revenue-quarterly-estimate', unit: 'USD per quarter' }, // Grok only, not SpaceX's other AI sales
 };
 const MONTHS_PER_QUARTER = 3;
 const QUARTERS_PER_YEAR = 4;
@@ -200,7 +202,8 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
   const modelled: Record<string, boolean> = {};
   const defaulted: Record<string, boolean> = {};
   for (const e of data.entities) {
-    active[e.id] = e.xbrl ? enteredBy(e.id) : true;
+    // Gemini is a product line that exists in the model only through its sales estimate, so it enters when that is known.
+    active[e.id] = e.id === 'gemini' ? data.series(LAB_REVENUE_SERIES.gemini.id).length > 0 : e.xbrl ? enteredBy(e.id) : true;
     defaulted[e.id] = false;
     const cash = active[e.id] ? opening(e.id, 'cash') : undefined;
     modelled[e.id] = cash === undefined;

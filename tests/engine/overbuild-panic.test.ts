@@ -69,7 +69,11 @@ describe('in the full model', () => {
     expect(total(a, '2029')).toBeLessThan(0.8 * total(b, '2029'));
     expect(a.invariantErrors).toEqual([]);
   });
-  it('without a failure panic changes nothing', () => {
-    expect(run(on).nvidia).toEqual(run(without('panicSpreads')).nvidia);
+  it('until somebody fails panic changes nothing', () => {
+    const a = run(on), b = run(without('panicSpreads'));
+    const first = a.events.find(e => e.kind === 'default')?.quarter ?? '9999Q1';
+    expect(first > '2029Q4').toBe(true);
+    const before = (r: typeof a) => r.nvidia.filter(q => q.quarter <= first);
+    expect(before(a)).toEqual(before(b));
   });
 });

@@ -3,7 +3,7 @@
 import type { QuarterKey } from '../data/schema';
 import type { BacktestReport, BacktestTarget } from '../engine/backtest';
 import { DEMAND_CASES } from '../engine/demand-cases';
-import type { DemandCaseResult, LabEndingResult, EngineBaseline, EngineEvent } from '../engine/types';
+import type { DemandCaseResult, LabEndingResult, LabShareResult, EngineBaseline, EngineEvent } from '../engine/types';
 import { escapeHtml as esc, formatUsd } from './format';
 
 export interface EngineSummary {
@@ -14,6 +14,7 @@ export interface EngineSummary {
   demandCases: DemandCaseResult[];
   /** What-ifs: an AI lab fails, by how it ends. */
   labEndings: LabEndingResult[];
+  labShareCases: LabShareResult[];
   capex: { year: number; model: number; guidance?: number }[];
   /** Growth of the four firms' combined capex by calendar year, model against analysts' consensus (a check only). */
   capexGrowth: { year: number; model: number; consensus?: number }[];
@@ -82,7 +83,7 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   return {
     mode: backtest.decisionsMode ?? 'rules',
     ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
-    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
+    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], labShareCases: cmp.labShareCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
     fitMape: backtest.calibration?.fitMape, holdoutMape: backtest.calibration?.holdoutMape,
@@ -183,6 +184,7 @@ export function engineSection(s: EngineSummary): string {
     </div>
 
     ${casesBlock(s)}
+    ${labSharesBlock(s)}
     ${endingsBlock(s)}
     <h3>Backtest</h3>
     <p class="foot lead">Average error (MAPE) one to eight quarters ahead, from each quarter 2023Q1–2026Q2, starting from what was public
@@ -220,9 +222,30 @@ function casesBlock(s: EngineSummary): string {
     <div class="scroll"><table class="t stack"><thead><tr><th>Growth fades</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th class="num">FY${years.at(-1)} from a lower / higher start</th><th class="num">AI lab sales a year, end of 2030</th><th>Defaults</th><th>Rests on</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+const SHARE_TEXT = {
+  'leader-keeps-winning': ['The leading lab keeps winning', 'Anthropic takes 10% of its rivals’ sales every quarter'],
+  'gemini-low': ['Gemini is smaller', '$1.2B of sales in 2026Q3 instead of $2.2B, from business market shares'],
+  'gemini-high': ['Gemini is bigger', '$2.8B of sales in 2026Q3 instead of $2.2B, from business market shares'],
+} as const;
+
+/** Which AI labs' sales the forecast rests on, and what changes if the softest assumptions are wrong. */
+function labSharesBlock(s: EngineSummary): string {
+  if (!s.labShareCases.length) return '';
+  const base = s.demandCases.find(c => c.id === 'slow')?.nvidiaFy;
+  const years = s.labShareCases[0].nvidiaFy.map(y => y.fy);
+  const row = (name: string, xs: { fy: number; usd: number }[], what: string) =>
+    `<tr><td><b>${name}</b></td>${xs.map(y => `<td class="num" data-label="FY${y.fy}">${formatUsd(y.usd)}</td>`).join('')}<td data-label="What changes">${what}</td></tr>`;
+  return `<h3>NVIDIA revenue if the AI labs’ sales are split differently</h3>
+    <p class="foot lead">Sales behind the forecast, 2026Q3: Anthropic $17.0B (reported), OpenAI $10.0B (press reports), Gemini about $2.2B (our estimate from
+      Google’s token counts, without app subscriptions) and Grok about $0.7B (one analyst’s estimate). Meta publishes nothing for Muse, so it counts as zero.
+      Each lab is assumed to keep its share.</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>If</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th>What changes</th></tr></thead><tbody>${
+      base ? row('As forecast', base, 'The slow case above') : ''}${s.labShareCases.map(r => row(SHARE_TEXT[r.id][0], r.nvidiaFy, SHARE_TEXT[r.id][1])).join('')}</tbody></table></div>`;
+}
+
 const ENDING_TEXT = {
   shrinks: ['Shrinks', 'Goes bankrupt but keeps running: loses 15% of its customers’ spending and cannot grow for six quarters'],
-  bought: ['Gets bought', 'Its largest big-tech backer takes it over and moves the work to its own data centres'],
+  bought: ['Gets bought', 'Its largest big-tech backer takes it over and moves the work to its own data centres; some customers leave'],
   closes: ['Shuts down', 'Stops completely; customers take a year to move'],
 } as const;
 
@@ -238,8 +261,8 @@ function endingsBlock(s: EngineSummary): string {
       <td data-label="What happens">${ENDING_TEXT[r.ending][1]}</td></tr>`).join('');
   return `<h3>NVIDIA revenue if an AI lab fails</h3>
     <p class="foot lead">What-ifs, not predictions: the lab is made to fail in ${esc(s.labEndings[0].quarter)}. No AI lab this size has failed, so there are no odds.
-      A quarter of the spending the lab loses is assumed to disappear and the rest to move to its rival; the second-last column shows 10% and 50% instead.
-      Google, xAI and Meta’s own AI sales are not in the model yet, so customers have only one lab to move to. Differences of a few percent between rows are noise.</p>
+      A quarter of the spending the lab loses is assumed to disappear and the rest to move to its rivals; the second-last column shows 10% and 50% instead.
+      Customers can move to the other labs in the model: Anthropic, OpenAI, Gemini or Grok. Differences of a few percent between rows are noise.</p>
     <div class="scroll"><table class="t stack"><thead><tr><th>If</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th class="num">${lostLabel}</th><th>What happens</th></tr></thead><tbody>${
       base ? `<tr><td><b>No lab fails</b></td>${cells(base)}<td class="num" data-label="${lostLabel}"><span class="muted">n/a</span></td><td data-label="What happens">The slow case above</td></tr>` : ''}${rows}</tbody></table></div>`;
 }

@@ -22,10 +22,9 @@ describe('how a failed lab ends', () => {
     const none = after(go(undefined, 'anthropic', 0.25, demand));
     for (const e of LAB_ENDINGS) for (const lost of [0.1, 0.5]) expect(after(go(e, 'anthropic', lost, demand))).toBeLessThan(none);
   });
-  // OpenAI is a small part of modelled sales by then, and firms move spending in 10% steps, so allow 1% of noise.
-  it.each(['slow', 'medium', 'fast'] as const)('OpenAI failing never helps NVIDIA by more than step noise (%s demand)', demand => {
+  it.each(['slow', 'medium', 'fast'] as const)('OpenAI failing never helps NVIDIA (%s demand)', demand => {
     const none = after(go(undefined, 'openai', 0.25, demand));
-    for (const e of LAB_ENDINGS) for (const lost of [0.1, 0.5]) expect(after(go(e, 'openai', lost, demand))).toBeLessThan(none * 1.011);
+    for (const e of LAB_ENDINGS) for (const lost of [0.1, 0.5]) expect(after(go(e, 'openai', lost, demand))).toBeLessThan(none);
   });
   it('a failure can only lower total AI spending, in every quarter, and the books balance', () => {
     for (const e of LAB_ENDINGS) {
@@ -33,8 +32,8 @@ describe('how a failed lab ends', () => {
       expect(runs[e].invariantErrors).toEqual([]);
     }
   });
-  it('customers move to the rival over time, and what is lost stays lost', () => {
-    const gone = (q: string) => 1 - (spend(runs.closes, q, 'openai') - spend(base, q, 'openai')) / spend(base, q, 'anthropic');
+  it('customers move to the rivals over time, and what is lost stays lost', () => {
+    const gone = (q: string) => 1 - ['openai', 'gemini', 'spacex'].reduce((t, l) => t + spend(runs.closes, q, l) - spend(base, q, l), 0) / spend(base, q, 'anthropic');
     expect(gone('2027Q4')).toBeCloseTo(1 - 0.75 / 4, 6);
     expect(gone('2028Q3')).toBeCloseTo(0.25, 6);
     expect(gone('2030Q4')).toBeCloseTo(0.25, 6);

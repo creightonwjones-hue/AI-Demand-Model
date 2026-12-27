@@ -576,3 +576,32 @@ revenue is summed; run-rates are still checks only.
   With the switched-off theory `labCompetition` on, closing Anthropic still raises FY2029 (542 against 518): fix before turning it on.
   Orders still do not collapse before anyone fails, as they did in telecom; that is not built.
 - Next: Gemini, Grok and Muse as sellers of AI (sources first), then refit. The refit proposal predates this change and is still not live.
+
+## Done 2026-12-27: Gemini and Grok added, steady lab shares (owner decision "Build both")
+- **Gemini** (`gemini-revenue-quarterly-estimate`, new lab `gemini`): Alphabet's API tokens per minute x $0.52 per million tokens (OpenRouter
+  closed-model average, October 2026, held constant): $0.48B in 2025Q3 to $2.19B in 2026Q3; 2025Q1-Q2 are rougher. Leaves out app
+  subscriptions. Range $1.2B-$2.8B from Menlo Ventures' business shares (Menlo is an Anthropic investor).
+- **Grok** (`grok-revenue-quarterly-estimate`, lab `spacex`): $107M in 2025Q3 (Bloomberg, internal documents) to $0.68B in 2026Q3 (one analyst's
+  9% of SpaceX's $7.56B AI segment); the quarters between are interpolated. The rest of the segment is mostly rent from other AI firms.
+- **Muse**: listed, zero; Meta publishes nothing. All estimates have status `unverified` and are known from 2026-10-31 (no look-ahead).
+- Gemini runs on Google's data centres, Grok on SpaceX's own (a cost, not rent to a cloud); neither signs cloud leases. SpaceX is not judged on Grok
+  sales alone, so it cannot fail for lack of lenders in the lab-failure rule.
+- **`labShareDrift` 0.1 -> 0**: labs keep their shares (Anthropic 57%, OpenAI 34%, Gemini 7%, Grok 2%). The old rule is a what-if on the page
+  (`src/engine/lab-share-cases.ts`), with Gemini low and high.
+- Bug fixed: a failed lab kept raising money for contracts it no longer pays.
+
+| NVIDIA $B, slow case | FY2027 | FY2028 | FY2029 | FY2030 | FY2031 |
+|---|---|---|---|---|---|
+| Before | 392 | 528 | 524 | 529 | 590 |
+| Now (CoreWeave fails 2030Q2) | 393 | 532 | 534 | 532 | 615 |
+| Medium / fast now | 392 / 392 | 508 / 504 | 476 / 429 | 448 / 287 | 456 / 231 |
+| Leader keeps winning | 393 | 525 | 539 | 555 | 648 |
+| Gemini low / high | 392 / 393 | 531 / 532 | 533 / 535 | 530 / 533 | 613 / 616 |
+| Anthropic shrinks / bought / closes | 393 | 532 / 532 / 531 | 530 / 540 / 468 | 519 / 515 / 472 | 561 / 538 / 545 |
+| OpenAI shrinks / bought / closes | 393 | 532 / 531 / 531 | 530 / 533 / 522 | 524 / 523 / 516 | 587 / 606 / 582 |
+
+- Backtest fit 11.3 -> 10.5, held out 13.8 -> 12.0. Not a clean gain: the backtest feeds in what AI spending turned out to be, now including
+  the new estimates, and the share of the gain due to steady shares was not separated.
+- **Limits.** NVIDIA is lower in total in every failure case, but Anthropic bought is 1% above no failure in FY2029. Gemini's chips are treated like
+  any other Google computing, not as all Google-made. In a slump OpenAI now needs a drop to 5% of spending, not 10%, before lenders stop.
+- Next: refit on this setup (`npm run engine:refit`); `config/refit-candidate.json` is out of date and not live.

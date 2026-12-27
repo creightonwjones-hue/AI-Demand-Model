@@ -9,7 +9,7 @@
 // Customers are counted, not assumed: each quarter the model first works out what they would have spent with the lab had it not
 // failed. What the lab no longer serves is split: `labFailureLostShare` of it is never spent, the rest moves to the healthy labs,
 // evenly over `labSwitchQuarters`. So a failure can only lower total AI spending, never raise it. Only labs with sales in the model
-// can take customers (no Gemini, Grok or Muse yet); with no healthy lab left, all of it is lost.
+// can take customers (Meta's Muse has none); with no healthy lab left, all of it is lost.
 import type { Obligation } from './contracts';
 import type { EngineState } from './init';
 import type { DemandOut } from './layers/demand';

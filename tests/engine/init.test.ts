@@ -119,11 +119,13 @@ describe('initState (real data at 2026Q4, asOf 2026-11-26)', () => {
     expect(s.notes.some(n => /installed GPU base/i.test(n))).toBe(true)
   })
 
-  it('splits lab shares by revenue among labs with data (Anthropic facts, OpenAI press-reported quarters)', () => {
+  it('splits lab shares by revenue among labs with data (Anthropic facts, OpenAI press-reported quarters, Gemini and Grok estimates)', () => {
     const anthropic = v.fact('anthropic', 'revenue', '2026Q3')!.value
-    const openai = v.series('openai-revenue-quarterly-reported').at(-1)!.value
-    expect(s.market.labShares.anthropic).toBeCloseTo(anthropic / (anthropic + openai), 6)
-    expect(s.market.labShares.openai).toBeCloseTo(openai / (anthropic + openai), 6)
+    const last = (id: string) => v.series(id).at(-1)!.value
+    const openai = last('openai-revenue-quarterly-reported')
+    const all = anthropic + openai + last('gemini-revenue-quarterly-estimate') + last('grok-revenue-quarterly-estimate')
+    expect(s.market.labShares.anthropic).toBeCloseTo(anthropic / all, 6)
+    expect(s.market.labShares.openai).toBeCloseTo(openai / all, 6)
     expect(s.market.labShareBasis).toMatchObject({ anthropic: 'revenue', openai: 'revenue', 'ai-startups': 'no-data', mistral: 'no-data' })
     expect(s.market.labShares['ai-startups']).toBe(0)
   })
@@ -144,7 +146,7 @@ describe('initState (early start, asOf 2023-03-31)', () => {
     expect(s.ledger.sheets.anthropic.cash).toBe(0)
   })
   it('gives labs equal shares, flagged, when no lab revenue was public', () => {
-    const labs = build.entities.filter(e => e.layer === 'labs' && e.group !== 'ai-apps').map(e => e.id)
+    const labs = build.entities.filter(e => e.layer === 'labs' && e.group !== 'ai-apps' && e.id !== 'gemini').map(e => e.id) // Gemini enters with its estimate
     for (const id of labs) {
       expect(s.market.labShares[id], id).toBeCloseTo(1 / labs.length, 10)
       expect(s.market.labShareBasis[id], id).toBe('equal')
