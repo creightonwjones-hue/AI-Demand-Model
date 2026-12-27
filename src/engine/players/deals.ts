@@ -19,6 +19,7 @@ import { nashBargain } from '../games';
 import type { EngineState } from '../init';
 import { CLOUDS, DEBT_FUNDED } from '../layers/clouds';
 import { realisationRates } from '../estimates';
+import { fateOf } from '../lab-endings';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 
@@ -154,7 +155,7 @@ export function decideDeals(s: EngineState, c: Conditions, p: EngineParams, _th:
     return capex > 0 ? inflow / capex : Infinity;
   };
   for (const lab of Object.keys(s.market.labShares)) {
-    if (!operating(lab)) continue;
+    if (!operating(lab) || fateOf(s, lab)) continue; // nobody signs a long lease with a lab that has failed
     const need = (s.memory[`rev:${lab}`] ?? 0) * param(p, 'computeCostShare');
     const contracted = s.obligations.filter(o => o.payer === lab && o.kind === 'compute-rent' && ahead.has(o.quarter)).reduce((t, o) => t + o.amountUsd, 0) / LOOKAHEAD;
     const gap = need - contracted;

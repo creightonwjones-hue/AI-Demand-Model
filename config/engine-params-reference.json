@@ -1424,6 +1424,38 @@
     "min": 0,
     "max": 12
   },
+  "labFailureCustomerLoss": {
+    "value": 0.15,
+    "unit": "share of its customers' spending",
+    "description": "Spending a failed AI lab loses within a year when it keeps running or is bought.",
+    "source": "WorldCom's revenue fell from $37.7B in 2001 to $32.2B in 2002, the year it went bankrupt (10-K for 2002, https://www.sec.gov/Archives/edgar/data/0000723527/000119312504039709/d10k.htm); one company in another industry",
+    "min": 0,
+    "max": 1
+  },
+  "labFailureLostShare": {
+    "value": 0.25,
+    "unit": "share of the spending a failed lab no longer serves",
+    "description": "How much of the spending a failed AI lab no longer serves disappears instead of moving to other labs. Shown at 10% and 50% too.",
+    "source": "assumption: no AI lab has failed yet. In a survey 55% of technology chiefs had already changed model provider at least once (https://www.dataiku.com/blog/ai-switching-problem), so most spending is assumed to move",
+    "min": 0,
+    "max": 1
+  },
+  "labSwitchQuarters": {
+    "value": 4,
+    "unit": "quarters",
+    "description": "How long customers of a failed AI lab take to move to other labs.",
+    "source": "assumption: 89% of executives think they could switch within four weeks but only 6% without disruption (Zapier survey 2026-04, https://www.morningstar.com/news/business-wire/20260402086941/)",
+    "min": 1,
+    "max": 12
+  },
+  "labBankruptcyQuarters": {
+    "value": 6,
+    "unit": "quarters",
+    "description": "How long a failed AI lab that keeps running cannot grow.",
+    "source": "assumption: between Core Scientific (13 months in bankruptcy, 2022-12 to 2024-01) and WorldCom (21 months, 2002-07 to 2004-04)",
+    "min": 1,
+    "max": 12
+  },
   "microsoftOpenAiStakeUsd": {
     "value": 135000000000,
     "unit": "USD",

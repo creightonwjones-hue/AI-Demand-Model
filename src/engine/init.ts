@@ -109,6 +109,8 @@ export interface EngineState {
   pipeline: PipelineItem[];
   active: Record<string, boolean>; // entity has entered the model
   defaulted: Record<string, boolean>;
+  /** What became of each failed AI lab (lab-endings.ts); absent until one fails. */
+  labFates?: Record<string, import('./lab-endings').LabFate>;
   /** Extension: true when the entity's opening balances are not reported facts (outputs are modelled, not actuals). */
   modelled: Record<string, boolean>;
   /** Extension: plain-language caveats about the opening state (stale facts, placeholders, missing quarters). */

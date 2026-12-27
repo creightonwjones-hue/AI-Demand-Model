@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { latestBuildDate } from '../../src/engine/backtest';
 import { caseParams, caseResult, DEFAULT_CASE, DEMAND_CASES } from '../../src/engine/demand-cases';
 import { startConditions, type StartCaseId } from '../../src/engine/start-cases';
+import { labEndingCases } from '../../src/engine/lab-ending-cases';
 import { makeGrid } from '../../src/engine/grid';
 import { param } from '../../src/engine/params';
 import { loadParams, loadTheories } from '../../src/engine/node-io';
@@ -44,6 +45,7 @@ const demandCases = DEMAND_CASES.map(c => {
   }
   return { ...caseResult(c.id, r, conditions.aiSpend.values[grid.quarters.length - 1]), lastFyIfStart };
 });
+const labEndings = labEndingCases({ build, params, asOf, start, theories });
 const { fitMape, holdoutMape, overfitWarning } = JSON.parse(readFileSync('data/build/backtest.json', 'utf8')).calibration as
   { fitMape: number; holdoutMape: number; overfitWarning: boolean };
 
@@ -64,11 +66,13 @@ const comparisons: BaselineComparisons = {
     return growth === undefined ? [] : [{ year, growth }];
   }),
   demandCases,
+  labEndings,
 };
 const warnings = [...baselineWarnings(run.events), ...politicsWarnings(run, (build.politics?.rows ?? []).filter(r => r.asKnownAt <= asOf))];
 const baseline: EngineBaseline = { ...run, overfitWarning, comparisons, warnings };
 writeJson('data/build/engine-baseline.json', baseline);
-writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons: { ...comparisons, demandCases: undefined } });
+writeJson('data/build/engine-baseline-rules.json', { ...rulesRun, comparisons: { ...comparisons, demandCases: undefined, labEndings: undefined } });
 for (const c of demandCases) console.log(`demand fades ${c.id.padEnd(6)} NVIDIA $B ${c.nvidiaFy.map(y => `FY${y.fy} ${(y.usd / 1e9).toFixed(0)}`).join('  ')}  ${c.defaults.map(d => `${d.entityId} fails ${d.quarter}`).join(', ')}`);
+for (const e of labEndings) console.log(`${e.lab} ${e.ending.padEnd(7)} NVIDIA $B ${e.nvidiaFy.map(y => `FY${y.fy} ${(y.usd / 1e9).toFixed(0)}`).join('  ')}`);
 for (const w of warnings) console.log(`warning: ${w}`);
 console.log(`baseline asOf ${asOf} start ${start}; fit ${fitMape.toFixed(1)}% holdout ${holdoutMape.toFixed(1)}%${overfitWarning ? ' (overfit warning)' : ''}`);

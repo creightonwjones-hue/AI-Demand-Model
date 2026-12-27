@@ -240,7 +240,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
     s.defaulted[id] = true;
     if (CLOUDS.includes(id)) seizeFleet(s, id);
     if (!LABS.has(id)) return;
-    const c = closeLab(s, id, p);
+    const c = closeLab(s, id, per[id]?.revenue ?? 0, p);
     lost.stakes = Object.values(c.losses).reduce((t, x) => t + x, 0);
     for (const [b, usd] of Object.entries(c.losses)) losses[b] = (losses[b] ?? 0) + usd;
     return c.events;

@@ -117,6 +117,17 @@ export interface BaselineComparisons {
   capexConsensusGrowth?: { year: number; growth: number }[];
   /** The baseline under each demand case (demand-cases.ts). */
   demandCases?: DemandCaseResult[];
+  /** What-ifs: an AI lab fails and shrinks, is bought or closes (lab-ending-cases.ts). */
+  labEndings?: LabEndingResult[];
+}
+
+export interface LabEndingResult {
+  lab: string;
+  ending: import('./lab-endings').LabEnding;
+  quarter: QuarterKey;
+  nvidiaFy: { fy: number; usd: number }[];
+  /** NVIDIA revenue in the last fiscal year if less or more of the lab's lost spending never comes back. */
+  lastFyIfLost: { low: number; high: number };
 }
 
 export interface DemandCaseResult {

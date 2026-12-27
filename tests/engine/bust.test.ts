@@ -14,8 +14,8 @@ const fails = (r: R) => r.events.filter(e => e.kind === 'default').map(e => e.en
 
 const slump = run({ spendScale: { from: '2027Q3', factor: 0.1 } });
 const slumpOff = run({ spendScale: { from: '2027Q3', factor: 0.1 } }, without('fireSale', 'labFailure'));
-const anth = run({ labFailure: { lab: 'anthropic', quarter: '2027Q3' } });
-const anthOff = run({ labFailure: { lab: 'anthropic', quarter: '2027Q3' } }, without('fireSale', 'labFailure'));
+const anth = run({ labFailure: { lab: 'anthropic', quarter: '2027Q3', ending: 'closes' } });
+const anthOff = run({ labFailure: { lab: 'anthropic', quarter: '2027Q3', ending: 'closes' } }, without('fireSale', 'labFailure'));
 
 describe('used-chip market', () => {
   it('prices fall with the volume on sale and with fewer buyers', () => {
@@ -63,7 +63,7 @@ describe('lab failure', () => {
     for (const r of [slump, anth]) expect(r.invariantErrors).toEqual([]);
   });
   it('survives every modelled lab failing', () => {
-    const r = run({ spendScale: { from: '2027Q3', factor: 0.1 }, labFailure: { lab: 'anthropic', quarter: '2027Q3' } });
+    const r = run({ spendScale: { from: '2027Q3', factor: 0.1 }, labFailure: { lab: 'anthropic', quarter: '2027Q3', ending: 'closes' } });
     expect(r.invariantErrors).toEqual([]);
     expect(r.nvidia.every(q => Number.isFinite(q.revenue))).toBe(true);
   });

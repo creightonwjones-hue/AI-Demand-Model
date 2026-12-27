@@ -3,7 +3,7 @@
 import type { QuarterKey } from '../data/schema';
 import type { BacktestReport, BacktestTarget } from '../engine/backtest';
 import { DEMAND_CASES } from '../engine/demand-cases';
-import type { DemandCaseResult, EngineBaseline, EngineEvent } from '../engine/types';
+import type { DemandCaseResult, LabEndingResult, EngineBaseline, EngineEvent } from '../engine/types';
 import { escapeHtml as esc, formatUsd } from './format';
 
 export interface EngineSummary {
@@ -12,6 +12,8 @@ export interface EngineSummary {
   nvidiaFy: { fy: number; model: number; consensus?: number }[];
   /** NVIDIA revenue by fiscal year under each demand case. */
   demandCases: DemandCaseResult[];
+  /** What-ifs: an AI lab fails, by how it ends. */
+  labEndings: LabEndingResult[];
   capex: { year: number; model: number; guidance?: number }[];
   /** Growth of the four firms' combined capex by calendar year, model against analysts' consensus (a check only). */
   capexGrowth: { year: number; model: number; consensus?: number }[];
@@ -80,7 +82,7 @@ export function engineSummary(baseline: EngineBaseline, backtest: BacktestReport
   return {
     mode: backtest.decisionsMode ?? 'rules',
     ...(ablation ? { ablation: ablation.ablation, gate: { pass: ablation.gate.pass, failing: ablation.gate.failing, gamesHoldoutMape: ablation.gate.gamesHoldoutMape, rulesHoldoutMape: ablation.gate.rulesHoldoutMape } } : {}),
-    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
+    asOf: baseline.asOf, start: baseline.start, nvidiaFy, demandCases: cmp.demandCases ?? [], labEndings: cmp.labEndings ?? [], capex, capexGrowth, turns, backtest: rows, nvidiaBacktest,
     supplyBoundQuarters: [...new Set(events.filter(e => e.kind === 'supply-bound').map(e => e.quarter))],
     events, overfitWarning: baseline.overfitWarning,
     fitMape: backtest.calibration?.fitMape, holdoutMape: backtest.calibration?.holdoutMape,
@@ -181,6 +183,7 @@ export function engineSection(s: EngineSummary): string {
     </div>
 
     ${casesBlock(s)}
+    ${endingsBlock(s)}
     <h3>Backtest</h3>
     <p class="foot lead">Average error (MAPE) one to eight quarters ahead, from each quarter 2023Q1–2026Q2, starting from what was public
       45 days after the quarter ended. Later conditions and deals follow what actually happened. Benchmarks: naive (last value),
@@ -215,6 +218,30 @@ function casesBlock(s: EngineSummary): string {
       a chance on any of them. Everything else on this page uses the slow case. OpenAI does not publish its sales, so the start uses press reports.
       Lower start: AI labs grow this quarter only as far as their latest reported run-rates. Higher start: OpenAI's sales counted the way Anthropic counts its own.</p>
     <div class="scroll"><table class="t stack"><thead><tr><th>Growth fades</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th class="num">FY${years.at(-1)} from a lower / higher start</th><th class="num">AI lab sales a year, end of 2030</th><th>Defaults</th><th>Rests on</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+const ENDING_TEXT = {
+  shrinks: ['Shrinks', 'Goes bankrupt but keeps running: loses 15% of its customers’ spending and cannot grow for six quarters'],
+  bought: ['Gets bought', 'Its largest big-tech backer takes it over and moves the work to its own data centres'],
+  closes: ['Shuts down', 'Stops completely; customers take a year to move'],
+} as const;
+
+/** NVIDIA revenue if an AI lab fails, by how it ends. */
+function endingsBlock(s: EngineSummary): string {
+  if (!s.labEndings.length) return '';
+  const base = s.demandCases.find(c => c.id === 'slow')?.nvidiaFy;
+  const years = s.labEndings[0].nvidiaFy.map(y => y.fy);
+  const cells = (xs: { fy: number; usd: number }[]) => xs.map(y => `<td class="num" data-label="FY${y.fy}">${formatUsd(y.usd)}</td>`).join('');
+  const lostLabel = `FY${years.at(-1)} if 10% / 50% is lost`;
+  const rows = s.labEndings.map(r => `<tr><td><b>${r.lab === 'openai' ? 'OpenAI' : 'Anthropic'}: ${ENDING_TEXT[r.ending][0].toLowerCase()}</b></td>${cells(r.nvidiaFy)}
+      <td class="num" data-label="${lostLabel}">${formatUsd(r.lastFyIfLost.low)} / ${formatUsd(r.lastFyIfLost.high)}</td>
+      <td data-label="What happens">${ENDING_TEXT[r.ending][1]}</td></tr>`).join('');
+  return `<h3>NVIDIA revenue if an AI lab fails</h3>
+    <p class="foot lead">What-ifs, not predictions: the lab is made to fail in ${esc(s.labEndings[0].quarter)}. No AI lab this size has failed, so there are no odds.
+      A quarter of the spending the lab loses is assumed to disappear and the rest to move to its rival; the second-last column shows 10% and 50% instead.
+      Google, xAI and Meta’s own AI sales are not in the model yet, so customers have only one lab to move to. Differences of a few percent between rows are noise.</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>If</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th class="num">${lostLabel}</th><th>What happens</th></tr></thead><tbody>${
+      base ? `<tr><td><b>No lab fails</b></td>${cells(base)}<td class="num" data-label="${lostLabel}"><span class="muted">n/a</span></td><td data-label="What happens">The slow case above</td></tr>` : ''}${rows}</tbody></table></div>`;
 }
 
 /** Which theories survived ablation: held-out (2026) error with every theory on, and with each one switched off. */

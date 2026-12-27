@@ -6,7 +6,7 @@ import { buildConditions } from './conditions';
 import { decide } from './decide';
 import { RULES_MODE } from './decisions';
 import { rescheduleCommitment, scheduleObligations } from './contracts';
-import { closedLab } from './bust';
+import { applyLabFates, contractStands, cutContracts, reopenLabs, type LabEnding } from './lab-endings';
 import { realisationFactors } from './players/deals';
 import { param } from './params';
 import { energisedMw, initPower, pipelineMw, powerStep } from './power/sites';
@@ -39,13 +39,13 @@ export interface EngineInput {
  * signalFloor: every warning sign reads at least `value` (0–1) up to and including quarter `until` (always, if absent).
  * demandScale: the labs' compute need is multiplied by `factor` from quarter `from` on (a demand surprise).
  * spendScale: what customers spend on AI is multiplied by `factor` from quarter `from` on (labs lose the revenue too).
- * labFailure: the lab fails in that quarter whatever its finances (bust.ts).
+ * labFailure: the lab fails in that quarter whatever its finances (bust.ts) and ends as `ending` (lab-endings.ts; default 'shrinks').
  */
 export interface Scenario {
   signalFloor?: { value: number; until?: QuarterKey };
   demandScale?: { from: QuarterKey; factor: number };
   spendScale?: { from: QuarterKey; factor: number };
-  labFailure?: { lab: string; quarter: QuarterKey };
+  labFailure?: { lab: string; quarter: QuarterKey; ending?: LabEnding };
 }
 
 const NVIDIA = 'nvidia';
@@ -108,7 +108,7 @@ export function refreshObligations(s: EngineState, build: BuildData, params: Eng
   const pastDraw = new Set(all.filter(o => o.kind === 'loan-draw' && o.quarter < now).map(o => o.dealId));
   const opening = new Set(s.obligations.map(o => o.dealId));
   s.obligations = all.filter(o => o.quarter >= now && !(pastDraw.has(o.dealId) && !opening.has(o.dealId))
-    && !closedLab(s, o.payer) && !closedLab(s, o.payee));
+    && contractStands(s, o));
   s.deals = Object.fromEntries(deals.map(d => [d.id, d]));
   activateDealParties(s);
 }
@@ -166,6 +166,7 @@ export function runOnePath(input: EngineInput): RunResult {
     }
     s.q = i;
     applyPanic(s, conditions, params);
+    reopenLabs(s);
     const next = [quarterEnd(q), knownUntil].sort()[0];
     if (next > knownDate) { knownDate = next; refreshObligations(s, build, params, knownDate, i); }
 
@@ -180,6 +181,8 @@ export function runOnePath(input: EngineInput): RunResult {
     const surprise = s.scenario?.demandScale;
     if (surprise && q >= surprise.from)
       for (const lab of Object.keys(demand.computeNeedUsd)) demand.computeNeedUsd[lab] *= surprise.factor;
+    applyLabFates(s, demand, params);
+    cutContracts(s, demand, params);
     const clouds = stepClouds(s, demand, conditions, params);
     const chips = stepChips(s, clouds, conditions, params);
     const fin = stepFinance(s, [...demand.flows, ...clouds.flows, ...chips.flows], params,

@@ -5,6 +5,7 @@ import { newLoanPct, otherBusinessCash, shutOut } from '../credit-rating';
 import { theoryOn } from '../decisions';
 import { noteDemand } from '../demand-pull';
 import { kalmanStep } from '../games';
+import { growthCap, movedToBuyer, splitOpenNeed, upForGrabs } from '../lab-endings';
 import { param } from '../params';
 import { acceleratorsFor, cloudUnits, energisedMw, mwFor, pipelineMw } from '../power/sites';
 import type { Conditions, EngineEvent, EngineParams, Flow } from '../types';
@@ -78,7 +79,8 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
   // 1. Rent: contracted clouds first (paid as obligations by the finance layer), remainder by capacity share.
   let needAll = 0, leftAll = 0;
   for (const [lab, need] of Object.entries(d.computeNeedUsd)) {
-    let left = need;
+    let left = need, elsewhere = 0;
+    const moved = movedToBuyer(s, lab, p);
     needAll += Math.max(0, need);
     for (const o of s.obligations) {
       if (left <= 0) break;
@@ -86,11 +88,13 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
       const take = Math.min(left, o.amountUsd);
       rentByCloud[o.payee] += take;
       left -= take;
+      if (o.payee !== moved?.buyer) elsewhere += take;
     }
-    leftAll += Math.max(0, left);
+    const split = splitOpenNeed(moved, left, elsewhere);
+    leftAll += upForGrabs(s, lab, need, Math.max(0, split.open), p);
     if (left <= 0) continue;
     for (const cloud of CLOUDS) {
-      const amount = left * shares[cloud];
+      const amount = split.open * shares[cloud] + (cloud === moved?.buyer ? split.buyer : 0);
       if (amount <= 0) continue;
       rentByCloud[cloud] += amount;
       flows.push({ quarter, from: lab, to: cloud, amountUsd: amount, kind: 'compute-rent', label: 'Rents compute' });
@@ -100,6 +104,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
   // Share of the labs' compute need not under contract this quarter (hyperscaler restraint: contestedness).
   if (needAll > 0) s.memory.uncontracted = leftAll / needAll;
   noteDemand(s, c, needAll, p);
+  const cap = growthCap(s, needAll);
 
   // 2. Capex: expected rent growth updates toward observed growth; capacity is built for expected rent × overshoot.
   const creditOpen = c.creditSpread.values[qi] <= param(p, 'maxLendingCreditSpread');
@@ -112,7 +117,7 @@ export function stepClouds(s: EngineState, d: DemandOut, c: Conditions, p: Engin
     const rent = rentByCloud[cloud];
     const lastKey = `rent:${cloud}`;
     const last = s.memory[lastKey];
-    if (last !== undefined && last > 0) updateExpectation(s, cloud, seenGrowth(s, cloud, rent, last, p), p);
+    if (last !== undefined && last > 0) updateExpectation(s, cloud, Math.min(cap, seenGrowth(s, cloud, rent, last, p)), p);
     s.memory[lastKey] = rent;
     const expectedRent = rent * (1 + (s.expectations[cloud] ?? 0));
     // Capex momentum: last quarter's AI capex (opening: last reported capex × hyperscalerAiCapexShare) extrapolated with

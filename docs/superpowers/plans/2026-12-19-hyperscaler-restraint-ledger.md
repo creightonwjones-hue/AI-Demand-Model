@@ -547,3 +547,32 @@ revenue is summed; run-rates are still checks only.
   12.5 refit), so it may be too strong; without the demand anchor it is higher live (14.5) but lower refitted (12.8). No switch was changed.
 - The table of theories on the data page is still the 2026-12-21 run and lacks the newer theories.
 - Next: make a lab failure cut total AI spending, extend the test to compare against no failure, then refit again.
+
+## Done 2026-12-27 (later still): three endings for a failed AI lab
+
+- Owner: "how the hell if Anthropic fails would Nvidia benefit"; chose three endings, shown without odds. Code `src/engine/lab-endings.ts`,
+  page table `src/engine/lab-ending-cases.ts` (data page), tests `tests/engine/lab-endings.test.ts`.
+  - **Shrinks**: bankruptcy, keeps running, loses 15% of spending in a year, no growth for 6 quarters, drops contracts beyond its need, old debt gone.
+  - **Bought**: by its largest big-tech backer (Anthropic → Amazon, OpenAI → Microsoft); loses 15%; compute moves to the buyer over 10 quarters.
+  - **Closes**: gone; contracts end.
+- A lab that fails on its own finances shrinks (the usual outcome); a second failure closes it. Stakes are written off in all three.
+- Customers are counted from what they would have spent had the lab not failed. Of what the lab no longer serves, 25% is lost for good (shown at
+  10% and 50%), the rest moves to healthy labs over 4 quarters. So total AI spending can only fall. Before, all of it moved at once.
+- Clouds no longer misread a failure as new demand: (1) rent that moves between clouds is not growth, and no growth is learned while total need is
+  below its earlier peak; (2) compute cut loose by a failed lab is not a prize big tech races to build for.
+- New settings `labFailureCustomerLoss` 0.15 (WorldCom revenue 2001→2002), `labFailureLostShare` 0.25, `labSwitchQuarters` 4,
+  `labBankruptcyQuarters` 6: the last three are assumptions; none was fitted or tuned to a result.
+
+| NVIDIA $B, slow case, failure in 2027Q3 | FY2028 | FY2029 | FY2030 | FY2031 |
+|---|---|---|---|---|
+| No failure | 528 | 524 | 529 | 590 |
+| Anthropic shrinks / bought / closes | 528 / 528 / 524 | 514 / 529 / 440 | 507 / 492 / 475 | 580 / 492 / 549 |
+| OpenAI shrinks / bought / closes | 528 / 528 / 528 | 523 / 523 / 511 | 532 / 528 / 515 | 587 / 571 / 591 |
+
+- The old model gave FY2029 $564B when Anthropic failed. Forecast without a failure and backtest: unchanged (fit 11.3, held out 13.8).
+- **Limits.** Single years can still sit up to 3% above no failure (worst: medium case, Anthropic bought, FY2029 490 against 476), because firms move
+  spending in 10% steps; over the whole period every Anthropic case is lower, and OpenAI's worst is +1%. OpenAI barely matters because the
+  model has its share falling to about 6% by 2030, which is not believable. The buyer's price is not modelled. Only one lab can take the customers.
+  With the switched-off theory `labCompetition` on, closing Anthropic still raises FY2029 (542 against 518): fix before turning it on.
+  Orders still do not collapse before anyone fails, as they did in telecom; that is not built.
+- Next: Gemini, Grok and Muse as sellers of AI (sources first), then refit. The refit proposal predates this change and is still not live.

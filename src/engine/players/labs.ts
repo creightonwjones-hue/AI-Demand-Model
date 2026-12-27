@@ -8,6 +8,7 @@ import { obligationKey } from '../contracts';
 import { makeRecord } from '../decisions';
 import { solveTree, type GameNode } from '../games';
 import type { EngineState } from '../init';
+import { fateOf } from '../lab-endings';
 import { param } from '../params';
 import type { Conditions, DecisionRecord, EngineParams, Theories } from '../types';
 
@@ -104,7 +105,7 @@ export function decideLabs(s: EngineState, _c: Conditions, p: EngineParams, th: 
   const H = param(p, 'decisionHorizonQuarters');
   const out: DecisionRecord[] = [];
   for (const lab of Object.keys(s.market.labShares)) {
-    if (s.active[lab] === false || s.defaulted[lab]) continue;
+    if (s.active[lab] === false || s.defaulted[lab] || fateOf(s, lab)) continue; // a failed lab's contracts are settled in court
     const due = s.obligations.filter(o => o.payer === lab && o.quarter === quarter && COMMITMENT_KINDS.has(o.kind) && o.amountUsd > 0);
     if (due.length === 0) continue;
     const dues = due.reduce((t, o) => t + o.amountUsd, 0);

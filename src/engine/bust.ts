@@ -5,12 +5,15 @@
 // of planned chip orders, the price falls to M/(M+V) of the usual one: many sellers or few buyers both push it down
 // (Shleifer & Vishny 1992, cash in the market). The money spent on used chips is not spent on new ones.
 //
-// `labFailure`: a lab can run out of lenders. When it fails its contracts end, its customers move to the other labs, its
-// backers write off their stakes, and nobody funds a new lab round for a while.
+// `labFailure`: a lab can run out of lenders. When it fails its
+// backers write off their stakes and nobody funds a new lab round for a while. What becomes of the lab, its customers and its
+// contracts depends on how it ends: lab-endings.ts.
 import { theoryOn } from './decisions';
 import { chipBookValue } from './layers/finance';
 import type { EngineState } from './init';
+import { contractStands, fateOf, USUAL_ENDING } from './lab-endings';
 import { lendersCut } from './panic';
+import { CASH_FUNDED } from './layers/clouds';
 import { param } from './params';
 import { energisedMw } from './power/sites';
 import type { EngineEvent, EngineParams, Flow } from './types';
@@ -102,21 +105,27 @@ export function labStakes(s: EngineState, lab: string, p: EngineParams): Record<
   return out;
 }
 
+/** Who takes over a failed lab: its largest big-tech backer, else the big-tech firm with the most cash. */
+function buyerOf(s: EngineState, stakes: Record<string, number>): string | undefined {
+  const firms = CASH_FUNDED.filter(id => s.active[id] !== false && !s.defaulted[id] && s.ledger.sheets[id]);
+  return [...firms].sort((a, b) => (stakes[b] ?? 0) - (stakes[a] ?? 0) || s.ledger.sheets[b].cash - s.ledger.sheets[a].cash)[0];
+}
+
 /** What a lab's failure does to the others; returns each backer's write-down (a loss, no cash moves) and the events. */
-export function closeLab(s: EngineState, lab: string, p: EngineParams): { losses: Record<string, number>; events: EngineEvent[] } {
+export function closeLab(s: EngineState, lab: string, revenue: number, p: EngineParams): { losses: Record<string, number>; events: EngineEvent[] } {
   if (!labFailureOn(s)) return { losses: {}, events: [] };
-  const quarter = s.grid.quarters[s.q], shares = s.market.labShares;
-  const lost = shares[lab] ?? 0;
-  delete shares[lab];
-  const left = Object.values(shares).reduce((t, x) => t + x, 0);
-  if (left > 0) for (const k of Object.keys(shares)) shares[k] *= (left + lost) / left;
-  const comp = s.market.competition;
-  if (comp) comp.labs = comp.labs.filter(x => x !== lab);
-  // Its contracts end after this quarter; clouds lose that backlog.
-  s.obligations = s.obligations.filter(o => o.quarter <= quarter || (o.payer !== lab && o.payee !== lab));
-  s.memory[`closed:${lab}`] = 1;
+  const quarter = s.grid.quarters[s.q];
+  const stakes = Object.fromEntries(Object.entries(labStakes(s, lab, p)).filter(([b]) => s.ledger.sheets[b]));
+  // It keeps its place in the shares: they say what customers would have spent with it, which lab-endings.ts then divides.
+  const again = fateOf(s, lab) !== undefined;
+  const planned = s.scenario?.labFailure;
+  const ending = again ? 'closes' : (planned?.lab === lab && planned.quarter === quarter ? planned.ending : undefined) ?? USUAL_ENDING;
+  const buyer = ending === 'bought' ? buyerOf(s, stakes) : undefined;
+  (s.labFates ??= {})[lab] = { ending: ending === 'bought' && !buyer ? 'closes' : ending, q: s.q, revenue, ...(buyer ? { buyer } : {}) };
+  // Contracts it does not keep end after this quarter; clouds lose that backlog.
+  s.obligations = s.obligations.filter(o => o.quarter <= quarter || contractStands(s, o));
   s.memory[FREEZE] = s.q + param(p, 'labFundingFreezeQuarters');
-  const losses = Object.fromEntries(Object.entries(labStakes(s, lab, p)).filter(([b]) => s.ledger.sheets[b]));
+  const losses = again ? {} : stakes; // written off once
   const events: EngineEvent[] = [];
   for (const [b, usd] of Object.entries(losses)) {
     s.memory[`stakeloss:${b}`] = (s.memory[`stakeloss:${b}`] ?? 0) + usd;
@@ -125,8 +134,6 @@ export function closeLab(s: EngineState, lab: string, p: EngineParams): { losses
   return { losses, events };
 }
 
-/** A failed lab: its contracts stay ended when the schedule is rebuilt for new deals. */
-export const closedLab = (s: EngineState, id: string): boolean => s.memory[`closed:${id}`] === 1;
 /** After a lab failure nobody funds a new lab round for `labFundingFreezeQuarters`. */
 export const fundingFrozen = (s: EngineState): boolean => labFailureOn(s) && s.q <= (s.memory[FREEZE] ?? -1);
 /** A backer's written-off stakes, which count against what it can borrow. */
