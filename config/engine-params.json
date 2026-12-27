@@ -298,7 +298,7 @@
   "aiSpendNoDataUsdPerYear": {
     "value": 4000000000,
     "unit": "USD per year",
-    "description": "Placeholder aiSpend used only when no Anthropic or company-stated OpenAI revenue point is known at the as-of date; the range source then says Assumption.",
+    "description": "Placeholder aiSpend used only when no Anthropic or press-reported OpenAI revenue point is known at the as-of date; the range source then says Assumption.",
     "source": "assumption \u2014 order-of-magnitude placeholder, not data; the committed lab revenue data start with the OpenAI 2026-03-31 statement and the Anthropic S-1 (Oct 2026)",
     "min": 0
   },

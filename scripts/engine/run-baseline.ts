@@ -11,6 +11,7 @@ import { loadBuild } from '../../src/engine/node-io';
 import { readFileSync } from 'node:fs';
 import { latestBuildDate } from '../../src/engine/backtest';
 import { caseParams, caseResult, DEFAULT_CASE, DEMAND_CASES } from '../../src/engine/demand-cases';
+import { startConditions, type StartCaseId } from '../../src/engine/start-cases';
 import { makeGrid } from '../../src/engine/grid';
 import { param } from '../../src/engine/params';
 import { loadParams, loadTheories } from '../../src/engine/node-io';
@@ -36,7 +37,12 @@ const demandCases = DEMAND_CASES.map(c => {
   const p = caseParams(params, c.id), conditions = buildConditions(view, grid, asOf, { params: p });
   const r = c.id === DEFAULT_CASE ? run : runOnePath({ build, params: p, asOf, start, theories, conditions });
   if (r.invariantErrors.length) throw new Error(`demand case ${c.id}: ${r.invariantErrors[0]}`);
-  return caseResult(c.id, r, conditions.aiSpend.values[grid.quarters.length - 1]);
+  const lastFyIfStart: { low?: number; high?: number } = {};
+  for (const s of ['low', 'high'] as StartCaseId[]) {
+    const other = startConditions(conditions, s, view, p, grid);
+    if (other) lastFyIfStart[s] = caseResult(c.id, runOnePath({ build, params: p, asOf, start, theories, conditions: other }), 0).nvidiaFy.at(-1)!.usd;
+  }
+  return { ...caseResult(c.id, r, conditions.aiSpend.values[grid.quarters.length - 1]), lastFyIfStart };
 });
 const { fitMape, holdoutMape, overfitWarning } = JSON.parse(readFileSync('data/build/backtest.json', 'utf8')).calibration as
   { fitMape: number; holdoutMape: number; overfitWarning: boolean };

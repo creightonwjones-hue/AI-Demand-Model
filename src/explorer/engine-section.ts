@@ -205,14 +205,16 @@ function casesBlock(s: EngineSummary): string {
   const rows = s.demandCases.map(r => {
     const c = DEMAND_CASES.find(x => x.id === r.id)!;
     return `<tr><td><b>${esc(c.name)}</b></td>${r.nvidiaFy.map(y => `<td class="num" data-label="FY${y.fy}">${formatUsd(y.usd)}</td>`).join('')}
+      <td class="num" data-label="FY${years.at(-1)} from a lower / higher start">${r.lastFyIfStart?.low && r.lastFyIfStart.high ? `${formatUsd(r.lastFyIfStart.low)} / ${formatUsd(r.lastFyIfStart.high)}` : '<span class="muted">n/a</span>'}</td>
       <td class="num" data-label="AI lab sales, end of 2030">${formatUsd(r.aiSpendAtEnd)}</td>
       <td data-label="Defaults">${r.defaults.length ? esc(r.defaults.map(d => `${d.entityId} ${d.quarter}`).join(', ')) : '<span class="muted">none</span>'}</td>
       <td data-label="Rests on">${esc(c.note)}</td></tr>`;
   }).join('');
   return `<h3>NVIDIA revenue if AI demand growth fades slowly or fast</h3>
     <p class="foot lead">The later years depend mostly on this one assumption. These are cases, not odds: past booms and busts did not support putting
-      a chance on any of them. Everything else on this page uses the slow case.</p>
-    <div class="scroll"><table class="t stack"><thead><tr><th>Growth fades</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th class="num">AI lab sales a year, end of 2030</th><th>Defaults</th><th>Rests on</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      a chance on any of them. Everything else on this page uses the slow case. OpenAI does not publish its sales, so the start uses press reports.
+      Lower start: AI labs grow this quarter only as far as their latest reported run-rates. Higher start: OpenAI's sales counted the way Anthropic counts its own.</p>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Growth fades</th>${years.map(y => `<th class="num">FY${y}</th>`).join('')}<th class="num">FY${years.at(-1)} from a lower / higher start</th><th class="num">AI lab sales a year, end of 2030</th><th>Defaults</th><th>Rests on</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /** Which theories survived ablation: held-out (2026) error with every theory on, and with each one switched off. */

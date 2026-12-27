@@ -125,6 +125,8 @@ export interface DemandCaseResult {
   /** AI-lab revenue, USD a year, in the last quarter. */
   aiSpendAtEnd: number;
   defaults: { entityId: string; quarter: QuarterKey }[];
+  /** NVIDIA revenue in the last fiscal year if the AI-lab sales starting point is lower or higher (start-cases.ts). */
+  lastFyIfStart?: { low?: number; high?: number };
 }
 
 /** data/build/engine-baseline.json */

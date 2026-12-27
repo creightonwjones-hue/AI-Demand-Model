@@ -100,6 +100,7 @@ describe('equity raises: carrying one out', () => {
     const s = initState(asOfView(build, latestBuildDate(build)), params, makeGrid(), '2026Q3');
     s.theories = on;
     s.ledger.sheets.nebius.cash = 0;
+    s.obligations = s.obligations.filter(o => o.payee !== 'nebius'); // no contracted rent coming in to cover its bills
     s.plan.shortfall.nebius = 'issue-stock';
     s.plan.issueValue.nebius = 50e9;
     const r = stepFinance(s, [], params, { creditSpread: 1, riskFree: 4, gpuResale: 0.5 });

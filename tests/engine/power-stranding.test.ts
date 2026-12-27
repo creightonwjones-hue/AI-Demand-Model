@@ -49,7 +49,8 @@ describe('stranded GPUs', () => {
     const full = stepClouds(f, stepDemand(f, cond, params), cond, params);
     const out = stepClouds(s, stepDemand(s, cond, params), cond, params);
     expect(due(s, 'alphabet')).toBeCloseTo(contracted / 2, 0);
-    expect(out.rentByCloud.alphabet).toBeLessThan(full.rentByCloud.alphabet * 0.55);
+    // A little over half: Alphabet also rents out uncontracted compute, and wins back some of the rent it could not deliver.
+    expect(out.rentByCloud.alphabet).toBeLessThan(full.rentByCloud.alphabet * 0.6);
     expect(s.memory['stranded:alphabet']).toBeGreaterThan(0);
     expect(out.events.some(e => e.kind === 'stranded' && e.entityId === 'alphabet')).toBe(true);
     const total = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);

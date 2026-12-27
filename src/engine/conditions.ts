@@ -40,8 +40,8 @@ const ConditionSpecSchema = z.object({
     label: z.string(),
     entityId: z.string().optional(),
     metric: z.literal('revenue').optional(),
-    // A revenue series for a lab without quarterly facts: per month (x3 per quarter) or a per-year run-rate (/4).
-    revenueSeries: z.object({ id: z.string(), unit: z.enum(['USD per month', 'USD per year']) }).optional(),
+    // A revenue series for a lab without quarterly facts: per month (x3 per quarter), per quarter, or a per-year run-rate (/4).
+    revenueSeries: z.object({ id: z.string(), unit: z.enum(['USD per month', 'USD per quarter', 'USD per year']) }).optional(),
     missingReason: z.string().optional(),
   })).optional(),
   initialGrowthSeries: z.object({ id: z.string(), unit: z.literal('percent-yoy') }).optional(),
@@ -163,7 +163,8 @@ function readHistory(spec: ConditionSpec, data: AsOfData, grid: Grid, asOf: stri
         if (lab.entityId) v = data.fact(lab.entityId, lab.metric ?? 'revenue', q)?.value;
         else if (revenue[i]?.has(n)) {
           const m = revenue[i]!.get(n)!; // mean of the points dated in the quarter
-          v = lab.revenueSeries!.unit === 'USD per month' ? m * 3 : m / 4; // -> USD per quarter
+          const unit = lab.revenueSeries!.unit;
+          v = unit === 'USD per month' ? m * 3 : unit === 'USD per quarter' ? m : m / 4; // -> USD per quarter
         }
         if (v === undefined) missing.get(lab.label)!.push(n);
         else { total += v; present.push(lab.label); }

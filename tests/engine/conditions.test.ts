@@ -111,20 +111,21 @@ describe('buildConditions (detail)', () => {
     expect(c24.powerGw.rangeSource.startsWith('Assumption:')).toBe(true)
   })
 
-  it('aiSpend sums lab revenue, annualised, and flags the missing OpenAI component', () => {
+  it('aiSpend sums Anthropic and press-reported OpenAI revenue, annualised, using only what was known at the time', () => {
     expect(c.aiSpend.unit).toBe('USD per year')
     expect(c.aiSpend.origin[grid.idx('2026Q3')]).toBe('history')
-    expect(c.aiSpend.values[grid.idx('2026Q3')]).toBe(16_956_000_000 * 4)
+    expect(c.aiSpend.values[grid.idx('2026Q3')]).toBe((16_956_000_000 + 10_000_000_000) * 4)
     expect(c.aiSpend.origin[grid.idx('2026Q4')]).toBe('default')
-    expect(c.aiSpend.notes).toMatch(/partial/i)
-    expect(c.aiSpend.notes).toMatch(/OpenAI is missing in 6 of 7 history quarters/)
-    // company-stated OpenAI revenue (about $2B a month, March 2026) enters 2026Q1 as x3 per quarter
-    expect(c.aiSpend.values[grid.idx('2026Q1')]).toBe((4_731_000_000 + 2_000_000_000 * 3) * 4)
-    // not before it was stated (2026-03-31)
-    const cMar = buildConditions(asOfData('2026-03-30'), grid, '2026-03-30')
-    expect(cMar.aiSpend.origin.includes('history')).toBe(false)
-    // press run-rates on other bases are never summed in
-    expect(specs.aiSpend.labs!.flatMap(l => (l.revenueSeries ? [l.revenueSeries.id] : []))).toEqual(['openai-revenue-monthly-company'])
+    // both labs in every quarter, so growth is never measured across a change in who is counted
+    expect(c.aiSpend.notes).not.toMatch(/partial/i)
+    expect(c.aiSpend.values[grid.idx('2026Q1')]).toBe((4_731_000_000 + 5_700_000_000) * 4)
+    // OpenAI's quarters enter only once reported (2026Q1 on 2026-05-22, 2026Q2 on 2026-08-18)
+    expect(asOfData('2026-05-21').series('openai-revenue-quarterly-reported')).toEqual([])
+    const aug = buildConditions(asOfData('2026-08-14'), grid, '2026-08-14').aiSpend
+    expect(aug.values[grid.idx('2026Q1')]).toBe(5_700_000_000 * 4)
+    expect(aug.origin[grid.idx('2026Q2')]).toBe('default')
+    // run-rates, and figures on another basis, are never summed in
+    expect(specs.aiSpend.labs!.flatMap(l => (l.revenueSeries ? [l.revenueSeries.id] : []))).toEqual(['openai-revenue-quarterly-reported'])
   })
 
   it('aiSpend takes a per-year revenue series as run-rate / 4 per quarter', () => {

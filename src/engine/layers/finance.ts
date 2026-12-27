@@ -215,7 +215,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
   }
 
   // 4. Pay. Each firm's total due (excluding loan draws) is compared with its cash once: a shortfall is covered by ONE
-  //    rescue loan for the quarter while credit is open, otherwise the firm defaults and its unpaid obligations are
+  //    rescue loan for the quarter while credit is open (contracted money coming in the same quarter counts), otherwise the firm defaults and its unpaid obligations are
   //    written down (nothing is posted). One loan per firm per quarter keeps the number of debt instruments linear.
   for (const x of due) if (x.flow.kind === 'loan-draw' && !s.defaulted[x.payer] && x.flow.amountUsd > 0) {
     drawLoan(l, x.flow, { id: x.debtId ?? `deal:${x.flow.dealId}:${x.flow.to}`, ...x.terms! });
@@ -225,6 +225,13 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
   const failed = s.scenario?.labFailure;
   const totalDue: Record<string, number> = {};
   for (const x of due) if (x.flow.kind !== 'loan-draw' && x.flow.amountUsd > 0) totalDue[x.payer] = (totalDue[x.payer] ?? 0) + x.flow.amountUsd;
+  // Contracted money due to a firm this quarter counts toward its own bills, but only from a payer that can clearly pay:
+  // one outside the default rules, or one whose cash covers everything it owes. Settled once, before anyone borrows, so
+  // the order firms are handled in does not matter.
+  const solvent = new Set(Object.keys(totalDue).filter(id => !canDefault(id) || l.sheets[id].cash >= totalDue[id]));
+  const paysInFull = (id: string) => solvent.has(id) && !s.defaulted[id];
+  const incoming = (id: string) => due.reduce((t, x) =>
+    t + (x.flow.to === id && x.flow.kind !== 'loan-draw' && x.flow.amountUsd > 0 && paysInFull(x.payer) ? x.flow.amountUsd : 0), 0);
   const failures: Parameters<typeof notePanic>[1] = [];
   const fail = (id: string) => {
     const lost = { debt: s.ledger.sheets[id]?.debt.reduce((t, d) => t + d.principal, 0) ?? 0,
@@ -243,6 +250,7 @@ export function stepFinance(s: EngineState, flows: Flow[], p: EngineParams, ctx:
   for (const [payerId, amount] of Object.entries(totalDue)) {
     if (s.defaulted[payerId] || !canDefault(payerId)) continue;
     let short = amount - l.sheets[payerId].cash;
+    if (short > 0) short -= incoming(payerId);
     if (short <= 0) continue;
     // Games mode: the firm's chosen way to cover a shortfall (players/debt-clouds.ts); absent = the phase 2 rule.
     const action = s.plan.shortfall[payerId];

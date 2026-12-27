@@ -14,7 +14,7 @@
 //   deal-based instruments, floored at 0, so reported debt equals the sum of its instruments. The residual has no stated
 //   rate (priced by the finance layer), recourse to the company, and an assumed maturity `defaultLoanTermQuarters` from S.
 // - Obligations: only those due at or after S (earlier ones are history, already in the reported stocks).
-// - Lab shares: quarterly revenue shares among labs with a revenue fact or a company-stated revenue series known at
+// - Lab shares: quarterly revenue shares among labs with a revenue fact or a press-reported revenue series known at
 //   asOf (latest quarter within the staleness window). Labs without revenue data get no share while any lab has data;
 //   when no lab has data, all labs get equal shares. `labShareBasis` records which rule set each share.
 // - Installed GPU base: NVIDIA Data Center revenue in each of the previous `gpuEconomicLifeQuarters` quarters ÷
@@ -145,9 +145,9 @@ export interface EngineState {
   decisionEvents?: EngineEvent[];
 }
 
-/** Company-stated lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
-const LAB_REVENUE_SERIES: Record<string, { id: string; unit: 'USD per month' | 'USD per year' }> = {
-  openai: { id: 'openai-revenue-monthly-company', unit: 'USD per month' },
+/** Press-reported lab revenue series for labs without quarterly facts (mirrors the aiSpend labs in conditions.json). */
+const LAB_REVENUE_SERIES: Record<string, { id: string; unit: 'USD per month' | 'USD per quarter' | 'USD per year' }> = {
+  openai: { id: 'openai-revenue-quarterly-reported', unit: 'USD per quarter' },
 };
 const MONTHS_PER_QUARTER = 3;
 const QUARTERS_PER_YEAR = 4;
@@ -254,7 +254,7 @@ export function initState(data: AsOfData, params: EngineParams, grid: Grid, star
     const latest = pts.map(p => dateQuarter(p.date)).sort().at(-1)!;
     const inQ = pts.filter(p => dateQuarter(p.date) === latest);
     const mean = inQ.reduce((s, p) => s + p.value, 0) / inQ.length;
-    return spec.unit === 'USD per month' ? mean * MONTHS_PER_QUARTER : mean / QUARTERS_PER_YEAR;
+    return spec.unit === 'USD per month' ? mean * MONTHS_PER_QUARTER : spec.unit === 'USD per quarter' ? mean : mean / QUARTERS_PER_YEAR;
   };
   const revenues = new Map(labs.map(id => [id, labRevenue(id)]));
   const openingLabRevenue = Object.fromEntries([...revenues].flatMap(([id, r]) => (r !== undefined && r > 0 ? [[`rev:${id}`, r]] : [])));

@@ -119,9 +119,9 @@ describe('initState (real data at 2026Q4, asOf 2026-11-26)', () => {
     expect(s.notes.some(n => /installed GPU base/i.test(n))).toBe(true)
   })
 
-  it('splits lab shares by revenue among labs with data (Anthropic facts, OpenAI company-stated series)', () => {
+  it('splits lab shares by revenue among labs with data (Anthropic facts, OpenAI press-reported quarters)', () => {
     const anthropic = v.fact('anthropic', 'revenue', '2026Q3')!.value
-    const openai = 3 * v.series('openai-revenue-monthly-company').at(-1)!.value
+    const openai = v.series('openai-revenue-quarterly-reported').at(-1)!.value
     expect(s.market.labShares.anthropic).toBeCloseTo(anthropic / (anthropic + openai), 6)
     expect(s.market.labShares.openai).toBeCloseTo(openai / (anthropic + openai), 6)
     expect(s.market.labShareBasis).toMatchObject({ anthropic: 'revenue', openai: 'revenue', 'ai-startups': 'no-data', mistral: 'no-data' })

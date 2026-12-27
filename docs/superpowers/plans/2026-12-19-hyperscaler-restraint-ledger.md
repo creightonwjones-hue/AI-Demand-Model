@@ -483,3 +483,37 @@ Owner chose to show how fast AI demand growth fades as three cases. Settings: `c
   is missing from most quarters), so the three do not span everything that could happen.
 - Checks: everything passes except the 200 ms speed limit in `review-fixes.test.ts`, which now fails about 2 runs in 3 by a few
   milliseconds (201–222 ms). Commit 3efc5cb, from before this work, fails equally often on the same machine. Limit left as it is.
+
+## Done 2026-12-27: AI sales starting point fixed
+
+Owner approved labelled press estimates for OpenAI, replacing the earlier rule that press figures are never summed in. Only quarterly
+revenue is summed; run-rates are still checks only.
+
+- **Level.** The start counted Anthropic alone in most quarters ($68B a year in 2026Q3). It now counts Anthropic + OpenAI in all seven:
+  $8.3B, 13.6, 21.6, 27.3 (2025), 41.7, 73.0, 107.8 (2026). New series `openai-revenue-quarterly-reported`: 5.7, 6.7 and 10.0 for 2026
+  as reported by the press; 2025 is an estimate split from the reported $4.3B first half and $13.1B year. Dated when first public.
+- **Growth.** Still 48% a quarter (was 47%), so the old growth was not a one-company accident. Averaging 2 to 4 quarters was tested on
+  the past fast-growing companies: no better, so the setting stays at the latest quarter.
+- **Bug found and fixed** (`layers/finance.ts`): a firm's bills were compared with its cash before contracted rent due the same quarter
+  had arrived. Meta borrowed about $9B it did not need in 2027Q2, and CoreWeave failed with $2.7B in hand and $1.7B due. Money due the
+  same quarter now counts if the payer can clearly pay. This also changes earlier results.
+
+| NVIDIA revenue, $B | FY2027 | FY2028 | FY2029 | FY2030 | FY2031 | FY2031, lower / higher start | Fails |
+|---|---|---|---|---|---|---|---|
+| Slow, before | 391 | 525 | 525 | 509 | 559 | | nobody |
+| Slow, now | 392 | 528 | 524 | 529 | 590 | 475 / 689 | nobody |
+| Medium, before | 391 | 507 | 474 | 444 | 449 | | CoreWeave 2029Q4 |
+| Medium, now | 392 | 517 | 476 | 451 | 454 | 428 / 470 | CoreWeave 2030Q1 |
+| Fast, before | 391 | 496 | 419 | 286 | 224 | | CoreWeave 2029Q4 |
+| Fast, now | 392 | 504 | 431 | 283 | 231 | 240 / 231 | nobody |
+
+- Lower start: this quarter only reaches the labs' latest reported run-rates (OpenAI $50B end of November, Anthropic $81B end of
+  October: +22% on 2026Q3). Higher start: OpenAI's sales counted gross, as Anthropic counts its own (x1.4). `src/engine/start-cases.ts`.
+- **Warning sign for the slow case**: it assumes +40% this quarter, medium +33%, fast +29%; the run-rates point to about +22%.
+- The fast case rising from a lower start is an echo of overbuilding: fewer chips bought in 2028, so slightly more in 2030.
+- **Accuracy**: backtest fit 11.3% (was 11.6), held-out 2026 13.8% (was 11.7): worse. The start fix took it to 13.6, the bug fix to 13.8.
+  Most of it is Big Tech and NVIDIA spending in 2026 now being forecast too low. Nothing was refitted to hide this.
+- **Fragile**: before the bug fix the slow case gave $719B for FY2031 instead of $590B, because one close Meta decision in 2027Q3 (hold
+  against +10%) tips and compounds. Late years are not reliable to within $100B.
+- Limits: OpenAI has confirmed none of the 2026 figures, and it reportedly leaves out cloud-partner sales Anthropic includes. Other labs are not counted.
+- Next: refit and re-check the theories on the corrected data, since held-out accuracy fell.

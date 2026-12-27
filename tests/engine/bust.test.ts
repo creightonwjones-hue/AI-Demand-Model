@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { usedMarket } from '../../src/engine/bust';
+import { caseParams } from '../../src/engine/demand-cases';
 import { loadBuild, loadParams, loadTheories } from '../../src/engine/node-io';
 import { runOnePath, type Scenario } from '../../src/engine/run';
 
@@ -24,11 +25,15 @@ describe('used-chip market', () => {
     expect(usedMarket(25, 50).factor).toBeLessThan(usedMarket(25, 100).factor);
   });
   it("resells a failed cloud's GPUs instead of losing them, and buyers pay", () => {
-    expect(fails(slump)).toContain('coreweave');
-    const sales = slump.flows.filter(f => f.kind === 'gpu-sale' && f.to === 'private-credit-other');
+    // CoreWeave's contracted rent from Meta carries it through the slump run, so its failure is taken from the medium demand case.
+    const medium = (th = theories) => runOnePath({ build, params: caseParams(params, 'medium'), asOf: '2026-12-19', start: '2026Q3', theories: th });
+    const on = medium(), off = medium(without('fireSale', 'labFailure'));
+    const failed = (r: R) => r.events.find(e => e.kind === 'default' && e.entityId === 'coreweave')!.quarter;
+    const resold = (r: R) => r.flows.filter(f => f.kind === 'gpu-sale' && f.to === 'private-credit-other' && f.quarter > failed(r));
+    const sales = resold(on);
     expect(sales.length).toBeGreaterThan(0);
     expect(sales.every(f => f.amountUsd > 0 && f.from !== 'coreweave')).toBe(true);
-    expect(slumpOff.flows.some(f => f.kind === 'gpu-sale' && f.to === 'private-credit-other')).toBe(false);
+    expect(resold(off)).toEqual([]);
   });
 });
 
@@ -52,7 +57,7 @@ describe('lab failure', () => {
   });
   it('failures never raise NVIDIA revenue, and the books balance', () => {
     for (const y of ['2028', '2029', '2030']) {
-      expect(nv(slump, y)).toBeLessThan(nv(slumpOff, y));
+      expect(nv(slump, y)).toBeLessThanOrEqual(nv(slumpOff, y)); // buying is already at its floor when OpenAI fails late in 2029
       expect(nv(anth, y)).toBeLessThan(nv(anthOff, y));
     }
     for (const r of [slump, anth]) expect(r.invariantErrors).toEqual([]);

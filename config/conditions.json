@@ -6,7 +6,7 @@
     "historySeries": [],
     "labs": [
       { "label": "Anthropic", "entityId": "anthropic", "metric": "revenue" },
-      { "label": "OpenAI", "revenueSeries": { "id": "openai-revenue-monthly-company", "unit": "USD per month" }, "missingReason": "OpenAI states its revenue only occasionally (openai-revenue-monthly-company, primary-company: about $2B a month in March 2026), so quarters without a company-stated point lack OpenAI; press run-rates (openai-arr-techcrunch, openai-arr-cryptobriefing, openai-arr-axios) and the reported 2025 total are on other bases and are kept as separate series, never summed in" }
+      { "label": "OpenAI", "revenueSeries": { "id": "openai-revenue-quarterly-reported", "unit": "USD per quarter" }, "missingReason": "OpenAI does not publish its revenue; no press-reported quarter was known yet" }
     ],
     "defaultMethod": "trend-decay",
     "rangeMethod": "log-widening",
@@ -17,8 +17,8 @@
       "rangeB": "aiSpendRangeLogB",
       "noDataValue": "aiSpendNoDataUsdPerYear"
     },
-    "rangeSourceLabel": "Assumption: range is an assumed band ±(a + b × quarters ahead) in log terms (Farmer–Lafond style; a, b in engine params) around a default where the latest growth decays to an assumed long-run rate. History: Anthropic quarterly revenue from its S-1 (primary filing) plus OpenAI company-stated monthly revenue where known, annualised",
-    "notes": "Annualised: each history quarter is that quarter's lab revenue x 4 (OpenAI monthly revenue x 3 per quarter). Growth is measured only between quarters with the same labs present."
+    "rangeSourceLabel": "Assumption: range is an assumed band ±(a + b × quarters ahead) in log terms (Farmer–Lafond style; a, b in engine params) around a default where the latest growth decays to an assumed long-run rate. History: Anthropic quarterly revenue from its S-1 (primary filing) plus OpenAI quarterly revenue as reported by the press (not confirmed by OpenAI; its 2025 quarters are split by estimate from half-year totals), annualised",
+    "notes": "Annualised: each history quarter is that quarter's lab revenue x 4 (Anthropic + OpenAI). OpenAI reportedly leaves out sales through cloud partners that Anthropic counts in full, so the sum is on the low side. Growth is measured only between quarters with the same labs present."
   },
   "tokenPrice": {
     "name": "Token price index",
