@@ -10,9 +10,12 @@ CHECK = {"telecom": ("C275RC1A027NBEA", "1995-01-01", "2005-12-31")}
 
 
 def shape(points: list[tuple[str, float]], quarterly: bool = True) -> dict:
+    """The deepest fall from any peak to a later low. Not the fall from the highest point of the whole window: a crash
+    followed by a new record would then count as no fall at all (fixed 2026-12-27)."""
     pts = sorted(points)
     vals = [v for _, v in pts]
-    k = max(range(len(vals)), key=lambda i: vals[i])
+    falls = [1 - min(vals[i:]) / v for i, v in enumerate(vals)]
+    k = max(range(len(vals)), key=lambda i: falls[i]) if max(falls) > 0 else len(vals) - 1  # never falls: its last point
     trough = min(vals[k:])
     out = {"peak": pts[k][0], "peakToTrough": 1 - trough / vals[k]}
     if quarterly:

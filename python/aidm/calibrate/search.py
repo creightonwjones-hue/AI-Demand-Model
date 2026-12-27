@@ -4,6 +4,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from ..backtest.report import rolling_report
@@ -25,7 +26,7 @@ def _check(params: dict, keys) -> None:
             raise KeyError(f"unknown param: {k}")
 
 
-def _with(params: dict, values: dict[str, float]) -> dict:
+def with_values(params: dict, values: dict[str, float]) -> dict:
     out = dict(params)
     for k, v in values.items():
         out[k] = {**params[k], "value": v}
@@ -49,7 +50,7 @@ def calibrate_grid(engine: Engine, params: dict, grid: dict[str, list[float]]) -
     combos = [dict(zip(keys, c)) for c in itertools.product(*allowed)]
     best, best_fit, best_holdout = params, math.inf, math.nan
     for c in combos:
-        p = _with(params, c)
+        p = with_values(params, c)
         rows = score(engine, p, ALL_ORIGINS, None)
         fit = objective(fit_rows(rows))
         if fit < best_fit:
@@ -74,16 +75,17 @@ def restraint_fit(rows: list[dict], params: dict) -> float:
 def start_params(params: dict, reference: dict, keys: list[str]) -> dict:
     """The all-on calibration's start (restraint design §6): the decision settings from the frozen reference
     (config/engine-params-reference.json), every other value as it is now — so re-running ablation repeats itself."""
-    return _with(params, {k: reference[k]["value"] for k in keys})
+    return with_values(params, {k: reference[k]["value"] for k in keys})
 
 
 def calibrate_decisions(engine: Engine, params: dict, keys: list[str], theories: dict, points: int, sweeps: int,
-                        origins: list[str] | None = None, fit_fn=None, accept=None) -> dict:
+                        origins: list[str] | None = None, fit_fn=None, accept=None, pool: list | None = None) -> dict:
     """Coordinate search: one parameter at a time over a `points`-point grid around its current value inside its
     min/max (an even grid over the bounds when the value is 0), keeping strict improvements in fit error, for `sweeps`
     passes. Games-mode rolling backtest; fit on target quarters to 2025Q2, held-out error on 2026.
     `fit_fn(rows, params)` replaces the plain fit error (restraint_fit in ablation runs); `accept(params)` rejects a
-    candidate before it is scored (the bust check, one call per candidate)."""
+    candidate before it is scored (the bust check, one call per candidate). `pool` ([(engine, accept)]) tries one
+    parameter's candidates side by side; they differ only in that parameter, so the result is the same."""
     _check(params, keys)
     origins = origins or ALL_ORIGINS
     fit_of = fit_fn or (lambda rows, _p: objective(decision_fit_rows(rows)))
@@ -92,6 +94,19 @@ def calibrate_decisions(engine: Engine, params: dict, keys: list[str], theories:
     start_rejected = accept is not None and not accept(params)
     best_fit = math.inf if start_rejected else fit_of(score(engine, params, origins, theories), params)
     tried = rejected = 0
+    workers = pool or [(engine, accept)]
+
+    def one(worker, p: dict) -> float | None:
+        eng, ok = worker
+        return None if ok is not None and not ok(p) else fit_of(score(eng, p, origins, theories), p)
+
+    def evaluate(ps: list[dict]) -> list[float | None]:
+        # Each worker takes every n-th candidate, so no engine ever serves two requests at once.
+        n = min(len(workers), len(ps))
+        with ThreadPoolExecutor(n) as ex:
+            parts = list(ex.map(lambda w: [one(workers[w], p) for p in ps[w::n]], range(n)))
+        return [parts[i % n][i // n] for i in range(len(ps))]
+
     for _ in range(sweeps):
         for k in keys:
             value, lo, hi = best[k]["value"], best[k].get("min", -math.inf), best[k].get("max", math.inf)
@@ -100,13 +115,12 @@ def calibrate_decisions(engine: Engine, params: dict, keys: list[str], theories:
             else:
                 raw = [lo + (hi - lo) * i / max(1, points - 1) if math.isfinite(lo) and math.isfinite(hi) else i
                        for i in range(points)]
-            for v in [min(hi, max(lo, x)) for x in raw]:
+            candidates = [with_values(best, {k: min(hi, max(lo, x))}) for x in raw]
+            for p, fit in zip(candidates, evaluate(candidates)):
                 tried += 1
-                p = _with(best, {k: v})
-                if accept is not None and not accept(p):
+                if fit is None:
                     rejected += 1
                     continue
-                fit = fit_of(score(engine, p, origins, theories), p)
                 if fit < best_fit:
                     best, best_fit = p, fit
     holdout = objective(holdout_rows(score(engine, best, origins, theories)))
@@ -131,7 +145,7 @@ def refit_on_kept(engine: Engine, params: dict, theories: dict, keys: list[str],
     starts = {"current": params}
     if posterior and posterior.get("theoriesOn") == theories_on(theories) and posterior.get("particles"):
         best = min(posterior["particles"], key=lambda x: x["distance"])
-        starts["posterior"] = _with(params, {k: v for k, v in best["values"].items() if k in params})
+        starts["posterior"] = with_values(params, {k: v for k, v in best["values"].items() if k in params})
     start_fits = {name: fit(p) for name, p in starts.items()}
     start = min(start_fits, key=lambda name: (start_fits[name], name != "current"))  # a tie keeps the current values
     res = calibrate_decisions(engine, starts[start], keys, theories, points, sweeps, origins, fit_fn, accept)

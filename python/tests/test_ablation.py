@@ -116,3 +116,36 @@ def test_the_bust_check_applies_only_when_a_caution_theory_is_on():
     assert bust_check_applies(on(peckingOrder=True, caughtOut=True, realOptions=False)) is True
     assert bust_check_applies(on(peckingOrder=True, caughtOut=False, realOptions=True)) is True
     assert bust_check_applies(on(peckingOrder=True, caughtOut=False, realOptions=False)) is False
+
+
+def test_trying_candidates_side_by_side_gives_the_same_answer(monkeypatch):
+    from aidm.calibrate import search
+    p = load_params()
+    keys = ["behindPenalty", "qWeight", "caughtOutWeight"]
+    monkeypatch.setattr(search, "score", lambda _e, _q, _o, _t: [])
+    fit = lambda _rows, q: abs(q["behindPenalty"]["value"] - 0.8) + abs(q["qWeight"]["value"] - 0.03) + abs(q["caughtOutWeight"]["value"] - 1)
+    ok = lambda q: q["caughtOutWeight"]["value"] < 0.9
+    alone = calibrate_decisions(None, p, keys, {}, 5, 3, ["2025Q2"], fit_fn=fit, accept=ok)
+    pooled = calibrate_decisions(None, p, keys, {}, 5, 3, ["2025Q2"], fit_fn=fit, accept=ok, pool=[(None, ok)] * 4)
+    assert pooled["fitMape"] < fit([], p)
+    assert {k: pooled[k] for k in ("fitMape", "tried", "rejected")} == {k: alone[k] for k in ("fitMape", "tried", "rejected")}
+    assert [pooled["best"][k]["value"] for k in keys] == [alone["best"][k]["value"] for k in keys]
+
+
+def test_a_refit_is_a_proposal_until_applied(monkeypatch, tmp_path):
+    import json
+    import pytest
+    from aidm.calibrate import run
+    cand = json.loads(run.CANDIDATE.read_text())
+    p = load_params()
+    for k, (old, _new) in cand["changed"].items():
+        p[k] = {**p[k], "value": old}
+    (tmp_path / "config").mkdir()
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr(run, "load_params", lambda: json.loads(json.dumps(p)))
+    out = run.apply_refit()
+    assert all(out[k]["value"] == new for k, (_old, new) in cand["changed"].items())
+    first = next(iter(cand["changed"]))
+    p[first]["value"] += 1  # the live setting has moved on since the refit
+    with pytest.raises(ValueError, match="run the refit again"):
+        run.apply_refit()

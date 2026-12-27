@@ -17,12 +17,12 @@ import time
 from pathlib import Path
 
 from ..backtest.report import rolling_report
-from ..backtest.scoring import ALL_ORIGINS, fit_rows, holdout_rows, objective
+from ..backtest.scoring import ALL_ORIGINS, fit_rows, holdout_rows, objective, validation_rows
 from ..engine import Engine
 from ..jsonio import js_number, write_json
 from .ablation import ablate, backtest_gate, bust_check_applies
 from .search import (bust_accept, calibrate_decisions, calibrate_grid, load_params, refit_on_kept, restraint_fit,
-                     start_params)
+                     start_params, with_values)
 
 ROOT = Path(__file__).resolve().parents[3]
 DECISION_KEYS = [
@@ -111,6 +111,83 @@ def run_ablate(engine: Engine) -> dict:
     }
     write_json(ROOT / "data" / "build" / "ablation.json", out, indent=2, ascii_only=True)
     return out
+
+
+CANDIDATE = ROOT / "config" / "refit-candidate.json"
+REFIT_SWEEPS = 3
+REFIT_ENGINES = 4
+REFIT_PARTICLES = 12  # best particles of the last Bayesian run tried as starts
+REFIT_STARTS = 2  # of those, how many are searched from, beside the current settings
+
+
+def run_refit(engine: Engine) -> dict:
+    """Refit the decision settings with the theory switches left exactly as they are. `ablate` would also switch off every
+    theory that does not help on 2025Q3–Q4, which has no bust in it, so it cannot judge the bust theories.
+
+    A coordinate search from one start gets stuck near it, so it is run from the current settings and from the best particles
+    of config/engine-param-posterior.json. Each search is fitted on target quarters to 2025Q2; the winner among them is
+    the one with the lowest 2025Q3–Q4 error. The 2026 error is reported, never used to choose.
+    Writes a proposal, config/refit-candidate.json; the live settings change only with `apply_refit` (`aidm refit --apply`),
+    after the behaviour tests have been run on it: a better backtest score says nothing about how a bust plays out."""
+    today = dt.date.today().isoformat()
+    params = load_params()
+    theories = json.loads((ROOT / "config" / "theories.json").read_text())
+    keys = engine.request("pipeline_keys", origins=[])
+    ranges = json.loads((ROOT / "data" / "build" / "estimates.json").read_text())["busts"]["range"]
+    post_file = ROOT / "config" / "engine-param-posterior.json"
+    particles = sorted(json.loads(post_file.read_text())["particles"], key=lambda q: q["distance"]) if post_file.exists() else []
+    fit_error = lambda e, p: restraint_fit(_report(e, p, theories)["rows"], p)
+    engines = [engine] + [Engine().__enter__() for _ in range(REFIT_ENGINES - 1)]
+    searches = []
+    try:
+        checked = bust_check_applies(theories)
+        pool = [(e, bust_accept(e, keys["latest"], keys["baselineStart"], ranges, theories) if checked else None) for e in engines]
+        accept = pool[0][1]
+        starts = [with_values(params, {k: v for k, v in q["values"].items() if k in DECISION_KEYS}) for q in particles[:REFIT_PARTICLES]]
+        scored = sorted(((fit_error(engine, p), i) for i, p in enumerate(starts) if accept is None or accept(p)))[:REFIT_STARTS]
+        for name, start in [("current", params)] + [(f"posterior {i + 1}", starts[i]) for _, i in scored]:
+            best, start_fit = start, fit_error(engine, start)
+            tried = rejected = 0
+            for _ in range(REFIT_SWEEPS):  # or until a whole pass over the settings changes nothing
+                res = calibrate_decisions(engine, best, DECISION_KEYS, theories, points=5, sweeps=1, fit_fn=restraint_fit,
+                                          accept=accept, pool=pool)
+                tried, rejected = tried + res["tried"], rejected + res["rejected"]
+                settled = all(res["best"][k]["value"] == best[k]["value"] for k in DECISION_KEYS)
+                best = res["best"]
+                if settled:
+                    break
+            rows = _report(engine, best, theories)["rows"]
+            searches.append({"start": name, "startFit": start_fit, "fitMape": res["fitMape"], "validationMape": objective(validation_rows(rows)),
+                             "holdoutMape": objective(holdout_rows(rows)), "tried": tried, "rejected": rejected, "best": best})
+            print(f"from {name}: fit {start_fit:.2f} → {res['fitMape']:.2f}, 2025Q3–Q4 {searches[-1]['validationMape']:.2f}, "
+                  f"2026 {searches[-1]['holdoutMape']:.2f} ({tried} runs, {rejected} rejected by the bust check)", flush=True)
+    finally:
+        for e in engines[1:]:
+            e.close()
+    win = min(searches, key=lambda s: s["validationMape"])
+    best = win["best"]
+    changed = {k: [params[k]["value"], best[k]["value"]] for k in DECISION_KEYS if best[k]["value"] != params[k]["value"]}
+    gate = backtest_gate(_report(engine, best, theories)["summary"])
+    print(f"proposed: from {win['start']}; gate {'passed' if gate['pass'] else 'FAILED on ' + ', '.join(gate['failing'])}", changed)
+    out = {"computed": today, "start": win["start"], "changed": changed, "bustCheck": checked, "gate": gate,
+           "searches": [{k: v for k, v in s.items() if k != "best"} for s in searches]}
+    write_json(CANDIDATE, out, indent=2, ascii_only=True)
+    return out
+
+
+def apply_refit() -> dict:
+    """Put the proposal of the last refit into config/engine-params.json. Refused when the live settings are no longer the
+    ones it was measured against."""
+    cand, params = json.loads(CANDIDATE.read_text()), load_params()
+    if not cand["gate"]["pass"]:
+        raise ValueError("the refit did not pass the backtest gate")
+    for k, (old, new) in cand["changed"].items():
+        if params[k]["value"] != old:
+            raise ValueError(f"{k} is {params[k]['value']}, but the refit started from {old}: run the refit again")
+        params[k] = {**params[k], "value": new, "source": f"calibrated {cand['computed']}, games-mode fit 2023Q1–2025Q2, theory "
+                                                          f"switches unchanged (was {js_number(old)}; prior: {params[k]['source']})"}
+    write_json(ROOT / "config" / "engine-params.json", params, indent=2, ascii_only=True)
+    return params
 
 
 def run_calibrate(engine: Engine) -> dict:

@@ -29,6 +29,17 @@ def _ablate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _refit(args: argparse.Namespace) -> int:
+    from .calibrate.run import apply_refit, run_refit
+    from .engine import Engine
+    if args.apply:
+        apply_refit()
+        return 0
+    with Engine() as e:
+        run_refit(e)
+    return 0
+
+
 def _calibrate(args: argparse.Namespace) -> int:
     from .calibrate.run import run_calibrate
     from .engine import Engine
@@ -104,6 +115,9 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--workers", type=int, default=4, help="engine processes run in parallel (default 4)")
     a.set_defaults(fn=_abc)
     sub.add_parser("estimates", help="the engine's precomputed estimates → data/build/estimates.json").set_defaults(fn=_estimates)
+    refit = sub.add_parser("refit", help="refit the decision settings, theory switches unchanged → config/refit-candidate.json")
+    refit.add_argument("--apply", action="store_true", help="put the last refit's proposal into config/engine-params.json")
+    refit.set_defaults(fn=_refit)
     sub.add_parser("ablate", help="calibration, theory ablation and gate → config/, data/build/ablation.json").set_defaults(fn=_ablate)
     sub.add_parser("calibrate", help="grid calibration of a few behavioural params (rules mode)").set_defaults(fn=_calibrate)
     sub.add_parser("backtest", help="rolling backtest → data/build/backtest.json, backtest-rules.json").set_defaults(fn=_backtest)

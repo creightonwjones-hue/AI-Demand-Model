@@ -45,3 +45,9 @@ def test_bust_path_uses_the_theories_given_not_the_shipped_file(engine):
     a = engine.bust_path(keys["latest"], keys["baselineStart"], p, theories=on)["capex"]
     b = engine.bust_path(keys["latest"], keys["baselineStart"], p, theories=off)["capex"]
     assert a != b
+
+
+def test_a_crash_followed_by_a_new_record_still_counts_as_a_crash():
+    path = [106, 85, 68, 54, 54, 54, 57, 61, 63, 68, 75, 85, 89, 97, 103, 109]
+    out = bust_check(path, RANGES)
+    assert abs(out["peakToTrough"] - (1 - 54 / 106)) < 1e-12

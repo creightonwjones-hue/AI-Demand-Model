@@ -517,3 +517,33 @@ revenue is summed; run-rates are still checks only.
   against +10%) tips and compounds. Late years are not reliable to within $100B.
 - Limits: OpenAI has confirmed none of the 2026 figures, and it reportedly leaves out cloud-partner sales Anthropic includes. Other labs are not counted.
 - Next: refit and re-check the theories on the corrected data, since held-out accuracy fell.
+
+## Done 2026-12-27 (later): refit on the corrected data — proposed, NOT live
+
+- `npm run engine:refit` (about 12 minutes): refits the decision settings with every theory switch left alone (`engine:ablate` would drop the
+  bust theories, which 2023–25 cannot test). Searches from the live settings and from the two best particles of the last ABC run;
+  fits on quarters to 2025Q2, picks the winner on 2025Q3–Q4, only reports 2026. Writes `config/refit-candidate.json`. To make it live:
+  `node scripts/py.mjs refit --apply`, then `npm run engine:baseline`.
+- **Yardstick bug fixed** (`estimates/busts.py` `shape`): the bust check measured the fall from the highest point of the window, so a 49% crash
+  followed by a new record counted as no fall. Now the deepest fall from any earlier peak. Past-bust ranges are unchanged.
+  The live settings pass (25% fall; range 13–76%).
+
+| Average error % | to 2025Q2 | 2025Q3–Q4 | 2026 (not used) | NVIDIA FY2031 slow / medium / fast |
+|---|---|---|---|---|
+| Live | 12.0 | 9.2 | 13.8 | 590 / 454 / 231 |
+| Refit (proposed) | 9.3 | 8.0 | 13.1 | 685 / 385 / 192 |
+| Refit, runner-up (one pass) | not scored alike | 9.1 | 15.0 | 519 / 339 / 183 |
+
+- **Why it is not live.** With it, letting Anthropic fail in 2027Q3 gives NVIDIA $620B in FY2029 with the bust effects on, $567B with
+  them off and $571B with no failure: a failure must not raise revenue (`bust.test.ts`). The race between big tech firms also nearly
+  vanishes (`behindPenalty` 0.5 → 0.09), and Microsoft and Meta jump between "hold" and "+30%". Five other behaviour tests fail,
+  some only because CoreWeave now fails in 2030.
+- **The live settings have the same flaw, smaller:** Anthropic failing gives FY2029 $564B against $524B. The test missed it because it only compares
+  bust effects on against off. Two causes: (1) when a lab fails its customers move and total AI spending never falls; (2) each firm takes its
+  single best option, so tiny changes flip a whole decision.
+- Tried in a throwaway copy: firms take the average of the options weighted by their odds. The jump shrinks (598 against 575) but does not go, and
+  errors are slightly worse (2026: 14.4 live, 13.8 refit). Not adopted.
+- Theory check, report only: the four bust effects change nothing on 2023–25, as expected. 2026 error without the rating ladder is lower (13.1 live,
+  12.5 refit), so it may be too strong; without the demand anchor it is higher live (14.5) but lower refitted (12.8). No switch was changed.
+- The table of theories on the data page is still the 2026-12-21 run and lacks the newer theories.
+- Next: make a lab failure cut total AI spending, extend the test to compare against no failure, then refit again.
